@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.0 – 21 December 2026
+
+- **Two genders, both right.** Words that are de and het (het raam, de raam; de school, het school) accept both articles. The standard one comes first, the other shows as "ook goed". 447 words have two.
+- **De and het fixed** for about 900 nouns that had none, among them meisje, school, raam and hart.
+- **Wide screens.** On a computer the menu becomes a sidebar on the left; home and Voortgang use two columns, reading screens and practice stay a comfortable width.
+- **Small animations.** Screens slide in, buttons press, progress bars fill, a right answer pops and a wrong one shakes. Off when your device asks for reduced motion.
+- The meanings on a word page each show their own meaning.
+
 ## 0.4.0 – 21 December 2026
 
 - **Its own address, like Life.** Set the add-on options `public_url` (e.g. https://unolingo.example.duckdns.org) and `ha_url` (Home Assistant's own address) and Uno Lingo opens on that address too. You sign in on Home Assistant's login page; the app never sees your password, and signing out or revoking it in your Home Assistant profile works as for Life.

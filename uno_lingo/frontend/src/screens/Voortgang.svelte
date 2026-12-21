@@ -31,6 +31,7 @@
       />
     </section>
 
+    <div class="columns">
     <section>
       <h2 class="label-caps">Per woordsoort</h2>
       {#each overview.types as t (t.type)}
@@ -52,12 +53,29 @@
       <div class="soon"><span>Nederland: land en cultuur</span><span>Binnenkort</span></div>
       <div class="soon"><span>Leesniveau-toets</span><span>Binnenkort</span></div>
     </section>
+    </div>
   {/if}
 </main>
 
 <BottomNav />
 
 <style>
+  .columns {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  @media (min-width: 900px) {
+    .columns {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: 40px;
+      align-items: start;
+    }
+    .big {
+      font-size: 52px;
+    }
+  }
   .total {
     display: flex;
     flex-direction: column;
@@ -99,6 +117,7 @@
   .track span {
     display: block;
     height: 100%;
+    transition: width 500ms ease;
   }
   .extra {
     display: flex;

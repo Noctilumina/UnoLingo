@@ -85,6 +85,8 @@ type Out =
     { T: string
       W: string
       A: string option
+      /// A second article that is also correct (regional, e.g. de raam next to het raam).
+      AA: string option
       Pl: string option
       M: string list list
       F: string list
@@ -155,26 +157,52 @@ let parseEntry (el: JsonElement) : Out option =
                     | true, a -> str a key
                     | _ -> None)
 
-            let article, plural =
+            let article, altArticle, plural =
                 if t = "zn" then
+                    let headName = head |> Option.bind (fun h -> str h "name") |> Option.defaultValue ""
+
+                    // Wiktionary lists the standard (Netherlands) gender first: "raam n or f or m"
+                    // is het raam, "school f or n" is de school. Diminutives are always het.
                     let genders =
                         (headArgs "1" |> Option.defaultValue "").Split([| ','; ' ' |], StringSplitOptions.RemoveEmptyEntries)
-                        |> Set.ofArray
+
+                    let first = genders |> Array.tryHead
+
+                    let articleOf =
+                        function
+                        | "n" -> Some "het"
+                        | "m" | "f" | "c" | "p" -> Some "de"
+                        | _ -> None
+
+                    let senseTags = senses |> List.tryHead |> Option.map tagsOf |> Option.defaultValue Set.empty
 
                     let article =
-                        if genders.IsEmpty then None
-                        elif genders = set [ "n" ] then Some "het"
-                        elif not (genders.Contains "n") && genders |> Set.forall (fun g -> g = "m" || g = "f" || g = "c" || g = "p") then Some "de"
-                        else None
+                        if headName.StartsWith "nl-noun-dim" then Some "het"
+                        else
+                            match first with
+                            | Some "n" -> Some "het"
+                            | Some("m" | "f" | "c" | "p") -> Some "de"
+                            | _ when senseTags.Contains "neuter" && not (senseTags.Contains "masculine" || senseTags.Contains "feminine") -> Some "het"
+                            | _ when senseTags.Contains "masculine" || senseTags.Contains "feminine" -> Some "de"
+                            | _ -> None
 
                     let plural =
                         forms
                         |> List.tryFind (fun (_, tags) -> tags.Contains "plural" && not (tags.Contains "diminutive"))
                         |> Option.map fst
 
-                    article, plural
+                    // Every other article Wiktionary lists also counts (raam: n, f, m -> het, also de).
+                    let altArticle =
+                        if headName.StartsWith "nl-noun-dim" then None
+                        else
+                            genders
+                            |> Array.choose articleOf
+                            |> Array.distinct
+                            |> Array.tryFind (fun a -> Some a <> article)
+
+                    article, altArticle, plural
                 else
-                    None, None
+                    None, None, None
 
             let f =
                 match t with
@@ -203,6 +231,7 @@ let parseEntry (el: JsonElement) : Out option =
                 { T = t
                   W = word
                   A = article
+                  AA = altArticle
                   Pl = plural
                   M = meanings
                   F = (if f |> List.forall String.IsNullOrEmpty then [] else f)
@@ -361,6 +390,7 @@ let main argv =
                     o.["t"] <- JsonValue.Create e.T
                     o.["w"] <- JsonValue.Create e.W
                     e.A |> Option.iter (fun a -> o.["a"] <- JsonValue.Create a)
+                    e.AA |> Option.iter (fun a -> o.["aa"] <- JsonValue.Create a)
                     e.Pl |> Option.iter (fun p -> o.["pl"] <- JsonValue.Create p)
                     o.["m"] <- JsonArray(e.M |> List.map (fun m -> JsonArray(m |> List.map (fun s -> JsonValue.Create s :> JsonNode) |> Array.ofList) :> JsonNode) |> Array.ofList)
                     if not e.F.IsEmpty then

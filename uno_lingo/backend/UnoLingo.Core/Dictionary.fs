@@ -56,6 +56,8 @@ type Entry =
       Lemma: string
       Type: WordType
       Article: string option
+      /// A second article that is also correct (regional): de raam next to het raam.
+      AltArticle: string option
       Plural: string option
       Meanings: Meaning list
       Forms: Form list
@@ -70,6 +72,12 @@ module Entry =
         match e.Article with
         | Some a -> a + " " + e.Lemma
         | None -> e.Lemma
+
+    /// "het raam (ook: de raam)" when both articles are correct.
+    let displayBoth (e: Entry) =
+        match e.AltArticle with
+        | Some alt -> display e + " (ook: " + alt + " " + e.Lemma + ")"
+        | None -> display e
 
     let english (e: Entry) =
         e.Meanings |> List.map _.English |> String.concat "; "
@@ -214,6 +222,7 @@ let parseSeed (json: string) : Dictionary =
                 Lemma = lemma
                 Type = t
                 Article = str el "a"
+                AltArticle = str el "aa"
                 Plural = str el "pl"
                 Meanings = meanings
                 Forms = forms

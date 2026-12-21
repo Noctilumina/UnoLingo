@@ -26,7 +26,7 @@
 
 <AppHeader back={() => back(links.woordenboek())} title="Woordenboek" />
 
-<main class="page">
+<main class="page narrow">
   {#if missing}
     <p class="muted">Dit woord staat (nog) niet in het woordenboek.</p>
   {:else if page}
@@ -43,6 +43,7 @@
             <span class="m-main">
               <span class="label-caps small">{wordTypes[entry.row.type].singular}</span>
               <a class="m-title" href={links.entry(entry.row.id)}>{entry.article ? `${entry.article} ${page.lemma} · ` : ''}{m.english}</a>
+              {#if entry.altArticle}<span class="muted forms">ook goed: {entry.altArticle} {page.lemma}</span>{/if}
               {#if m.exampleNl}<span class="ex"><em>{m.exampleNl}</em></span>{/if}
               {#if entry.row.forms}<span class="muted forms">{entry.row.forms}</span>{/if}
               <span class="status status-{entry.known ? 'learned' : entry.row.status}">{entry.known ? 'Geleerd' : statusText[entry.row.status]}</span>

@@ -56,13 +56,14 @@
 
 <AppHeader back={() => back(links.voortgang())} />
 
-<main class="page">
+<main class="page narrow">
   {#if detail && info}
     <section class="head">
       <WordTypeTile type={detail.row.type} size={64} radius={18} />
       <div>
         <h1>{detail.row.display}</h1>
         <span class="sub">{detail.row.english} · {info.singular.toLowerCase()}</span>
+        {#if detail.altArticle}<span class="sub">ook goed: {detail.altArticle} {detail.row.lemma}</span>{/if}
       </div>
     </section>
 
@@ -128,6 +129,11 @@
     display: flex;
     gap: 16px;
     align-items: center;
+  }
+  .head > div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
   }
   h1 {
     margin: 0;

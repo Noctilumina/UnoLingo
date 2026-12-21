@@ -161,6 +161,7 @@
       <a class="btn-primary" href={exitHref}>{answered > 0 ? 'Bekijk je sessie' : 'Naar home'}</a>
     </main>
   {:else if exercise && info}
+    {#key exercise.itemId}
     <main class={['page', 'exercise', { 'with-feedback': !!result }]}>
       <div class="ask">
         <span class="chip" style:background={info.tint} style:color={info.ink}>
@@ -272,6 +273,7 @@
         </div>
       {/if}
     </main>
+    {/key}
 
     {#if result}
       <section class="feedback" aria-live="polite">
@@ -344,6 +346,14 @@
     min-height: calc(100vh - 60px);
     min-height: calc(100dvh - 60px);
   }
+  @media (min-width: 900px) {
+    .exercise {
+      max-width: 640px;
+    }
+    header {
+      padding: 0 calc(50% - 320px);
+    }
+  }
   .with-feedback {
     padding-bottom: 320px;
   }
@@ -405,11 +415,21 @@
     background: #fff;
     cursor: pointer;
   }
+  .option {
+    transition:
+      border-color 150ms ease,
+      background-color 150ms ease,
+      transform 120ms ease;
+  }
+  .option:active:not(:disabled) {
+    transform: scale(0.98);
+  }
   .option.picked {
     border: 2px solid var(--ink);
     background: #f5f5f5;
   }
   .option.right {
+    animation: pop 300ms ease;
     border: 2px solid var(--good-line);
     background: var(--good-bg);
     color: var(--good);
@@ -417,6 +437,7 @@
     opacity: 1;
   }
   .option.wrong {
+    animation: shake 300ms ease;
     border: 2px solid var(--bad-line);
     background: var(--bad-bg);
     color: var(--bad);
@@ -469,6 +490,7 @@
     font-weight: 600;
   }
   .box.filled {
+    animation: pop 180ms ease;
     background: #fff;
     border-color: var(--line-strong);
   }
@@ -600,6 +622,7 @@
     gap: 10px;
   }
   .badge {
+    animation: pop 300ms ease 100ms;
     width: 30px;
     height: 30px;
     border-radius: 15px;
@@ -622,6 +645,7 @@
     color: var(--bad);
   }
   .learned {
+    animation: pop 400ms ease 200ms;
     margin-left: auto;
     font-size: 12px;
     font-weight: 600;

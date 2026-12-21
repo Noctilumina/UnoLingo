@@ -108,6 +108,7 @@ let entryDetail (dict: Dictionary) (st: UserState) (e: Entry) =
     {| row = entryRow dict st e
        known = known
        article = e.Article |> Option.toObj
+       altArticle = e.AltArticle |> Option.toObj
        plural = e.Plural |> Option.toObj
        pronunciation = e.Pronunciation |> Option.toObj
        etymology = e.Etymology |> Option.toObj
@@ -135,9 +136,13 @@ let entryDetail (dict: Dictionary) (st: UserState) (e: Entry) =
                value =
                 match i.Kind with
                 | FormItem _ -> form |> Option.map _.Value |> Option.defaultValue ""
-                | ArticleItem -> e.Article |> Option.defaultValue ""
+                | ArticleItem ->
+                    match e.Article, e.AltArticle with
+                    | Some a, Some b -> a + " / " + b
+                    | Some a, None -> a
+                    | _ -> ""
                 | PluralItem -> e.Plural |> Option.defaultValue ""
-                | MeaningItem _ -> Entry.english e
+                | MeaningItem i -> e.Meanings |> List.tryItem i |> Option.map _.English |> Option.defaultValue (Entry.english e)
                prompt = form |> Option.map _.Prompt |> Option.toObj
                repsDone = p |> Option.map (fun p -> min p.Reps needed) |> Option.defaultValue 0
                repsTotal = needed

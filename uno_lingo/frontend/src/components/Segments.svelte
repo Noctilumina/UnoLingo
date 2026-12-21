@@ -35,5 +35,6 @@
   .fill {
     display: block;
     height: 100%;
+    transition: width 400ms ease;
   }
 </style>

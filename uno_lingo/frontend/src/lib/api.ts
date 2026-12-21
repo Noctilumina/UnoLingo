@@ -51,6 +51,8 @@ export interface EntryDetail {
   row: EntryRow
   known: boolean
   article: string | null
+  /** A second correct article (regional): de raam next to het raam. */
+  altArticle: string | null
   plural: string | null
   pronunciation: string | null
   etymology: string | null

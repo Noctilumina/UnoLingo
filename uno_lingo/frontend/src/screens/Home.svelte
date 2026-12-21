@@ -23,6 +23,7 @@
 
 <main class="page">
   {#if overview}
+    <div class="home-grid">
     <section class="hero">
       <svg aria-hidden="true" width={overview.started ? 150 : 110} height={overview.started ? 110 : 80} viewBox="0 0 150 110">
         <path d="M75 10l50 28-50 28-50-28z" fill="#FFD166" />
@@ -58,12 +59,33 @@
         </a>
       {/each}
     </div>
+    </div>
   {/if}
 </main>
 
 <BottomNav />
 
 <style>
+  .home-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  @media (min-width: 900px) {
+    .home-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: stretch;
+      gap: 32px;
+    }
+    .hero {
+      justify-content: center;
+      padding: 32px;
+    }
+    .types {
+      align-content: start;
+    }
+  }
   .hero {
     border: 1px solid var(--line);
     border-radius: var(--radius-card);
@@ -99,6 +121,15 @@
     flex-direction: column;
     gap: 8px;
     text-decoration: none;
+    transition: transform 150ms ease;
+  }
+  .type:active {
+    transform: scale(0.98);
+  }
+  @media (hover: hover) {
+    .type:hover {
+      transform: translateY(-2px);
+    }
   }
   .name {
     font-size: 13px;

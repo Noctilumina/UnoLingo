@@ -40,7 +40,7 @@
 
 <AppHeader title="Profiel" back={() => back(links.home())} avatar={false} />
 
-<main class="page">
+<main class="page narrow">
   <section class="me">
     <span class="avatar" aria-hidden="true">{(app.user?.displayName ?? '?').slice(0, 1).toUpperCase()}</span>
     <span class="name">{app.user?.displayName}</span>

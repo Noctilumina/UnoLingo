@@ -40,6 +40,23 @@
     align-items: center;
     gap: 6px;
   }
+  img {
+    animation: splash-in 500ms ease-out;
+  }
+  @keyframes splash-in {
+    from {
+      opacity: 0;
+      transform: scale(0.85) rotate(-6deg);
+    }
+  }
+  .tip {
+    animation: fade-in 600ms ease-out 300ms both;
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
   .title {
     font-size: 30px;
     font-weight: 700;

@@ -58,6 +58,11 @@
     background: var(--paper);
     border-bottom: 1px solid var(--line);
   }
+  @media (min-width: 900px) {
+    header {
+      padding: 0 24px 0 24px;
+    }
+  }
   .left {
     flex: 1;
     min-width: 0;

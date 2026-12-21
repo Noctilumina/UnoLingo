@@ -344,9 +344,15 @@ let accepted (item: Item) (direction: Direction) : string list =
     let exp = expected item direction
 
     match direction with
-    | EnToNl -> [ e.Lemma; Entry.display e ]
+    | EnToNl ->
+        [ e.Lemma
+          Entry.display e
+          // Both articles are real Dutch: "de raam" is right too.
+          match e.AltArticle with
+          | Some alt -> alt + " " + e.Lemma
+          | None -> () ]
     | NlToEn -> alternatives exp
-    | AskArticle -> [ exp ]
+    | AskArticle -> exp :: (e.AltArticle |> Option.toList)
     | AskPlural -> [ exp; "de " + exp ]
     | AskForm ->
         let value = normalize exp
@@ -371,7 +377,7 @@ let note (item: Item) =
 
     match e.Type with
     | Zn ->
-        [ Some(Entry.display e)
+        [ Some(Entry.displayBoth e)
           e.Plural |> Option.map (fun p -> "de " + p)
           Some english ]
         |> List.choose id

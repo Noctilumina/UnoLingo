@@ -23,7 +23,7 @@
 
 <AppHeader home />
 
-<main class="page">
+<main class="page narrow">
   {#if summary}
     <div class="top">
       <svg aria-hidden="true" width="102" height="70" viewBox="0 0 140 96">
