@@ -31,6 +31,6 @@ To rebuild it, download the files into `data/raw/` (Tatoeba's `nld_sentences.tsv
 # Sounds
 
 The celebration sounds (bonus points, victory fanfare) are from [Pixabay](https://pixabay.com)
-under the Pixabay Content License. They are not in this repository: put  and
- in  before building the add-on. Without
+under the Pixabay Content License. They are not in this repository: put `woord.mp3` and
+`mijlpaal.mp3` in `uno_lingo/frontend/public/sounds/` before building the add-on. Without
 them the app plays a generated sound.
