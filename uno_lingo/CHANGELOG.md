@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0 – 21 December 2026
+
+- **Its own address, like Life.** Set the add-on options `public_url` (e.g. https://unolingo.example.duckdns.org) and `ha_url` (Home Assistant's own address) and Uno Lingo opens on that address too. You sign in on Home Assistant's login page; the app never sees your password, and signing out or revoking it in your Home Assistant profile works as for Life.
+- Same progress both ways: through the sidebar and on the own address you are the same Home Assistant user.
+- **On your home screen.** On the own address the app can be installed (Add to Home screen) with its own icon.
+- **Uitloggen** in Profiel on the own address.
+
 ## 0.3.0 – 21 December 2026
 
 - **Set up like the Life add-on.** The app now lives in the add-on folder and is installed the same way: build it on a PC with `deploy/Build-Addon.ps1` and copy `dist\uno_lingo` to `/addons/uno_lingo`, or let Home Assistant build it from source. No more prebuilt images from GitHub.

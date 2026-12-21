@@ -1,9 +1,15 @@
 import { mount } from 'svelte'
 import './app.css'
 import App from './App.svelte'
+import { inHomeAssistant } from './lib/session.svelte'
 
 const app = mount(App, {
   target: document.getElementById('app')!,
 })
+
+// Installable on the own address only; inside Home Assistant the sidebar is the app.
+if (!inHomeAssistant && 'serviceWorker' in navigator && location.protocol === 'https:') {
+  navigator.serviceWorker.register('./sw.js').catch(() => {})
+}
 
 export default app

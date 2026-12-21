@@ -140,6 +140,10 @@ async function call<T>(method: string, path: string, body?: unknown): Promise<T>
     headers: { Accept: 'application/json', ...(body ? { 'Content-Type': 'application/json' } : {}) },
     body: body ? JSON.stringify(body) : undefined,
   })
+  // On the own address an expired sign-in goes back to Home Assistant's login (like Life).
+  if (response.status === 401 && !location.pathname.includes('/api/hassio_ingress/')) {
+    location.href = new URL('auth/login', document.baseURI).href
+  }
   if (!response.ok) throw new ApiError(response.status, `${method} ${path}: ${response.status}`)
   return (await response.json()) as T
 }

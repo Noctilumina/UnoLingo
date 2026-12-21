@@ -11,9 +11,6 @@ open Giraffe
 open UnoLingo.Core
 open UnoLingo.Core.Users
 
-/// Home Assistant's Ingress proxy always connects from this address.
-let ingressProxy = IPAddress.Parse "172.30.32.2"
-
 let identitySource () =
     match Environment.GetEnvironmentVariable "UNOLINGO_DEV_USER" with
     | null
@@ -21,10 +18,19 @@ let identitySource () =
     | name -> DevUser name
 
 let currentUser (source: IdentitySource) (ctx: HttpContext) =
-    Users.resolve source (fun name ->
-        match ctx.Request.Headers.TryGetValue name with
-        | true, values when values.Count > 0 -> Some(values.[0])
-        | _ -> None)
+    match ctx.Items.TryGetValue Auth.userKey with
+    | true, (:? User as user) -> Some user // signed in on the own address
+    | _ ->
+        let remote = ctx.Connection.RemoteIpAddress
+
+        // User headers are only trusted from Home Assistant's ingress proxy (or locally).
+        if source = Ingress && not (Auth.isIngress remote || IPAddress.IsLoopback remote) then
+            None
+        else
+            Users.resolve source (fun name ->
+                match ctx.Request.Headers.TryGetValue name with
+                | true, values when values.Count > 0 -> Some(values.[0])
+                | _ -> None)
 
 /// Runs `handler` with the signed-in user, or answers 401.
 let withUser (source: IdentitySource) (handler: User -> HttpHandler) : HttpHandler =
@@ -56,20 +62,42 @@ let api (source: IdentitySource) (dict: Dictionary.Dictionary) : HttpHandler =
               GET >=> routef "/sessions/%s" (fun id -> u (fun user -> Handlers.sessionSummary dict user id))
               setStatusCode 404 >=> json {| error = "not found" |} ])
 
-/// In add-on mode only the Ingress proxy (and the container itself) may talk to us.
-let onlyFromIngress (app: IApplicationBuilder) =
+/// In add-on mode: the ingress panel (and the container itself) pass; the own address needs a
+/// sign-in session (when public_url and ha_url are set); everything else is refused.
+let gate (auth: Auth.HaAuth) (app: IApplicationBuilder) =
     app.Use(fun (ctx: HttpContext) (next: RequestDelegate) ->
-        let remote = ctx.Connection.RemoteIpAddress
+        task {
+            let remote = ctx.Connection.RemoteIpAddress
+            let path = ctx.Request.Path
 
-        let allowed =
-            not (isNull remote)
-            && (IPAddress.IsLoopback remote || remote.MapToIPv4().Equals ingressProxy)
+            if Auth.isIngress remote || (not (isNull remote) && IPAddress.IsLoopback remote) then
+                return! next.Invoke ctx
+            elif not auth.Enabled then
+                ctx.Response.StatusCode <- 403
+            elif Auth.isPublic path then
+                return! next.Invoke ctx
+            else
+                match! auth.ValidSessionAsync ctx with
+                | Some user ->
+                    ctx.Items.[Auth.userKey] <- user
+                    return! next.Invoke ctx
+                | None when path.StartsWithSegments(PathString "/api") -> ctx.Response.StatusCode <- 401
+                | None -> ctx.Response.Redirect "/auth/login"
+        }
+        :> Threading.Tasks.Task)
 
-        if allowed then
-            next.Invoke ctx
-        else
-            ctx.Response.StatusCode <- 403
-            Threading.Tasks.Task.CompletedTask)
+let authRoutes (auth: Auth.HaAuth) : HttpHandler =
+    let run (f: HttpContext -> Threading.Tasks.Task) : HttpHandler =
+        fun _ ctx ->
+            task {
+                do! f ctx
+                return Some ctx
+            }
+
+    choose
+        [ GET >=> route "/auth/login" >=> run auth.Login
+          GET >=> route "/auth/callback" >=> run auth.CallbackAsync
+          GET >=> route "/auth/logout" >=> run auth.Logout ]
 
 [<EntryPoint>]
 let main args =
@@ -89,6 +117,11 @@ let main args =
         | dir -> dir
 
     Db.init dataDir
+    let options = Auth.loadOptions dataDir
+    let auth = Auth.HaAuth(options, new Net.Http.HttpClient(Timeout = TimeSpan.FromSeconds 20.0), printfn "%s")
+
+    if auth.Enabled then
+        printfn "Uno Lingo: own address %s, sign-in via %s" options.PublicUrl.Value options.HaUrl.Value
     // The Wiktionary import when present, otherwise the small hand-made sample.
     let seedDir = IO.Path.Combine(AppContext.BaseDirectory, "seed")
     let dictPath = [ "dictionary.json.gz"; "words.json" ] |> List.map (fun f -> IO.Path.Combine(seedDir, f)) |> List.find IO.File.Exists
@@ -98,7 +131,7 @@ let main args =
     let app = builder.Build()
 
     if source = Ingress then
-        onlyFromIngress app |> ignore
+        gate auth app |> ignore
 
     // The Svelte app is served from wwwroot; unknown non-API paths get index.html.
     // index.html must never be cached, or the browser keeps an old app after an update.
@@ -108,7 +141,7 @@ let main args =
             ctx.Context.Response.Headers.CacheControl <- "no-cache"
 
     app.UseDefaultFiles().UseStaticFiles(StaticFileOptions(OnPrepareResponse = noCacheForIndex)) |> ignore
-    app.UseGiraffe(api source dict)
+    app.UseGiraffe(choose [ authRoutes auth; api source dict ])
     app.MapFallbackToFile("index.html", StaticFileOptions(OnPrepareResponse = noCacheForIndex)) |> ignore
 
     app.Run()

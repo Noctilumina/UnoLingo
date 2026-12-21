@@ -6,6 +6,7 @@ open System.IO
 open System.Text.Json
 open Microsoft.Data.Sqlite
 open UnoLingo.Core.Learning
+open UnoLingo.Core.Users
 
 let mutable private connectionString = ""
 
@@ -42,6 +43,14 @@ let private schema =
         word_learned INTEGER NOT NULL,
         at INTEGER NOT NULL);
     CREATE INDEX IF NOT EXISTS answers_session ON answers (user_id, session_id);
+    CREATE TABLE IF NOT EXISTS auth_sessions (
+        id TEXT PRIMARY KEY,
+        user_id TEXT NOT NULL,
+        user_name TEXT NOT NULL,
+        display_name TEXT NOT NULL,
+        refresh_token TEXT NOT NULL,
+        created_at INTEGER NOT NULL,
+        last_checked INTEGER NOT NULL);
     """
 
 let init (dataDir: string) =
@@ -220,3 +229,44 @@ let session (userId: string) (sessionId: string) =
               Outcome = r.GetString 1
               NewWord = r.GetInt32 2 = 1
               WordLearned = r.GetInt32 3 = 1 })
+
+// ---------------------------------------------------------------- sign-in sessions (own address)
+
+/// A browser signed in on the app's own address. Stored under a hash of the cookie value.
+type AuthSession =
+    { User: User
+      RefreshToken: string
+      CreatedAt: DateTimeOffset
+      LastChecked: DateTimeOffset }
+
+let authSession (id: string) : AuthSession option =
+    query
+        "SELECT user_id, user_name, display_name, refresh_token, created_at, last_checked FROM auth_sessions WHERE id = $i"
+        [ "$i", box id ]
+        (fun r ->
+            { User =
+                { Id = r.GetString 0
+                  Name = r.GetString 1
+                  DisplayName = r.GetString 2 }
+              RefreshToken = r.GetString 3
+              CreatedAt = DateTimeOffset.FromUnixTimeMilliseconds(r.GetInt64 4)
+              LastChecked = DateTimeOffset.FromUnixTimeMilliseconds(r.GetInt64 5) })
+    |> List.tryHead
+
+let addAuthSession (id: string) (s: AuthSession) =
+    exec
+        """INSERT INTO auth_sessions (id, user_id, user_name, display_name, refresh_token, created_at, last_checked)
+           VALUES ($i, $u, $n, $d, $r, $c, $l)"""
+        [ "$i", box id
+          "$u", box s.User.Id
+          "$n", box s.User.Name
+          "$d", box s.User.DisplayName
+          "$r", box s.RefreshToken
+          "$c", box (s.CreatedAt.ToUnixTimeMilliseconds())
+          "$l", box (s.LastChecked.ToUnixTimeMilliseconds()) ]
+
+let touchAuthSession (id: string) (at: DateTimeOffset) =
+    exec "UPDATE auth_sessions SET last_checked = $l WHERE id = $i" [ "$i", box id; "$l", box (at.ToUnixTimeMilliseconds()) ]
+
+let deleteAuthSession (id: string) =
+    exec "DELETE FROM auth_sessions WHERE id = $i" [ "$i", box id ]

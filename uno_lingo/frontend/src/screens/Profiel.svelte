@@ -4,7 +4,7 @@
   import WordTypeTile from '../components/WordTypeTile.svelte'
   import { api, type Settings } from '../lib/api'
   import { back, links } from '../lib/router.svelte'
-  import { app } from '../lib/session.svelte'
+  import { app, inHomeAssistant } from '../lib/session.svelte'
   import { wordTypeOrder, wordTypes, type WordType } from '../lib/wordTypes'
 
   let settings = $state<Settings | null>(null)
@@ -93,6 +93,10 @@
     </section>
   {/if}
 </main>
+
+{#if !inHomeAssistant && app.user?.id && !app.user.id.startsWith('dev-')}
+  <a class="logout" href="auth/logout">Uitloggen</a>
+{/if}
 
 {#if help && helpInfo}
   <Sheet label="Uitleg {helpInfo.singular.toLowerCase()}" onclose={() => (help = null)}>
@@ -210,6 +214,14 @@
   }
   .switch.on span {
     transform: translateX(20px);
+  }
+  .logout {
+    display: block;
+    padding: 0 20px 28px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--bad);
+    text-decoration: none;
   }
   .help-head {
     display: flex;

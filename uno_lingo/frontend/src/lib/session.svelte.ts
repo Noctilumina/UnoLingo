@@ -20,3 +20,6 @@ export function currentSession(): string {
 export function endSession() {
   sessionStorage.removeItem(sessionKey)
 }
+
+/** Opened through Home Assistant's sidebar (ingress) rather than on the app's own address. */
+export const inHomeAssistant = location.pathname.includes('/api/hassio_ingress/')
