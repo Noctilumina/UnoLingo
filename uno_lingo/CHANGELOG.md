@@ -1,5 +1,9 @@
 # Wat is er nieuw
 
+## 0.16.5 – 22 december 2026
+
+- **Een Nederlandse kubus.** Het blok op het beginscherm is nu een stapel van drie afgeronde plakken: rood, wit en blauw, als de Nederlandse vlag.
+
 ## 0.16.4 – 22 december 2026
 
 - **Een cirkel naar het oefenen.** Tik je op Oefenen, dan opent het oefenscherm met een cirkel die groeit vanaf de plek waar je tikte.

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import FlagCube from '../components/FlagCube.svelte'
   import Skeleton from '../components/Skeleton.svelte'
   import SkeletonRows from '../components/SkeletonRows.svelte'
   import AppHeader from '../components/AppHeader.svelte'
@@ -27,13 +28,7 @@
   {#if overview}
     <div class="home-grid">
     <section class="hero">
-      <svg aria-hidden="true" width={overview.started ? 150 : 110} height={overview.started ? 110 : 80} viewBox="0 0 150 110">
-        <path d="M75 10l50 28-50 28-50-28z" fill="#FFD166" />
-        <path d="M25 38v34l50 28V66z" fill="#F4A73B" />
-        <path d="M125 38v34l-50 28V66z" fill="#E08A1E" />
-        <circle cx="128" cy="18" r="10" fill="#7C5CFF" />
-        <rect x="8" y="80" width="18" height="18" rx="4" fill="#2EC4B6" />
-      </svg>
+      <FlagCube width={overview.started ? 150 : 110} />
       {#if overview.started}
         <h1>Nederlands</h1>
         <span class="sub">{overview.learnedWords.toLocaleString('nl-NL')} woorden geleerd · {overview.learningWords.toLocaleString('nl-NL')} aan het leren</span>
