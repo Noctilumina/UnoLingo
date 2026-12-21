@@ -100,7 +100,19 @@ type Out =
       HasExamples: bool
       Etym: int
       /// Only in the Dutch Wiktionary.
-      FromNl: bool }
+      FromNl: bool
+      /// Synonyms, opposites and related words (any spelling; filtered to known words later).
+      Syn: string list
+      Ant: string list
+      Rel: string list }
+
+/// Words listed under a key such as "synonyms", on the entry and on its senses.
+let wordList (el: JsonElement) (senses: JsonElement list) (key: string) =
+    (arr el key @ (senses |> List.collect (fun s -> arr s key)))
+    |> List.choose (fun x -> str x "word")
+    |> List.map (fun w -> w.Trim())
+    |> List.filter (fun w -> w <> "" && not (w.Contains ' '))
+    |> List.distinct
 
 let firstForm (forms: (string * Set<string>) list) (need: string list) (avoid: string list) =
     forms
@@ -247,7 +259,10 @@ let parseEntry (el: JsonElement) : Out option =
                   AllForms = word :: (forms |> List.map fst |> List.filter (fun f -> not (f.Contains ' ')))
                   HasExamples = meanings |> List.exists (fun m -> m.[1] <> "")
                   Etym = str el "etymology_number" |> Option.map int |> Option.defaultValue 1
-                  FromNl = false }
+                  FromNl = false
+                  Syn = wordList el senses "synonyms"
+                  Ant = wordList el senses "antonyms"
+                  Rel = wordList el senses "related" @ wordList el senses "derived" }
     | _ -> None
 
 /// An entry from the Dutch Wiktionary (nlwiktionary via kaikki.org). Its definitions are
@@ -361,7 +376,10 @@ let parseNlEntry (el: JsonElement) : Out option =
                   AllForms = word :: (forms |> List.map fst |> List.filter (fun f -> not (f.Contains ' ') && not (auxiliaries.Contains f)))
                   HasExamples = false
                   Etym = 1
-                  FromNl = true }
+                  FromNl = true
+                  Syn = wordList el (arr el "senses") "synonyms"
+                  Ant = wordList el (arr el "senses") "antonyms"
+                  Rel = wordList el (arr el "senses") "related" @ wordList el (arr el "senses") "derived" }
     | _ -> None
 
 // ------------------------------------------------------------------ Tatoeba sentences
@@ -569,6 +587,7 @@ let main argv =
 
         // Words that are also names (Carter, Spencer): subtitles count the name.
         let nameLemmas = HashSet<string>()
+        let nlLinks = Dictionary<string, string list * string list * string list>()
         let knownForms = HashSet<string>(byKey.Values |> Seq.collect _.AllForms)
 
         if argv.Length >= 4 then
@@ -581,6 +600,13 @@ let main argv =
 
                 match str doc.RootElement "word", str doc.RootElement "pos" with
                 | Some w, Some "name" -> nameLemmas.Add(w.ToLowerInvariant()) |> ignore
+                | _ -> ()
+
+                match str doc.RootElement "word", str doc.RootElement "pos" |> Option.bind posCode with
+                | Some w, Some t ->
+                    let el = doc.RootElement
+                    let ss = arr el "senses"
+                    nlLinks.[w + "-" + t] <- (wordList el ss "synonyms", wordList el ss "antonyms", wordList el ss "related" @ wordList el ss "derived")
                 | _ -> ()
 
                 match parseNlEntry doc.RootElement with
@@ -691,6 +717,30 @@ let main argv =
         let ranked, generated, dropped =
             if argv.Length = 6 then addGenerated argv.[5] ranked else ranked, 0, 0
 
+        // Keep only links to words Uno Lingo has, most common first; both Wiktionaries count.
+        let rankOf = Dictionary<string, int>()
+        ranked |> List.iteri (fun i e -> if not (rankOf.ContainsKey e.W) then rankOf.[e.W] <- i)
+
+        let tidy (e: Out) (words: string list) (n: int) =
+            words
+            |> List.distinct
+            |> List.filter (fun w -> w <> e.W && rankOf.ContainsKey w)
+            |> List.sortBy (fun w -> rankOf.[w])
+            |> List.truncate n
+
+        let ranked =
+            ranked
+            |> List.map (fun e ->
+                let nSyn, nAnt, nRel =
+                    match nlLinks.TryGetValue(e.W + "-" + e.T) with
+                    | true, v -> v
+                    | _ -> [], [], []
+
+                let syn = tidy e (e.Syn @ nSyn) 8
+                let ant = tidy e (e.Ant @ nAnt) 5
+                let rel = tidy e (e.Rel @ nRel) 40 |> List.filter (fun w -> not (List.contains w syn || List.contains w ant)) |> List.truncate 10
+                { e with Syn = syn; Ant = ant; Rel = rel })
+
         let json =
             JsonArray(
                 ranked
@@ -706,6 +756,12 @@ let main argv =
                         o.["f"] <- JsonArray(e.F |> List.map (fun s -> JsonValue.Create s :> JsonNode) |> Array.ofList)
                     e.Ipa |> Option.iter (fun i -> o.["ipa"] <- JsonValue.Create i)
                     e.Et |> Option.iter (fun x -> o.["et"] <- JsonValue.Create x)
+                    let list (key: string) (ws: string list) =
+                        if not ws.IsEmpty then
+                            o.[key] <- JsonArray(ws |> List.map (fun s -> JsonValue.Create s :> JsonNode) |> Array.ofList)
+                    list "syn" e.Syn
+                    list "ant" e.Ant
+                    list "rel" e.Rel
                     o :> JsonNode)
                 |> Array.ofList)
 

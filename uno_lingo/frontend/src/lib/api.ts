@@ -56,6 +56,9 @@ export interface EntryDetail {
   plural: string | null
   pronunciation: string | null
   etymology: string | null
+  synonyms: string[]
+  antonyms: string[]
+  related: string[]
   meanings: { english: string; exampleNl: string; exampleEn: string }[]
   items: ItemInfo[]
 }

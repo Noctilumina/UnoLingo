@@ -64,7 +64,11 @@ type Entry =
       Pronunciation: string option
       Etymology: string option
       /// Position in the leervolgorde (0 = most common).
-      Rank: int }
+      Rank: int
+      /// Other words in the dictionary: same meaning, opposite, related.
+      Synonyms: string list
+      Antonyms: string list
+      Related: string list }
 
 module Entry =
     /// "het huis" for nouns, the lemma otherwise.
@@ -228,7 +232,10 @@ let parseSeed (json: string) : Dictionary =
                 Forms = forms
                 Pronunciation = str el "ipa"
                 Etymology = str el "et"
-                Rank = rank } ]
+                Rank = rank
+                Synonyms = strings el "syn" |> List.ofArray
+                Antonyms = strings el "ant" |> List.ofArray
+                Related = strings el "rel" |> List.ofArray } ]
 
     // The same lemma and type twice would clash on its id: keep the first (most common).
     let entries = entries |> List.distinctBy _.Id

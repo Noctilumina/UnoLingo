@@ -112,6 +112,9 @@ let entryDetail (dict: Dictionary) (st: UserState) (e: Entry) =
        plural = e.Plural |> Option.toObj
        pronunciation = e.Pronunciation |> Option.toObj
        etymology = e.Etymology |> Option.toObj
+       synonyms = e.Synonyms
+       antonyms = e.Antonyms
+       related = e.Related
        meanings =
         e.Meanings
         |> List.map (fun m ->

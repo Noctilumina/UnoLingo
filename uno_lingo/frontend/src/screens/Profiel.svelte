@@ -97,6 +97,17 @@
   {:else}
     <SkeletonRows count={7} />
   {/if}
+
+  <section>
+    <h2 class="label-caps">Over Uno Lingo</h2>
+    <a class="row about" href={links.nieuw()}>
+      <span class="row-main">
+        <span class="type-name">Wat is er nieuw</span>
+        <span class="row-sub">Versie {__APP_VERSION__}</span>
+      </span>
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6" /></svg>
+    </a>
+  </section>
 </main>
 
 {#if !inHomeAssistant && app.user?.id && !app.user.id.startsWith('dev-')}
@@ -121,6 +132,10 @@
 {/if}
 
 <style>
+  .about {
+    color: inherit;
+    text-decoration: none;
+  }
   .reps-note {
     margin: 12px 0 0;
     font-size: 13px;

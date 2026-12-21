@@ -23,6 +23,36 @@
   const meaningCount = $derived(page ? page.entries.reduce((n, e) => n + e.meanings.length, 0) : 0)
   const statusText: Record<Status, string> = { learned: 'Geleerd', busy: 'Bezig', new: 'Nog niet geoefend' }
   // Practise the first entry that is not learned yet.
+  // Conjugation table of the first verb on this page: present and past per person.
+  const verb = $derived(page?.entries.find((e) => e.row.type === 'ww' && e.items.some((i) => i.kind === 'form')) ?? null)
+  const conj = $derived.by(() => {
+    if (!verb) return null
+    const form = (group: string, person: string) => verb.items.find((i) => i.kind === 'form' && i.group === group && i.person === person)?.value ?? ''
+    const now = (p: string) => form('Tegenwoordige tijd', p)
+    const pastSg = form('Verleden tijd', 'ik')
+    const pastPl = form('Verleden tijd', 'wij')
+    return {
+      rows: [
+        ['ik', now('ik'), pastSg],
+        ['jij', now('jij'), pastSg],
+        ['hij/zij', now('hij/zij'), pastSg],
+        ['wij', now('wij'), pastPl],
+        ['jullie', now('jullie'), pastPl],
+        ['zij', now('zij'), pastPl],
+      ],
+      participle: form('Overig', 'voltooid'),
+      imperative: verb.items.find((i) => i.kind === 'form' && i.group === 'Overig' && i.person !== 'voltooid')?.value ?? '',
+    }
+  })
+  // Synonyms, opposites and related words of all entries, each once.
+  const linked = $derived.by(() => {
+    if (!page) return { synonyms: [], antonyms: [], related: [] }
+    const uniq = (xs: string[]) => [...new Set(xs)].filter((w) => w !== page!.lemma)
+    const synonyms = uniq(page.entries.flatMap((e) => e.synonyms))
+    const antonyms = uniq(page.entries.flatMap((e) => e.antonyms)).filter((w) => !synonyms.includes(w))
+    const related = uniq(page.entries.flatMap((e) => e.related)).filter((w) => !synonyms.includes(w) && !antonyms.includes(w)).slice(0, 12)
+    return { synonyms, antonyms, related }
+  })
   const practise = $derived(page ? (page.entries.find((e) => e.row.status !== 'learned') ?? page.entries[0]) : null)
 </script>
 
@@ -55,6 +85,35 @@
       {/each}
     </ol>
 
+    {#if conj}
+      <section class="conj" aria-labelledby="conj-title">
+        <h2 id="conj-title" class="label-caps">Vervoeging</h2>
+        <table>
+          <thead><tr><th scope="col"><span class="sr-only">Persoon</span></th><th scope="col">Nu</th><th scope="col">Verleden tijd</th></tr></thead>
+          <tbody>
+            {#each conj.rows as [person, now, past] (person)}
+              <tr><th scope="row">{person}</th><td>{now}</td><td>{past}</td></tr>
+            {/each}
+          </tbody>
+        </table>
+        <dl class="conj-extra">
+          {#if conj.participle}<div><dt>Voltooid deelwoord</dt><dd>{conj.participle}</dd></div>{/if}
+          {#if conj.imperative}<div><dt>Gebiedende wijs</dt><dd>{conj.imperative}!</dd></div>{/if}
+        </dl>
+      </section>
+    {/if}
+
+    {#each [['Synoniemen', linked.synonyms], ['Tegenovergestelde', linked.antonyms], ['Verwante woorden', linked.related]] as [label, words] (label)}
+      {#if words.length}
+        <section class="linked">
+          <h2 class="label-caps">{label}</h2>
+          <div class="words">
+            {#each words as w (w)}<a class="word-chip" href={links.woord(w)}>{w}</a>{/each}
+          </div>
+        </section>
+      {/if}
+    {/each}
+
     {#if page.etymology}
       <p class="etym muted">Herkomst: {page.etymology}.</p>
     {/if}
@@ -80,6 +139,67 @@
 <BottomNav />
 
 <style>
+  .conj,
+  .linked {
+    margin-top: 24px;
+  }
+  .conj table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 16px;
+  }
+  .conj th,
+  .conj td {
+    text-align: left;
+    padding: 9px 8px 9px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .conj thead th {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-3);
+  }
+  .conj tbody th {
+    font-weight: 500;
+    color: var(--ink-2);
+    width: 30%;
+  }
+  .conj td {
+    font-weight: 600;
+  }
+  .conj-extra {
+    margin: 12px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+  }
+  .conj-extra dt {
+    font-size: 12px;
+    color: var(--ink-3);
+  }
+  .conj-extra dd {
+    margin: 2px 0 0;
+    font-weight: 600;
+  }
+  .words {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .word-chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 14px;
+    border-radius: 20px;
+    border: 1.5px solid var(--line);
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .word-chip:hover {
+    border-color: var(--ink-3);
+  }
   .head {
     display: flex;
     flex-direction: column;

@@ -7,6 +7,7 @@
   import Lemma from './screens/Lemma.svelte'
   import Practice from './screens/Practice.svelte'
   import Profiel from './screens/Profiel.svelte'
+  import Nieuw from './screens/Nieuw.svelte'
   import Sessie from './screens/Sessie.svelte'
   import Voortgang from './screens/Voortgang.svelte'
   import Woordenboek from './screens/Woordenboek.svelte'
@@ -60,6 +61,8 @@
   {#key route.id}<Sessie id={route.id} />{/key}
 {:else if route.name === 'profiel'}
   <Profiel />
+{:else if route.name === 'nieuw'}
+  <Nieuw />
 {:else}
   <Home />
 {/if}

@@ -45,6 +45,9 @@
   const canSubmit = $derived(
     !!exercise && !result && !busy && (isTyped ? typed.trim().length > 0 : selected !== null),
   )
+  // Points for this item: after an answer the new total, with the change shown beside it.
+  const points = $derived(exercise ? (result?.kind === 'answered' ? result.feedback.repsDone : exercise.repsDone) : 0)
+  const delta = $derived(exercise && result?.kind === 'answered' ? result.feedback.repsDone - exercise.repsDone : 0)
   const exitHref = $derived(answered > 0 ? links.sessie(sessionId) : links.home())
 
   async function load() {
@@ -168,12 +171,19 @@
       <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
     </a>
     {#if exercise && info}
-      <Segments
-        done={result?.kind === 'answered' ? result.feedback.repsDone : exercise.repsDone}
-        total={exercise.repsTotal}
-        color={info.color}
-        label="Herhalingen van dit woord: {exercise.repsDone} van {exercise.repsTotal}"
-      />
+      <!-- One bar per item: a new question shows its own progress at once, only an answer animates. -->
+      {#key exercise.itemId}
+        <Segments
+          done={points}
+          total={exercise.repsTotal}
+          color={info.color}
+          label="Voortgang met dit woord: {points} van {exercise.repsTotal} punten"
+        />
+      {/key}
+      <span class="points" aria-hidden="true">
+        {#if delta}<span class={['delta', delta > 0 ? 'up' : 'down']}>{delta > 0 ? '+' : '−'}{Math.abs(delta)}</span>{/if}
+        {points}/{exercise.repsTotal}
+      </span>
     {/if}
   </header>
 
@@ -304,7 +314,7 @@
         {#if result.kind === 'answered'}
           {@render answeredFeedback(result.feedback)}
         {:else}
-          <h2>Het antwoord</h2>
+          <h2 class="shown-title">Het antwoord</h2>
           <span class="a good">{result.answer}</span>
           <span class="note">{result.note}</span>
           <span class="muted small">Dit telt niet als fout. De vraag komt straks nog een keer langs.</span>
@@ -344,10 +354,35 @@
 {/snippet}
 
 <style>
+  .points {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+  }
+  .delta {
+    padding: 2px 7px;
+    border-radius: 10px;
+    font-size: 12px;
+    animation: pop 300ms ease;
+  }
+  .delta.up {
+    background: var(--good-bg);
+    color: var(--good);
+  }
+  .delta.down {
+    background: var(--bad-bg);
+    color: var(--bad);
+  }
   header {
     position: sticky;
     top: 0;
-    z-index: 2;
+    /* Above the answer panel, which slides out from underneath. */
+    z-index: 40;
     height: 60px;
     display: flex;
     align-items: center;
@@ -620,7 +655,8 @@
   .feedback {
     position: fixed;
     left: 50%;
-    top: 0;
+    /* Just below the top bar: the progress and the stop cross stay in view. */
+    top: 60px;
     z-index: 30;
     width: 100%;
     max-width: 560px;
@@ -628,7 +664,7 @@
     background: var(--paper);
     border-bottom: 1px solid var(--line);
     border-radius: 0 0 24px 24px;
-    padding: calc(22px + env(safe-area-inset-top)) 20px 22px;
+    padding: 20px 20px 22px;
     display: flex;
     flex-direction: column;
     gap: 14px;

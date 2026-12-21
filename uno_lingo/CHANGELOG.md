@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.10.0 – 21 December 2026
+
+- **Clearer progress per word.** The bar at the top now shows the word being asked straight away, without filling or emptying from the previous one, and only moves when your answer changes it. Beside it you see your points for this word (2/4) and, after answering, +1, +2 or −2.
+- **The answer panel slides in under the top bar**, so the progress and the cross to stop stay in view.
+- **Conjugation tables** in the dictionary for every verb: ik, jij, hij/zij, wij, jullie, zij in the present and past tense, plus the past participle and the imperative.
+- **Synonyms, opposites and related words** for each word in the dictionary, from both Wiktionaries. Tap one to look it up.
+- **Version and changelog in Profiel.** Under Over Uno Lingo: the version you use and what changed in each one.
+
 ## 0.9.1 – 21 December 2026
 
 - **Answer panel at the top.** After answering, the panel with Goed or Niet goed slides down from the top, where you were already reading. The exercise moves down beneath it, so your answer stays visible.

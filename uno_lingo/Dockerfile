@@ -7,6 +7,8 @@ WORKDIR /src/frontend
 COPY frontend/package*.json ./
 RUN npm ci --no-fund --no-audit
 COPY frontend/ ./
+# The version (config.yaml) and the changelog are shown in the app.
+COPY config.yaml CHANGELOG.md ../
 RUN npm run build
 
 # 2. Backend (F#, ASP.NET Core, .NET 10)
