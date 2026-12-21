@@ -314,3 +314,19 @@ a.btn-primary:active,
 a.btn-secondary:active {
   filter: brightness(0.94);
 }
+
+/* Opening practice: the new screen is revealed by a circle growing from the tap. */
+html.wiping::view-transition-old(root) {
+  animation: none;
+}
+html.wiping::view-transition-new(root) {
+  animation: wipe-open 520ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+@keyframes wipe-open {
+  from {
+    clip-path: circle(0 at var(--wipe-x, 50%) var(--wipe-y, 80%));
+  }
+  to {
+    clip-path: circle(150vmax at var(--wipe-x, 50%) var(--wipe-y, 80%));
+  }
+}

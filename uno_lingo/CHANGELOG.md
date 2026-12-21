@@ -1,5 +1,9 @@
 # Wat is er nieuw
 
+## 0.16.4 – 22 december 2026
+
+- **Een cirkel naar het oefenen.** Tik je op Oefenen, dan opent het oefenscherm met een cirkel die groeit vanaf de plek waar je tikte.
+
 ## 0.16.3 – 22 december 2026
 
 - **Vegen tussen schermen.** Veeg naar links of rechts om tussen Leren, Woordenboek en Voortgang te wisselen, in de volgorde van de balk onderaan.
