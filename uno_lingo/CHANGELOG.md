@@ -1,5 +1,12 @@
 # Wat is er nieuw
 
+## 0.14.0 – 21 december 2026
+
+- **Hoor hoe een woord klinkt.** In het woordenboek staat een luisterknop naast het woord, en in de vervoeging kun je op elke vorm tikken om hem te horen. Ook in het antwoordpaneel staat een luisterknop. De opnames zijn van echte Nederlandse sprekers op Wikimedia Commons, voor ruim 73.000 woorden en vormen; zonder opname leest de Nederlandse stem van je telefoon voor.
+- **Grammatica uitgelegd.** Termen in een vraag, zoals verleden tijd, wij-vorm of meervoud, hebben een stippellijn. Tik erop voor een korte uitleg met een voorbeeld.
+- **Ook zien wat je aan het leren bent.** Home en Voortgang tellen naast de geleerde woorden ook de woorden die je aan het leren bent.
+- **Fijner toetsenbord.** De toetsen zijn hoger, letters zonder accenten verschijnen al als je de toets indrukt, en lang drukken voor accenten gaat wat sneller.
+
 ## 0.13.4 – 21 december 2026
 
 - **Echte geluiden.** Een geleerd woord klinkt nu als bonuspunten, een mijlpaal als een overwinningsfanfare met bellen. Beide geluiden komen van Pixabay.

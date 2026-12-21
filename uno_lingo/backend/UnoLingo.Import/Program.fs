@@ -584,11 +584,31 @@ let main argv =
         // Every headword in the dump, and the ones mainly used as function words.
         let allLemmas = HashSet<string>()
         let functionLemmas = HashSet<string>()
+        // A recording per word (also for forms such as liep): its path on Wikimedia Commons.
+        // Netherlands first, then recordings without a region, Belgian ones last.
+        let audioOf = Dictionary<string, int * string>()
+        let commons = "https://upload.wikimedia.org/wikipedia/commons/"
+
+        let addAudio (w: string) (el: JsonElement) =
+            for snd in arr el "sounds" do
+                match str snd "mp3_url" with
+                | Some url when url.StartsWith commons ->
+                    let tags = tagsOf snd
+                    let rank = if tags.Contains "Netherlands" then 0 elif tags.Contains "Belgium" then 2 else 1
+                    let key = w.ToLowerInvariant()
+
+                    match audioOf.TryGetValue key with
+                    | true, (r, _) when r <= rank -> ()
+                    | _ -> audioOf.[key] <- (rank, url.Substring commons.Length)
+                | _ -> ()
+
         let functionPos = set [ "pron"; "article"; "prep"; "conj"; "det"; "num"; "particle"; "postp"; "circumpos"; "contraction"; "prep_phrase" ]
 
         while not (isNull line) do
             read <- read + 1
             use doc = JsonDocument.Parse line
+
+            str doc.RootElement "word" |> Option.iter (fun w -> addAudio w doc.RootElement)
 
             match str doc.RootElement "word", str doc.RootElement "pos" with
             | Some w, Some p ->
@@ -802,8 +822,25 @@ let main argv =
                     o :> JsonNode)
                 |> Array.ofList)
 
+        // Recordings only for words the app shows: lemmas, plurals and forms.
+        let shown = HashSet<string>()
+
+        for e in ranked do
+            shown.Add(e.W.ToLowerInvariant()) |> ignore
+            e.Pl |> Option.iter (fun p -> shown.Add(p.ToLowerInvariant()) |> ignore)
+            for x in e.F do
+                if not (String.IsNullOrEmpty x) then shown.Add(x.ToLowerInvariant()) |> ignore
+
+        let audio = JsonObject()
+
+        for KeyValue(w, (_, path)) in audioOf |> Seq.sortBy (fun kv -> kv.Key) do
+            if shown.Contains w then audio.[w] <- JsonValue.Create path
+
+        printfn "recordings: %d words" audio.Count
+
         let root = JsonObject()
-        root.["_source"] <- JsonValue.Create "Wiktionary (CC BY-SA 4.0) via kaikki.org; order from FrequencyWords nl_50k (OpenSubtitles 2018)"
+        root.["audio"] <- audio
+        root.["_source"] <- JsonValue.Create "Wiktionary (CC BY-SA 4.0) via kaikki.org; recordings from Wikimedia Commons (CC BY-SA, see each file page); order from FrequencyWords nl_50k (OpenSubtitles 2018)"
         root.["words"] <- json
 
         Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath argv.[2])) |> ignore

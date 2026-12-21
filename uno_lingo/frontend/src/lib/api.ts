@@ -12,8 +12,10 @@ export type Status = 'new' | 'busy' | 'learned'
 export interface Overview {
   started: boolean
   learnedWords: number
+  /** Words started but not learned yet. */
+  learningWords: number
   totalWords: number
-  types: { type: WordType; learned: number; total: number }[]
+  types: { type: WordType; learned: number; learning: number; total: number }[]
 }
 
 export interface EntryRow {
@@ -68,6 +70,8 @@ export interface LemmaPage {
   pronunciation: string | null
   etymology: string | null
   officialUrl: string
+  /** Commons recordings of the word and its forms, by lowercase word. */
+  audio: Record<string, string>
   entries: EntryDetail[]
 }
 
@@ -120,6 +124,9 @@ export interface Feedback {
   lemma: string
   /** With its article: "de fiets". */
   display: string
+  /** The Dutch word to hear, and its Commons recording if there is one. */
+  spoken: string
+  audio: string | null
   repsDone: number
   repsTotal: number
   wordLearned: boolean

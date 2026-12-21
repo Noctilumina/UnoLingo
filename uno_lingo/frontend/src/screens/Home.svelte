@@ -36,7 +36,7 @@
       </svg>
       {#if overview.started}
         <h1>Nederlands</h1>
-        <span class="sub">{overview.learnedWords.toLocaleString('nl-NL')} woorden geleerd</span>
+        <span class="sub">{overview.learnedWords.toLocaleString('nl-NL')} woorden geleerd · {overview.learningWords.toLocaleString('nl-NL')} aan het leren</span>
         <Segments
           done={overview.learnedWords}
           total={overview.totalWords}

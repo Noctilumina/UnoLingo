@@ -7,6 +7,8 @@
   import Confetti from '../components/Confetti.svelte'
   import Milestone from '../components/Milestone.svelte'
   import WordTypeTile from '../components/WordTypeTile.svelte'
+  import Listen from '../components/Listen.svelte'
+  import GrammarText from '../components/GrammarText.svelte'
   import { cheer } from '../lib/celebrate.svelte'
   import { appKeyboard } from '../lib/appKeyboard.svelte'
   import SentenceText from '../components/SentenceText.svelte'
@@ -361,9 +363,6 @@
     return 'dim'
   }
 
-  const esc = (t: string) => t.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!)
-  /** Instructions mark the words that matter with **…**. */
-  const rich = (t: string) => esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
 
   const letterBoxes = $derived(
     exercise?.letterCount ? Array.from({ length: exercise.letterCount }, (_, i) => typed[i] ?? '') : [],
@@ -478,7 +477,7 @@
           <svg aria-hidden="true" width="12" height="12" viewBox="0 0 54 54"><path d={info.shape} fill={info.color} /></svg>
           {exercise.chip}
         </span>
-        <p class="instruction">{@html rich(exercise.instruction)}</p>
+        <p class="instruction"><GrammarText text={exercise.instruction} /></p>
         {#if exercise.kind === 'sentence' && exercise.sentence}
           <h1 class="sentence-card"><SentenceText text={exercise.sentence} accent={info.color} /></h1>
         {:else}
@@ -631,13 +630,15 @@
         </div>
         {/if}
         {#if f.correct}
-          <div class="answers">
+          <div class="answers listen-row">
             <span class="a-col"><span class="muted small">{f.userAnswer.startsWith('__') ? 'Het antwoord' : 'Jouw antwoord'}</span><span class="a good">{f.userAnswer.startsWith('__') ? f.correctAnswer : f.userAnswer}</span></span>
+            <Listen word={f.spoken} audio={f.audio} />
           </div>
         {:else}
-          <div class="answers two">
+          <div class="answers two listen-row">
             <span class="a-col"><span class="muted small">Jouw antwoord</span><s class="a bad">{f.userAnswer}</s></span>
             <span class="a-col"><span class="muted small">Juist antwoord</span><span class="a good">{f.correctAnswer}</span></span>
+            <Listen word={f.spoken} audio={f.audio} />
           </div>
         {/if}
         <span class="note">{f.note}</span>
@@ -1245,6 +1246,14 @@
   }
   .answers.two {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* The listen button sits at the end of the answer row. */
+  .answers.listen-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+  .answers.two.listen-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
   }
   .a-col {
     display: flex;

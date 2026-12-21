@@ -16,6 +16,10 @@ The dictionary in `uno_lingo/backend/UnoLingo.Api/seed/dictionary.json.gz` is ge
 * **Tatoeba** ([tatoeba.org](https://tatoeba.org)), Dutch sentences with their English
   translations from the per-language exports, as example sentences.
   Licensed under [CC BY 2.0 FR](https://creativecommons.org/licenses/by/2.0/fr/).
+* **Pronunciation recordings** on [Wikimedia Commons](https://commons.wikimedia.org), linked from
+  Wiktionary and many recorded for [Lingua Libre](https://lingualibre.org). The dictionary stores
+  only each file's path; the app plays it from Wikimedia and links to the file page, which names
+  the speaker and the licence (mostly CC BY-SA).
 * **Sentences written by Claude** (Anthropic) for meanings neither source illustrates,
   in `uno_lingo/backend/UnoLingo.Import/claude-sentences.tsv`.
 
@@ -23,3 +27,10 @@ To rebuild it, download the files into `data/raw/` (Tatoeba's `nld_sentences.tsv
 `eng_sentences.tsv` and `nld-eng_links.tsv` into `data/raw/tatoeba/`) and run:
 
     dotnet run --project uno_lingo/backend/UnoLingo.Import -c Release -- data/raw/kaikki-nl.jsonl.gz data/raw/nl_50k.txt uno_lingo/backend/UnoLingo.Api/seed/dictionary.json.gz data/raw/kaikki-nlwiktionary-nl.jsonl.gz data/raw/tatoeba uno_lingo/backend/UnoLingo.Import/claude-sentences.tsv
+
+# Sounds
+
+The celebration sounds (bonus points, victory fanfare) are from [Pixabay](https://pixabay.com)
+under the Pixabay Content License. They are not in this repository: put  and
+ in  before building the add-on. Without
+them the app plays a generated sound.

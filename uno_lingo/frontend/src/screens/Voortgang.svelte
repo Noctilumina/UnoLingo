@@ -25,6 +25,7 @@
     <section class="total">
       <span class="big">{nl(overview.learnedWords)}</span>
       <span class="sub">woorden geleerd, van alle Nederlandse woorden in het woordenboek</span>
+      <span class="sub learning">En {nl(overview.learningWords)} {overview.learningWords === 1 ? 'woord' : 'woorden'} aan het leren.</span>
       <Segments
         done={overview.learnedWords}
         total={overview.totalWords}

@@ -6,6 +6,9 @@
   import WordTypeTile from '../components/WordTypeTile.svelte'
   import LookupText from '../components/LookupText.svelte'
   import { regions } from '../lib/regions'
+  import Listen from '../components/Listen.svelte'
+  import { recordingPage, speak } from '../lib/speak'
+  const sound = (w: string) => page?.audio?.[w.toLowerCase()] ?? null
   import { api, ApiError, type LemmaPage, type Status } from '../lib/api'
   import { back, links } from '../lib/router.svelte'
   import { wordTypes } from '../lib/wordTypes'
@@ -58,15 +61,20 @@
   const practise = $derived(page ? (page.entries.find((e) => e.row.status !== 'learned') ?? page.entries[0]) : null)
 </script>
 
+{#snippet say(w: string)}{#if w}<button class="say" aria-label="Uitspreken: {w}" onclick={() => speak(w, sound(w))}>{w}<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z" /><path d="M15.5 8.5a5 5 0 0 1 0 7" /></svg></button>{/if}{/snippet}
+
 <AppHeader back={() => back(links.woordenboek())} title="Woordenboek" />
 
 <main class="page narrow">
   {#if missing}
     <p class="muted">Dit woord staat (nog) niet in het woordenboek.</p>
   {:else if page}
-    <div class="head">
-      <h1>{page.lemma}</h1>
-      <span class="muted">{#if page.pronunciation}<span class="ipa">/{page.pronunciation}/</span> · {/if}{meaningCount === 1 ? '1 betekenis' : `${meaningCount} betekenissen`}</span>
+    <div class="head-row">
+      <div class="head">
+        <h1>{page.lemma}</h1>
+        <span class="muted">{#if page.pronunciation}<span class="ipa">/{page.pronunciation}/</span> · {/if}{meaningCount === 1 ? '1 betekenis' : `${meaningCount} betekenissen`}</span>
+      </div>
+      <Listen word={page.lemma} audio={sound(page.lemma)} />
     </div>
 
     <ol class="meanings">
@@ -95,12 +103,12 @@
           <thead><tr><th scope="col"><span class="sr-only">Persoon</span></th><th scope="col">Nu</th><th scope="col">Verleden tijd</th></tr></thead>
           <tbody>
             {#each conj.rows as [person, now, past] (person)}
-              <tr><th scope="row">{person}</th><td>{now}</td><td>{past}</td></tr>
+              <tr><th scope="row">{person}</th><td>{@render say(now)}</td><td>{@render say(past)}</td></tr>
             {/each}
           </tbody>
         </table>
         <dl class="conj-extra">
-          {#if conj.participle}<div><dt>Voltooid deelwoord</dt><dd>{conj.participle}</dd></div>{/if}
+          {#if conj.participle}<div><dt>Voltooid deelwoord</dt><dd>{@render say(conj.participle)}</dd></div>{/if}
           {#if conj.imperative}<div><dt>Gebiedende wijs</dt><dd>{conj.imperative}!</dd></div>{/if}
         </dl>
       </section>
@@ -119,6 +127,9 @@
 
     {#if page.etymology}
       <p class="etym muted">Herkomst: {page.etymology}.</p>
+    {/if}
+    {#if sound(page.lemma)}
+      <p class="etym muted">Uitspraak: <a href={recordingPage(sound(page.lemma)!)} target="_blank" rel="noopener noreferrer">opname van een Nederlandse spreker</a>, Wikimedia Commons (CC BY-SA).</p>
     {/if}
 
     <div class="actions">
@@ -142,6 +153,26 @@
 <BottomNav />
 
 <style>
+  .head-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    justify-content: space-between;
+  }
+  .say {
+    border: 0;
+    background: none;
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+  }
+  .say svg {
+    color: #9a9a9a;
+  }
   .region {
     align-self: flex-start;
     display: inline-flex;

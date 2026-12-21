@@ -23,7 +23,7 @@
     c: ['ç', 'ć', 'č'],
     n: ['ñ', 'ń'],
   }
-  const longPressMs = 350
+  const longPressMs = 260
 
   // The key being held, and the variant popup when it is open.
   let held = $state<string | null>(null)
@@ -38,7 +38,12 @@
     el.setPointerCapture(e.pointerId)
     held = ch
     clearTimeout(timer)
-    if (variants[ch]) {
+    // Letters without accents type at once; the others wait to see if it becomes a long press.
+    if (!variants[ch]) {
+      onkey(ch)
+      return
+    }
+    {
       timer = setTimeout(() => {
         const key = el.getBoundingClientRect()
         const kb = el.closest('.kb')!.getBoundingClientRect()
@@ -62,7 +67,7 @@
     e.preventDefault()
     clearTimeout(timer)
     if (popup) onkey(variants[popup.key][popup.choice])
-    else if (held === ch) onkey(ch)
+    else if (held === ch && variants[ch]) onkey(ch)
     popup = null
     held = null
   }
@@ -159,7 +164,7 @@
     position: relative;
     flex: 0 0 min(calc((100% - 45px) / 10), 64px);
     min-width: 0;
-    height: 44px;
+    height: 52px;
     padding: 0;
     border: 0;
     border-radius: 8px;

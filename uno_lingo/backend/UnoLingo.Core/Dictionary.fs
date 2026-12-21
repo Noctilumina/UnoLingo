@@ -161,7 +161,9 @@ type Dictionary =
       ItemsByEntry: Map<string, Item list>
       ByLemma: Map<string, Entry list>
       /// Entries per word type, in leervolgorde.
-      ByType: Map<WordType, Entry array> }
+      ByType: Map<WordType, Entry array>
+      /// A recording per word or form (lowercase): its path on Wikimedia Commons.
+      Audio: Map<string, string> }
 
 let private verbForms (f: string array) =
     let present = "Tegenwoordige tijd"
@@ -278,7 +280,15 @@ let parseSeed (json: string) : Dictionary =
         entries
         |> List.groupBy _.Type
         |> List.map (fun (t, es) -> t, es |> List.sortBy _.Rank |> Array.ofList)
-        |> Map.ofList }
+        |> Map.ofList
+      Audio =
+        match doc.RootElement.TryGetProperty "audio" with
+        | true, a -> a.EnumerateObject() |> Seq.map (fun p -> p.Name, p.Value.GetString()) |> Map.ofSeq
+        | _ -> Map.empty }
+
+/// The Commons path of a recording of this word or form, if there is one.
+let audioOf (d: Dictionary) (word: string) =
+    if isNull word then None else d.Audio.TryFind(word.ToLowerInvariant())
 
 /// Reads the dictionary from a .json or .json.gz file.
 let load (path: string) =

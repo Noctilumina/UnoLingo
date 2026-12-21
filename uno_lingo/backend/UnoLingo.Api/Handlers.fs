@@ -165,16 +165,19 @@ let overview (dict: Dictionary) (user: User) : HttpHandler =
         |> List.map (fun t ->
             let entries = dict.Entries |> List.filter (fun e -> e.Type = t)
 
-            let learned =
-                entries |> List.filter (fun e -> entryStatusOf dict st e = Learned) |> List.length
+            let statuses = entries |> List.map (entryStatusOf dict st)
+            let learned = statuses |> List.filter ((=) Learned) |> List.length
+            let learning = statuses |> List.filter ((=) Busy) |> List.length
 
             {| ``type`` = WordType.code t
                learned = learned
+               learning = learning
                total = entries.Length |})
 
     json
         {| started = not st.Progress.IsEmpty || not st.Known.IsEmpty
            learnedWords = byType |> List.sumBy _.learned
+           learningWords = byType |> List.sumBy _.learning
            totalWords = dict.Entries.Length
            types = byType |}
 
@@ -235,6 +238,13 @@ let lemma (dict: Dictionary) (user: User) (word: string) : HttpHandler =
                pronunciation = entries |> List.tryPick _.Pronunciation |> Option.toObj
                etymology = entries |> List.tryPick _.Etymology |> Option.toObj
                officialUrl = "https://woordenlijst.org/zoeken/?q=" + Uri.EscapeDataString entries.Head.Lemma
+               // Recordings of the word and every form on this page, by lowercase word.
+               audio =
+                entries
+                |> List.collect (fun e -> e.Lemma :: (Option.toList e.Plural @ (e.Forms |> List.map _.Value)))
+                |> List.distinct
+                |> List.choose (fun w -> audioOf dict w |> Option.map (fun a -> w.ToLowerInvariant(), a))
+                |> Map.ofList
                entries = entries |> List.map (entryDetail dict st) |}
 
 let private lemmaRow (dict: Dictionary) (entries: Entry list) =
@@ -389,6 +399,13 @@ let private record (dict: Dictionary) (st: UserState) (sessionId: string) (item:
     Db.logAnswer st.User.Id sessionId item.Id item.Entry.Id outcome (before = New) newlyLearned t
     p, after, newlyLearned
 
+/// The Dutch word an exercise is about: the form or plural asked for, else the word itself.
+let private spokenWord (item: Item) =
+    match item.Kind with
+    | FormItem k -> item.Entry.Forms |> List.tryFind (fun f -> f.Key = k) |> Option.map _.Value |> Option.defaultValue item.Entry.Lemma
+    | PluralItem -> item.Entry.Plural |> Option.defaultValue item.Entry.Lemma
+    | _ -> item.Entry.Lemma
+
 /// Round numbers of learned words get a celebration of their own.
 let private milestones = set [ 10; 25; 50; 100; 250; 500; 1000; 2500; 5000; 10000; 25000; 50000 ]
 
@@ -447,6 +464,9 @@ let answer (dict: Dictionary) (user: User) : HttpHandler =
                            entryId = item.Entry.Id
                            lemma = item.Entry.Lemma
                            display = Entry.display item.Entry
+                           // The Dutch word to hear in the answer panel, and its recording if there is one.
+                           spoken = spokenWord item
+                           audio = audioOf dict (spokenWord item) |> Option.toObj
                            repsDone = min p.Reps needed
                            repsTotal = needed
                            // Only the moment it becomes learned, not every review afterwards.
