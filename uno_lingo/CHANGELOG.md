@@ -1,5 +1,9 @@
 # Wat is er nieuw
 
+## 0.14.1 – 21 december 2026
+
+- **Niet meer per ongeluk verder.** De Verder-knop zit op dezelfde plek als de Enter-toets. Een snelle tweede tik vlak na het antwoorden doet daarom niets meer: Verder werkt pas na een fractie van een seconde, zodat je de uitleg altijd te zien krijgt.
+
 ## 0.14.0 – 21 december 2026
 
 - **Hoor hoe een woord klinkt.** In het woordenboek staat een luisterknop naast het woord, en in de vervoeging kun je op elke vorm tikken om hem te horen. Ook in het antwoordpaneel staat een luisterknop. De opnames zijn van echte Nederlandse sprekers op Wikimedia Commons, voor ruim 73.000 woorden en vormen; zonder opname leest de Nederlandse stem van je telefoon voor.

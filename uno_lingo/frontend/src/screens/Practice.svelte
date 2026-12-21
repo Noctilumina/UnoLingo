@@ -337,6 +337,27 @@
     typed = typed.slice(0, -1)
   }
 
+  // Verder sits where the Enter key was: a second tap meant for Enter must not skip the
+  // explanation. For a moment after the panel appears, and for any tap that started
+  // before it appeared, Verder does nothing.
+  const continueLockMs = 700
+  let panelAt = 0
+  let pressAt = 0
+  $effect(() => {
+    if (result) panelAt = performance.now()
+  })
+
+  function proceed(e: MouseEvent) {
+    const early = performance.now() - panelAt < continueLockMs
+    const pressedBefore = pressAt > 0 && pressAt < panelAt
+    pressAt = 0
+    if (early || pressedBefore) {
+      e.preventDefault()
+      return
+    }
+    load()
+  }
+
   /** A physical keyboard still works next to the app's own (on a computer). */
   function onWindowKey(e: KeyboardEvent) {
     if (!ownKeyboard || flagOpen || checkIn || e.ctrlKey || e.metaKey || e.altKey) return
@@ -583,7 +604,7 @@
         {/if}
         <div class="feedback-actions">
           <a class="btn-secondary" href={links.woord(exercise.lemma)}>Bekijk woord</a>
-          <button bind:this={continueButton} class={['btn-primary', { loading: pending === 'next' }]} disabled={busy} onclick={load}>{#if pending === 'next'}<Throbber label="Volgende oefening laden…" />{:else}Verder{/if}</button>
+          <button bind:this={continueButton} class={['btn-primary', { loading: pending === 'next' }]} disabled={busy} onpointerdown={(e) => (pressAt = e.timeStamp)} onclick={proceed}>{#if pending === 'next'}<Throbber label="Volgende oefening laden…" />{:else}Verder{/if}</button>
         </div>
       </section>
     {/if}
