@@ -36,8 +36,7 @@
 
   font-family: Sora, system-ui, sans-serif;
   color: var(--ink);
-  /* The chosen background colour (Profiel); white until it is known. */
-  background: var(--app-bg, var(--paper));
+  background: var(--paper);
   -webkit-font-smoothing: antialiased;
   -webkit-text-size-adjust: 100%;
 }

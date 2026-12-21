@@ -54,9 +54,9 @@
   }}
 />
 
-{#if look.fill && !theme.hideShapes && !hidden}
-  <div class="backdrop" aria-hidden="true">
-    {#each layout as p, i (i)}
+{#if !hidden}
+  <div class="backdrop" aria-hidden="true" style:background={look.bg}>
+    {#each look.fill && !theme.hideShapes ? layout : [] as p, i (i)}
       <svg
         width={p.s}
         height={p.s}

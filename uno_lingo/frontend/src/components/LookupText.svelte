@@ -6,14 +6,16 @@
   import { api } from '../lib/api'
   import { links } from '../lib/router.svelte'
 
-  let { text }: { text: string } = $props()
+  /** browse: offer Bekijk woord (not during practice, where it would leave the question). */
+  /** secret: the word a question is about; looking it up shows no meaning. */
+  let { text, browse = true, secret = '' }: { text: string; browse?: boolean; secret?: string } = $props()
 
   const longPressMs = 450
   // Words (letters, with ' and - inside them) and everything in between.
   const parts = $derived(text.split(/(\p{L}[\p{L}'-]*)/u).map((t, i) => ({ t, word: i % 2 === 1 })))
 
   type Found = { lemma: string; english: string; form: string | null }
-  let menu = $state<{ word: string; x: number; y: number; below: boolean; found: Found | null; loading: boolean } | null>(null)
+  let menu = $state<{ word: string; x: number; y: number; below: boolean; found: Found | null; loading: boolean; secret?: boolean } | null>(null)
   let copied = $state(false)
   let timer: ReturnType<typeof setTimeout> | undefined
   let start = { x: 0, y: 0 }
@@ -41,7 +43,10 @@
     menu = { word, x: r.left + r.width / 2, y: below ? r.bottom : r.top, below, found: null, loading: true }
     try {
       const found = await api.lookup(word)
-      if (menu?.word === word) menu.found = found
+      if (menu?.word === word) {
+        if (secret && found.lemma.toLowerCase() === secret.toLowerCase()) menu.secret = true
+        else menu.found = found
+      }
     } catch {
       // Not in the dictionary: the menu still offers copying.
     }
@@ -85,6 +90,9 @@
     {#if menu.loading}
       <span class="m-title">{menu.word}</span>
       <span class="m-sub">Opzoeken…</span>
+    {:else if menu.secret}
+      <span class="m-title">{menu.word}</span>
+      <span class="m-sub">Dit woord hoort bij de vraag: dat verklappen we niet.</span>
     {:else if menu.found}
       <span class="m-head"><span class="m-title">{menu.found.lemma}</span><span class="m-sub">{menu.found.english}</span></span>
       {#if menu.found.form}<span class="m-form"><strong>{menu.word}</strong> is {menu.found.form}</span>{/if}
@@ -93,7 +101,7 @@
       <span class="m-sub">Staat niet in het woordenboek</span>
     {/if}
     <span class="m-actions">
-      {#if menu.found}<a class="m-go" href={links.woord(menu.found.lemma)} onclick={() => (menu = null)}>Bekijk woord</a>{/if}
+      {#if menu.found && browse}<a class="m-go" href={links.woord(menu.found.lemma)} onclick={() => (menu = null)}>Bekijk woord</a>{/if}
       <button class="m-copy" onclick={copy}>
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V5a1 1 0 0 1 1-1h10" /></svg>
         {copied ? 'Gekopieerd' : 'Kopieer'}

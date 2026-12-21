@@ -124,7 +124,7 @@
     </section>
 
     <section>
-      <h2 class="label-caps">Achtergrond</h2>
+      <h2 class="label-caps">Achtergrond bij het oefenen</h2>
       <div class="swatches" role="radiogroup" aria-label="Achtergrond">
         {#each Object.entries(backgrounds) as [key, b] (key)}
           <button
@@ -148,7 +148,7 @@
         <div class="row">
           <span class="row-main">
             <span class="row-title toggle-title">Vormen tonen</span>
-            <span class="row-sub">De omlijnde woordsoortvormen op de achtergrond. Uit voor alleen de kleur. Tijdens het oefenen staan ze er nooit.</span>
+            <span class="row-sub">De omlijnde woordsoortvormen op de achtergrond. Uit voor alleen de kleur.</span>
           </span>
           <button
             role="switch"

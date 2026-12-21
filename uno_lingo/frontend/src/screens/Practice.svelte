@@ -515,11 +515,11 @@
         </span>
         <p class="instruction"><GrammarText text={exercise.instruction} /></p>
         {#if exercise.kind === 'sentence' && exercise.sentence}
-          <h1 class="sentence-card"><SentenceText text={exercise.sentence} accent={info.color} /></h1>
+          <h1 class="sentence-card"><SentenceText text={exercise.sentence} accent={info.color} lookup answer={exercise.lemma} /></h1>
         {:else}
           <h1 class={{ long: exercise.question.length > 22 }}>{exercise.question}</h1>
           {#if exercise.translation}<span class="muted translation">{exercise.translation}</span>{/if}
-          {#if isTyped && exercise.sentence}<p class="sentence"><SentenceText text={exercise.sentence} /></p>{/if}
+          {#if isTyped && exercise.sentence}<p class="sentence"><SentenceText text={exercise.sentence} lookup answer={exercise.lemma} /></p>{/if}
           <!-- English to Dutch: the English example shows which meaning is meant. -->
           {#if exercise.kind === 'choice' && exercise.sentence}<p class="sentence en"><SentenceText text={exercise.sentence} accent={info.color} /></p>{/if}
         {/if}
@@ -728,7 +728,8 @@
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    background: var(--app-bg, var(--paper));
+    /* The backdrop behind it carries the chosen colour and shapes. */
+    background: transparent;
   }
   .shell > header,
   .shell > .toolbar,
@@ -884,7 +885,7 @@
     align-items: center;
     gap: 12px;
     padding: 0 20px 0 8px;
-    background: var(--paper);
+    background: rgba(255, 255, 255, 0.88);
     border-bottom: 1px solid var(--line);
   }
   .close {
@@ -1353,5 +1354,19 @@
       transform: translate(-50%, 40px);
       opacity: 0;
     }
+  }
+  /* On the practice background, cards are white (a little see-through), never transparent. */
+  .sentence-card,
+  .sentence,
+  .answer-field,
+  .toolbar {
+    background: rgba(255, 255, 255, 0.88);
+  }
+  .sentence-card,
+  .sentence {
+    border-radius: 16px;
+  }
+  .option:not(.picked):not(.right):not(.wrong) {
+    background: rgba(255, 255, 255, 0.92);
   }
 </style>

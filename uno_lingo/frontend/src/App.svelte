@@ -49,8 +49,8 @@
   const route = $derived(router.route)
 </script>
 
-<!-- While practising, only the colour: nothing distracts from the question. -->
-<Backdrop hidden={route.name === 'oefenen' || !app.user || !splashDone} />
+<!-- The chosen background (colour and shapes) belongs to practising; other screens stay white. -->
+<Backdrop hidden={route.name !== 'oefenen' || !app.user || !splashDone} />
 
 {#if error}
   <main class="error" role="alert">{error}</main>

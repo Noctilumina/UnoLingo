@@ -1,5 +1,10 @@
 # Wat is er nieuw
 
+## 0.16.1 – 21 december 2026
+
+- **De achtergrond hoort bij het oefenen.** De gekozen kleur met de vormen staat nu alleen op het oefenscherm (met vormen); de andere schermen zijn weer wit. Zinnen, antwoorden en balken op het oefenscherm hebben een witte achtergrond, zodat ze goed leesbaar blijven.
+- **Woorden opzoeken tijdens het oefenen.** Houd een woord in een Nederlandse zin vast en je ziet wat het betekent. Het woord waar de vraag over gaat verklapt de app niet.
+
 ## 0.16.0 – 21 december 2026
 
 - **Een achtergrond.** De app heeft nu een lichte achtergrondkleur met omlijnde woordsoortvormen, groot en klein door elkaar. Standaard blauw; in Profiel, onder Achtergrond, kies je ook Mint, Room of Wit en kun je de vormen uitzetten. Tijdens het oefenen staat alleen de kleur, zonder vormen. De keuze geldt voor je account, op al je toestellen.
