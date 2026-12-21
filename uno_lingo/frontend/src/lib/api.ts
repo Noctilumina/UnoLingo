@@ -171,7 +171,7 @@ export const api = {
   settings: () => get<Settings>('api/settings'),
   saveSettings: (s: Settings) => call<Settings>('PUT', 'api/settings', s),
   next: (focus: string, lastItem: string) =>
-    post<{ done: boolean; exercise?: Exercise }>('api/practice/next', { focus, lastItem }),
+    post<{ done: boolean; exercise?: Exercise; flag?: { id: string; reason: string } | null }>('api/practice/next', { focus, lastItem }),
   answer: (sessionId: string, ex: Exercise, answer: string) =>
     post<Feedback>('api/practice/answer', {
       sessionId,
@@ -182,6 +182,8 @@ export const api = {
   /** Flag an exercise as wrong; call again with the same id to change the reason. */
   flag: (id: string, body: { sessionId: string; itemId: string; entryId: string; exercise: string; reason: string }) =>
     call<{ ok: boolean }>('PUT', `api/flags/${enc(id)}`, body),
+  /** Take a flag back. */
+  unflag: (id: string) => call<{ ok: boolean }>('DELETE', `api/flags/${enc(id)}`),
   skip: (sessionId: string, itemId: string, action: 'later' | 'show') =>
     post<{ ok: boolean; note?: string }>('api/practice/skip', { sessionId, itemId, action }),
   session: (id: string) => get<SessionSummary>(`api/sessions/${enc(id)}`),

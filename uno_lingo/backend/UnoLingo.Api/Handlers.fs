@@ -357,7 +357,13 @@ let nextExercise (dict: Dictionary) (user: User) : HttpHandler =
             | Some item ->
                 let reps = Map.tryFind item.Id st.Progress |> Option.map _.Reps |> Option.defaultValue 0
                 let ex = Exercises.create dict st.Settings reps t item
-                return! json {| ``done`` = false; exercise = exerciseJson ex |} next ctx
+                // A flag the learner set earlier shows again, so it can be taken back.
+                let flag =
+                    Db.flagOfItem user.Id item.Id
+                    |> Option.map (fun (id, reason) -> {| id = id; reason = reason |})
+                    |> Option.toObj
+
+                return! json {| ``done`` = false; exercise = exerciseJson ex; flag = flag |} next ctx
         }
 
 /// Display form of the right answer (nouns with their article).
@@ -504,6 +510,12 @@ let saveFlag (user: User) (id: string) : HttpHandler =
                 Db.saveFlag id user.Id (clip req.SessionId 64) (clip req.ItemId 200) (clip req.EntryId 200) (clip req.Exercise 8000) (clip req.Reason 2000) (now ())
                 return! json {| ok = true |} next ctx
         }
+
+/// Takes a flag back.
+let deleteFlag (user: User) (id: string) : HttpHandler =
+    fun next ctx ->
+        Db.deleteFlag id user.Id
+        json {| ok = true |} next ctx
 
 /// Every flag, newest first, to review the feedback.
 let listFlags : HttpHandler =

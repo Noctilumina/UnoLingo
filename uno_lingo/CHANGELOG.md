@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.11.3 – 21 December 2026
+
+- **Feedback is a toggle.** Tap Feedback again to take it back. A question you flagged earlier shows the red flag again when it comes back, so it can always be withdrawn.
+
 ## 0.11.2 – 21 December 2026
 
 - **Right is right again.** Tapping the correct meaning sometimes counted as wrong, with the feedback showing the very answer you picked as the right one. It happened with meanings that contain a comma, such as to have to, must. Fixed for all 1,675 affected questions among the 3,000 most common words.

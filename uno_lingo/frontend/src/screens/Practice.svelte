@@ -77,6 +77,9 @@
     } else {
       exercise = res.exercise
       lastItem = res.exercise.itemId
+      // Flagged before: show it, so it can be taken back.
+      flagId = res.flag?.id ?? null
+      flagReason = res.flag?.reason ?? ''
     }
     firstLoad = false
     busy = false
@@ -166,12 +169,20 @@
     })
   }
 
+  /** A toggle: the first tap flags (and asks why), the next tap takes the flag back. */
   async function flag() {
     if (!exercise) return
-    if (!flagId) {
-      flagId = newId()
-      saveFlag()
+    if (flagId) {
+      const id = flagId
+      clearTimeout(flagTimer)
+      flagId = null
+      flagReason = ''
+      flagOpen = false
+      api.unflag(id)
+      return
     }
+    flagId = newId()
+    saveFlag()
     flagOpen = true
     await tick()
     flagField?.focus()
@@ -267,7 +278,7 @@
         Later
       </button>
       <!-- Report a wrong exercise; also after answering. -->
-      <button class={['tool', 'flag', { flagged: !!flagId }]} aria-pressed={!!flagId} aria-label={flagId ? 'Feedback gegeven, tik om je reden aan te passen' : 'Feedback geven op deze oefening'} onclick={flag}>
+      <button class={['tool', 'flag', { flagged: !!flagId }]} aria-pressed={!!flagId} aria-label={flagId ? 'Feedback gegeven, tik om in te trekken' : 'Feedback geven op deze oefening'} onclick={flag}>
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill={flagId ? 'currentColor' : 'none'} stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5" /></svg>
         Feedback
       </button>

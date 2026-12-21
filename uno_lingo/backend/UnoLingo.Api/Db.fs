@@ -240,6 +240,22 @@ let saveFlag (id: string) userId sessionId itemId entryId (exercise: string) (re
           "$r", box reason
           "$t", box now ]
 
+/// Takes a flag back; only its own author can.
+let deleteFlag (id: string) (userId: string) =
+    // Every flag of this learner on the same question goes, so it is not red the next time.
+    exec
+        """DELETE FROM flags WHERE user_id = $u
+           AND (id = $id OR item_id = (SELECT item_id FROM flags WHERE id = $id AND user_id = $u))"""
+        [ "$id", box id; "$u", box userId ]
+
+/// The learner's open flag on an item, if any: id and reason.
+let flagOfItem (userId: string) (itemId: string) =
+    query
+        "SELECT id, reason FROM flags WHERE user_id = $u AND item_id = $i ORDER BY created_at DESC LIMIT 1"
+        [ "$u", box userId; "$i", box itemId ]
+        (fun r -> r.GetString 0, r.GetString 1)
+    |> List.tryHead
+
 type FlagRow =
     { Id: string
       UserId: string
