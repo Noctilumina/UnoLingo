@@ -1,5 +1,11 @@
 # Wat is er nieuw
 
+## 0.13.1 – 21 december 2026
+
+- **Eerst de gewone betekenis.** Een woord leer je met zijn belangrijkste betekenis, de eerste die in Nederland gebruikt wordt. Een woord is geleerd zodra je die betekenis kent, plus het lidwoord en meervoud of de vormen. Andere betekenissen komen pas veel later langs, als losse oefeningen, en pas als het woord zelf geleerd is.
+- **Een toetsenbord dat de hele breedte vult.** De toetsen worden zo breed als het scherm toelaat, en de rijen staan dicht op elkaar, zoals op een telefoon.
+- **Het feestje bekijken.** In Profiel, onder Geleerd woord: Woord geleerd en Mijlpaal laten zien hoe het eruitziet, met trilling en geluidje.
+
 ## 0.13.0 – 21 december 2026
 
 - **Een woord geleerd is een feestje.** Op het moment dat een woord geleerd is, valt er confetti in de vormen van de woordsoorten en zegt het antwoordpaneel: Woord geleerd! Ook na een spreekoefening.

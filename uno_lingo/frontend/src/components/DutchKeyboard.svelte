@@ -103,7 +103,7 @@
     </div>
   {/if}
   {#each rows as row, r (row)}
-    <div class="row">
+    <div class="kb-row">
       {#each [...row] as ch (ch)}
         <button
           class={['key', { held: held === ch }]}
@@ -125,7 +125,7 @@
       {/if}
     </div>
   {/each}
-  <div class="row">
+  <div class="kb-row">
     <button class="key small" aria-label="Apostrof" onpointerdown={(e) => tap(e, () => onkey("'"))}>'</button>
     <button class="key small" aria-label="Streepje" onpointerdown={(e) => tap(e, () => onkey('-'))}>-</button>
     <button class="key space" aria-label="Spatie" onpointerdown={(e) => tap(e, () => onkey(' '))}>spatie</button>
@@ -149,14 +149,15 @@
     -webkit-touch-callout: none;
     touch-action: none;
   }
-  .row {
+  .kb-row {
     display: flex;
     justify-content: center;
     gap: 5px;
   }
+  /* Ten letters fill the top row; every letter key has that same width. */
   .key {
     position: relative;
-    flex: 0 1 34px;
+    flex: 0 0 min(calc((100% - 45px) / 10), 64px);
     min-width: 0;
     height: 44px;
     padding: 0;
@@ -185,21 +186,21 @@
     border-radius: 2px;
     background: #b5b5b5;
   }
+  /* Backspace: one and a half letter keys. */
   .wide {
-    flex-basis: 52px;
+    flex: 0 0 calc(1.5 * min(calc((100% - 45px) / 10), 64px));
     background: #cfd3da;
   }
   .small {
-    flex: 0 0 40px;
+    flex: 0 0 min(calc((100% - 45px) / 10), 64px);
   }
   .space {
     flex: 1 1 auto;
-    max-width: 230px;
     font-size: 15px;
     color: #555;
   }
   .enter {
-    flex: 0 0 66px;
+    flex: 0 0 calc(2 * min(calc((100% - 45px) / 10), 64px) + 5px);
     background: var(--ink);
     color: #fff;
   }

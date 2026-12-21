@@ -103,7 +103,10 @@ type Item =
       Label: string
       /// Leervolgorde of new items: a word's later items are spread out
       /// between other words instead of all coming at once.
-      Order: int }
+      Order: int
+      /// Part of learning the word: its main meaning, article, plural and forms.
+      /// Other meanings are taught later, as exercises of their own.
+      Core: bool }
 
 let private item (e: Entry) kind label =
     let suffix =
@@ -117,17 +120,38 @@ let private item (e: Entry) kind label =
       Entry = e
       Kind = kind
       Label = label
-      Order = 0 }
+      Order = 0
+      Core = true }
+
+/// The meaning a word is taught with: the first one used in the Netherlands.
+let mainMeaning (e: Entry) =
+    e.Meanings |> List.tryFindIndex (fun m -> m.Region = "") |> Option.defaultValue 0
+
+/// New items of a later meaning wait this long, in Order units (10 per word):
+/// the second meaning about 1,500 words after the word itself, the third 3,000.
+let extraMeaningGap = 15_000
 
 /// All practisable items of an entry, in the order they are introduced.
 let itemsOf (e: Entry) : Item list =
-    [ yield! e.Meanings |> List.mapi (fun i m -> item e (MeaningItem i) ("betekenis: " + m.English))
+    let main = mainMeaning e
+
+    let extras =
+        e.Meanings
+        |> List.indexed
+        |> List.filter (fun (i, _) -> i <> main)
+        |> List.mapi (fun k (i, m) ->
+            { item e (MeaningItem i) ("betekenis: " + m.English) with
+                Core = false
+                Order = e.Rank * 10 + (k + 1) * extraMeaningGap })
+
+    [ yield! e.Meanings |> List.tryItem main |> Option.map (fun m -> item e (MeaningItem main) ("betekenis: " + m.English)) |> Option.toList
       if e.Type = Zn && e.Article.IsSome then
           yield item e ArticleItem "lidwoord"
       if e.Type = Zn && e.Plural.IsSome then
           yield item e PluralItem "meervoud"
       yield! e.Forms |> List.map (fun f -> item e (FormItem f.Key) ((f.Person + " " + f.Value).Trim())) ]
     |> List.mapi (fun idx i -> { i with Order = e.Rank * 10 + idx * 40 })
+    |> fun core -> core @ extras
 
 type Dictionary =
     { Entries: Entry list

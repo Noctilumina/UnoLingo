@@ -132,7 +132,9 @@ let entryStatus (items: Item list) (progress: Map<string, Progress>) (known: boo
     if known then
         Learned
     else
-        let states = items |> List.map (fun i -> Map.tryFind i.Id progress)
+        // Only the core counts: extra meanings do not hold a learned word back.
+        let core = match items |> List.filter _.Core with [] -> items | xs -> xs
+        let states = core |> List.map (fun i -> Map.tryFind i.Id progress)
 
         if states |> List.forall Option.isNone then New
         elif states |> List.forall (Option.exists _.Mastered) then Learned
@@ -226,7 +228,12 @@ let rec next
         match pick due with
         | Some i -> Some i
         | None ->
-            match pick unseen with
+            // An extra meaning starts only once the word itself is learned.
+            let ready (i: Item) =
+                i.Core
+                || entryStatus (dict.ItemsByEntry.TryFind i.Entry.Id |> Option.defaultValue []) progress (known.Contains i.Entry.Id) = Learned
+
+            match unseen |> Seq.filter ready |> Seq.filter notLast |> Seq.tryHead |> Option.orElse (unseen |> Seq.filter ready |> Seq.tryHead) with
             | Some i -> Some i
             | None ->
                 seen

@@ -11,6 +11,20 @@
   import { awakeChoices, saveScreenAwake, screenAwake } from '../lib/screenAwake.svelte'
   import { appKeyboard, saveAppKeyboard } from '../lib/appKeyboard.svelte'
   import { canVibrate, celebrate, cheer, saveCelebrate } from '../lib/celebrate.svelte'
+  import Confetti from '../components/Confetti.svelte'
+  import Milestone from '../components/Milestone.svelte'
+
+  // Try the celebration without learning a word first.
+  let burst = $state(0)
+  let showMilestone = $state(false)
+  function tryWord() {
+    burst++
+    cheer()
+  }
+  function tryMilestone() {
+    showMilestone = true
+    cheer(true)
+  }
 
   let settings = $state<Settings | null>(null)
   let help = $state<WordType | null>(null)
@@ -160,6 +174,13 @@
         }}><span></span></button
       >
     </div>
+    <div class="try">
+      <span class="row-sub">Laat zien hoe het eruitziet:</span>
+      <span class="try-buttons">
+        <button class="btn-secondary" onclick={tryWord}>Woord geleerd</button>
+        <button class="btn-secondary" onclick={tryMilestone}>Mijlpaal</button>
+      </span>
+    </div>
   </section>
 
   <section>
@@ -221,6 +242,9 @@
   </section>
 </main>
 
+{#key burst}{#if burst > 0}<Confetti />{/if}{/key}
+{#if showMilestone}<Milestone count={100} days={12} hardest="ondanks" onclose={() => (showMilestone = false)} />{/if}
+
 {#if !inHomeAssistant && app.user?.id && !app.user.id.startsWith('dev-')}
   <a class="logout" href="auth/logout">Uitloggen</a>
 {/if}
@@ -243,6 +267,19 @@
 {/if}
 
 <style>
+  .try {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 0 4px;
+  }
+  .try-buttons {
+    display: flex;
+    gap: 8px;
+  }
+  .try-buttons button {
+    flex: 1;
+  }
   .awake-select {
     flex-shrink: 0;
     min-height: 44px;

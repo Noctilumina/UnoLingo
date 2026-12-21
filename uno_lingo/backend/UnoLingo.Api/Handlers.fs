@@ -55,7 +55,7 @@ let formsSummary (e: Entry) =
 
 /// What is left before an entry counts as learned, in words.
 let remaining (dict: Dictionary) (st: UserState) (e: Entry) =
-    let items = itemsOfEntry dict e.Id
+    let items = itemsOfEntry dict e.Id |> List.filter _.Core
     let known = st.Known.Contains e.Id
     let open' = items |> List.filter (not << isItemLearned st.Progress known)
 
@@ -88,7 +88,8 @@ let remaining (dict: Dictionary) (st: UserState) (e: Entry) =
     | _, xs -> sprintf "Nog %d onderdelen" xs.Length
 
 let entryRow (dict: Dictionary) (st: UserState) (e: Entry) =
-    let items = itemsOfEntry dict e.Id
+    // Parts of learning the word itself; extra meanings come later, on their own.
+    let items = itemsOfEntry dict e.Id |> List.filter _.Core
     let known = st.Known.Contains e.Id
 
     {| id = e.Id
@@ -130,6 +131,7 @@ let entryDetail (dict: Dictionary) (st: UserState) (e: Entry) =
             let form = match i.Kind with FormItem k -> e.Forms |> List.tryFind (fun f -> f.Key = k) | _ -> None
 
             {| id = i.Id
+               extra = not i.Core
                kind =
                 match i.Kind with
                 | MeaningItem _ -> "meaning"
