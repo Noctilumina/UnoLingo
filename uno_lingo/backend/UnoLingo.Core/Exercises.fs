@@ -149,6 +149,26 @@ let private nearestMeaning (target: string) (e: Entry) =
 let private pluralGuesses (lemma: string) =
     [ lemma + "en"; lemma + "s"; lemma + "'s"; lemma + "e"; lemma + "eren" ]
 
+/// What a form question asks, in words: the word itself is the big question below it.
+/// **…** is shown bold.
+let formInstruction (form: Form) =
+    match form.Key with
+    | "ik" | "jij" | "hij" | "wij" | "jullie" | "zij" | "ik-vt" | "wij-vt" ->
+        let person =
+            match form.Key with
+            | "hij" -> "hij/zij-vorm"
+            | "zij" -> "zij-vorm (meervoud)"
+            | k -> k.Replace("-vt", "") + "-vorm"
+
+        let tense = if form.Key.EndsWith "-vt" then "verleden tijd" else "tegenwoordige tijd"
+        "Vervoeg dit woord in de **" + person + "** in de **" + tense + "**."
+    | "vd" -> "Geef het **voltooid deelwoord** van dit woord."
+    | "gb" -> "Geef de **gebiedende wijs** van dit woord."
+    | "verbogen" -> "Welke vorm van dit woord past in **het ___ huis**?"
+    | "vergrotend" -> "Geef de **vergrotende trap** van dit woord."
+    | "overtreffend" -> "Geef de **overtreffende trap** van dit woord."
+    | _ -> "Vervoeg dit woord: **" + form.Prompt + "**."
+
 /// The expected answer for an item asked in a direction.
 let expected (item: Item) (direction: Direction) =
     let e = item.Entry
@@ -223,8 +243,13 @@ let create (dict: Dictionary) (settings: Settings) (reps: int) (now: int64) (ite
 
     | FormItem _ ->
         let form = (formOf item).Value
-        let chip = typeLabel + " · " + form.Group.ToLowerInvariant()
-        let instruction = "Vervoeg " + e.Lemma + "."
+        let chip =
+            typeLabel + " · "
+            + (match form.Key with
+               | "vd" -> "voltooid deelwoord"
+               | "gb" -> "gebiedende wijs"
+               | _ -> form.Group.ToLowerInvariant())
+        let instruction = formInstruction form
 
         let others =
             e.Forms |> List.map _.Value |> List.filter (fun v -> v <> form.Value)
@@ -236,7 +261,7 @@ let create (dict: Dictionary) (settings: Settings) (reps: int) (now: int64) (ite
                     Direction = AskForm
                     Chip = chip
                     Instruction = instruction
-                    Question = form.Prompt
+                    Question = e.Lemma
                     Translation = Some m.English
                     LetterCount = (if kind = Letters then Some form.Value.Length else None) }
 
@@ -246,7 +271,7 @@ let create (dict: Dictionary) (settings: Settings) (reps: int) (now: int64) (ite
                     Direction = AskForm
                     Chip = chip
                     Instruction = instruction
-                    Question = form.Prompt
+                    Question = e.Lemma
                     Translation = Some m.English
                     Options = choices seed form.Value (shuffle seed others) }
         elif reps = 1 && not (form.Value.Contains ' ') then

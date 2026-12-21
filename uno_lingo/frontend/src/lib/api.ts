@@ -179,6 +179,9 @@ export const api = {
       direction: ex.direction,
       answer,
     }),
+  /** Flag an exercise as wrong; call again with the same id to change the reason. */
+  flag: (id: string, body: { sessionId: string; itemId: string; entryId: string; exercise: string; reason: string }) =>
+    call<{ ok: boolean }>('PUT', `api/flags/${enc(id)}`, body),
   skip: (sessionId: string, itemId: string, action: 'later' | 'show') =>
     post<{ ok: boolean; note?: string }>('api/practice/skip', { sessionId, itemId, action }),
   session: (id: string) => get<SessionSummary>(`api/sessions/${enc(id)}`),

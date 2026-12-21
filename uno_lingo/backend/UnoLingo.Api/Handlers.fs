@@ -308,6 +308,15 @@ type SkipRequest =
       Action: string }
 
 [<CLIMutable>]
+type FlagRequest =
+    { SessionId: string
+      ItemId: string
+      EntryId: string
+      /// What the learner saw, as JSON from the app.
+      Exercise: string
+      Reason: string }
+
+[<CLIMutable>]
 type KnownRequest = { Known: bool; SessionId: string }
 
 let private parseFocus (focus: string) =
@@ -481,3 +490,32 @@ let sessionSummary (dict: Dictionary) (user: User) (sessionId: string) : HttpHan
            newWords = rows |> List.filter _.NewWord |> List.map _.EntryId |> List.distinct |> List.length
            skipped = count "later"
            words = practised |}
+
+/// Flags an exercise (or updates the reason of a flag); the id comes from the app.
+let saveFlag (user: User) (id: string) : HttpHandler =
+    fun next ctx ->
+        task {
+            let! req = ctx.BindJsonAsync<FlagRequest>()
+            let clip (s: string) (n: int) = if isNull s then "" elif s.Length > n then s.Substring(0, n) else s
+
+            if String.IsNullOrWhiteSpace id || id.Length > 64 then
+                return! badRequest "bad id" next ctx
+            else
+                Db.saveFlag id user.Id (clip req.SessionId 64) (clip req.ItemId 200) (clip req.EntryId 200) (clip req.Exercise 8000) (clip req.Reason 2000) (now ())
+                return! json {| ok = true |} next ctx
+        }
+
+/// Every flag, newest first, to review the feedback.
+let listFlags : HttpHandler =
+    fun next ctx ->
+        json
+            (Db.flags ()
+             |> List.map (fun f ->
+                 {| id = f.Id
+                    userId = f.UserId
+                    itemId = f.ItemId
+                    exercise = Text.Json.JsonDocument.Parse(f.Exercise).RootElement
+                    reason = f.Reason
+                    createdAt = DateTimeOffset.FromUnixTimeMilliseconds(f.CreatedAt).ToString("yyyy-MM-dd HH:mm") |}))
+            next
+            ctx

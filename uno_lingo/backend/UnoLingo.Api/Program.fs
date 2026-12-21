@@ -59,6 +59,8 @@ let api (source: IdentitySource) (dict: Dictionary.Dictionary) : HttpHandler =
               POST >=> route "/practice/next" >=> u (Handlers.nextExercise dict)
               POST >=> route "/practice/answer" >=> u (Handlers.answer dict)
               POST >=> route "/practice/skip" >=> u (Handlers.skip dict)
+              PUT >=> routef "/flags/%s" (fun id -> u (fun user -> Handlers.saveFlag user id))
+              GET >=> route "/flags" >=> Handlers.listFlags
               GET >=> routef "/sessions/%s" (fun id -> u (fun user -> Handlers.sessionSummary dict user id))
               setStatusCode 404 >=> json {| error = "not found" |} ])
 

@@ -51,6 +51,16 @@ let private schema =
         refresh_token TEXT NOT NULL,
         created_at INTEGER NOT NULL,
         last_checked INTEGER NOT NULL);
+    CREATE TABLE IF NOT EXISTS flags (
+        id TEXT PRIMARY KEY,
+        user_id TEXT NOT NULL,
+        session_id TEXT NOT NULL,
+        item_id TEXT NOT NULL,
+        entry_id TEXT NOT NULL,
+        exercise TEXT NOT NULL,
+        reason TEXT NOT NULL,
+        created_at INTEGER NOT NULL,
+        updated_at INTEGER NOT NULL);
     """
 
 let init (dataDir: string) =
@@ -213,6 +223,42 @@ let logAnswer userId sessionId itemId entryId outcome (newWord: bool) (wordLearn
           "$n", box (if newWord then 1 else 0)
           "$w", box (if wordLearned then 1 else 0)
           "$a", box now ]
+
+/// A learner flagged an exercise as wrong: what was on screen, and why (may be empty).
+let saveFlag (id: string) userId sessionId itemId entryId (exercise: string) (reason: string) (now: int64) =
+    exec
+        """INSERT INTO flags (id, user_id, session_id, item_id, entry_id, exercise, reason, created_at, updated_at)
+           VALUES ($id, $u, $s, $i, $e, $x, $r, $t, $t)
+           ON CONFLICT(id) DO UPDATE SET reason = excluded.reason, updated_at = excluded.updated_at
+           WHERE flags.user_id = excluded.user_id"""
+        [ "$id", box id
+          "$u", box userId
+          "$s", box sessionId
+          "$i", box itemId
+          "$e", box entryId
+          "$x", box exercise
+          "$r", box reason
+          "$t", box now ]
+
+type FlagRow =
+    { Id: string
+      UserId: string
+      ItemId: string
+      Exercise: string
+      Reason: string
+      CreatedAt: int64 }
+
+let flags () =
+    query
+        "SELECT id, user_id, item_id, exercise, reason, created_at FROM flags ORDER BY created_at DESC"
+        []
+        (fun r ->
+            { Id = r.GetString 0
+              UserId = r.GetString 1
+              ItemId = r.GetString 2
+              Exercise = r.GetString 3
+              Reason = r.GetString 4
+              CreatedAt = r.GetInt64 5 })
 
 type SessionRow =
     { EntryId: string

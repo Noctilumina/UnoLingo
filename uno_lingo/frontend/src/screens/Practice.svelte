@@ -36,6 +36,12 @@
   let feedbackHeight = $state(0)
   let pending = $state<'submit' | 'next' | 'known' | 'good' | 'bad' | 'show' | null>(null)
   let lastItem = ''
+  // Flag: the learner thinks this exercise is wrong. It stays flagged; the reason is optional.
+  let flagId = $state<string | null>(null)
+  let flagOpen = $state(false)
+  let flagReason = $state('')
+  let flagTimer: ReturnType<typeof setTimeout> | undefined
+  let flagField: HTMLTextAreaElement | undefined = $state()
 
   let input: HTMLInputElement | undefined = $state()
   let continueButton: HTMLButtonElement | undefined = $state()
@@ -62,6 +68,9 @@
     confirmKnown = false
     spoken = false
     result = null
+    flagId = null
+    flagOpen = false
+    flagReason = ''
     if (res.done || !res.exercise) {
       finished = true
       exercise = null
@@ -142,6 +151,43 @@
     await load()
   }
 
+  const newId = () => (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`)
+
+  function saveFlag() {
+    if (!exercise || !flagId) return
+    const userAnswer = result?.kind === 'answered' ? result.feedback.userAnswer : isTyped ? typed : selected
+    api.flag(flagId, {
+      sessionId,
+      itemId: exercise.itemId,
+      entryId: exercise.entryId,
+      // What was on screen, so the mistake can be found later.
+      exercise: JSON.stringify({ ...exercise, userAnswer, outcome: result?.kind === 'answered' ? (result.feedback.correct ? 'correct' : 'wrong') : (result?.kind ?? 'open') }),
+      reason: flagReason.trim(),
+    })
+  }
+
+  async function flag() {
+    if (!exercise) return
+    if (!flagId) {
+      flagId = newId()
+      saveFlag()
+    }
+    flagOpen = true
+    await tick()
+    flagField?.focus()
+  }
+
+  function onReason() {
+    clearTimeout(flagTimer)
+    flagTimer = setTimeout(saveFlag, 600)
+  }
+
+  function closeFlag() {
+    clearTimeout(flagTimer)
+    saveFlag()
+    flagOpen = false
+  }
+
   function onKey(e: KeyboardEvent) {
     if (e.key === 'Enter') {
       e.preventDefault()
@@ -157,6 +203,10 @@
     if (option === selected) return 'wrong'
     return 'dim'
   }
+
+  const esc = (t: string) => t.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!)
+  /** Instructions mark the words that matter with **…**. */
+  const rich = (t: string) => esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
 
   const letterBoxes = $derived(
     exercise?.letterCount ? Array.from({ length: exercise.letterCount }, (_, i) => typed[i] ?? '') : [],
@@ -194,118 +244,132 @@
       <a class="btn-primary" href={exitHref}>{answered > 0 ? 'Bekijk je sessie' : 'Naar home'}</a>
     </main>
   {:else if exercise && info}
+    <!-- Rarely used choices at the top, the answers below by the thumb. -->
+    <nav class="toolbar" aria-label="Andere keuzes">
+      {#if exercise.kind === 'speaking'}
+        <button class="tool" disabled={busy || !!result} onclick={later}>
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M9 9v3a3 3 0 0 0 5.1 2.1M15 9.3V6a3 3 0 0 0-5.9-.7M19 11a7 7 0 0 1-1.2 3.9M5 11a7 7 0 0 0 11 5.7M12 18v3" /></svg>
+          Kan nu niet praten
+        </button>
+      {:else}
+        <button class={['tool', { on: confirmKnown }]} disabled={busy || !!result} aria-expanded={confirmKnown} onclick={() => (confirmKnown = !confirmKnown)}>
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10" /></svg>
+          Al bekend
+        </button>
+        <!-- Stuck: show the answer. The item comes back soon without counting as wrong. -->
+        <button class={['tool', { loading: pending === 'show' }]} disabled={busy || !!result} onclick={showAnswer}>
+          {#if pending === 'show'}<Throbber label="Antwoord ophalen…" />{:else}<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.4M12 17h.01" /></svg>{/if}
+          Weet ik niet
+        </button>
+      {/if}
+      <button class="tool" disabled={busy || !!result} onclick={later}>
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+        Later
+      </button>
+      <!-- Report a wrong exercise; also after answering. -->
+      <button class={['tool', 'flag', { flagged: !!flagId }]} aria-pressed={!!flagId} aria-label={flagId ? 'Feedback gegeven, tik om je reden aan te passen' : 'Feedback geven op deze oefening'} onclick={flag}>
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill={flagId ? 'currentColor' : 'none'} stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5" /></svg>
+        Feedback
+      </button>
+    </nav>
+    {#if confirmKnown && !result}
+      <div class="confirm-bar" role="status">
+        <p class="confirm">Zeker weten? Dan komt <strong>{exercise.lemma}</strong> niet meer langs bij het oefenen.</p>
+        <div class="links">
+          <button class="text-link" onclick={() => (confirmKnown = false)}>Annuleer</button>
+          <button class={['known-yes', { loading: pending === 'known' }]} disabled={busy} onclick={markKnown}>{#if pending === 'known'}<Throbber size={16} />{:else}Ja, ik ken het{/if}</button>
+        </div>
+      </div>
+    {/if}
+
     {#key exercise.itemId}
-    <main class={['page', 'exercise', { 'with-feedback': !!result }]} style:padding-top={result ? `${feedbackHeight + 12}px` : null}>
+    <main class="page exercise" style:padding-bottom={result ? `${feedbackHeight}px` : null}>
       <div class="ask">
         <span class="chip" style:background={info.tint} style:color={info.ink}>
           <svg aria-hidden="true" width="12" height="12" viewBox="0 0 54 54"><path d={info.shape} fill={info.color} /></svg>
           {exercise.chip}
         </span>
-        <p class="instruction">{exercise.instruction}</p>
+        <p class="instruction">{@html rich(exercise.instruction)}</p>
         {#if exercise.kind === 'sentence' && exercise.sentence}
           <h1 class="sentence-card"><SentenceText text={exercise.sentence} accent={info.color} /></h1>
         {:else}
           <h1 class={{ long: exercise.question.length > 22 }}>{exercise.question}</h1>
           {#if exercise.translation}<span class="muted translation">{exercise.translation}</span>{/if}
+          {#if isTyped && exercise.sentence}<p class="sentence"><SentenceText text={exercise.sentence} /></p>{/if}
         {/if}
       </div>
 
-      {#if exercise.kind === 'choice' || exercise.kind === 'sentence'}
-        <div role="radiogroup" aria-label="Antwoorden" class="options">
-          {#each exercise.options as option (option)}
-            <button
-              role="radio"
-              aria-checked={selected === option}
-              class="option {optionState(option)}"
-              disabled={!!result || busy}
-              onclick={() => pick(option)}>{option}</button
-            >
-          {/each}
-        </div>
-      {:else if exercise.kind === 'letters'}
-        <section class="card">
-          {#if exercise.sentence}<p class="sentence"><SentenceText text={exercise.sentence} /></p>{/if}
-          <label class="letters">
-            <span class="sr-only">Antwoord, {exercise.letterCount} letters</span>
-            <span class="boxes" aria-hidden="true">
-              {#each letterBoxes as ch, i (i)}
-                <span class={['box', { filled: !!ch, current: !result && i === typed.length }]}>{ch}</span>
-              {/each}
-            </span>
-            <input
-              bind:this={input}
-              bind:value={typed}
-              maxlength={exercise.letterCount ?? undefined}
-              disabled={!!result}
-              autocomplete="off"
-              autocapitalize="off"
-              spellcheck="false"
-              onkeydown={onKey}
-            />
-          </label>
-          <span class="muted small">{exercise.letterCount} letters</span>
-        </section>
-      {:else if exercise.kind === 'typing'}
-        <section class="card">
-          {#if exercise.sentence}<p class="sentence big"><SentenceText text={exercise.sentence} /></p>{/if}
-          <label class="answer-field">
-            <span>Jouw antwoord</span>
-            <input
-              bind:this={input}
-              bind:value={typed}
-              disabled={!!result}
-              autocomplete="off"
-              autocapitalize="off"
-              spellcheck="false"
-              onkeydown={onKey}
-            />
-          </label>
-        </section>
-      {:else if exercise.kind === 'speaking'}
-        <section class="speak">
-          {#if !spoken}
-            <button class="mic" onclick={() => (spoken = true)} aria-label="Ik heb het hardop gezegd">
-              <svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>
-            </button>
-            <span class="muted">Zeg het hardop en tik dan op de microfoon</span>
-          {:else}
-            <span class="label-caps">Zo zeg je het</span>
-            <p class="spoken-answer">{exercise.answer}</p>
-            <span class="muted">Zei je het goed?</span>
-            <div class="verdict">
-              <button class={['btn-secondary', { loading: pending === 'bad' }]} disabled={busy} onclick={() => speakVerdict(false)}>{#if pending === 'bad'}<Throbber />{:else}Nog niet{/if}</button>
-              <button class={['btn-primary', { loading: pending === 'good' }]} disabled={busy} onclick={() => speakVerdict(true)}>{#if pending === 'good'}<Throbber />{:else}Goed gezegd{/if}</button>
-            </div>
-          {/if}
-        </section>
-      {/if}
-
-      {#if !result}
-        <div class="bottom">
-          {#if confirmKnown}
-            <p class="confirm" role="status">Zeker weten? Dan komt <strong>{exercise.lemma}</strong> niet meer langs bij het oefenen.</p>
-            <div class="links">
-              <button class={['known-yes', { loading: pending === 'known' }]} disabled={busy} onclick={markKnown}>{#if pending === 'known'}<Throbber size={16} />{:else}Ja, ik ken het{/if}</button>
-              <button class="text-link" onclick={() => (confirmKnown = false)}>Annuleer</button>
-            </div>
-          {:else}
-            <div class="links">
-              {#if exercise.kind === 'speaking'}
-                <button class="text-link" disabled={busy} onclick={later}>Kan nu niet praten</button>
-              {:else}
-                <button class="text-link" disabled={busy} onclick={() => (confirmKnown = true)}>Al bekend</button>
-              {/if}
-              <button class="text-link" disabled={busy} onclick={later}>Later</button>
-            </div>
-          {/if}
-          {#if isTyped && typed.trim()}
-            <button class={['btn-primary', { loading: pending === 'submit' }]} disabled={!canSubmit || confirmKnown} onclick={submit}>{#if pending === 'submit'}<Throbber label="Controleren…" />{:else}Volgende{/if}</button>
-          {:else if exercise.kind !== 'speaking'}
-            <!-- Stuck: show the answer. The item comes back soon without counting as wrong. -->
-            <button class={['btn-secondary', 'give-up', { loading: pending === 'show' }]} disabled={busy || confirmKnown} onclick={showAnswer}>{#if pending === 'show'}<Throbber label="Antwoord ophalen…" />{:else}Ik weet het niet{/if}</button>
-          {/if}
-        </div>
-      {/if}
+      <div class="answer-zone">
+        {#if exercise.kind === 'choice' || exercise.kind === 'sentence'}
+          <div role="radiogroup" aria-label="Antwoorden" class={['options', { grid: exercise.options.every((o) => o.length <= 14) }]}>
+            {#each exercise.options as option (option)}
+              <button
+                role="radio"
+                aria-checked={selected === option}
+                class="option {optionState(option)}"
+                disabled={!!result || busy}
+                onclick={() => pick(option)}>{option}</button
+              >
+            {/each}
+          </div>
+        {:else if exercise.kind === 'letters'}
+          <div class="entry-row">
+            <label class="letters">
+              <span class="sr-only">Antwoord, {exercise.letterCount} letters</span>
+              <span class="boxes" aria-hidden="true">
+                {#each letterBoxes as ch, i (i)}
+                  <span class={['box', { filled: !!ch, current: !result && i === typed.length }]}>{ch}</span>
+                {/each}
+              </span>
+              <input
+                bind:this={input}
+                bind:value={typed}
+                maxlength={exercise.letterCount ?? undefined}
+                disabled={!!result}
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+                onkeydown={onKey}
+              />
+            </label>
+            {@render check()}
+          </div>
+          <span class="muted small center">{exercise.letterCount} letters</span>
+        {:else if exercise.kind === 'typing'}
+          <div class="entry-row">
+            <label class="answer-field">
+              <span>Jouw antwoord</span>
+              <input
+                bind:this={input}
+                bind:value={typed}
+                disabled={!!result}
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+                onkeydown={onKey}
+              />
+            </label>
+            {@render check()}
+          </div>
+        {:else if exercise.kind === 'speaking'}
+          <section class="speak">
+            {#if !spoken}
+              <button class="mic" onclick={() => (spoken = true)} aria-label="Ik heb het hardop gezegd">
+                <svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>
+              </button>
+              <span class="muted">Zeg het hardop en tik dan op de microfoon</span>
+            {:else}
+              <span class="label-caps">Zo zeg je het</span>
+              <p class="spoken-answer">{exercise.answer}</p>
+              <span class="muted">Zei je het goed?</span>
+              <div class="verdict">
+                <button class={['btn-secondary', { loading: pending === 'bad' }]} disabled={busy} onclick={() => speakVerdict(false)}>{#if pending === 'bad'}<Throbber />{:else}Nog niet{/if}</button>
+                <button class={['btn-primary', { loading: pending === 'good' }]} disabled={busy} onclick={() => speakVerdict(true)}>{#if pending === 'good'}<Throbber />{:else}Goed gezegd{/if}</button>
+              </div>
+            {/if}
+          </section>
+        {/if}
+      </div>
     </main>
     {/key}
 
@@ -327,6 +391,22 @@
     {/if}
   {/if}
 {/if}
+
+{#if flagOpen && exercise}
+  <!-- Taps outside the panel only close it: nothing underneath is pressed. -->
+  <div class="flag-backdrop" role="presentation" onclick={closeFlag}></div>
+  <section class={['flag-sheet', result ? 'from-top' : 'from-bottom']} aria-label="Feedback">
+    <label class="flag-label" for="flag-reason">Wat klopt er niet, optioneel.</label>
+    <textarea id="flag-reason" bind:this={flagField} bind:value={flagReason} oninput={onReason} rows="3" maxlength="2000"></textarea>
+    <button class="btn-secondary" onclick={closeFlag}>Sluiten</button>
+  </section>
+{/if}
+
+{#snippet check()}
+  <button class={['check', { loading: pending === 'submit' }]} aria-label="Controleren" disabled={!canSubmit || confirmKnown} onclick={submit}>
+    {#if pending === 'submit'}<Throbber label="Controleren…" />{:else}<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>{/if}
+  </button>
+{/snippet}
 
 {#snippet answeredFeedback(f: Feedback)}
         <div class="verdict-line {f.correct ? 'good' : 'bad'}">
@@ -354,6 +434,65 @@
 {/snippet}
 
 <style>
+  .tool.flagged {
+    color: var(--bad);
+  }
+  .flag-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgba(0, 0, 0, 0.18);
+  }
+  .flag-sheet {
+    position: fixed;
+    left: 50%;
+    z-index: 51;
+    width: 100%;
+    max-width: 560px;
+    transform: translateX(-50%);
+    background: var(--paper);
+    padding: 20px 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.12);
+  }
+  .flag-sheet.from-bottom {
+    bottom: 0;
+    border-radius: 24px 24px 0 0;
+    padding-bottom: calc(22px + env(safe-area-inset-bottom));
+    animation: up 200ms ease-out;
+  }
+  /* The answer panel already sits at the bottom: this one comes from the top. */
+  .flag-sheet.from-top {
+    top: 0;
+    border-radius: 0 0 24px 24px;
+    padding-top: calc(20px + env(safe-area-inset-top));
+    animation: down 200ms ease-out;
+  }
+  .flag-label {
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .flag-sheet textarea {
+    font: 400 16px Sora, sans-serif;
+    padding: 12px 14px;
+    border: 1.5px solid var(--line-strong);
+    border-radius: 14px;
+    resize: vertical;
+    color: var(--ink);
+    background: var(--paper);
+  }
+  .flag-sheet textarea:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 1px;
+  }
+  @keyframes down {
+    from {
+      transform: translate(-50%, -40px);
+      opacity: 0;
+    }
+  }
   .points {
     flex-shrink: 0;
     display: inline-flex;
@@ -381,8 +520,7 @@
   header {
     position: sticky;
     top: 0;
-    /* Above the answer panel, which slides out from underneath. */
-    z-index: 40;
+    z-index: 3;
     height: 60px;
     display: flex;
     align-items: center;
@@ -399,11 +537,94 @@
     align-items: center;
     justify-content: center;
   }
+  .toolbar {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 2px;
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--line);
+  }
+  .tool {
+    min-width: 0;
+    min-height: 56px;
+    padding: 0 2px;
+    border: 0;
+    border-radius: 14px;
+    background: transparent;
+    color: var(--ink-2);
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font: 500 11.5px Sora, sans-serif;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+  }
+  .tool:hover:not(:disabled),
+  .tool.on {
+    background: #f4f4f4;
+    color: var(--ink);
+  }
+  .tool:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  .confirm-bar {
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--line);
+    background: #fafafa;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
   .exercise {
     gap: 24px;
-    padding-top: 28px;
-    min-height: calc(100vh - 60px);
-    min-height: calc(100dvh - 60px);
+    padding-top: 22px;
+    padding-bottom: calc(20px + env(safe-area-inset-bottom));
+    /* Top bar 60px plus the toolbar: the answer zone sits at the bottom of the screen. */
+    min-height: calc(100vh - 129px);
+    min-height: calc(100dvh - 129px);
+  }
+  .answer-zone {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .entry-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+  }
+  .entry-row .answer-field {
+    flex: 1;
+  }
+  .entry-row .letters {
+    flex: 1;
+  }
+  .check {
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    border-radius: 26px;
+    border: 0;
+    background: var(--ink);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .check:disabled {
+    background: var(--line-strong);
+    cursor: default;
+  }
+  .center {
+    align-self: center;
   }
   @media (min-width: 900px) {
     .exercise {
@@ -412,9 +633,6 @@
     header {
       padding: 0 calc(50% - 320px);
     }
-  }
-  .with-feedback {
-    transition: padding-top 200ms ease-out;
   }
   .ask {
     display: flex;
@@ -433,8 +651,13 @@
   }
   .instruction {
     margin: 0;
-    font-size: 15px;
+    font-size: 16px;
+    line-height: 1.45;
     color: var(--ink-2);
+  }
+  .instruction :global(strong) {
+    color: var(--ink);
+    font-weight: 700;
   }
   h1 {
     margin: 0;
@@ -462,6 +685,13 @@
     display: flex;
     flex-direction: column;
     gap: 10px;
+  }
+  .options.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .options.grid .option {
+    text-align: center;
   }
   .option {
     min-height: 56px;
@@ -505,24 +735,12 @@
   .option.dim:disabled {
     opacity: 0.45;
   }
-  .card {
-    border: 1px solid var(--line);
-    border-radius: var(--radius-card);
-    padding: 22px 18px;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    align-items: stretch;
-  }
   .sentence {
     margin: 0;
-    font-size: 17px;
-    line-height: 1.5;
-    text-align: center;
-  }
-  .sentence.big {
-    text-align: left;
-    font-size: 22px;
+    padding: 16px 18px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    font-size: 20px;
     font-weight: 600;
     line-height: 1.4;
   }
@@ -566,9 +784,6 @@
   }
   .small {
     font-size: 13px;
-  }
-  .card > .small {
-    align-self: center;
   }
   .answer-field {
     display: flex;
@@ -620,12 +835,6 @@
     display: flex;
     gap: 10px;
   }
-  .bottom {
-    margin-top: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
   .links {
     display: flex;
     justify-content: space-between;
@@ -655,21 +864,21 @@
   .feedback {
     position: fixed;
     left: 50%;
-    /* Just below the top bar: the progress and the stop cross stay in view. */
-    top: 60px;
+    /* From below, where the thumb already is; the question stays in view above it. */
+    bottom: 0;
     z-index: 30;
     width: 100%;
     max-width: 560px;
     transform: translateX(-50%);
     background: var(--paper);
-    border-bottom: 1px solid var(--line);
-    border-radius: 0 0 24px 24px;
-    padding: 20px 20px 22px;
+    border-top: 1px solid var(--line);
+    border-radius: 24px 24px 0 0;
+    padding: 22px 20px calc(26px + env(safe-area-inset-bottom));
     display: flex;
     flex-direction: column;
     gap: 14px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-    animation: down 200ms ease-out;
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.08);
+    animation: up 200ms ease-out;
   }
   .feedback h2 {
     margin: 0;
@@ -762,9 +971,9 @@
     font-size: 26px;
   }
   /* The panel slides down from the top, where the eyes and thumb already are. */
-  @keyframes down {
+  @keyframes up {
     from {
-      transform: translate(-50%, -40px);
+      transform: translate(-50%, 40px);
       opacity: 0;
     }
   }

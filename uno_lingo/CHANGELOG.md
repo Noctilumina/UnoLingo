@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.0 – 21 December 2026
+
+- **New practice layout.** At the top: the question, and right above it a toolbar with Al bekend, Weet ik niet, Later and Melden. At the bottom, under your thumb: the answers, or the field to type in with its check button. The answer panel slides up from the bottom again.
+- **Clearer conjugation questions.** The task is spelled out (Vervoeg dit woord in de **ik-vorm** in de **tegenwoordige tijd**) and the verb itself is the big word.
+- **Report a wrong exercise.** Tap Melden and the exercise is flagged with everything that was on screen; add a reason if you like. The flag stays red.
+
 ## 0.10.1 – 21 December 2026
 
 - **No more two right answers in a fill-in sentence.** Sentences like "Morgen ___ ze weer", where ze can be one woman or several people and both gaat and gaan fit, are replaced by sentences with only one right form (Wij gaan morgen vroeg weer weg). Should a form of the right word still fit, it now counts as right: the exercise is about knowing the word.
