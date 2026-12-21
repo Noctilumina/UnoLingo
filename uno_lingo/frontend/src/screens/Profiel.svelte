@@ -159,13 +159,13 @@
     {/if}
     <div class="row">
       <span class="row-main">
-        <span class="row-title toggle-title">Geluidje</span>
-        <span class="row-sub">Een klein belletje als een woord geleerd is. Geldt voor dit toestel.</span>
+        <span class="row-title toggle-title">Geluid</span>
+        <span class="row-sub">Applaus en gejuich als een woord geleerd is. Geldt voor dit toestel.</span>
       </span>
       <button
         role="switch"
         aria-checked={celebrate.chime}
-        aria-label="Geluidje"
+        aria-label="Geluid"
         class={['switch', { on: celebrate.chime }]}
         onclick={() => {
           celebrate.chime = !celebrate.chime

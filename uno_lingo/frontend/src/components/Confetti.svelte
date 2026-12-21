@@ -1,8 +1,11 @@
 <script lang="ts">
-  /** A short burst of the four word-type shapes falling over the screen. */
+  /**
+   * The four word-type shapes drifting down over the screen: not one burst, but a slow
+   * rain that keeps starting for a few seconds and takes its time to fall.
+   */
   import { wordTypes } from '../lib/wordTypes'
 
-  let { count = 36 }: { count?: number } = $props()
+  let { count = 144, spread = 2.5 }: { count?: number; /** seconds over which pieces keep starting */ spread?: number } = $props()
 
   const types = Object.values(wordTypes)
   // Drawn once: a burst does not change while it falls.
@@ -12,11 +15,11 @@
       shape: t.shape,
       color: t.color,
       left: Math.random() * 100,
-      size: 10 + Math.random() * 10,
-      delay: Math.random() * 0.35,
-      duration: 1.3 + Math.random() * 0.9,
-      drift: (Math.random() - 0.5) * 120,
-      spin: (Math.random() - 0.5) * 720,
+      size: 9 + Math.random() * 11,
+      delay: Math.random() * spread,
+      duration: 3 + Math.random() * 2.5,
+      drift: (Math.random() - 0.5) * 160,
+      spin: (Math.random() - 0.5) * 900,
     }
   }))
 </script>
@@ -49,7 +52,7 @@
     top: -24px;
     opacity: 0;
     animation-name: fall;
-    animation-timing-function: cubic-bezier(0.25, 0.6, 0.45, 1);
+    animation-timing-function: cubic-bezier(0.3, 0.2, 0.6, 1);
     animation-fill-mode: forwards;
   }
   @keyframes fall {
@@ -57,12 +60,15 @@
       opacity: 1;
       transform: translate(0, 0) rotate(0);
     }
-    85% {
+    50% {
+      transform: translate(calc(var(--drift) * -0.4), 50vh) rotate(calc(var(--spin) * 0.5));
+    }
+    90% {
       opacity: 1;
     }
     100% {
       opacity: 0;
-      transform: translate(var(--drift), 75vh) rotate(var(--spin));
+      transform: translate(var(--drift), 105vh) rotate(var(--spin));
     }
   }
   @media (prefers-reduced-motion: reduce) {

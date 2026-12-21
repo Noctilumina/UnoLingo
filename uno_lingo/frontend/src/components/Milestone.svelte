@@ -7,7 +7,8 @@
 </script>
 
 <div class="milestone" role="dialog" aria-modal="true" aria-label="Mijlpaal: {count} woorden geleerd">
-  <span class="rays" aria-hidden="true">{#each Array(12) as _, i (i)}<span style:transform="rotate({i * 30}deg)"></span>{/each}</span>
+  <!-- Twelve light wedges around the number, turning slowly. -->
+  <span class="rays" aria-hidden="true"></span>
   <main>
     <span class="kicker">Mijlpaal</span>
     <span class="count">{count}</span>
@@ -20,7 +21,7 @@
   <!-- svelte-ignore a11y_autofocus -->
   <button autofocus onclick={onclose}>Verder oefenen</button>
 </div>
-<Confetti count={60} />
+<Confetti count={260} spread={4.5} />
 
 <style>
   .milestone {
@@ -38,14 +39,23 @@
     position: absolute;
     left: 50%;
     top: 34%;
+    width: 220vmax;
+    height: 220vmax;
+    margin: -110vmax 0 0 -110vmax;
+    background: repeating-conic-gradient(rgba(255, 226, 122, 0.32) 0deg 13deg, transparent 13deg 30deg);
+    -webkit-mask-image: radial-gradient(circle, #000 0, #000 12%, transparent 48%);
+    mask-image: radial-gradient(circle, #000 0, #000 12%, transparent 48%);
+    animation: turn 40s linear infinite;
   }
-  .rays span {
-    position: absolute;
-    width: 3px;
-    height: 46vh;
-    background: linear-gradient(#ffe27a, transparent);
-    transform-origin: 0 0;
-    opacity: 0.55;
+  @keyframes turn {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rays {
+      animation: none;
+    }
   }
   main {
     position: relative;

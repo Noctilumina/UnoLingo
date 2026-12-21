@@ -1,5 +1,11 @@
 # Wat is er nieuw
 
+## 0.13.2 – 21 december 2026
+
+- **Meer feest.** Vier keer zoveel confetti, die een paar seconden lang rustig naar beneden dwarrelt in plaats van in één keer.
+- **Applaus en gejuich.** Het belletje is vervangen door applaus en een groepje dat yay roept. Bij een mijlpaal klapt een grotere zaal langer en wordt er twee keer gejuicht. Aan of uit in Profiel, onder Geluid.
+- **Een stralende mijlpaal.** De lijnen achter het getal zijn lichte punten geworden die langzaam ronddraaien.
+
 ## 0.13.1 – 21 december 2026
 
 - **Eerst de gewone betekenis.** Een woord leer je met zijn belangrijkste betekenis, de eerste die in Nederland gebruikt wordt. Een woord is geleerd zodra je die betekenis kent, plus het lidwoord en meervoud of de vormen. Andere betekenissen komen pas veel later langs, als losse oefeningen, en pas als het woord zelf geleerd is.
