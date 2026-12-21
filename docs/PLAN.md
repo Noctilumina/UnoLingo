@@ -92,7 +92,7 @@ anyone's progress. See DATA-LICENSE.md.
   Toon antwoord, session overview, Home, Voortgang, word-type lists (virtualised,
   leervolgorde / A–Z), word detail with per-form practice, Woordenboek with
   search, Profiel with repetition settings, splash and loading tips.
-* Content: 61,045 words from the English and Dutch Wiktionary in learning order (the 60-word sample
+* Content: 60,999 words from the English and Dutch Wiktionary in learning order (the 60-word sample
   in `seed/words.json` is only a fallback when the dictionary file is missing).
 * Speaking: self-check for now (say it, see the answer, mark it). Recognition
   through Home Assistant Assist comes in milestone 5.

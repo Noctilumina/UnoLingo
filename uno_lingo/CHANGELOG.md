@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.0 – 21 December 2026
+
+- **Example sentences for the 10,000 most common words.** Another 3,100 sentences written by Claude and each one read and checked: 99% of the meanings of the top 10,000 words now have a sentence, 20,302 meanings in all.
+- **Fewer odd meanings.** Wrong translations, offensive and archaic meanings found during the review are no longer taught; slimmerik is de slimmerik again.
+
 ## 0.8.1 – 21 December 2026
 
 - **Ik weet het niet.** Stuck? The button at the bottom shows the right answer, in multiple choice too. It doesn't count as wrong; the question comes back soon. Once you type something it turns back into Volgende.

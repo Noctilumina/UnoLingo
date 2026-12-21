@@ -491,7 +491,10 @@ let addGenerated (file: string) (entries: Out list) =
                     match rows.TryGetValue(e.W + "|" + e.T + "|" + m.[0]) with
                     // Review flags: offensive, wrong English, archaic or rejected meanings are
                     // not taught when the word has other meanings.
+                    // Not a word of its own (a conjugated form or a name): never taught.
+                    | true, (_, _, "form") -> dropped <- dropped + 1; None
                     | true, (_, _, ("vulgar" | "bad-gloss" | "rare" | "drop")) when e.M.Length > 1 -> dropped <- dropped + 1; None
+                    | true, (_, _, "skip") -> Some m
                     | true, (_, _, ("vulgar" | "bad-gloss" | "drop")) -> Some m
                     | true, (nl, en, _) when m.[1] = "" && nl <> "" && en <> "" -> filled <- filled + 1; Some [ m.[0]; nl; en ]
                     | _ -> Some m)
@@ -499,7 +502,7 @@ let addGenerated (file: string) (entries: Out list) =
 
             { e with M = ms; HasExamples = ms |> List.exists (fun x -> x.[1] <> "") })
 
-    result, filled, dropped
+    result |> List.filter (fun e -> not e.M.IsEmpty), filled, dropped
 
 // ------------------------------------------------------------------ main
 
@@ -674,6 +677,16 @@ let main argv =
 
         let ranked, filled =
             if argv.Length >= 5 then addSentences (loadTatoeba argv.[4]) ranked else ranked, 0
+
+        // Articles Wiktionary has wrong.
+        let articleFixes = Map.ofList [ "slimmerik", "de" ]
+
+        let ranked =
+            ranked
+            |> List.map (fun e ->
+                match articleFixes.TryFind e.W with
+                | Some a when e.T = "zn" -> { e with A = Some a; AA = None }
+                | _ -> e)
 
         let ranked, generated, dropped =
             if argv.Length = 6 then addGenerated argv.[5] ranked else ranked, 0, 0
