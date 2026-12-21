@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.7.0 – 21 December 2026
+
+- **Mastery you earn.** The repetitions per word type are now points: a right answer is one point, right on the very first try counts double, and a wrong answer costs two. Wrong three times and then right once is no longer nearly done; knowing a noun straight away and getting it right twice more is. A wrong answer also takes you back to easier exercises and shorter waits. Points already earned stay.
+
+## 0.6.1 – 21 December 2026
+
+- **No more giveaways in multiple choice.** Wrong options used to be every meaning of another word strung together, so the short one was always right. Now each option is one meaning, of about the same length as the answer, and never a synonym of it. In "what does it mean in this sentence", the word's own other meanings are the options.
+
 ## 0.6.0 – 21 December 2026
 
 - **15,500 more words**, from the Dutch Wiktionary: 61,466 in all. Among them einde, ervan, gisteravond, hoelang and ongelofelijk. Meanings come from its English translations.

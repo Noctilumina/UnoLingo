@@ -74,8 +74,18 @@ let fresh itemId =
       Mastered = false
       Seen = 0 }
 
+// Mastery is earned in points, like a mastery score: Reps holds the points so far and
+// the repetitions setting is the number needed. Knowing it straight away counts double;
+// a wrong answer costs two, so one lucky hit after many misses is not mastery.
+
+/// Points for a right answer on the very first try.
+let firstTryPoints = 2
+
+/// Points a wrong answer costs.
+let wrongPenalty = 2
+
 let correct (needed: int) (now: int64) (p: Progress) =
-    let reps = p.Reps + 1
+    let reps = p.Reps + (if p.Seen = 0 then firstTryPoints else 1)
 
     if reps >= needed then
         { p with
@@ -89,10 +99,13 @@ let correct (needed: int) (now: int64) (p: Progress) =
             Due = now + interval reps
             Seen = p.Seen + 1 }
 
-/// A wrong answer keeps the count and brings the item back soon.
+/// A wrong answer costs points (and so steps back to easier exercises and shorter
+/// waits) and brings the item back soon.
 let wrong (needed: int) (now: int64) (p: Progress) =
+    let reps = if p.Mastered then needed else p.Reps
+
     { p with
-        Reps = (if p.Mastered then needed - 1 else p.Reps)
+        Reps = max 0 (reps - wrongPenalty)
         Mastered = false
         Due = now + 45_000L
         Seen = p.Seen + 1 }

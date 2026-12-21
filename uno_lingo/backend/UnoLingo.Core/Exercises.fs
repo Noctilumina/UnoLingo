@@ -124,6 +124,28 @@ let private choices (seed: int) (correct: string) (wrong: string list) =
     let distinct = wrong |> List.distinct |> List.filter (fun w -> w <> correct) |> List.truncate 3
     shuffle seed (correct :: distinct)
 
+/// The parts of a gloss ("to have, to possess" -> to have, to possess), lower case.
+let private glossParts (g: string) =
+    g.Split([| ','; ';' |], StringSplitOptions.RemoveEmptyEntries)
+    |> Array.map (fun p -> p.Trim().ToLowerInvariant())
+    |> Set.ofArray
+
+/// Wrong options that look like the right one: of the candidates, the ones closest in
+/// length, with a little variety so the same three don't always come back.
+let private alike (seed: int) (correct: string) (candidates: string list) =
+    let parts = glossParts correct
+
+    candidates
+    |> List.distinct
+    |> List.filter (fun c -> c <> correct && Set.intersect (glossParts c) parts |> Set.isEmpty)
+    |> List.sortBy (fun c -> abs (c.Length - correct.Length))
+    |> List.truncate 6
+    |> shuffle seed
+
+/// Of a word's meanings, the one closest in length to the target.
+let private nearestMeaning (target: string) (e: Entry) =
+    e.Meanings |> List.map _.English |> List.minBy (fun g -> abs (g.Length - target.Length))
+
 let private pluralGuesses (lemma: string) =
     [ lemma + "en"; lemma + "s"; lemma + "'s"; lemma + "e"; lemma + "eren" ]
 
@@ -234,8 +256,15 @@ let create (dict: Dictionary) (settings: Settings) (reps: int) (now: int64) (ite
 
     | MeaningItem _ ->
         let nb = neighbours dict e
-        let nlOptions = nb |> List.map Entry.display
-        let enOptions = nb |> List.map Entry.english
+        let nlOptions = nb |> List.map Entry.display |> alike seed (Entry.display e)
+        // One meaning per word, never all of them joined: they must look like the answer.
+        let ownMeanings = e.Meanings |> List.map _.English
+
+        let enOptions =
+            nb
+            |> List.map (nearestMeaning m.English)
+            |> List.filter (fun g -> not (List.contains g ownMeanings))
+            |> alike seed m.English
 
         let choiceEnNl () =
             withAnswer
@@ -284,9 +313,11 @@ let create (dict: Dictionary) (settings: Settings) (reps: int) (now: int64) (ite
 
         let sentence () =
             let others =
-                entriesOfLemma dict e.Lemma
-                |> List.filter (fun x -> x.Id <> e.Id)
-                |> List.map Entry.english
+                // The word's other meanings are the real question here.
+                (ownMeanings |> List.filter (fun g -> g <> m.English))
+                @ (entriesOfLemma dict e.Lemma
+                   |> List.filter (fun x -> x.Id <> e.Id)
+                   |> List.map (nearestMeaning m.English))
 
             withAnswer
                 { blank with

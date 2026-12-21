@@ -70,6 +70,7 @@
           </span>
         </div>
       {/each}
+      <p class="reps-note">Elk goed antwoord is een punt, goed in één keer telt dubbel en fout kost twee punten. Zo weet je zeker dat je een woord echt kent.</p>
     </section>
 
     <section>
@@ -120,6 +121,12 @@
 {/if}
 
 <style>
+  .reps-note {
+    margin: 12px 0 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
   .me {
     display: flex;
     align-items: center;
