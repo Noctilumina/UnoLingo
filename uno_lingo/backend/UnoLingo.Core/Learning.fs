@@ -12,7 +12,11 @@ type Settings =
       SkipArticles: bool
       Speaking: bool
       /// Also practise meanings used only outside the Netherlands (Belgium, Suriname).
-      Regional: bool }
+      Regional: bool
+      /// The app's background colour: blauw, mint, room or wit.
+      Background: string
+      /// Leave out the outlined shapes on the background.
+      HideShapes: bool }
 
 module Settings =
     let defaults =
@@ -23,7 +27,9 @@ module Settings =
           BothDirections = true
           SkipArticles = true
           Speaking = true
-          Regional = false }
+          Regional = false
+          Background = "blauw"
+          HideShapes = false }
 
     /// Correct answers an item of this word type needs before it is learned.
     let repsFor (s: Settings) =
@@ -40,7 +46,8 @@ module Settings =
             RepsWw = c s.RepsWw
             RepsZn = c s.RepsZn
             RepsBn = c s.RepsBn
-            RepsBw = c s.RepsBw }
+            RepsBw = c s.RepsBw
+            Background = (if List.contains s.Background [ "blauw"; "mint"; "room"; "wit" ] then s.Background else "blauw") }
 
 /// Per user, per item.
 type Progress =

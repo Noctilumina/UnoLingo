@@ -150,7 +150,9 @@ type SettingsDto =
       BothDirections: bool
       SkipArticles: bool
       Speaking: bool
-      Regional: bool }
+      Regional: bool
+      Background: string
+      HideShapes: bool }
 
 let toDto (s: Settings) : SettingsDto =
     { RepsWw = s.RepsWw
@@ -160,7 +162,9 @@ let toDto (s: Settings) : SettingsDto =
       BothDirections = s.BothDirections
       SkipArticles = s.SkipArticles
       Speaking = s.Speaking
-      Regional = s.Regional }
+      Regional = s.Regional
+      Background = s.Background
+      HideShapes = s.HideShapes }
 
 let fromDto (d: SettingsDto) : Settings =
     Settings.clamp
@@ -171,7 +175,10 @@ let fromDto (d: SettingsDto) : Settings =
           BothDirections = d.BothDirections
           SkipArticles = d.SkipArticles
           Speaking = d.Speaking
-          Regional = d.Regional }
+          Regional = d.Regional
+          // Saved before backgrounds existed: blue.
+          Background = (if isNull d.Background then "blauw" else d.Background)
+          HideShapes = d.HideShapes }
 
 let settings (userId: string) : Settings =
     query "SELECT json FROM settings WHERE user_id = $u" [ "$u", box userId ] (fun r -> r.GetString 0)

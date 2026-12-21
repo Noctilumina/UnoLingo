@@ -55,7 +55,9 @@
     justify-content: space-between;
     gap: 12px;
     padding: 0 16px 0 8px;
-    background: var(--paper);
+    background: rgba(255, 255, 255, 0.82);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--line);
   }
   @media (min-width: 900px) {

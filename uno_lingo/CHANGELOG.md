@@ -1,5 +1,11 @@
 # Wat is er nieuw
 
+## 0.16.0 – 21 december 2026
+
+- **Een achtergrond.** De app heeft nu een lichte achtergrondkleur met omlijnde woordsoortvormen, groot en klein door elkaar. Standaard blauw; in Profiel, onder Achtergrond, kies je ook Mint, Room of Wit en kun je de vormen uitzetten. Tijdens het oefenen staat alleen de kleur, zonder vormen. De keuze geldt voor je account, op al je toestellen.
+- **Rustiger indrukken.** Schuif je met je vinger van een knop af, dan wordt hij niet meer blauw: knoppen kunnen niet meer geselecteerd worden en zien er bij indrukken overal hetzelfde uit.
+- Na Weet ik niet zie je nu ook de tweede voorbeeldzin.
+
 ## 0.15.0 – 21 december 2026
 
 - **Een opgeschoond woordenboek.** Alle 61.000 woorden zijn nagekeken. Ruim 380 woorden die geen Nederlands zijn (Engelse woorden, namen, foutjes uit ondertitels) zijn eruit, beledigende betekenissen worden niet meer geleerd, foute vertalingen komen niet meer als oefening langs en 20 lidwoorden zijn verbeterd.

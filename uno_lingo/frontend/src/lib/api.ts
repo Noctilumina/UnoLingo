@@ -92,6 +92,9 @@ export interface Settings {
   speaking: boolean
   /** Also practise meanings used only outside the Netherlands. */
   regional: boolean
+  /** Background colour: blauw, mint, room or wit. */
+  background: string
+  hideShapes: boolean
 }
 
 export type ExerciseKind = 'choice' | 'sentence' | 'letters' | 'typing' | 'speaking'

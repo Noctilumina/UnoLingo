@@ -12,6 +12,15 @@
   import { appKeyboard, saveAppKeyboard } from '../lib/appKeyboard.svelte'
   import { canVibrate, celebrate, cheer, saveCelebrate } from '../lib/celebrate.svelte'
   import { haptics, saveHaptics } from '../lib/haptics.svelte'
+  import { applyTheme, backgrounds, type Background } from '../lib/theme.svelte'
+  import { wordTypes as shapesOf } from '../lib/wordTypes'
+
+  function pickBackground(b: Background) {
+    if (!settings) return
+    settings.background = b
+    applyTheme(b)
+    save()
+  }
   import Confetti from '../components/Confetti.svelte'
   import Milestone from '../components/Milestone.svelte'
 
@@ -112,6 +121,48 @@
           >
         </div>
       {/each}
+    </section>
+
+    <section>
+      <h2 class="label-caps">Achtergrond</h2>
+      <div class="swatches" role="radiogroup" aria-label="Achtergrond">
+        {#each Object.entries(backgrounds) as [key, b] (key)}
+          <button
+            role="radio"
+            aria-checked={settings.background === key}
+            class={['swatch', { on: settings.background === key }]}
+            onclick={() => pickBackground(key as Background)}
+          >
+            <span class="swatch-face" style:background={b.bg}>
+              {#if b.fill}
+                <svg width="24" height="24" viewBox="0 0 54 54" style="left: 8px; top: 10px; transform: rotate(-12deg)"><path d={shapesOf.ww.shape} fill={b.fill} stroke="#fff" stroke-width="5" stroke-linejoin="round" /></svg>
+                <svg width="18" height="18" viewBox="0 0 54 54" style="right: 8px; top: 36px; transform: rotate(20deg)"><path d={shapesOf.zn.shape} fill={b.fill} stroke="#fff" stroke-width="5" /></svg>
+                <svg width="20" height="20" viewBox="0 0 54 54" style="left: 14px; bottom: 12px"><path d={shapesOf.bn.shape} fill={b.fill} stroke="#fff" stroke-width="5" /></svg>
+              {/if}
+            </span>
+            <span class="swatch-name">{b.name}</span>
+          </button>
+        {/each}
+      </div>
+      {#if settings.background !== 'wit'}
+        <div class="row">
+          <span class="row-main">
+            <span class="row-title toggle-title">Vormen tonen</span>
+            <span class="row-sub">De omlijnde woordsoortvormen op de achtergrond. Uit voor alleen de kleur. Tijdens het oefenen staan ze er nooit.</span>
+          </span>
+          <button
+            role="switch"
+            aria-checked={!settings.hideShapes}
+            aria-label="Vormen tonen"
+            class={['switch', { on: !settings.hideShapes }]}
+            onclick={() => {
+              settings!.hideShapes = !settings!.hideShapes
+              applyTheme(undefined, settings!.hideShapes)
+              save()
+            }}><span></span></button
+          >
+        </div>
+      {/if}
     </section>
   {:else}
     <SkeletonRows count={7} />
@@ -286,6 +337,44 @@
 {/if}
 
 <style>
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    padding: 8px 0 4px;
+  }
+  .swatch {
+    border: 0;
+    background: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    font: inherit;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .swatch-face {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    border-radius: 14px;
+    border: 1.5px solid #dadada;
+    overflow: hidden;
+  }
+  .swatch.on .swatch-face {
+    border: 2.5px solid var(--ink);
+  }
+  .swatch-face svg {
+    position: absolute;
+  }
+  .swatch-name {
+    font-size: 13px;
+  }
+  .swatch.on .swatch-name {
+    font-weight: 700;
+  }
   .try {
     display: flex;
     flex-direction: column;

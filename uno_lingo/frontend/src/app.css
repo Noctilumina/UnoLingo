@@ -36,7 +36,8 @@
 
   font-family: Sora, system-ui, sans-serif;
   color: var(--ink);
-  background: var(--paper);
+  /* The chosen background colour (Profiel); white until it is known. */
+  background: var(--app-bg, var(--paper));
   -webkit-font-smoothing: antialiased;
   -webkit-text-size-adjust: 100%;
 }
@@ -293,4 +294,24 @@ button:disabled {
 button.loading:disabled {
   opacity: 1;
   cursor: progress;
+}
+
+/* Buttons never show the browser's blue tap flash or a text selection when a finger slides
+   off them; pressing looks the same everywhere: a little smaller and a touch darker. */
+button,
+[role='button'],
+[role='radio'],
+[role='switch'],
+a.btn-primary,
+a.btn-secondary,
+a.row {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+button:not(:disabled):active,
+a.btn-primary:active,
+a.btn-secondary:active {
+  filter: brightness(0.94);
 }

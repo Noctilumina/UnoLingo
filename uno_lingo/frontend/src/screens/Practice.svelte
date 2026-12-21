@@ -728,7 +728,7 @@
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    background: var(--paper);
+    background: var(--app-bg, var(--paper));
   }
   .shell > header,
   .shell > .toolbar,

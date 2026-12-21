@@ -17,6 +17,8 @@
   import { app } from './lib/session.svelte'
   import { isWordType } from './lib/wordTypes'
   import { startScreenAwake } from './lib/screenAwake.svelte'
+  import Backdrop from './components/Backdrop.svelte'
+  import { applyTheme } from './lib/theme.svelte'
 
   /** The splash shows at least this long, so the tip can be read. */
   const minimumSplashMs = 1400
@@ -26,10 +28,15 @@
 
   onMount(() => {
     startScreenAwake()
+    // The colour from this device first, then the account's choice.
+    applyTheme()
     const timer = setTimeout(() => (splashDone = true), minimumSplashMs)
     api
       .me()
-      .then((me) => (app.user = me))
+      .then((me) => {
+        app.user = me
+        api.settings().then((s) => applyTheme(s.background, s.hideShapes)).catch(() => {})
+      })
       .catch((e) => {
         error =
           e instanceof ApiError && e.status === 401
@@ -41,6 +48,9 @@
 
   const route = $derived(router.route)
 </script>
+
+<!-- While practising, only the colour: nothing distracts from the question. -->
+<Backdrop hidden={route.name === 'oefenen' || !app.user || !splashDone} />
 
 {#if error}
   <main class="error" role="alert">{error}</main>
