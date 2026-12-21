@@ -52,23 +52,26 @@ function applause(ctx: AudioContext, out: AudioNode, t0: number, clappers: numbe
 
 /** One voice saying "yay": a buzzing voice through mouth shapes that move from y to a to ee. */
 function yay(ctx: AudioContext, out: AudioNode, t: number, long: boolean) {
-  const len = long ? rand(1.1, 1.5) : rand(0.6, 0.85)
-  const f0 = Math.random() < 0.5 ? rand(120, 170) : rand(200, 300)
+  const len = long ? rand(1.2, 1.6) : rand(0.8, 1.15)
+  // Excited voices are high: men around 180-260 Hz, women and children 280-420 Hz.
+  const f0 = Math.random() < 0.4 ? rand(180, 260) : rand(280, 420)
   const voice = ctx.createOscillator()
   voice.type = 'sawtooth'
   voice.frequency.setValueAtTime(f0 * 0.9, t)
-  voice.frequency.linearRampToValueAtTime(f0 * 1.3, t + len * 0.3)
-  voice.frequency.linearRampToValueAtTime(f0 * 0.95, t + len)
+  // Up with a jump on "yaa", holding high, a little fall at the very end.
+  voice.frequency.exponentialRampToValueAtTime(f0 * 1.6, t + len * 0.25)
+  voice.frequency.setValueAtTime(f0 * 1.6, t + len * 0.75)
+  voice.frequency.exponentialRampToValueAtTime(f0 * 1.35, t + len)
   const wobble = ctx.createOscillator()
   wobble.frequency.value = rand(4.5, 6.5)
   const depth = ctx.createGain()
-  depth.gain.value = f0 * 0.03
+  depth.gain.value = f0 * 0.05
   wobble.connect(depth).connect(voice.frequency)
 
   const level = ctx.createGain()
   level.gain.setValueAtTime(0.0001, t)
-  level.gain.exponentialRampToValueAtTime(0.09, t + 0.06)
-  level.gain.setValueAtTime(0.09, t + len * 0.7)
+  level.gain.exponentialRampToValueAtTime(0.16, t + 0.05)
+  level.gain.setValueAtTime(0.16, t + len * 0.75)
   level.gain.exponentialRampToValueAtTime(0.0001, t + len)
   level.connect(out)
 
@@ -97,7 +100,43 @@ function yay(ctx: AudioContext, out: AudioNode, t: number, long: boolean) {
   wobble.stop(t + len + 0.05)
 }
 
-/** Applause and a cheering crowd; bigger and longer for a milestone. */
+/** One brass note: two slightly detuned buzzes through a filter that opens like a trumpet blast. */
+function brass(ctx: AudioContext, out: AudioNode, freq: number, t: number, len: number, level: number) {
+  const tone = ctx.createBiquadFilter()
+  tone.type = 'lowpass'
+  tone.Q.value = 2
+  tone.frequency.setValueAtTime(freq * 1.5, t)
+  tone.frequency.exponentialRampToValueAtTime(freq * 7, t + 0.06)
+  tone.frequency.exponentialRampToValueAtTime(freq * 4, t + Math.min(len, 0.3))
+  const gain = ctx.createGain()
+  gain.gain.setValueAtTime(0.0001, t)
+  gain.gain.exponentialRampToValueAtTime(level, t + 0.03)
+  gain.gain.setValueAtTime(level * 0.8, t + len * 0.8)
+  gain.gain.exponentialRampToValueAtTime(0.0001, t + len + 0.12)
+  tone.connect(gain).connect(out)
+  for (const detune of [-6, 6]) {
+    const osc = ctx.createOscillator()
+    osc.type = 'sawtooth'
+    osc.frequency.value = freq
+    osc.detune.value = detune
+    osc.connect(tone)
+    osc.start(t)
+    osc.stop(t + len + 0.15)
+  }
+}
+
+/** A short trumpet fanfare: three quick notes up, then a long major chord. */
+function fanfare(ctx: AudioContext, out: AudioNode, t: number) {
+  const G4 = 392, C5 = 523.25, E5 = 659.25, G5 = 783.99, C6 = 1046.5
+  brass(ctx, out, G4, t, 0.13, 0.12)
+  brass(ctx, out, C5, t + 0.15, 0.13, 0.12)
+  brass(ctx, out, E5, t + 0.3, 0.13, 0.12)
+  brass(ctx, out, G5, t + 0.45, 0.35, 0.12)
+  brass(ctx, out, E5, t + 0.85, 0.13, 0.1)
+  for (const f of [C5, E5, G5, C6]) brass(ctx, out, f, t + 1.0, 1.3, 0.08)
+}
+
+/** Applause and a cheering crowd; a milestone opens with a fanfare and gets a bigger crowd. */
 function cheerSound(big: boolean) {
   try {
     audio ??= new AudioContext()
@@ -111,11 +150,12 @@ function cheerSound(big: boolean) {
     const out = ctx.createDynamicsCompressor()
     out.connect(ctx.destination)
     const t0 = ctx.currentTime + 0.03
-    applause(ctx, out, t0, big ? 16 : 8, big ? 4 : 2)
-    const voices = big ? 10 : 5
-    for (let v = 0; v < voices; v++) yay(ctx, out, t0 + rand(0, 0.25), big)
-    // A milestone gets a second cheer.
-    if (big) for (let v = 0; v < voices; v++) yay(ctx, out, t0 + 1.6 + rand(0, 0.3), true)
+    if (big) fanfare(ctx, out, t0)
+    // For a milestone the crowd comes in on the final chord.
+    const crowd = big ? t0 + 1.0 : t0
+    applause(ctx, out, crowd, big ? 18 : 8, big ? 4 : 2)
+    const voices = big ? 14 : 7
+    for (let v = 0; v < voices; v++) yay(ctx, out, crowd + rand(0, 0.35), big)
   } catch {
     // No sound on this device: the confetti still shows.
   }

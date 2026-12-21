@@ -1,5 +1,11 @@
 # Wat is er nieuw
 
+## 0.13.3 – 21 december 2026
+
+- **Confetti valt gelijkmatig.** De stukjes bleven halverwege het scherm even hangen; nu vallen ze in één beweging door en wiegen ze los daarvan heen en weer.
+- **Enthousiaster gejuich.** Meer en hogere stemmen die er echt voor gaan.
+- **Fanfare bij een mijlpaal.** Een trompetsignaal met een slotakkoord, waarna een grotere zaal gaat klappen en juichen. Het gejuich wordt niet meer herhaald.
+
 ## 0.13.2 – 21 december 2026
 
 - **Meer feest.** Vier keer zoveel confetti, die een paar seconden lang rustig naar beneden dwarrelt in plaats van in één keer.
