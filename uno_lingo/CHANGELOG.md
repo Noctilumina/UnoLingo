@@ -1,5 +1,13 @@
 # Wat is er nieuw
 
+## 0.15.0 – 21 december 2026
+
+- **Een opgeschoond woordenboek.** Alle 61.000 woorden zijn nagekeken. Ruim 380 woorden die geen Nederlands zijn (Engelse woorden, namen, foutjes uit ondertitels) zijn eruit, beledigende betekenissen worden niet meer geleerd, foute vertalingen komen niet meer als oefening langs en 20 lidwoorden zijn verbeterd.
+- **Betekenissen op volgorde.** Bij de 3.000 meest gebruikte woorden met meer betekenissen staat nu vast welke het gewoonst is (sturen is eerst versturen, bank eerst de bank om op te zitten). Andere betekenissen komen in die volgorde later langs.
+- **Een tweede voorbeeldzin.** Na het antwoorden zie je bij de 5.000 meest gebruikte woorden een andere zin dan die in de oefening, ook na Weet ik niet. Elke zin is nagekeken.
+- **Meer verwante woorden.** Ruim 3.000 woorden die er geen hadden, hebben nu verwante woorden, streng geselecteerd.
+- **Beter zoeken.** Accenten hoeven niet meer: uberhaupt vindt überhaupt en cafe vindt café. Kleine tikfouten vinden ook het woord (fietz vindt fiets), en zoeken gaat sneller.
+
 ## 0.14.4 – 21 december 2026
 
 - **Confettikanonnen.** De confetti wordt nu afgeschoten vanuit alle vier de hoeken van het scherm: snel het scherm in, daarna dwarrelt hij rustig naar beneden. Probeer het in Profiel, onder Geleerd woord.

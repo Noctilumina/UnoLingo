@@ -578,13 +578,55 @@ let addReview (dir: string) (entries: Out list) =
 
     result, ranked, sentences
 
+/// Claude's judgement of every entry (claude-judge.tsv: word, type, code, gloss or detail):
+/// NOTNL drops the word; TYPE drops it when the word also exists as another type; WRONG keeps
+/// the meaning but marks it OLD (only practised on request); SLUR removes the meaning;
+/// ARTICLE corrects de/het.
+let addJudge (dir: string) (entries: Out list) =
+    let path = Path.Combine(dir, "claude-judge.tsv")
+
+    if not (File.Exists path) then
+        entries, 0
+    else
+        let rows = File.ReadLines path |> Seq.skip 1 |> Seq.map (fun l -> l.Split '\t') |> Seq.filter (fun p -> p.Length >= 4) |> List.ofSeq
+        let codes = rows |> List.map (fun p -> (p.[0] + "|" + p.[1], p.[2]), p.[3]) |> List.groupBy fst |> List.map (fun (k, v) -> k, v |> List.map snd) |> Map.ofList
+        let has w t c = codes.ContainsKey((w + "|" + t, c))
+        let types = entries |> List.groupBy _.W |> List.map (fun (w, es) -> w, es.Length) |> Map.ofList
+        let mutable changed = 0
+
+        let result =
+            entries
+            |> List.choose (fun e ->
+                let k = e.W + "|" + e.T
+                if has e.W e.T "NOTNL" || (has e.W e.T "TYPE" && types.[e.W] > 1) then
+                    changed <- changed + 1
+                    None
+                else
+                    let glosses c = codes.TryFind((k, c)) |> Option.defaultValue []
+                    let wrong = set (glosses "WRONG")
+                    let slur = set (glosses "SLUR")
+                    let ms =
+                        e.M
+                        |> List.filter (fun m -> not (slur.Contains m.[0]))
+                        |> List.map (fun m -> if wrong.Contains m.[0] && m.Length > 3 then m.[0] :: m.[1] :: m.[2] :: "OLD" :: List.skip 4 m else m)
+                    let a = match glosses "ARTICLE" with | [ x ] when x = "de" || x = "het" -> Some x | _ -> e.A
+                    if ms <> e.M || a <> e.A then changed <- changed + 1
+                    if ms.IsEmpty then None else Some { e with M = ms; A = a })
+
+        result, changed
+
 /// Sentences written by Claude for meanings that neither Wiktionary nor Tatoeba
 /// illustrate: word, type, meaning (the English gloss), dutch, english, flag (tab-separated).
 /// A meaning flagged "vulgar" is dropped when the word has others.
 let addGenerated (file: string) (entries: Out list) =
     let rows = Dictionary<string, string * string * string>()
 
-    for line in File.ReadLines file |> Seq.skip 1 do
+    // claude-sentences-extra.tsv (same folder, same columns) holds the sentences written for
+    // full coverage; reviewed rows in claude-sentences.tsv win.
+    let extra = Path.Combine(Path.GetDirectoryName(Path.GetFullPath file), "claude-sentences-extra.tsv")
+    let lines = Seq.append (if File.Exists extra then File.ReadLines extra |> Seq.skip 1 else Seq.empty) (File.ReadLines file |> Seq.skip 1)
+
+    for line in lines do
         match line.Split '\t' with
         | [| w; t; i; nl; en; flag |] -> rows.[w + "|" + t + "|" + i] <- (nl.Trim(), en.Trim(), flag.Trim())
         | [| w; t; i; nl; en |] -> rows.[w + "|" + t + "|" + i] <- (nl.Trim(), en.Trim(), "")
@@ -836,6 +878,11 @@ let main argv =
             if argv.Length = 6 then addReview (Path.GetDirectoryName(Path.GetFullPath argv.[5])) ranked else ranked, 0, 0
 
         printfn "review: %d meanings ranked, %d answer-panel sentences" reviewedMeanings panelSentences
+
+        let ranked, judged =
+            if argv.Length = 6 then addJudge (Path.GetDirectoryName(Path.GetFullPath argv.[5])) ranked else ranked, 0
+
+        printfn "judgement: %d entries removed or corrected" judged
 
         // Keep only links to words Uno Lingo has, most common first; both Wiktionaries count.
         let rankOf = Dictionary<string, int>()

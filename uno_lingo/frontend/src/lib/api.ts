@@ -216,6 +216,6 @@ export const api = {
   /** Take a flag back. */
   unflag: (id: string) => call<{ ok: boolean }>('DELETE', `api/flags/${enc(id)}`),
   skip: (sessionId: string, itemId: string, action: 'later' | 'show') =>
-    post<{ ok: boolean; note?: string }>('api/practice/skip', { sessionId, itemId, action }),
+    post<{ ok: boolean; note?: string; example?: { nl: string; en: string } | null }>('api/practice/skip', { sessionId, itemId, action }),
   session: (id: string) => get<SessionSummary>(`api/sessions/${enc(id)}`),
 }

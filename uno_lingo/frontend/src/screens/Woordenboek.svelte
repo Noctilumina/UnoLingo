@@ -34,7 +34,7 @@
           resultsFor = q
         }
       })
-    }, 120)
+    }, 180)
     return () => clearTimeout(timer)
   })
 </script>

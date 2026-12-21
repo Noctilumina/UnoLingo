@@ -130,6 +130,8 @@ let main args =
     let seedDir = IO.Path.Combine(AppContext.BaseDirectory, "seed")
     let dictPath = [ "dictionary.json.gz"; "words.json" ] |> List.map (fun f -> IO.Path.Combine(seedDir, f)) |> List.find IO.File.Exists
     let dict = Dictionary.load dictPath
+    // The first search should be as quick as the rest.
+    Handlers.warmSearch dict
     printfn "Uno Lingo: %d words from %s" dict.Entries.Length (IO.Path.GetFileName dictPath)
     builder.Services.AddGiraffe() |> ignore
     let app = builder.Build()

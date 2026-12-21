@@ -28,7 +28,7 @@
 
   type Result =
     | { kind: 'answered'; feedback: Feedback }
-    | { kind: 'shown'; answer: string; note: string }
+    | { kind: 'shown'; answer: string; note: string; example: { nl: string; en: string } | null }
 
   let exercise = $state<Exercise | null>(null)
   let finished = $state(false)
@@ -280,7 +280,7 @@
     pending = 'show'
     const res = await api.skip(sessionId, exercise.itemId, 'show')
     answered++
-    result = { kind: 'shown', answer: exercise.answer, note: res.note ?? '' }
+    result = { kind: 'shown', answer: exercise.answer, note: res.note ?? '', example: res.example ?? null }
     busy = false
     pending = null
     await tick()
@@ -615,6 +615,7 @@
           <h2 class="shown-title">Het antwoord</h2>
           <span class="a good">{result.answer}</span>
           <span class="note">{result.note}</span>
+          {#if result.example}<span class="panel-example"><em><LookupText text={result.example.nl} /></em><span>{result.example.en}</span></span>{/if}
           <span class="muted small">Dit telt niet als fout. De vraag komt straks nog een keer langs.</span>
         {/if}
         <div class="feedback-actions">

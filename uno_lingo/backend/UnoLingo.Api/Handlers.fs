@@ -255,27 +255,91 @@ let private lemmaRow (dict: Dictionary) (entries: Entry list) =
        english = entries |> List.map Entry.english |> String.concat " · "
        meanings = entries |> List.sumBy _.Meanings.Length |}
 
+/// Without accents: überhaupt -> uberhaupt, café -> cafe. Accents narrow a search, never block
+/// it. A fixed table: the server runs without full Unicode support, where Normalize does nothing.
+let private plain =
+    dict [ for (from, to') in [ "àáâãäåā", 'a'; "çćč", 'c'; "èéêëēėę", 'e'; "ìíîïīį", 'i'; "ñń", 'n'; "òóôõöøō", 'o'; "ùúûüū", 'u'; "ýÿ", 'y' ] do
+               for c in from -> c, to' ]
+
+let private fold (s: string) =
+    String(s.ToCharArray() |> Array.map (fun c -> match plain.TryGetValue c with | true, p -> p | _ -> c))
+
+/// Edit distance (insert, delete, change, swap of neighbours), stopping early past the limit.
+let private distance (a: string) (b: string) (limit: int) =
+    if abs (a.Length - b.Length) > limit then
+        limit + 1
+    else
+        let d = Array2D.zeroCreate (a.Length + 1) (b.Length + 1)
+        for i in 0 .. a.Length do d.[i, 0] <- i
+        for j in 0 .. b.Length do d.[0, j] <- j
+
+        for i in 1 .. a.Length do
+            for j in 1 .. b.Length do
+                let cost = if a.[i - 1] = b.[j - 1] then 0 else 1
+                let v = min (min (d.[i - 1, j] + 1) (d.[i, j - 1] + 1)) (d.[i - 1, j - 1] + cost)
+                d.[i, j] <-
+                    if i > 1 && j > 1 && a.[i - 1] = b.[j - 2] && a.[i - 2] = b.[j - 1] then min v (d.[i - 2, j - 2] + 1) else v
+
+        d.[a.Length, b.Length]
+
+/// Every entry with its lemma lowercased and without accents, and its English in lowercase:
+/// made once, so a search only compares strings.
+let mutable private folded: (Entry * string * string * string) array option = None
+
+let private foldedEntries (dict: Dictionary) =
+    match folded with
+    | Some xs -> xs
+    | None ->
+        let xs =
+            dict.Entries
+            |> List.map (fun e -> let l = e.Lemma.ToLowerInvariant() in e, l, fold l, (Entry.english e).ToLowerInvariant())
+            |> Array.ofList
+        folded <- Some xs
+        xs
+
+let warmSearch (dict: Dictionary) = foldedEntries dict |> ignore
+
 let search (dict: Dictionary) : HttpHandler =
     fun next ctx ->
         let q = ctx.TryGetQueryStringValue "q" |> Option.defaultValue "" |> normalize
+        let fq = fold q
 
         if q = "" then
             json [] next ctx
         else
-            let score (e: Entry) =
-                let l = e.Lemma.ToLowerInvariant()
-
-                if l = q then Some 0
-                elif l.StartsWith q then Some 1
-                elif (Entry.english e).ToLowerInvariant().Contains q then Some 3
-                elif l.Contains q then Some 2
+            let score (e: Entry, exact: string, l: string, english: string) =
+                if exact = q then Some 0
+                elif l = fq then Some 1
+                elif l.StartsWith fq then Some 2
+                elif l.Contains fq then Some 5
+                elif english.Contains q then Some 6
                 else None
 
+            let found =
+                foldedEntries dict
+                |> Array.choose (fun ((e, _, _, _) as x) -> score x |> Option.map (fun s -> s, e))
+                |> List.ofArray
+
+            // Typos: when little was found, also words one or two letters off (fietz -> fiets).
+            let fuzzy =
+                if found.Length >= 8 || fq.Length < 4 then
+                    []
+                else
+                    let limit = if fq.Length >= 7 then 2 else 1
+
+                    foldedEntries dict
+                    // Typos rarely touch the first letter: compare only words that start like the query.
+                    |> Array.choose (fun (e, _, l, _) ->
+                        if l.Length = 0 || l.[0] <> fq.[0] then None
+                        else
+                            let d = distance fq l limit
+                            if d <= limit then Some(2 + d, e) else None)
+                    |> List.ofArray
+
             let rows =
-                dict.Entries
-                |> List.choose (fun e -> score e |> Option.map (fun s -> s, e))
+                found @ fuzzy
                 |> List.groupBy (fun (_, e) -> e.Lemma)
-                |> List.map (fun (_, xs) -> (xs |> List.map fst |> List.min), (xs |> List.map snd))
+                |> List.map (fun (_, xs) -> (xs |> List.map fst |> List.min), (xs |> List.map snd |> List.distinct))
                 |> List.sortBy (fun (s, es) -> s, (es |> List.map _.Rank |> List.min))
                 |> List.truncate 30
                 |> List.map (fun (_, es) -> lemmaRow dict es)
@@ -507,7 +571,7 @@ let skip (dict: Dictionary) (user: User) : HttpHandler =
                     return! json {| ok = true |} next ctx
                 | "show" ->
                     record dict st req.SessionId item Db.Shown (shown t) |> ignore
-                    return! json {| ok = true; note = note item |} next ctx
+                    return! json {| ok = true; note = note item; example = panelSentence item |} next ctx
                 | _ -> return! badRequest "unknown action" next ctx
         }
 
