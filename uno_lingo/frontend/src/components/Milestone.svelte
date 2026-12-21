@@ -21,7 +21,7 @@
   <!-- svelte-ignore a11y_autofocus -->
   <button autofocus onclick={onclose}>Verder oefenen</button>
 </div>
-<Confetti count={260} spread={4.5} />
+<Confetti count={260} spread={1.2} />
 
 <style>
   .milestone {

@@ -1,5 +1,9 @@
 # Wat is er nieuw
 
+## 0.14.4 – 21 december 2026
+
+- **Confettikanonnen.** De confetti wordt nu afgeschoten vanuit alle vier de hoeken van het scherm: snel het scherm in, daarna dwarrelt hij rustig naar beneden. Probeer het in Profiel, onder Geleerd woord.
+
 ## 0.14.3 – 21 december 2026
 
 - **Een eerlijke oefentimer.** De timer telt alleen nog de tijd dat je echt aan het oefenen bent: met het oefenscherm open en de app in beeld. Ga je naar een andere app, zet je je telefoon weg of kijk je in het woordenboek, dan staat hij stil, en tijdens de vraag Wil je doorgaan? ook. Stop je, met Nee of via het kruisje, dan begint de timer de volgende keer weer bij nul.

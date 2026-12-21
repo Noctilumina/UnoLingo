@@ -127,6 +127,8 @@ export interface Feedback {
   /** The Dutch word to hear, and its Commons recording if there is one. */
   spoken: string
   audio: string | null
+  /** A second example sentence, different from the exercise's own. */
+  example: { nl: string; en: string } | null
   repsDone: number
   repsTotal: number
   wordLearned: boolean

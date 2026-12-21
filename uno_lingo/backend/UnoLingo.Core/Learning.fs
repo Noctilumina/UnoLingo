@@ -171,8 +171,14 @@ let rec next
     /// A meaning used outside the Netherlands, or any part of a word that only has such meanings.
     let regional (i: Item) =
         match i.Kind with
-        | MeaningItem n -> i.Entry.Meanings |> List.tryItem n |> Option.exists (fun m -> m.Region <> "")
-        | _ -> not i.Entry.Meanings.IsEmpty && i.Entry.Meanings |> List.forall (fun m -> m.Region <> "")
+        | MeaningItem n -> i.Entry.Meanings |> List.tryItem n |> Option.exists (fun m -> m.Region <> "" && m.Region <> "OLD")
+        | _ -> not i.Entry.Meanings.IsEmpty && i.Entry.Meanings |> List.forall (fun m -> m.Region <> "" && m.Region <> "OLD")
+
+    /// An archaic or rare meaning that is not the word's main one: only on request.
+    let old (i: Item) =
+        match i.Kind with
+        | MeaningItem n when not i.Core -> i.Entry.Meanings |> List.tryItem n |> Option.exists (fun m -> m.Region = "OLD")
+        | _ -> false
 
     let practisable (i: Item) =
         inFocus i
@@ -188,6 +194,11 @@ let rec next
                 | OfItem _ -> true
                 | _ -> false)
             || not (regional i))
+        && (not (old i)
+            || (match focus with
+                | OfEntry _
+                | OfItem _ -> true
+                | _ -> false))
 
     let candidates = dict.Items |> List.filter practisable
     let notLast (i: Item) = Some i.Id <> lastItem

@@ -115,16 +115,16 @@ let private markEnglish (sentence: string) (gloss: string) =
 let private meaningOf (item: Item) =
     match item.Kind with
     | MeaningItem i -> item.Entry.Meanings |> List.tryItem i
-    // Forms, article and plural: a meaning from the Netherlands first.
-    | _ ->
-        item.Entry.Meanings
-        |> List.tryFind (fun m -> m.Region = "")
-        |> Option.orElse (List.tryHead item.Entry.Meanings)
+    // Forms, article and plural: the word's main meaning.
+    | _ -> item.Entry.Meanings |> List.tryItem (mainMeaning item.Entry)
     |> Option.defaultValue
         { English = ""
           ExampleNl = ""
           ExampleEn = ""
-          Region = "" }
+          Region = ""
+          Rank = 1
+          PanelNl = ""
+          PanelEn = "" }
 
 let private formOf (item: Item) =
     match item.Kind with

@@ -40,8 +40,14 @@ type Meaning =
     { English: string
       ExampleNl: string
       ExampleEn: string
-      /// Country where this meaning is used, when not the Netherlands: "BE", "SR"; empty otherwise.
-      Region: string }
+      /// Country where this meaning is used, when not the Netherlands: "BE", "SR"; "OLD" for
+      /// archaic or rare meanings; empty otherwise.
+      Region: string
+      /// How common this meaning is among the word's meanings: 1 = most common.
+      Rank: int
+      /// A second sentence, shown after answering so it does not give the exercise away.
+      PanelNl: string
+      PanelEn: string }
 
 /// One inflected form, e.g. "wij · Verleden tijd → liepen".
 type Form =
@@ -125,7 +131,14 @@ let private item (e: Entry) kind label =
 
 /// The meaning a word is taught with: the first one used in the Netherlands.
 let mainMeaning (e: Entry) =
-    e.Meanings |> List.tryFindIndex (fun m -> m.Region = "") |> Option.defaultValue 0
+    let byRank = e.Meanings |> List.indexed |> List.sortBy (fun (i, m) -> m.Rank, i)
+
+    byRank
+    |> List.tryFind (fun (_, m) -> m.Region = "")
+    |> Option.orElse (byRank |> List.tryFind (fun (_, m) -> m.Region <> "OLD"))
+    |> Option.orElse (List.tryHead byRank)
+    |> Option.map fst
+    |> Option.defaultValue 0
 
 /// New items of a later meaning wait this long, in Order units (10 per word):
 /// the second meaning about 1,500 words after the word itself, the third 3,000.
@@ -139,6 +152,8 @@ let itemsOf (e: Entry) : Item list =
         e.Meanings
         |> List.indexed
         |> List.filter (fun (i, _) -> i <> main)
+        // Later meanings in order of how common they are.
+        |> List.sortBy (fun (i, m) -> m.Rank, i)
         |> List.mapi (fun k (i, m) ->
             { item e (MeaningItem i) ("betekenis: " + m.English) with
                 Core = false
@@ -240,7 +255,11 @@ let parseSeed (json: string) : Dictionary =
                             { English = parts.[0]
                               ExampleNl = (if parts.Length > 1 then parts.[1] else "")
                               ExampleEn = (if parts.Length > 2 then parts.[2] else "")
-                              Region = (if parts.Length > 3 then parts.[3] else "") } ]
+                              Region = (if parts.Length > 3 then parts.[3] else "")
+                              Rank = (if parts.Length > 4 then (match Int32.TryParse parts.[4] with | true, n -> n | _ -> 99) else 99)
+                              PanelNl = (if parts.Length > 5 then parts.[5] else "")
+                              PanelEn = (if parts.Length > 6 then parts.[6] else "") } ]
+                      |> List.mapi (fun i m -> if m.Rank = 99 then { m with Rank = i + 1 } else m)
                   | _ -> []
 
               let f = strings el "f"

@@ -8,6 +8,7 @@
   import Milestone from '../components/Milestone.svelte'
   import WordTypeTile from '../components/WordTypeTile.svelte'
   import Listen from '../components/Listen.svelte'
+  import LookupText from '../components/LookupText.svelte'
   import GrammarText from '../components/GrammarText.svelte'
   import { cheer } from '../lib/celebrate.svelte'
   import { appKeyboard } from '../lib/appKeyboard.svelte'
@@ -677,6 +678,7 @@
           </div>
         {/if}
         <span class="note">{f.note}</span>
+        {#if f.example}<span class="panel-example"><em><LookupText text={f.example.nl} /></em><span>{f.example.en}</span></span>{/if}
 {/snippet}
 
 <style>
@@ -1309,6 +1311,20 @@
   }
   .note {
     font-size: 14px;
+    color: var(--ink-2);
+  }
+  .panel-example {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: #f6f6f6;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .panel-example span {
+    font-size: 13px;
     color: var(--ink-2);
   }
   .feedback-actions {

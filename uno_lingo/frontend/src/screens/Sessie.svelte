@@ -33,7 +33,7 @@
   {#if summary}
     {#if learnedNow.length}
       <!-- Words learned in this session: the shapes of their word types in a stack. -->
-      <Confetti count={96} spread={2} />
+      <Confetti count={96} spread={0.5} />
       <div class="top won">
         <span class="stack">{#each learnedNow.slice(0, 6) as w (w.id)}<WordTypeTile type={w.type} size={52} radius={16} />{/each}</span>
         <h1>{learnedNow.length} {learnedNow.length === 1 ? 'nieuw woord' : 'nieuwe woorden'} geleerd</h1>

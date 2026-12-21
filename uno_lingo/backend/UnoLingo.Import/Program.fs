@@ -520,6 +520,64 @@ let addSentences (sentences: (string * string)[]) (entries: Out list) =
 
     result, filled
 
+/// The second review by Claude, next to claude-sentences.tsv (tab-separated, keyed by word, type
+/// and English gloss so they survive meanings dropped above):
+/// - claude-meanings.tsv: how common each meaning is (1 = most common) and where it is used
+///   (NL, BE, SR, or OLD for archaic and rare);
+/// - claude-related.tsv: related words for words Wiktionary links none to;
+/// - claude-panel.tsv: a second sentence per meaning, shown after answering.
+/// A meaning becomes [gloss; nl; en; region; rank; panel nl; panel en].
+let addReview (dir: string) (entries: Out list) =
+    let read name =
+        let path = Path.Combine(dir, name)
+        if File.Exists path then File.ReadLines path |> Seq.skip 1 |> Seq.map (fun l -> l.Split '\t') |> List.ofSeq else []
+
+    let key (w: string) (t: string) (g: string) = w + "|" + t + "|" + g
+    let ranks = Dictionary<string, string * string>()
+    for p in read "claude-meanings.tsv" do
+        if p.Length >= 5 then ranks.[key p.[0] p.[1] p.[2]] <- (p.[3], p.[4])
+
+    let panel = Dictionary<string, string * string>()
+    for p in read "claude-panel.tsv" do
+        if p.Length >= 5 && p.[3] <> "" && p.[4] <> "" then panel.[key p.[0] p.[1] p.[2]] <- (p.[3], p.[4])
+
+    let related = Dictionary<string, string list>()
+    for p in read "claude-related.tsv" do
+        if p.Length >= 3 then related.[p.[0] + "|" + p.[1]] <- p.[2].Split(',', StringSplitOptions.RemoveEmptyEntries) |> Array.map _.Trim() |> List.ofArray
+
+    let mutable ranked = 0
+    let mutable sentences = 0
+
+    let result =
+        entries
+        |> List.map (fun e ->
+            let ms =
+                e.M
+                |> List.mapi (fun i m ->
+                    let pad = m @ List.replicate (max 0 (4 - m.Length)) ""
+                    let region, rank =
+                        match ranks.TryGetValue(key e.W e.T m.[0]) with
+                        | true, (rank, region) ->
+                            ranked <- ranked + 1
+                            (match region with
+                             | "BE" | "SR" | "OLD" -> region
+                             | _ -> if pad.[3] = "BE" || pad.[3] = "SR" then pad.[3] else ""),
+                            rank
+                        | _ -> pad.[3], string (i + 1)
+                    let pnl, pen =
+                        match panel.TryGetValue(key e.W e.T m.[0]) with
+                        | true, (nl, en) -> sentences <- sentences + 1; nl, en
+                        | _ -> "", ""
+                    [ pad.[0]; pad.[1]; pad.[2]; region; rank; pnl; pen ])
+            let rel =
+                match related.TryGetValue(e.W + "|" + e.T) with
+                // Only words that had none left after filtering got a list: add it to what they had.
+                | true, ws -> e.Rel @ ws
+                | _ -> e.Rel
+            { e with M = ms; Rel = rel })
+
+    result, ranked, sentences
+
 /// Sentences written by Claude for meanings that neither Wiktionary nor Tatoeba
 /// illustrate: word, type, meaning (the English gloss), dutch, english, flag (tab-separated).
 /// A meaning flagged "vulgar" is dropped when the word has others.
@@ -773,6 +831,11 @@ let main argv =
 
         let ranked, generated, dropped =
             if argv.Length = 6 then addGenerated argv.[5] ranked else ranked, 0, 0
+
+        let ranked, reviewedMeanings, panelSentences =
+            if argv.Length = 6 then addReview (Path.GetDirectoryName(Path.GetFullPath argv.[5])) ranked else ranked, 0, 0
+
+        printfn "review: %d meanings ranked, %d answer-panel sentences" reviewedMeanings panelSentences
 
         // Keep only links to words Uno Lingo has, most common first; both Wiktionaries count.
         let rankOf = Dictionary<string, int>()

@@ -406,6 +406,17 @@ let private spokenWord (item: Item) =
     | PluralItem -> item.Entry.Plural |> Option.defaultValue item.Entry.Lemma
     | _ -> item.Entry.Lemma
 
+/// The answer panel's own example for the meaning practised, if the review wrote one.
+let private panelSentence (item: Item) =
+    let m =
+        match item.Kind with
+        | MeaningItem n -> List.tryItem n item.Entry.Meanings
+        | _ -> List.tryItem (mainMeaning item.Entry) item.Entry.Meanings
+
+    match m with
+    | Some m when m.PanelNl <> "" -> box {| nl = m.PanelNl; en = m.PanelEn |}
+    | _ -> null
+
 /// Round numbers of learned words get a celebration of their own.
 let private milestones = set [ 10; 25; 50; 100; 250; 500; 1000; 2500; 5000; 10000; 25000; 50000 ]
 
@@ -467,6 +478,8 @@ let answer (dict: Dictionary) (user: User) : HttpHandler =
                            // The Dutch word to hear in the answer panel, and its recording if there is one.
                            spoken = spokenWord item
                            audio = audioOf dict (spokenWord item) |> Option.toObj
+                           // A second sentence with the word, not the one the exercise used.
+                           example = panelSentence item
                            repsDone = min p.Reps needed
                            repsTotal = needed
                            // Only the moment it becomes learned, not every review afterwards.
