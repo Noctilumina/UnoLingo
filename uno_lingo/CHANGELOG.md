@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.1 – 21 December 2026
+
+- One loading tip fewer.
+
 ## 0.5.0 – 21 December 2026
 
 - **Two genders, both right.** Words that are de and het (het raam, de raam; de school, het school) accept both articles. The standard one comes first, the other shows as "ook goed". 447 words have two.
