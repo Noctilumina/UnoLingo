@@ -75,6 +75,14 @@
     load()
   })
 
+  /** Multiple choice: a tap is the answer, checked straight away. */
+  function pick(option: string) {
+    if (result || busy) return
+    confirmKnown = false
+    selected = option
+    submit()
+  }
+
   async function submit() {
     if (!exercise || !canSubmit) return
     busy = true
@@ -193,8 +201,8 @@
               role="radio"
               aria-checked={selected === option}
               class="option {optionState(option)}"
-              disabled={!!result}
-              onclick={() => (selected = option)}>{option}</button
+              disabled={!!result || busy}
+              onclick={() => pick(option)}>{option}</button
             >
           {/each}
         </div>
@@ -276,7 +284,7 @@
               <button class="text-link" disabled={busy} onclick={later}>Later</button>
             </div>
           {/if}
-          {#if exercise.kind !== 'speaking'}
+          {#if isTyped}
             <button class={['btn-primary', { loading: pending === 'submit' }]} disabled={!canSubmit || confirmKnown} onclick={submit}>{#if pending === 'submit'}<Throbber label="Controleren…" />{:else}Volgende{/if}</button>
           {/if}
         </div>

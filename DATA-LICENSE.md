@@ -8,12 +8,18 @@ The dictionary in `uno_lingo/backend/UnoLingo.Api/seed/dictionary.json.gz` is ge
 * **Dutch Wiktionary** (WikiWoordenboek), extracted by
   [kaikki.org](https://kaikki.org/nlwiktionary/Nederlands/) using Wiktextract,
   for words the English edition lacks.
-  Licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+  Both Wiktionaries are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
   The generated dictionary is a derivative work and is shared under the same licence.
 * **FrequencyWords** by Hermit Dave, `content/2018/nl/nl_50k.txt`
   (word counts from OpenSubtitles 2018), used only to order the words.
   Licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+* **Tatoeba** ([tatoeba.org](https://tatoeba.org)), Dutch sentences with their English
+  translations from the per-language exports, as example sentences.
+  Licensed under [CC BY 2.0 FR](https://creativecommons.org/licenses/by/2.0/fr/).
+* **Sentences written by Claude** (Anthropic) for meanings neither source illustrates,
+  in `uno_lingo/backend/UnoLingo.Import/claude-sentences.tsv`.
 
-To rebuild it, download both files into `data/raw/` and run:
+To rebuild it, download the files into `data/raw/` (Tatoeba's `nld_sentences.tsv`,
+`eng_sentences.tsv` and `nld-eng_links.tsv` into `data/raw/tatoeba/`) and run:
 
-    dotnet run --project uno_lingo/backend/UnoLingo.Import -c Release -- data/raw/kaikki-nl.jsonl.gz data/raw/nl_50k.txt uno_lingo/backend/UnoLingo.Api/seed/dictionary.json.gz data/raw/kaikki-nlwiktionary-nl.jsonl.gz
+    dotnet run --project uno_lingo/backend/UnoLingo.Import -c Release -- data/raw/kaikki-nl.jsonl.gz data/raw/nl_50k.txt uno_lingo/backend/UnoLingo.Api/seed/dictionary.json.gz data/raw/kaikki-nlwiktionary-nl.jsonl.gz data/raw/tatoeba uno_lingo/backend/UnoLingo.Import/claude-sentences.tsv

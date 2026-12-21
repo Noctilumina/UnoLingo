@@ -71,6 +71,9 @@ let cleanGloss (g: string) =
 
     g.Trim()
 
+let formGloss =
+    Regex(@"(dependent-clause|(past|present) (indicative|subjunctive|participle) of|inflection of|plural of|diminutive of)", RegexOptions.IgnoreCase)
+
 let shortEtymology (e: string) =
     let e = e.Trim()
     let cut = e.IndexOf(", from ", StringComparison.Ordinal)
@@ -120,7 +123,9 @@ let parseEntry (el: JsonElement) : Out option =
             |> List.choose (fun s ->
                 let gloss = (arr s "glosses" |> List.last).GetString() |> cleanGloss
 
-                if gloss = "" || gloss.Length > 60 then
+                // Glosses that only describe a form ("singular dependent-clause past indicative of
+                // voorafgaan") belong to the other word.
+                if gloss = "" || gloss.Length > 60 || formGloss.IsMatch gloss then
                     None
                 else
                     let example =
@@ -359,12 +364,149 @@ let parseNlEntry (el: JsonElement) : Out option =
                   FromNl = true }
     | _ -> None
 
+// ------------------------------------------------------------------ Tatoeba sentences
+
+/// Dutch sentences with their shortest English translation, from the Tatoeba
+/// per-language exports (nld_sentences.tsv, eng_sentences.tsv, nld-eng_links.tsv).
+let loadTatoeba (dir: string) =
+    let read file =
+        File.ReadLines(Path.Combine(dir, file))
+        |> Seq.choose (fun l ->
+            match l.Split '\t' with
+            | [| id; _; text |] -> Some(int id, text)
+            | _ -> None)
+
+    let links =
+        File.ReadLines(Path.Combine(dir, "nld-eng_links.tsv"))
+        |> Seq.choose (fun l ->
+            match l.Split '\t' with
+            | [| a; b |] -> Some(int a, int b)
+            | _ -> None)
+        |> List.ofSeq
+
+    let wanted = HashSet<int>(links |> List.map snd)
+    let nl = Dictionary<int, string>()
+    for id, t in read "nld_sentences.tsv" do nl.[id] <- t
+    let en = Dictionary<int, string>()
+    for id, t in read "eng_sentences.tsv" do if wanted.Contains id then en.[id] <- t
+
+    links
+    |> List.groupBy fst
+    |> List.choose (fun (n, ls) ->
+        match nl.TryGetValue n with
+        | true, text ->
+            match ls |> List.choose (fun (_, e) -> match en.TryGetValue e with | true, x -> Some x | _ -> None) with
+            | [] -> None
+            | ens -> Some(text, ens |> List.minBy String.length)
+        | _ -> None)
+    |> List.filter (fun (n, e) -> n.Length >= 12 && n.Length <= 80 && e.Length <= 100 && n.Split(' ').Length >= 4)
+    |> Array.ofList
+
+let private tokenRe = Regex(@"[\p{L}']+")
+let private latinRe = Regex(@"[a-z]+")
+
+let private glossStop =
+    set [ "to"; "a"; "an"; "the"; "be"; "of"; "or"; "and"; "in"; "on"; "for"; "with"; "one"; "someone"; "something"; "used"; "by"; "as"; "it"; "is" ]
+
+/// Does the English sentence contain (a form of) a content word of the gloss?
+let glossHit (gloss: string) (english: string) =
+    let keys =
+        latinRe.Matches(gloss.ToLowerInvariant())
+        |> Seq.map _.Value
+        |> Seq.filter (fun w -> w.Length >= 2 && not (glossStop.Contains w))
+        |> Seq.map (fun w -> if w.Length > 5 then w.Substring(0, 5) else w)
+        |> List.ofSeq
+
+    let words = latinRe.Matches(english.ToLowerInvariant()) |> Seq.map _.Value |> List.ofSeq
+    keys |> List.exists (fun k -> words |> List.exists (fun w -> if k.Length <= 3 then w = k || w = k + "s" || w = k + "es" || w = k + "ing" else w.StartsWith k))
+
+/// Fills meanings that have no example with a Tatoeba sentence containing the word
+/// itself. With several meanings, the translation must show which one is meant.
+let addSentences (sentences: (string * string)[]) (entries: Out list) =
+    let index = Dictionary<string, ResizeArray<int>>()
+
+    sentences
+    |> Array.iteri (fun i (nl, _) ->
+        for t in tokenRe.Matches(nl.ToLowerInvariant()) |> Seq.map _.Value |> Seq.distinct do
+            match index.TryGetValue t with
+            | true, l -> l.Add i
+            | _ -> index.[t] <- ResizeArray [ i ])
+
+    let mutable filled = 0
+
+    let result =
+        entries
+        |> List.map (fun e ->
+            match index.TryGetValue e.W with
+            | true, ids ->
+                let taken = HashSet<string>(e.M |> List.map (fun m -> m.[1]))
+                let multi = e.M.Length > 1
+
+                let m =
+                    e.M
+                    |> List.map (fun m ->
+                        if m.[1] <> "" then
+                            m
+                        else
+                            ids
+                            |> Seq.map (fun i -> sentences.[i])
+                            |> Seq.filter (fun (nl, _) -> not (taken.Contains nl))
+                            |> Seq.map (fun (nl, en) -> nl, en, glossHit m.[0] en)
+                            |> Seq.filter (fun (_, _, hit) -> hit || not multi)
+                            |> Seq.sortBy (fun (nl, _, hit) -> (if hit then 0 else 1), abs (nl.Length - 40))
+                            |> Seq.tryHead
+                            |> function
+                                | Some(nl, en, _) ->
+                                    taken.Add nl |> ignore
+                                    filled <- filled + 1
+                                    [ m.[0]; nl; en ]
+                                | None -> m)
+
+                { e with M = m; HasExamples = m |> List.exists (fun x -> x.[1] <> "") }
+            | _ -> e)
+
+    result, filled
+
+/// Sentences written by Claude for meanings that neither Wiktionary nor Tatoeba
+/// illustrate: word, type, meaning (the English gloss), dutch, english, flag (tab-separated).
+/// A meaning flagged "vulgar" is dropped when the word has others.
+let addGenerated (file: string) (entries: Out list) =
+    let rows = Dictionary<string, string * string * string>()
+
+    for line in File.ReadLines file |> Seq.skip 1 do
+        match line.Split '\t' with
+        | [| w; t; i; nl; en; flag |] -> rows.[w + "|" + t + "|" + i] <- (nl.Trim(), en.Trim(), flag.Trim())
+        | [| w; t; i; nl; en |] -> rows.[w + "|" + t + "|" + i] <- (nl.Trim(), en.Trim(), "")
+        | _ -> ()
+
+    let mutable filled = 0
+    let mutable dropped = 0
+
+    let result =
+        entries
+        |> List.map (fun e ->
+            let ms =
+                e.M
+                |> List.map (fun m ->
+                    match rows.TryGetValue(e.W + "|" + e.T + "|" + m.[0]) with
+                    // Review flags: offensive, wrong English, archaic or rejected meanings are
+                    // not taught when the word has other meanings.
+                    | true, (_, _, ("vulgar" | "bad-gloss" | "rare" | "drop")) when e.M.Length > 1 -> dropped <- dropped + 1; None
+                    | true, (_, _, ("vulgar" | "bad-gloss" | "drop")) -> Some m
+                    | true, (nl, en, _) when m.[1] = "" && nl <> "" && en <> "" -> filled <- filled + 1; Some [ m.[0]; nl; en ]
+                    | _ -> Some m)
+                |> List.choose id
+
+            { e with M = ms; HasExamples = ms |> List.exists (fun x -> x.[1] <> "") })
+
+    result, filled, dropped
+
 // ------------------------------------------------------------------ main
 
 [<EntryPoint>]
 let main argv =
-    if argv.Length <> 3 && argv.Length <> 4 then
-        eprintfn "usage: UnoLingo.Import <kaikki-nl.jsonl.gz> <nl_50k.txt> <out.json.gz> [nlwiktionary.jsonl.gz]"
+    if argv.Length < 3 || argv.Length > 6 then
+        eprintfn "usage: UnoLingo.Import <kaikki-nl.jsonl.gz> <nl_50k.txt> <out.json.gz> [nlwiktionary.jsonl.gz] [tatoeba-dir] [claude-sentences.tsv]"
         2
     else
         let freq = Dictionary<string, int64>()
@@ -426,7 +568,7 @@ let main argv =
         let nameLemmas = HashSet<string>()
         let knownForms = HashSet<string>(byKey.Values |> Seq.collect _.AllForms)
 
-        if argv.Length = 4 then
+        if argv.Length >= 4 then
             use nlInput = new GZipStream(File.OpenRead argv.[3], CompressionMode.Decompress)
             use nlReader = new StreamReader(nlInput)
             let mutable nlLine = nlReader.ReadLine()
@@ -530,6 +672,12 @@ let main argv =
             |> List.sortBy (fun (e, s) -> -s, (if e.HasExamples then 0 else 1), e.W)
             |> List.map fst
 
+        let ranked, filled =
+            if argv.Length >= 5 then addSentences (loadTatoeba argv.[4]) ranked else ranked, 0
+
+        let ranked, generated, dropped =
+            if argv.Length = 6 then addGenerated argv.[5] ranked else ranked, 0, 0
+
         let json =
             JsonArray(
                 ranked
@@ -560,6 +708,8 @@ let main argv =
 
         let count t = ranked |> List.filter (fun e -> e.T = t) |> List.length
         printfn "read %d Wiktionary entries, kept %d words (ww %d, zn %d, bn %d, bw %d)" read ranked.Length (count "ww") (count "zn") (count "bn") (count "bw")
-        printfn "added %d words from the Dutch Wiktionary" addedNl
+        printfn "added %d words from the Dutch Wiktionary, %d example sentences from Tatoeba" addedNl filled
+        printfn "%d sentences written by Claude, %d flagged meanings dropped" generated dropped
+        printfn "meanings with an example: %d of %d" (ranked |> List.sumBy (fun e -> e.M |> List.filter (fun m -> m.[1] <> "") |> List.length)) (ranked |> List.sumBy (fun e -> e.M.Length))
         printfn "top 30: %s" (ranked |> List.truncate 30 |> List.map (fun e -> e.W + "/" + e.T) |> String.concat ", ")
         0

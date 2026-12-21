@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.0 – 21 December 2026
+
+- **Tap and know.** In multiple choice, tapping an answer checks it straight away: no more Volgende in between.
+- **Example sentences for every meaning of the 5,000 most common words.** About 11,000 real sentences from Tatoeba, and 1,800 written by Claude for meanings nobody had illustrated yet, each one read and checked. 17,205 meanings have a sentence now, up from 4,400.
+- **Cleaner meanings.** Offensive, archaic and wrongly translated meanings are no longer taught when a word has other ones, and past-tense forms (meenam, achterliet) are no longer listed as words of their own.
+
 ## 0.7.0 – 21 December 2026
 
 - **Mastery you earn.** The repetitions per word type are now points: a right answer is one point, right on the very first try counts double, and a wrong answer costs two. Wrong three times and then right once is no longer nearly done; knowing a noun straight away and getting it right twice more is. A wrong answer also takes you back to easier exercises and shorter waits. Points already earned stay.
