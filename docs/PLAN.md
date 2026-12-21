@@ -30,13 +30,15 @@ Home Assistant ── Ingress proxy ──► Uno Lingo add-on (one Docker conta
 ## Repository layout
 
 ```
-uno_lingo/  Home Assistant add-on (config.yaml, docs); repository.yaml + Dockerfile at the root
-backend/    F# solution
-  UnoLingo.Api/        HTTP API, auth, static file hosting
-  UnoLingo.Core/       domain: words, exercises, scheduler (pure functions)
-  UnoLingo.Import/     data pipeline (Wiktionary + frequency + sentences)
-frontend/   Svelte 5 + TypeScript + Vite SPA (hash routing, works under ingress)
-docs/       this plan, data sources, decisions
+uno_lingo/        the add-on (same layout as life_app/ in the Life add-on)
+  config.yaml, Dockerfile, CHANGELOG.md, icon.png, DOCS.md
+  backend/        F# solution (.NET 10)
+    UnoLingo.Api/        HTTP API, auth, static file hosting
+    UnoLingo.Core/       domain: words, exercises, scheduler (pure functions)
+    UnoLingo.Import/     data pipeline (Wiktionary + frequency)
+  frontend/       Svelte 5 + TypeScript + Vite SPA (hash routing, works under ingress)
+deploy/           Build-Addon.ps1: builds dist/uno_lingo to copy to /addons/uno_lingo
+docs/             this plan
 ```
 
 ## Data
@@ -44,12 +46,12 @@ docs/       this plan, data sources, decisions
 | Source | Used for | Licence |
 |---|---|---|
 | Wiktionary Dutch, via the kaikki.org Wiktextract dump | lemmas, word types, all meanings, de/het, plurals, conjugation tables, etymology | CC BY-SA |
-| Dutch word frequency list (subtitle corpus) | learning order: most common first | per source, to check |
-| Tatoeba Dutch–English sentence pairs | example and exercise sentences | CC BY 2.0 FR |
+| FrequencyWords nl_50k (OpenSubtitles 2018) | learning order: most common first | CC BY-SA 4.0 |
 
-Imported once by `UnoLingo.Import` into a read-only `dictionary.db`; user
-progress lives in a separate `progress.db` so the dictionary can be
-re-imported without touching anyone's progress. Lidwoorden can be skipped.
+Example sentences come from Wiktionary itself. Imported by `UnoLingo.Import` into
+`seed/dictionary.json.gz` (shipped with the add-on); user progress lives in a
+separate `progress.db` so the dictionary can be re-imported without touching
+anyone's progress. See DATA-LICENSE.md.
 
 ## Learning model
 
@@ -90,11 +92,13 @@ re-imported without touching anyone's progress. Lidwoorden can be skipped.
   Toon antwoord, session overview, Home, Voortgang, word-type lists (virtualised,
   leervolgorde / A–Z), word detail with per-form practice, Woordenboek with
   search, Profiel with repetition settings, splash and loading tips.
-* Content: a hand-made sample of 60 words in `backend/UnoLingo.Api/seed/words.json`.
-  The Wiktionary / frequency / sentence import (milestone 2) replaces it.
+* Content: 45,975 words from Wiktionary in learning order (the 60-word sample
+  in `seed/words.json` is only a fallback when the dictionary file is missing).
 * Speaking: self-check for now (say it, see the answer, mark it). Recognition
   through Home Assistant Assist comes in milestone 5.
-* Not yet: the Home Assistant install itself (images, CI), real content.
+* Hosting: a Home Assistant add-on installed like Life: `deploy/Build-Addon.ps1`
+  then copy to `/addons/uno_lingo`. Not yet: Life's optional own address with
+  Home Assistant sign-in (`public_url` / `ha_url`).
 
 ## Open points
 

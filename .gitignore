@@ -1,19 +1,13 @@
-# .NET
+node_modules/
 bin/
 obj/
-*.user
-.vs/
-
-# Frontend
-node_modules/
-frontend/dist/
-# Built by vite into the API project
-backend/UnoLingo.Api/wwwroot/
-
-# Local data
+/data/
 data/
 *.db
-*.db-shm
-*.db-wal
+*.db-*
+uno_lingo/backend/UnoLingo.Api/wwwroot/
+.vs/
+.vscode/
+*.user
 
-.DS_Store
+dist/

@@ -1,0 +1,6 @@
+**/node_modules
+**/bin
+**/obj
+**/data
+backend/UnoLingo.Api/wwwroot
+backend/UnoLingo.Import

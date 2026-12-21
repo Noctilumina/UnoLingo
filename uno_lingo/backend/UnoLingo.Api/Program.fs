@@ -3,6 +3,7 @@ module UnoLingo.Api.Program
 open System
 open System.Net
 open Microsoft.AspNetCore.Builder
+open Microsoft.AspNetCore.Hosting
 open Microsoft.AspNetCore.Http
 open Microsoft.Extensions.DependencyInjection
 open Microsoft.Extensions.Hosting
@@ -75,8 +76,15 @@ let main args =
     let source = identitySource ()
     let builder = WebApplication.CreateBuilder(args)
 
+    // Same conventions as the Life add-on: LISTEN_URLS, DATA_DIR, and /data inside
+    // Home Assistant (persistent and part of its backups).
+    match Environment.GetEnvironmentVariable "LISTEN_URLS" with
+    | null | "" -> ()
+    | urls -> builder.WebHost.UseUrls(urls) |> ignore
+
     let dataDir =
-        match Environment.GetEnvironmentVariable "UNOLINGO_DATA" with
+        match Environment.GetEnvironmentVariable "DATA_DIR" with
+        | null | "" when IO.Directory.Exists "/data" -> "/data"
         | null | "" -> IO.Path.Combine(builder.Environment.ContentRootPath, "data")
         | dir -> dir
 

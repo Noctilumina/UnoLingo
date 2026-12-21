@@ -4,7 +4,7 @@
     {
       "name": "unolingo",
       "runtimeExecutable": "dotnet",
-      "runtimeArgs": ["run", "--project", "backend/UnoLingo.Api", "--launch-profile", "dev"],
+      "runtimeArgs": ["run", "--project", "uno_lingo/backend/UnoLingo.Api", "--launch-profile", "dev"],
       "port": 5213
     }
   ]

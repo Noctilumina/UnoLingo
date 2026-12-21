@@ -1,7 +1,0 @@
-**/bin
-**/obj
-**/node_modules
-backend/UnoLingo.Api/wwwroot
-**/data
-.git
-data/raw

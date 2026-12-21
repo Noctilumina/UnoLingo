@@ -1,4 +1,3 @@
-# Lets this git repository be added to Home Assistant as an add-on repository.
-name: Uno Lingo
+name: Uno Lingo add-ons
 url: https://github.com/Noctilumina/UnoLingo
-maintainer: Uno Lingo
+maintainer: Noctilumina
