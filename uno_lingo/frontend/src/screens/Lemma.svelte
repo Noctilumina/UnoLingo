@@ -4,6 +4,8 @@
   import AppHeader from '../components/AppHeader.svelte'
   import BottomNav from '../components/BottomNav.svelte'
   import WordTypeTile from '../components/WordTypeTile.svelte'
+  import LookupText from '../components/LookupText.svelte'
+  import { regions } from '../lib/regions'
   import { api, ApiError, type LemmaPage, type Status } from '../lib/api'
   import { back, links } from '../lib/router.svelte'
   import { wordTypes } from '../lib/wordTypes'
@@ -21,7 +23,7 @@
   })
 
   const meaningCount = $derived(page ? page.entries.reduce((n, e) => n + e.meanings.length, 0) : 0)
-  const statusText: Record<Status, string> = { learned: 'Geleerd', busy: 'Bezig', new: 'Nog niet geoefend' }
+  const statusText: Record<Status, string> = { learned: 'Geleerd', busy: 'Aan het leren', new: 'Nog niet geoefend' }
   // Practise the first entry that is not learned yet.
   // Conjugation table of the first verb on this page: present and past per person.
   const verb = $derived(page?.entries.find((e) => e.row.type === 'ww' && e.items.some((i) => i.kind === 'form')) ?? null)
@@ -75,8 +77,9 @@
             <span class="m-main">
               <span class="label-caps small">{wordTypes[entry.row.type].singular}</span>
               <a class="m-title" href={links.entry(entry.row.id)}>{entry.article ? `${entry.article} ${page.lemma} · ` : ''}{m.english}</a>
+              {#if regions[m.region]}<span class="region"><span aria-hidden="true">{regions[m.region].flag}</span> Gebruikt in {regions[m.region].name}</span>{/if}
               {#if entry.altArticle}<span class="muted forms">ook goed: {entry.altArticle} {page.lemma}</span>{/if}
-              {#if m.exampleNl}<span class="ex"><em>{m.exampleNl}</em></span>{/if}
+              {#if m.exampleNl}<span class="ex"><em><LookupText text={m.exampleNl} /></em></span>{/if}
               {#if entry.row.forms}<span class="muted forms">{entry.row.forms}</span>{/if}
               <span class="status status-{entry.known ? 'learned' : entry.row.status}">{entry.known ? 'Geleerd' : statusText[entry.row.status]}</span>
             </span>
@@ -107,9 +110,9 @@
       {#if words.length}
         <section class="linked">
           <h2 class="label-caps">{label}</h2>
-          <div class="words">
-            {#each words as w (w)}<a class="word-chip" href={links.woord(w)}>{w}</a>{/each}
-          </div>
+          <p class="words">
+            {#each words as w, i (w)}<a class="word-link" href={links.woord(w)}>{w}</a>{#if i < words.length - 1}<span class="sep">{', '}</span>{/if}{/each}
+          </p>
         </section>
       {/if}
     {/each}
@@ -139,6 +142,18 @@
 <BottomNav />
 
 <style>
+  .region {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 10px 2px 8px;
+    border-radius: 12px;
+    background: #f4f4f4;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
   .conj,
   .linked {
     margin-top: 24px;
@@ -181,24 +196,25 @@
     margin: 2px 0 0;
     font-weight: 600;
   }
+  /* Running text: each word underlined and tappable. */
   .words {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.9;
   }
-  .word-chip {
-    display: inline-flex;
-    align-items: center;
-    min-height: 40px;
-    padding: 0 14px;
-    border-radius: 20px;
-    border: 1.5px solid var(--line);
+  .word-link {
     color: var(--ink);
-    text-decoration: none;
-    font-weight: 500;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: #cfc4ff;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
   }
-  .word-chip:hover {
-    border-color: var(--ink-3);
+  .word-link:hover {
+    text-decoration-color: var(--ww);
+  }
+  .sep {
+    color: var(--ink-3);
   }
   .head {
     display: flex;

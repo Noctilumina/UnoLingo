@@ -59,7 +59,7 @@ export interface EntryDetail {
   synonyms: string[]
   antonyms: string[]
   related: string[]
-  meanings: { english: string; exampleNl: string; exampleEn: string }[]
+  meanings: { english: string; exampleNl: string; exampleEn: string; region: string }[]
   items: ItemInfo[]
 }
 
@@ -86,6 +86,8 @@ export interface Settings {
   bothDirections: boolean
   skipArticles: boolean
   speaking: boolean
+  /** Also practise meanings used only outside the Netherlands. */
+  regional: boolean
 }
 
 export type ExerciseKind = 'choice' | 'sentence' | 'letters' | 'typing' | 'speaking'
@@ -116,9 +118,24 @@ export interface Feedback {
   note: string
   entryId: string
   lemma: string
+  /** With its article: "de fiets". */
+  display: string
   repsDone: number
   repsTotal: number
   wordLearned: boolean
+  /** Set when this word brings the learner to a round number of learned words. */
+  milestone: { count: number; days: number; hardest: string | null } | null
+}
+
+/** A Feedback flag, with the exercise as it was shown. */
+export interface FlagRow {
+  id: string
+  userId: string
+  itemId: string
+  exercise: Exercise & { userAnswer?: string; outcome: string }
+  reason: string
+  who: string
+  createdAt: string
 }
 
 export interface SessionSummary {
@@ -127,7 +144,8 @@ export interface SessionSummary {
   learnedWords: number
   newWords: number
   skipped: number
-  words: { id: string; display: string; type: WordType; english: string; status: Status; text: string }[]
+  minutes: number
+  words: { id: string; display: string; type: WordType; english: string; status: Status; text: string; learnedNow: boolean }[]
 }
 
 export class ApiError extends Error {
@@ -166,6 +184,9 @@ export const api = {
   setKnown: (id: string, known: boolean, sessionId = '') =>
     post<EntryDetail>(`api/entries/${enc(id)}/known`, { known, sessionId }),
   lemma: (lemma: string) => get<LemmaPage>(`api/lemmas/${enc(lemma)}`),
+  /** The dictionary word behind a word in a sentence (gekocht -> kopen). */
+  lookup: (w: string) =>
+    get<{ lemma: string; type: WordType; english: string; form: string | null }>(`api/lookup?w=${enc(w)}`),
   search: (q: string) => get<LemmaRow[]>(`api/search?q=${enc(q)}`),
   recent: () => get<LemmaRow[]>('api/recent'),
   settings: () => get<Settings>('api/settings'),
@@ -179,6 +200,7 @@ export const api = {
       direction: ex.direction,
       answer,
     }),
+  flags: () => get<FlagRow[]>('api/flags'),
   /** Flag an exercise as wrong; call again with the same id to change the reason. */
   flag: (id: string, body: { sessionId: string; itemId: string; entryId: string; exercise: string; reason: string }) =>
     call<{ ok: boolean }>('PUT', `api/flags/${enc(id)}`, body),

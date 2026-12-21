@@ -95,14 +95,36 @@ let private highlight (sentence: string) (word: string) =
     else
         None
 
+/// The first, most common translation: "car, automobile" -> "car".
+let private shortGloss (gloss: string) =
+    gloss.Split([| ','; ';' |]).[0].Trim()
+
+/// The English example with the translated word marked: "The [[car]] broke down."
+let private markEnglish (sentence: string) (gloss: string) =
+    if String.IsNullOrWhiteSpace sentence then
+        None
+    else
+        let key = if gloss.StartsWith "to " then gloss.Substring 3 else gloss
+        // The whole gloss, else its words, longest first: "domestic cat" finds "cat".
+        let words = key.Split(' ', StringSplitOptions.RemoveEmptyEntries) |> Array.filter (fun w -> w.Length > 2) |> Array.sortByDescending _.Length
+
+        Seq.append [ key ] words
+        |> Seq.tryPick (highlight sentence)
+        |> Option.orElse (Some sentence)
+
 let private meaningOf (item: Item) =
     match item.Kind with
     | MeaningItem i -> item.Entry.Meanings |> List.tryItem i
-    | _ -> List.tryHead item.Entry.Meanings
+    // Forms, article and plural: a meaning from the Netherlands first.
+    | _ ->
+        item.Entry.Meanings
+        |> List.tryFind (fun m -> m.Region = "")
+        |> Option.orElse (List.tryHead item.Entry.Meanings)
     |> Option.defaultValue
         { English = ""
           ExampleNl = ""
-          ExampleEn = "" }
+          ExampleEn = ""
+          Region = "" }
 
 let private formOf (item: Item) =
     match item.Kind with
@@ -295,8 +317,10 @@ let create (dict: Dictionary) (settings: Settings) (reps: int) (now: int64) (ite
             withAnswer
                 { blank with
                     Direction = EnToNl
-                    Instruction = "Hoe zeg je dit in het Nederlands?"
-                    Question = m.English
+                    Instruction = "Wat is het Nederlandse woord voor"
+                    // Only the first, most common translation; the sentence shows which meaning.
+                    Question = shortGloss m.English
+                    Sentence = markEnglish m.ExampleEn (shortGloss m.English)
                     Options = choices seed (Entry.display e) nlOptions }
 
         let choiceNlEn () =

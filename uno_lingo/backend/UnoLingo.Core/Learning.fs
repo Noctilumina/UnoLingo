@@ -10,7 +10,9 @@ type Settings =
       RepsBw: int
       BothDirections: bool
       SkipArticles: bool
-      Speaking: bool }
+      Speaking: bool
+      /// Also practise meanings used only outside the Netherlands (Belgium, Suriname).
+      Regional: bool }
 
 module Settings =
     let defaults =
@@ -20,7 +22,8 @@ module Settings =
           RepsBw = 4
           BothDirections = true
           SkipArticles = true
-          Speaking = true }
+          Speaking = true
+          Regional = false }
 
     /// Correct answers an item of this word type needs before it is learned.
     let repsFor (s: Settings) =
@@ -163,6 +166,12 @@ let rec next
         | OfEntry id -> i.Entry.Id = id
         | OfItem id -> i.Id = id
 
+    /// A meaning used outside the Netherlands, or any part of a word that only has such meanings.
+    let regional (i: Item) =
+        match i.Kind with
+        | MeaningItem n -> i.Entry.Meanings |> List.tryItem n |> Option.exists (fun m -> m.Region <> "")
+        | _ -> not i.Entry.Meanings.IsEmpty && i.Entry.Meanings |> List.forall (fun m -> m.Region <> "")
+
     let practisable (i: Item) =
         inFocus i
         && (not (known.Contains i.Entry.Id) || (match focus with
@@ -170,6 +179,13 @@ let rec next
                                                 | OfItem _ -> true
                                                 | _ -> false))
         && not (settings.SkipArticles && i.Entry.Lemma |> fun l -> l = "de" || l = "het" || l = "een")
+        // Belgian or Surinamese meanings only when asked for, or when this very word is practised.
+        && (settings.Regional
+            || (match focus with
+                | OfEntry _
+                | OfItem _ -> true
+                | _ -> false)
+            || not (regional i))
 
     let candidates = dict.Items |> List.filter practisable
     let notLast (i: Item) = Some i.Id <> lastItem

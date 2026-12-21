@@ -16,7 +16,7 @@
   const info = $derived(wordTypes[type])
   const tabs: { key: Status; label: string }[] = [
     { key: 'learned', label: 'Geleerd' },
-    { key: 'busy', label: 'Bezig' },
+    { key: 'busy', label: 'Aan het leren' },
     { key: 'new', label: 'Nog niet' },
   ]
 
@@ -84,7 +84,7 @@
   {#if page}
     {#if page.total === 0}
       <p class="empty muted">
-        {tab === 'learned' ? 'Nog geen woorden geleerd.' : tab === 'busy' ? 'Je bent nu met geen enkel woord bezig.' : 'Je hebt alle woorden al gezien.'}
+        {tab === 'learned' ? 'Nog geen woorden geleerd.' : tab === 'busy' ? 'Je bent nu geen woorden aan het leren.' : 'Je hebt alle woorden al gezien.'}
       </p>
     {:else}
       {#key `${tab}-${sort}-${version}`}

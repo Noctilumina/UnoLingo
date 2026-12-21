@@ -39,7 +39,9 @@ module WordType =
 type Meaning =
     { English: string
       ExampleNl: string
-      ExampleEn: string }
+      ExampleEn: string
+      /// Country where this meaning is used, when not the Netherlands: "BE", "SR"; empty otherwise.
+      Region: string }
 
 /// One inflected form, e.g. "wij · Verleden tijd → liepen".
 type Form =
@@ -211,7 +213,8 @@ let parseSeed (json: string) : Dictionary =
 
                             { English = parts.[0]
                               ExampleNl = (if parts.Length > 1 then parts.[1] else "")
-                              ExampleEn = (if parts.Length > 2 then parts.[2] else "") } ]
+                              ExampleEn = (if parts.Length > 2 then parts.[2] else "")
+                              Region = (if parts.Length > 3 then parts.[3] else "") } ]
                   | _ -> []
 
               let f = strings el "f"

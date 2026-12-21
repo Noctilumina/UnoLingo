@@ -14,6 +14,7 @@ export type Route =
   | { name: 'sessie'; id: string }
   | { name: 'profiel' }
   | { name: 'nieuw' }
+  | { name: 'feedback' }
 
 function parse(hash: string): Route {
   const [path, query = ''] = hash.replace(/^#\/?/, '').split('?')
@@ -38,6 +39,8 @@ function parse(hash: string): Route {
       return { name: 'profiel' }
     case 'nieuw':
       return { name: 'nieuw' }
+    case 'feedback':
+      return { name: 'feedback' }
     default:
       return { name: 'home' }
   }
@@ -63,6 +66,7 @@ export const links = {
   sessie: (id: string) => `#/sessie/${enc(id)}`,
   profiel: () => '#/profiel',
   nieuw: () => '#/nieuw',
+  feedback: () => '#/feedback',
 }
 
 export const go = (hash: string) => {

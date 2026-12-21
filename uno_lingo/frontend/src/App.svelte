@@ -8,6 +8,7 @@
   import Practice from './screens/Practice.svelte'
   import Profiel from './screens/Profiel.svelte'
   import Nieuw from './screens/Nieuw.svelte'
+  import FeedbackList from './screens/FeedbackList.svelte'
   import Sessie from './screens/Sessie.svelte'
   import Voortgang from './screens/Voortgang.svelte'
   import Woordenboek from './screens/Woordenboek.svelte'
@@ -65,6 +66,8 @@
   <Profiel />
 {:else if route.name === 'nieuw'}
   <Nieuw />
+{:else if route.name === 'feedback'}
+  <FeedbackList />
 {:else}
   <Home />
 {/if}

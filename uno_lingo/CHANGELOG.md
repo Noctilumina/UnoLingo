@@ -1,102 +1,118 @@
-# Changelog
+# Wat is er nieuw
 
-## 0.12.0 – 21 December 2026
+## 0.13.0 – 21 december 2026
 
-- **The question stays in view when you type.** When the keyboard opens, the practice screen shrinks to the space above it: the question stays at the top, the field sits right above the keyboard, and the toolbar steps aside. If space runs out, the bottom gives way, never the question.
-- **Scherm aan houden.** A new setting in Profiel keeps your screen on while you use the app, with a timeout (5, 10, 15 or 30 minutes without tapping, or never) after which the phone's own screen timeout applies again. It is a setting per device.
+- **Een woord geleerd is een feestje.** Op het moment dat een woord geleerd is, valt er confetti in de vormen van de woordsoorten en zegt het antwoordpaneel: Woord geleerd! Ook na een spreekoefening.
+- **Mijlpalen.** Bij 10, 25, 50, 100, 250 en meer geleerde woorden krijg je een eigen scherm: hoeveel dagen je erover deed en wat je lastigste woord was.
+- **Einde van je sessie.** Heb je woorden geleerd, dan zie je ze bovenaan: hoeveel, hoe lang je oefende en hoeveel vragen je goed had.
+- **Trillen en een geluidje.** In Profiel, onder Geleerd woord: een korte trilling en een klein belletje als een woord geleerd is. Per toestel aan of uit te zetten.
+- **Een Nederlands toetsenbord.** Bij typvragen typ je met een toetsenbord in de app. Houd een letter vast voor é, ë, ï en andere accenten. Uit te zetten in Profiel, per toestel.
+- **Wil je doorgaan?** Na elke vijf minuten oefenen vraagt de app of je nog door wilt, met wat je tot nu toe deed.
+- **Woorden opzoeken in een zin.** Houd in het woordenboek een woord uit een voorbeeldzin vast: je ziet het woord uit het woordenboek met zijn betekenis, ook bij vormen (gekocht is het voltooid deelwoord van kopen), en je kunt het bekijken of kopiëren.
+- **Wat is het Nederlandse woord voor.** De vraag van Engels naar Nederlands toont nu één vertaling, met een Engelse voorbeeldzin eronder die laat zien welke betekenis bedoeld is.
+- **Nederlands uit andere landen.** Betekenissen die alleen in België, Suriname of elders gebruikt worden, hebben in het woordenboek het vlaggetje van dat land. Bij het oefenen komen ze niet langs, tenzij je Nederlands uit andere landen aanzet in Profiel.
+- **Feedback bekijken.** In Profiel, onder Over Uno Lingo: alle meldingen die met Feedback gedaan zijn, met de vraag zoals die op het scherm stond.
+- **Rustiger woordenboek.** Synoniemen en verwante woorden staan als gewone tekst met een lijntje eronder, in plaats van als knoppen.
+- **Aan het leren** heet nu zo, in plaats van Bezig. Per woord zie je nog hoeveel punten je nodig hebt, niet hoe vaak.
+- Wat is er nieuw is nu in het Nederlands.
 
-## 0.11.3 – 21 December 2026
+## 0.12.0 – 21 december 2026
 
-- **Feedback is a toggle.** Tap Feedback again to take it back. A question you flagged earlier shows the red flag again when it comes back, so it can always be withdrawn.
+- **De vraag blijft in beeld als je typt.** Als het toetsenbord opent, past het oefenscherm zich aan de ruimte erboven aan: de vraag blijft bovenaan, het invulveld staat vlak boven het toetsenbord en de knoppenbalk gaat opzij. Is er te weinig ruimte, dan geeft de onderkant mee, nooit de vraag.
+- **Scherm aan houden.** Een nieuwe instelling in Profiel houdt je scherm aan terwijl je de app gebruikt, met een tijd (5, 10, 15 of 30 minuten zonder tikken, of nooit) waarna de schermtijd van je telefoon weer geldt. Per toestel.
 
-## 0.11.2 – 21 December 2026
+## 0.11.3 – 21 december 2026
 
-- **Right is right again.** Tapping the correct meaning sometimes counted as wrong, with the feedback showing the very answer you picked as the right one. It happened with meanings that contain a comma, such as to have to, must. Fixed for all 1,675 affected questions among the 3,000 most common words.
+- **Feedback is aan en uit te zetten.** Tik nog een keer op Feedback om het terug te nemen. Een vraag die je eerder hebt gemeld, toont de rode vlag weer als hij terugkomt, zodat je het altijd kunt intrekken.
 
-## 0.11.1 – 21 December 2026
+## 0.11.2 – 21 december 2026
 
-- **Feedback button.** Melden is now called Feedback, and the four buttons at the top sit in four equal columns on one line each. The panel only asks: Wat klopt er niet, optioneel.
-- **Related words make sense.** Words that only share their origin (kunst under kunnen) no longer show as related; what remains is related in meaning, like gebouw, appartement and pand for huis.
+- **Goed is weer goed.** Tikken op de juiste betekenis telde soms als fout, terwijl de feedback precies jouw keuze als juist antwoord liet zien. Het gebeurde bij betekenissen met een komma, zoals to have to, must. Opgelost voor alle 1.675 vragen waar het speelde, bij de 3.000 meest gebruikte woorden.
 
-## 0.11.0 – 21 December 2026
+## 0.11.1 – 21 december 2026
 
-- **New practice layout.** At the top: the question, and right above it a toolbar with Al bekend, Weet ik niet, Later and Melden. At the bottom, under your thumb: the answers, or the field to type in with its check button. The answer panel slides up from the bottom again.
-- **Clearer conjugation questions.** The task is spelled out (Vervoeg dit woord in de **ik-vorm** in de **tegenwoordige tijd**) and the verb itself is the big word.
-- **Report a wrong exercise.** Tap Melden and the exercise is flagged with everything that was on screen; add a reason if you like. The flag stays red.
+- **Feedback-knop.** Melden heet nu Feedback, en de vier knoppen bovenaan staan in vier gelijke kolommen, elk op één regel. Het paneel vraagt alleen: Wat klopt er niet, optioneel.
+- **Verwante woorden kloppen.** Woorden die alleen dezelfde herkomst hebben (kunst bij kunnen) staan er niet meer bij als verwant; wat overblijft is verwant in betekenis, zoals gebouw, appartement en pand bij huis.
 
-## 0.10.1 – 21 December 2026
+## 0.11.0 – 21 december 2026
 
-- **No more two right answers in a fill-in sentence.** Sentences like "Morgen ___ ze weer", where ze can be one woman or several people and both gaat and gaan fit, are replaced by sentences with only one right form (Wij gaan morgen vroeg weer weg). Should a form of the right word still fit, it now counts as right: the exercise is about knowing the word.
+- **Nieuwe indeling bij het oefenen.** Bovenaan de vraag, met daarboven een knoppenbalk met Al bekend, Weet ik niet, Later en Melden. Onderaan, onder je duim: de antwoorden, of het veld om te typen met de controleerknop. Het antwoordpaneel schuift weer van onderen in beeld.
+- **Duidelijkere vervoegvragen.** De opdracht staat er helemaal (Vervoeg dit woord in de **ik-vorm** in de **tegenwoordige tijd**) en het werkwoord zelf is het grote woord.
+- **Een foute oefening melden.** Tik op Melden en de oefening wordt gemarkeerd met alles wat op het scherm stond; geef een reden als je wilt. De vlag blijft rood.
 
-## 0.10.0 – 21 December 2026
+## 0.10.1 – 21 december 2026
 
-- **Clearer progress per word.** The bar at the top now shows the word being asked straight away, without filling or emptying from the previous one, and only moves when your answer changes it. Beside it you see your points for this word (2/4) and, after answering, +1, +2 or −2.
-- **The answer panel slides in under the top bar**, so the progress and the cross to stop stay in view.
-- **Conjugation tables** in the dictionary for every verb: ik, jij, hij/zij, wij, jullie, zij in the present and past tense, plus the past participle and the imperative.
-- **Synonyms, opposites and related words** for each word in the dictionary, from both Wiktionaries. Tap one to look it up.
-- **Version and changelog in Profiel.** Under Over Uno Lingo: the version you use and what changed in each one.
+- **Geen twee goede antwoorden meer in een invulzin.** Zinnen als "Morgen ___ ze weer", waar ze één vrouw of meer mensen kan zijn en zowel gaat als gaan past, zijn vervangen door zinnen met maar één goede vorm (Wij gaan morgen vroeg weer weg). Past er toch een vorm van het juiste woord, dan telt die als goed: de oefening gaat erom dat je het woord kent.
 
-## 0.9.1 – 21 December 2026
+## 0.10.0 – 21 december 2026
 
-- **Answer panel at the top.** After answering, the panel with Goed or Niet goed slides down from the top, where you were already reading. The exercise moves down beneath it, so your answer stays visible.
+- **Duidelijkere voortgang per woord.** De balk bovenaan toont meteen het woord dat gevraagd wordt, zonder te vullen of leeg te lopen vanaf het vorige, en beweegt pas als jouw antwoord iets verandert. Ernaast zie je je punten voor dit woord (2/4) en na het antwoorden +1, +2 of −2.
+- **Het antwoordpaneel schuift in onder de bovenbalk**, zodat de voortgang en het kruisje om te stoppen in beeld blijven.
+- **Vervoegingstabellen** in het woordenboek voor elk werkwoord: ik, jij, hij/zij, wij, jullie, zij in de tegenwoordige en verleden tijd, plus het voltooid deelwoord en de gebiedende wijs.
+- **Synoniemen, tegenstellingen en verwante woorden** bij elk woord in het woordenboek, uit beide Wiktionaries. Tik erop om ze op te zoeken.
+- **Versie en wat er nieuw is in Profiel.** Onder Over Uno Lingo: de versie die je gebruikt en wat er in elke versie veranderde.
 
-## 0.9.0 – 21 December 2026
+## 0.9.1 – 21 december 2026
 
-- **Example sentences for the 10,000 most common words.** Another 3,100 sentences written by Claude and each one read and checked: 99% of the meanings of the top 10,000 words now have a sentence, 20,302 meanings in all.
-- **Fewer odd meanings.** Wrong translations, offensive and archaic meanings found during the review are no longer taught; slimmerik is de slimmerik again.
+- **Antwoordpaneel bovenaan.** Na het antwoorden schuift het paneel met Goed of Niet goed van bovenaf in beeld, waar je al aan het lezen was. De oefening schuift eronder, zodat je antwoord zichtbaar blijft.
 
-## 0.8.1 – 21 December 2026
+## 0.9.0 – 21 december 2026
 
-- **Ik weet het niet.** Stuck? The button at the bottom shows the right answer, in multiple choice too. It doesn't count as wrong; the question comes back soon. Once you type something it turns back into Volgende.
+- **Voorbeeldzinnen voor de 10.000 meest gebruikte woorden.** Nog eens 3.100 zinnen, geschreven door Claude en elk gelezen en gecontroleerd: 99% van de betekenissen van de top 10.000 heeft nu een zin, 20.302 betekenissen in totaal.
+- **Minder vreemde betekenissen.** Foute vertalingen en beledigende en verouderde betekenissen die bij de controle gevonden zijn, worden niet meer geleerd; slimmerik is weer de slimmerik.
 
-## 0.8.0 – 21 December 2026
+## 0.8.1 – 21 december 2026
 
-- **Tap and know.** In multiple choice, tapping an answer checks it straight away: no more Volgende in between.
-- **Example sentences for every meaning of the 5,000 most common words.** About 11,000 real sentences from Tatoeba, and 1,800 written by Claude for meanings nobody had illustrated yet, each one read and checked. 17,205 meanings have a sentence now, up from 4,400.
-- **Cleaner meanings.** Offensive, archaic and wrongly translated meanings are no longer taught when a word has other ones, and past-tense forms (meenam, achterliet) are no longer listed as words of their own.
+- **Ik weet het niet.** Kom je er niet uit? De knop onderaan laat het goede antwoord zien, ook bij meerkeuze. Het telt niet als fout; de vraag komt snel terug. Zodra je iets typt, wordt het weer Volgende.
 
-## 0.7.0 – 21 December 2026
+## 0.8.0 – 21 december 2026
 
-- **Mastery you earn.** The repetitions per word type are now points: a right answer is one point, right on the very first try counts double, and a wrong answer costs two. Wrong three times and then right once is no longer nearly done; knowing a noun straight away and getting it right twice more is. A wrong answer also takes you back to easier exercises and shorter waits. Points already earned stay.
+- **Tikken en weten.** Bij meerkeuze wordt een antwoord meteen gecontroleerd als je erop tikt: geen Volgende meer daartussen.
+- **Voorbeeldzinnen bij elke betekenis van de 5.000 meest gebruikte woorden.** Zo'n 11.000 echte zinnen van Tatoeba, en 1.800 door Claude geschreven voor betekenissen waar nog niemand een zin bij had, elk gelezen en gecontroleerd. 17.205 betekenissen hebben nu een zin, tegen 4.400 eerst.
+- **Schonere betekenissen.** Beledigende, verouderde en verkeerd vertaalde betekenissen worden niet meer geleerd als een woord ook andere heeft, en vormen in de verleden tijd (meenam, achterliet) staan niet meer als eigen woord in de lijst.
 
-## 0.6.1 – 21 December 2026
+## 0.7.0 – 21 december 2026
 
-- **No more giveaways in multiple choice.** Wrong options used to be every meaning of another word strung together, so the short one was always right. Now each option is one meaning, of about the same length as the answer, and never a synonym of it. In "what does it mean in this sentence", the word's own other meanings are the options.
+- **Kennis die je verdient.** De herhalingen per woordsoort zijn nu punten: een goed antwoord is één punt, meteen goed bij de allereerste keer telt dubbel, en een fout antwoord kost er twee. Drie keer fout en dan één keer goed is niet meer bijna klaar; een zelfstandig naamwoord meteen kennen en het nog twee keer goed hebben wel. Een fout antwoord brengt je ook terug naar makkelijkere oefeningen en kortere wachttijden. Punten die je al had, blijven.
 
-## 0.6.0 – 21 December 2026
+## 0.6.1 – 21 december 2026
 
-- **15,500 more words**, from the Dutch Wiktionary: 61,466 in all. Among them einde, ervan, gisteravond, hoelang and ongelofelijk. Meanings come from its English translations.
-- **Loading states.** Screens show grey placeholders in their own shape while they load, buttons show a spinner while your answer is checked, and the search field spins while it searches.
+- **Geen weggevertjes meer bij meerkeuze.** Foute keuzes waren eerst alle betekenissen van een ander woord achter elkaar, zodat de korte altijd goed was. Nu is elke keuze één betekenis, ongeveer even lang als het antwoord, en nooit een synoniem ervan. Bij "wat betekent het in deze zin" zijn de andere betekenissen van het woord zelf de keuzes.
 
-## 0.5.1 – 21 December 2026
+## 0.6.0 – 21 december 2026
 
-- One loading tip fewer.
+- **15.500 woorden erbij**, uit de Nederlandse Wiktionary: 61.466 in totaal. Daaronder einde, ervan, gisteravond, hoelang en ongelofelijk. De betekenissen komen uit de Engelse vertalingen.
+- **Laadschermen.** Schermen tonen grijze vlakken in hun eigen vorm terwijl ze laden, knoppen tonen een draaiend rondje terwijl je antwoord gecontroleerd wordt, en het zoekveld draait terwijl het zoekt.
 
-## 0.5.0 – 21 December 2026
+## 0.5.1 – 21 december 2026
 
-- **Two genders, both right.** Words that are de and het (het raam, de raam; de school, het school) accept both articles. The standard one comes first, the other shows as "ook goed". 447 words have two.
-- **De and het fixed** for about 900 nouns that had none, among them meisje, school, raam and hart.
-- **Wide screens.** On a computer the menu becomes a sidebar on the left; home and Voortgang use two columns, reading screens and practice stay a comfortable width.
-- **Small animations.** Screens slide in, buttons press, progress bars fill, a right answer pops and a wrong one shakes. Off when your device asks for reduced motion.
-- The meanings on a word page each show their own meaning.
+- Eén laadtip minder.
 
-## 0.4.0 – 21 December 2026
+## 0.5.0 – 21 december 2026
 
-- **Its own address, like Life.** Set the add-on options `public_url` (e.g. https://unolingo.example.duckdns.org) and `ha_url` (Home Assistant's own address) and Uno Lingo opens on that address too. You sign in on Home Assistant's login page; the app never sees your password, and signing out or revoking it in your Home Assistant profile works as for Life.
-- Same progress both ways: through the sidebar and on the own address you are the same Home Assistant user.
-- **On your home screen.** On the own address the app can be installed (Add to Home screen) with its own icon.
-- **Uitloggen** in Profiel on the own address.
+- **Twee lidwoorden, allebei goed.** Woorden die de en het zijn (het raam, de raam; de school, het school) accepteren allebei. Het gewone lidwoord staat eerst, het andere als "ook goed". 447 woorden hebben er twee.
+- **De en het hersteld** voor zo'n 900 zelfstandige naamwoorden die er geen hadden, waaronder meisje, school, raam en hart.
+- **Brede schermen.** Op een computer wordt het menu een zijbalk links; home en Voortgang gebruiken twee kolommen, leesschermen en oefenen houden een prettige breedte.
+- **Kleine animaties.** Schermen schuiven in beeld, knoppen veren in, voortgangsbalken vullen zich, een goed antwoord springt op en een fout antwoord schudt. Uit als je toestel om minder beweging vraagt.
+- Bij de betekenissen op een woordpagina staat elk zijn eigen betekenis.
 
-## 0.3.0 – 21 December 2026
+## 0.4.0 – 21 december 2026
 
-- **Set up like the Life add-on.** The app now lives in the add-on folder and is installed the same way: build it on a PC with `deploy/Build-Addon.ps1` and copy `dist\uno_lingo` to `/addons/uno_lingo`, or let Home Assistant build it from source. No more prebuilt images from GitHub.
-- Runs on .NET 10, like Life.
+- **Een eigen adres, net als Life.** Vul bij de add-on de opties `public_url` (bijvoorbeeld https://unolingo.example.duckdns.org) en `ha_url` (het eigen adres van Home Assistant) in, en Uno Lingo opent ook op dat adres. Je logt in op de inlogpagina van Home Assistant; de app ziet je wachtwoord nooit, en uitloggen of de toegang intrekken in je Home Assistant-profiel werkt net als bij Life.
+- Dezelfde voortgang op beide manieren: via de zijbalk en op het eigen adres ben je dezelfde Home Assistant-gebruiker.
+- **Op je beginscherm.** Op het eigen adres kun je de app installeren (Toevoegen aan beginscherm), met een eigen icoon.
+- **Uitloggen** in Profiel op het eigen adres.
 
-## 0.2.0 – 21 December 2026
+## 0.3.0 – 21 december 2026
 
-- **The real Dutch dictionary.** 45,975 words from Wiktionary: up to three meanings with example sentences, de/het, plurals, every verb form, adjective forms, pronunciation and origin.
-- Words come in learning order: the most used Dutch words first, based on how often they appear in film subtitles.
+- **Opgezet zoals de Life-add-on.** De app staat nu in de add-onmap en wordt op dezelfde manier geïnstalleerd: bouw hem op een pc met `deploy/Build-Addon.ps1` en kopieer `dist\uno_lingo` naar `/addons/uno_lingo`, of laat Home Assistant hem uit de broncode bouwen. Geen kant-en-klare images van GitHub meer.
+- Draait op .NET 10, net als Life.
 
-## 0.1.0 – 21 December 2026
+## 0.2.0 – 21 december 2026
 
-- **First version.** Practice stream with multiple choice, meaning in a sentence, filling in letters, typing, plurals, verb and adjective forms, and speaking. Progress, word lists per word type, word pages, dictionary with search, and settings for repetitions per word type.
+- **Het echte Nederlandse woordenboek.** 45.975 woorden uit Wiktionary: tot drie betekenissen met voorbeeldzinnen, de/het, meervouden, elke werkwoordsvorm, vormen van bijvoeglijke naamwoorden, uitspraak en herkomst.
+- De woorden komen in leervolgorde: de meest gebruikte Nederlandse woorden eerst, op basis van hoe vaak ze in ondertitels van films voorkomen.
+
+## 0.1.0 – 21 december 2026
+
+- **Eerste versie.** Oefenstroom met meerkeuze, betekenis in een zin, letters invullen, typen, meervouden, vormen van werkwoorden en bijvoeglijke naamwoorden, en spreken. Voortgang, woordlijsten per woordsoort, woordpagina's, woordenboek met zoeken, en instellingen voor herhalingen per woordsoort.

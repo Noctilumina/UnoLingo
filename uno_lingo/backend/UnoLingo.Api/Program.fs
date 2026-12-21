@@ -55,6 +55,7 @@ let api (source: IdentitySource) (dict: Dictionary.Dictionary) : HttpHandler =
               POST >=> routef "/entries/%s/known" (fun id -> u (fun user -> Handlers.setKnown dict user id))
               GET >=> routef "/lemmas/%s" (fun l -> u (fun user -> Handlers.lemma dict user l))
               GET >=> route "/search" >=> Handlers.search dict
+              GET >=> route "/lookup" >=> Handlers.lookup dict
               GET >=> route "/recent" >=> u (Handlers.recent dict)
               POST >=> route "/practice/next" >=> u (Handlers.nextExercise dict)
               POST >=> route "/practice/answer" >=> u (Handlers.answer dict)

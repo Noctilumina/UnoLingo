@@ -10,6 +10,7 @@
   import { wordTypeOrder, wordTypes, type WordType } from '../lib/wordTypes'
   import { awakeChoices, saveScreenAwake, screenAwake } from '../lib/screenAwake.svelte'
   import { appKeyboard, saveAppKeyboard } from '../lib/appKeyboard.svelte'
+  import { canVibrate, celebrate, cheer, saveCelebrate } from '../lib/celebrate.svelte'
 
   let settings = $state<Settings | null>(null)
   let help = $state<WordType | null>(null)
@@ -35,10 +36,11 @@
     save()
   }
 
-  const toggles: { key: 'bothDirections' | 'skipArticles' | 'speaking'; label: string; hint: string }[] = [
+  const toggles: { key: 'bothDirections' | 'skipArticles' | 'speaking' | 'regional'; label: string; hint: string }[] = [
     { key: 'bothDirections', label: 'Beide richtingen', hint: 'Engels naar Nederlands en andersom' },
     { key: 'skipArticles', label: 'Lidwoorden overslaan', hint: 'de, het en een komen niet langs' },
     { key: 'speaking', label: 'Spreekoefeningen', hint: 'Altijd over te slaan als het niet uitkomt' },
+    { key: 'regional', label: 'Nederlands uit andere landen', hint: 'Ook betekenissen die alleen in België, Suriname of elders gebruikt worden' },
   ]
 </script>
 
@@ -121,6 +123,46 @@
   </section>
 
   <section>
+    <h2 class="label-caps">Geleerd woord</h2>
+    {#if canVibrate}
+    <div class="row">
+      <span class="row-main">
+        <span class="row-title toggle-title">Trillen</span>
+        <span class="row-sub">Een korte trilling als een woord geleerd is. Geldt voor dit toestel.</span>
+      </span>
+      <button
+        role="switch"
+        aria-checked={celebrate.vibrate}
+        aria-label="Trillen"
+        class={['switch', { on: celebrate.vibrate }]}
+        onclick={() => {
+          celebrate.vibrate = !celebrate.vibrate
+          saveCelebrate()
+          if (celebrate.vibrate) cheer()
+        }}><span></span></button
+      >
+    </div>
+    {/if}
+    <div class="row">
+      <span class="row-main">
+        <span class="row-title toggle-title">Geluidje</span>
+        <span class="row-sub">Een klein belletje als een woord geleerd is. Geldt voor dit toestel.</span>
+      </span>
+      <button
+        role="switch"
+        aria-checked={celebrate.chime}
+        aria-label="Geluidje"
+        class={['switch', { on: celebrate.chime }]}
+        onclick={() => {
+          celebrate.chime = !celebrate.chime
+          saveCelebrate()
+          if (celebrate.chime) cheer()
+        }}><span></span></button
+      >
+    </div>
+  </section>
+
+  <section>
     <h2 class="label-caps">Scherm</h2>
     <div class="row">
       <span class="row-main">
@@ -166,6 +208,13 @@
       <span class="row-main">
         <span class="type-name">Wat is er nieuw</span>
         <span class="row-sub">Versie {__APP_VERSION__}</span>
+      </span>
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6" /></svg>
+    </a>
+    <a class="row about" href={links.feedback()}>
+      <span class="row-main">
+        <span class="type-name">Feedback</span>
+        <span class="row-sub">Wat leerlingen hebben gemeld bij vragen</span>
       </span>
       <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6" /></svg>
     </a>

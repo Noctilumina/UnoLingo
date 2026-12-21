@@ -1,5 +1,6 @@
 <script lang="ts">
   import Skeleton from '../components/Skeleton.svelte'
+  import LookupText from '../components/LookupText.svelte'
   import SkeletonRows from '../components/SkeletonRows.svelte'
   import AppHeader from '../components/AppHeader.svelte'
   import Segments from '../components/Segments.svelte'
@@ -99,7 +100,7 @@
     {/each}
 
     {#if detail.meanings[0]?.exampleNl}
-      <p class="example"><em>{detail.meanings[0].exampleNl}</em><br /><span class="muted">{detail.meanings[0].exampleEn}</span></p>
+      <p class="example"><em><LookupText text={detail.meanings[0].exampleNl} /></em><br /><span class="muted">{detail.meanings[0].exampleEn}</span></p>
     {/if}
 
     <div class="actions">

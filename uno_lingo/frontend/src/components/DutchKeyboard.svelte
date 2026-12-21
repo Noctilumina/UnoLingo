@@ -1,8 +1,9 @@
 <script lang="ts">
   /**
-   * The app's own keyboard for typing Dutch: lower-case letters, the accents Dutch
-   * uses, apostrophe and hyphen, a space bar, backspace and check. No numbers, no
-   * capitals, and the same on every phone, whatever its own keyboard can do.
+   * The app's own keyboard for typing Dutch, laid out like the Dutch keyboard of
+   * iOS and Android: lower-case letters, accents under a long press (e → é è ê ë …),
+   * apostrophe and hyphen, a space bar, backspace and check. The same on every
+   * phone, whatever its own keyboard can type.
    */
   let {
     onkey,
@@ -11,37 +12,124 @@
     canEnter = true,
   }: { onkey: (ch: string) => void; onback: () => void; onenter: () => void; canEnter?: boolean } = $props()
 
-  const accents = ['é', 'è', 'ë', 'ï', 'ö', 'ü', "'", '-']
   const rows = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm']
+  /** Long-press variants, as on the Dutch layout of iOS and Android. */
+  const variants: Record<string, string[]> = {
+    e: ['é', 'è', 'ê', 'ë', 'ē', 'ė', 'ę'],
+    a: ['á', 'à', 'â', 'ä', 'æ', 'ã', 'å', 'ā'],
+    i: ['í', 'ì', 'î', 'ï', 'į', 'ī'],
+    o: ['ó', 'ò', 'ô', 'ö', 'õ', 'ø', 'œ', 'ō'],
+    u: ['ú', 'ù', 'û', 'ü', 'ū'],
+    c: ['ç', 'ć', 'č'],
+    n: ['ñ', 'ń'],
+  }
+  const longPressMs = 350
 
-  // Pointer down, not click: typing fast must not lose taps, and the page must not scroll.
-  function press(e: PointerEvent, act: () => void) {
+  // The key being held, and the variant popup when it is open.
+  let held = $state<string | null>(null)
+  let popup = $state<{ key: string; left: number; top: number; choice: number } | null>(null)
+  let popupEl: HTMLElement | undefined = $state()
+  let timer: ReturnType<typeof setTimeout> | undefined
+  let repeat: ReturnType<typeof setInterval> | undefined
+
+  function down(e: PointerEvent, ch: string) {
+    e.preventDefault()
+    const el = e.currentTarget as HTMLElement
+    el.setPointerCapture(e.pointerId)
+    held = ch
+    clearTimeout(timer)
+    if (variants[ch]) {
+      timer = setTimeout(() => {
+        const key = el.getBoundingClientRect()
+        const kb = el.closest('.kb')!.getBoundingClientRect()
+        // Just above the held key, kept inside the keyboard's width.
+        const width = variants[ch].length * 36 + 10
+        const left = Math.max(4, Math.min(kb.width - width - 4, key.left - kb.left - 6))
+        popup = { key: ch, left, top: key.top - kb.top - 52, choice: 0 }
+      }, longPressMs)
+    }
+  }
+
+  function move(e: PointerEvent) {
+    if (!popup || !popupEl) return
+    // Sliding the finger along the popup picks a variant, as on a phone keyboard.
+    const r = popupEl.getBoundingClientRect()
+    const n = variants[popup.key].length
+    popup.choice = Math.max(0, Math.min(n - 1, Math.floor(((e.clientX - r.left) / r.width) * n)))
+  }
+
+  function up(e: PointerEvent, ch: string) {
+    e.preventDefault()
+    clearTimeout(timer)
+    if (popup) onkey(variants[popup.key][popup.choice])
+    else if (held === ch) onkey(ch)
+    popup = null
+    held = null
+  }
+
+  function cancel() {
+    clearTimeout(timer)
+    popup = null
+    held = null
+  }
+
+  // Backspace deletes once, and keeps deleting while held.
+  function backDown(e: PointerEvent) {
+    e.preventDefault()
+    ;(e.currentTarget as HTMLElement).setPointerCapture(e.pointerId)
+    onback()
+    clearTimeout(timer)
+    clearInterval(repeat)
+    timer = setTimeout(() => (repeat = setInterval(onback, 80)), 450)
+  }
+
+  function backUp() {
+    clearTimeout(timer)
+    clearInterval(repeat)
+  }
+
+  function tap(e: PointerEvent, act: () => void) {
     e.preventDefault()
     act()
   }
 </script>
 
 <div class="kb" role="group" aria-label="Toetsenbord">
-  <div class="row accents">
-    {#each accents as ch (ch)}
-      <button class="key" aria-label={ch} onpointerdown={(e) => press(e, () => onkey(ch))}>{ch}</button>
-    {/each}
-  </div>
+  {#if popup}
+    <div class="popup" bind:this={popupEl} role="listbox" aria-label="Varianten van {popup.key}" style:left="{popup.left}px" style:top="{popup.top}px">
+      {#each variants[popup.key] as v, i (v)}
+        <span role="option" aria-selected={i === popup.choice} class={{ chosen: i === popup.choice }}>{v}</span>
+      {/each}
+    </div>
+  {/if}
   {#each rows as row, r (row)}
     <div class="row">
       {#each [...row] as ch (ch)}
-        <button class="key" onpointerdown={(e) => press(e, () => onkey(ch))}>{ch}</button>
+        <button
+          class={['key', { held: held === ch }]}
+          aria-label={variants[ch] ? `${ch}, lang drukken voor accenten` : ch}
+          onpointerdown={(e) => down(e, ch)}
+          onpointermove={move}
+          onpointerup={(e) => up(e, ch)}
+          onpointercancel={cancel}
+          oncontextmenu={(e) => e.preventDefault()}
+        >
+          {ch}
+          {#if variants[ch]}<span class="dot" aria-hidden="true"></span>{/if}
+        </button>
       {/each}
       {#if r === 2}
-        <button class="key wide back" aria-label="Wissen" onpointerdown={(e) => press(e, onback)}>
+        <button class="key wide" aria-label="Wissen" onpointerdown={backDown} onpointerup={backUp} onpointercancel={backUp} oncontextmenu={(e) => e.preventDefault()}>
           <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5H9l-6 7 6 7h12z" /><path d="M17 9l-5 6M12 9l5 6" /></svg>
         </button>
       {/if}
     </div>
   {/each}
   <div class="row">
-    <button class="key space" aria-label="Spatie" onpointerdown={(e) => press(e, () => onkey(' '))}>spatie</button>
-    <button class="key enter" aria-label="Controleren" disabled={!canEnter} onpointerdown={(e) => press(e, onenter)}>
+    <button class="key small" aria-label="Apostrof" onpointerdown={(e) => tap(e, () => onkey("'"))}>'</button>
+    <button class="key small" aria-label="Streepje" onpointerdown={(e) => tap(e, () => onkey('-'))}>-</button>
+    <button class="key space" aria-label="Spatie" onpointerdown={(e) => tap(e, () => onkey(' '))}>spatie</button>
+    <button class="key enter" aria-label="Controleren" disabled={!canEnter} onpointerdown={(e) => tap(e, onenter)}>
       <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
     </button>
   </div>
@@ -49,15 +137,17 @@
 
 <style>
   .kb {
+    position: relative;
     flex-shrink: 0;
     background: #e9ebef;
-    padding: 8px 4px calc(8px + env(safe-area-inset-bottom));
+    padding: 10px 4px calc(10px + env(safe-area-inset-bottom));
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 10px;
     user-select: none;
     -webkit-user-select: none;
-    touch-action: manipulation;
+    -webkit-touch-callout: none;
+    touch-action: none;
   }
   .row {
     display: flex;
@@ -65,9 +155,11 @@
     gap: 5px;
   }
   .key {
+    position: relative;
     flex: 0 1 34px;
     min-width: 0;
     height: 44px;
+    padding: 0;
     border: 0;
     border-radius: 8px;
     background: #fff;
@@ -79,30 +171,62 @@
     justify-content: center;
     cursor: pointer;
   }
+  .key.held,
   .key:active {
     background: #d7dae0;
   }
-  .accents .key {
-    background: #f6f4ff;
-    color: #4b2fc9;
+  /* Keys with accents under a long press. */
+  .dot {
+    position: absolute;
+    top: 4px;
+    right: 5px;
+    width: 3px;
+    height: 3px;
+    border-radius: 2px;
+    background: #b5b5b5;
   }
   .wide {
     flex-basis: 52px;
     background: #cfd3da;
   }
+  .small {
+    flex: 0 0 40px;
+  }
   .space {
     flex: 1 1 auto;
-    max-width: 260px;
+    max-width: 230px;
     font-size: 15px;
     color: #555;
   }
   .enter {
-    flex: 0 0 72px;
+    flex: 0 0 66px;
     background: var(--ink);
     color: #fff;
   }
   .enter:disabled {
     background: #cfd3da;
+  }
+  .popup {
+    position: absolute;
+    z-index: 2;
+    display: flex;
+    gap: 2px;
+    padding: 5px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  }
+  .popup span {
+    width: 34px;
+    height: 44px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+  }
+  .popup .chosen {
+    background: var(--ww);
     color: #fff;
   }
 </style>

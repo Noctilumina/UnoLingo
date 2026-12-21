@@ -149,7 +149,8 @@ type SettingsDto =
       RepsBw: int
       BothDirections: bool
       SkipArticles: bool
-      Speaking: bool }
+      Speaking: bool
+      Regional: bool }
 
 let toDto (s: Settings) : SettingsDto =
     { RepsWw = s.RepsWw
@@ -158,7 +159,8 @@ let toDto (s: Settings) : SettingsDto =
       RepsBw = s.RepsBw
       BothDirections = s.BothDirections
       SkipArticles = s.SkipArticles
-      Speaking = s.Speaking }
+      Speaking = s.Speaking
+      Regional = s.Regional }
 
 let fromDto (d: SettingsDto) : Settings =
     Settings.clamp
@@ -168,7 +170,8 @@ let fromDto (d: SettingsDto) : Settings =
           RepsBw = d.RepsBw
           BothDirections = d.BothDirections
           SkipArticles = d.SkipArticles
-          Speaking = d.Speaking }
+          Speaking = d.Speaking
+          Regional = d.Regional }
 
 let settings (userId: string) : Settings =
     query "SELECT json FROM settings WHERE user_id = $u" [ "$u", box userId ] (fun r -> r.GetString 0)
@@ -262,11 +265,15 @@ type FlagRow =
       ItemId: string
       Exercise: string
       Reason: string
-      CreatedAt: int64 }
+      CreatedAt: int64
+      /// Display name of who flagged it, from their last sign-in.
+      Who: string }
 
 let flags () =
     query
-        "SELECT id, user_id, item_id, exercise, reason, created_at FROM flags ORDER BY created_at DESC"
+        """SELECT f.id, f.user_id, f.item_id, f.exercise, f.reason, f.created_at,
+                  (SELECT display_name FROM auth_sessions a WHERE a.user_id = f.user_id ORDER BY a.created_at DESC LIMIT 1)
+           FROM flags f ORDER BY f.created_at DESC"""
         []
         (fun r ->
             { Id = r.GetString 0
@@ -274,23 +281,26 @@ let flags () =
               ItemId = r.GetString 2
               Exercise = r.GetString 3
               Reason = r.GetString 4
-              CreatedAt = r.GetInt64 5 })
+              CreatedAt = r.GetInt64 5
+              Who = if r.IsDBNull 6 then "" else r.GetString 6 })
 
 type SessionRow =
     { EntryId: string
       Outcome: string
       NewWord: bool
-      WordLearned: bool }
+      WordLearned: bool
+      At: int64 }
 
 let session (userId: string) (sessionId: string) =
     query
-        "SELECT entry_id, outcome, new_word, word_learned FROM answers WHERE user_id = $u AND session_id = $s ORDER BY id"
+        "SELECT entry_id, outcome, new_word, word_learned, at FROM answers WHERE user_id = $u AND session_id = $s ORDER BY id"
         [ "$u", box userId; "$s", box sessionId ]
         (fun r ->
             { EntryId = r.GetString 0
               Outcome = r.GetString 1
               NewWord = r.GetInt32 2 = 1
-              WordLearned = r.GetInt32 3 = 1 })
+              WordLearned = r.GetInt32 3 = 1
+              At = r.GetInt64 4 })
 
 // ---------------------------------------------------------------- sign-in sessions (own address)
 
@@ -332,3 +342,16 @@ let touchAuthSession (id: string) (at: DateTimeOffset) =
 
 let deleteAuthSession (id: string) =
     exec "DELETE FROM auth_sessions WHERE id = $i" [ "$i", box id ]
+
+/// When the learner started, and the entry they got wrong most often: for milestones.
+let firstAnswerAt (userId: string) =
+    query "SELECT MIN(at) FROM answers WHERE user_id = $u" [ "$u", box userId ] (fun r -> if r.IsDBNull 0 then None else Some(r.GetInt64 0))
+    |> List.tryHead
+    |> Option.flatten
+
+let hardestEntry (userId: string) =
+    query
+        "SELECT entry_id FROM answers WHERE user_id = $u AND outcome = 'wrong' GROUP BY entry_id ORDER BY COUNT(*) DESC LIMIT 1"
+        [ "$u", box userId ]
+        (fun r -> r.GetString 0)
+    |> List.tryHead

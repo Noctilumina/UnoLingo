@@ -4,6 +4,10 @@
   import Segments from '../components/Segments.svelte'
   import Throbber from '../components/Throbber.svelte'
   import DutchKeyboard from '../components/DutchKeyboard.svelte'
+  import Confetti from '../components/Confetti.svelte'
+  import Milestone from '../components/Milestone.svelte'
+  import WordTypeTile from '../components/WordTypeTile.svelte'
+  import { cheer } from '../lib/celebrate.svelte'
   import { appKeyboard } from '../lib/appKeyboard.svelte'
   import SentenceText from '../components/SentenceText.svelte'
   import { api, type Exercise, type Feedback } from '../lib/api'
@@ -41,8 +45,6 @@
 
   // Session timer: runs while practising; every five minutes it asks whether to go on.
   const checkInEveryMs = 5 * 60_000
-  /** The question itself waits for the design to be chosen; the counting already runs. */
-  const showCheckIn = false
   const timerKey = `unolingo.timer.${sessionId}`
   type Timer = { start: number; right: number; wrong: number; asked: number }
   const loadTimer = (): Timer => {
@@ -54,7 +56,9 @@
   }
   let timer = $state<Timer>(loadTimer())
   let clock = $state(Date.now())
+  /** The five-minute question is shown instead of the next exercise. */
   let checkIn = $state(false)
+  let checkInDue = false
   const saveTimer = () => {
     try {
       sessionStorage.setItem(timerKey, JSON.stringify(timer))
@@ -121,6 +125,13 @@
     flagId = null
     flagOpen = false
     flagReason = ''
+    if (checkInDue && !firstLoad) {
+      checkInDue = false
+      checkIn = true
+      busy = false
+      pending = null
+      return
+    }
     if (res.done || !res.exercise) {
       finished = true
       exercise = null
@@ -161,11 +172,11 @@
       clock = Date.now()
       // Past the next five-minute mark: ask once for that mark.
       const mark = Math.floor((clock - timer.start) / checkInEveryMs)
-      if (showCheckIn && mark > timer.asked && !checkIn) {
+      if (mark > timer.asked) {
+        // Not in the middle of a question: it comes as the next one.
         timer.asked = mark
         saveTimer()
-        flagOpen = false
-        checkIn = true
+        checkInDue = true
       }
     }, 1000)
     return () => {
@@ -179,12 +190,28 @@
     go(links.home())
   }
 
+  function keepGoing() {
+    checkIn = false
+    load()
+  }
+
   /** Multiple choice: a tap is the answer, checked straight away. */
   function pick(option: string) {
     if (result || busy) return
     confirmKnown = false
     selected = option
     submit()
+  }
+
+  /** Bumped for each learned word, so the confetti plays again. */
+  let confetti = $state(0)
+  let milestone = $state<Feedback['milestone']>(null)
+
+  function celebrateWord(f: Feedback) {
+    if (!f.wordLearned) return
+    confetti++
+    milestone = f.milestone
+    cheer(!!f.milestone)
   }
 
   async function submit() {
@@ -196,6 +223,7 @@
     answered++
     count(feedback.correct)
     result = { kind: 'answered', feedback }
+    celebrateWord(feedback)
     busy = false
     pending = null
     await tick()
@@ -206,10 +234,18 @@
     if (!exercise) return
     busy = true
     pending = good ? 'good' : 'bad'
-    await api.answer(sessionId, exercise, good ? '__goed__' : '__fout__')
+    const feedback = await api.answer(sessionId, exercise, good ? '__goed__' : '__fout__')
     answered++
     count(good)
-    await load()
+    if (feedback.wordLearned) {
+      // A learned word always gets its moment, also after a spoken answer.
+      result = { kind: 'answered', feedback }
+      celebrateWord(feedback)
+      busy = false
+      pending = null
+      await tick()
+      continueButton?.focus()
+    } else await load()
   }
 
   async function later() {
@@ -345,7 +381,7 @@
     <a class="close" href={exitHref} aria-label="Stoppen met oefenen">
       <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
     </a>
-    {#if exercise && info}
+    {#if exercise && info && !checkIn}
       <!-- One bar per item: a new question shows its own progress at once, only an answer animates. -->
       {#key exercise.itemId}
         <Segments
@@ -367,6 +403,34 @@
       <h1>Je bent helemaal bij</h1>
       <p class="muted">Er is nu niets meer te oefenen. Kom later terug, dan staan er weer woorden klaar.</p>
       <a class="btn-primary" href={exitHref}>{answered > 0 ? 'Bekijk je sessie' : 'Naar home'}</a>
+    </main>
+  {:else if checkIn}
+    <main class="page exercise">
+      <div class="ask">
+        <span class="chip pause">
+          <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+          Even pauze
+        </span>
+        <p class="instruction">Je bent al <strong class="time">{mmss(elapsed)}</strong> bezig.</p>
+        <h1>Wil je doorgaan?</h1>
+        <dl class="stats">
+          <div><dt>Beantwoord</dt><dd>{timer.right + timer.wrong}</dd></div>
+          <div class="good"><dt>Goed</dt><dd>{timer.right}</dd></div>
+          <div class="bad"><dt>Fout</dt><dd>{timer.wrong}</dd></div>
+        </dl>
+      </div>
+      <div class="answer-zone">
+        <div class="options grid" role="group" aria-label="Wil je doorgaan?">
+          <button class="option with-icon" onclick={stopPractice}>
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7M6 10v10h12V10" /></svg>
+            Nee
+          </button>
+          <button class="option with-icon" onclick={keepGoing}>
+            Ja
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6" /></svg>
+          </button>
+        </div>
+      </div>
     </main>
   {:else if exercise && info}
     <!-- Rarely used choices at the top, the answers below by the thumb. -->
@@ -421,6 +485,8 @@
           <h1 class={{ long: exercise.question.length > 22 }}>{exercise.question}</h1>
           {#if exercise.translation}<span class="muted translation">{exercise.translation}</span>{/if}
           {#if isTyped && exercise.sentence}<p class="sentence"><SentenceText text={exercise.sentence} /></p>{/if}
+          <!-- English to Dutch: the English example shows which meaning is meant. -->
+          {#if exercise.kind === 'choice' && exercise.sentence}<p class="sentence en"><SentenceText text={exercise.sentence} accent={info.color} /></p>{/if}
         {/if}
       </div>
 
@@ -526,6 +592,9 @@
   </div>
 {/if}
 
+{#key confetti}{#if confetti > 0}<Confetti />{/if}{/key}
+{#if milestone}<Milestone {...milestone} onclose={() => (milestone = null)} />{/if}
+
 {#if flagOpen && exercise}
   <!-- Taps outside the panel only close it: nothing underneath is pressed. -->
   <div class="flag-backdrop" role="presentation" onclick={closeFlag}></div>
@@ -536,23 +605,6 @@
   </section>
 {/if}
 
-{#if checkIn}
-  <!-- Every five minutes: keep going? Taps outside do nothing, an answer is needed. -->
-  <div class="flag-backdrop" role="presentation"></div>
-  <div class={['flag-sheet', 'check-in', result ? 'from-top' : 'from-bottom']} role="dialog" aria-modal="true" aria-labelledby="check-in-title">
-    <h2 id="check-in-title">Je bent al <span class="time">{mmss(elapsed)}</span> bezig</h2>
-    <dl class="stats">
-      <div><dt>Beantwoord</dt><dd>{timer.right + timer.wrong}</dd></div>
-      <div class="good"><dt>Goed</dt><dd>{timer.right}</dd></div>
-      <div class="bad"><dt>Fout</dt><dd>{timer.wrong}</dd></div>
-    </dl>
-    <p class="check-in-q">Wil je doorgaan?</p>
-    <div class="check-in-actions">
-      <button class="btn-secondary" onclick={stopPractice}>Nee</button>
-      <button class="btn-primary" onclick={() => (checkIn = false)}>Ja</button>
-    </div>
-  </div>
-{/if}
 
 {#snippet check()}
   <button class={['check', { loading: pending === 'submit' }]} aria-label="Controleren" disabled={!canSubmit || confirmKnown} onclick={submit}>
@@ -561,6 +613,12 @@
 {/snippet}
 
 {#snippet answeredFeedback(f: Feedback)}
+        {#if f.wordLearned && exercise}
+          <div class="learned-line">
+            <WordTypeTile type={exercise.type} size={44} radius={14} />
+            <span class="learned-text"><h2>Woord geleerd!</h2><span>{f.display} zit nu in je geheugen</span></span>
+          </div>
+        {:else}
         <div class="verdict-line {f.correct ? 'good' : 'bad'}">
           <span class="badge">
             {#if f.correct}
@@ -570,11 +628,11 @@
             {/if}
           </span>
           <h2>{f.correct ? 'Goed' : 'Niet goed'}</h2>
-          {#if f.wordLearned}<span class="learned">Woord geleerd</span>{/if}
         </div>
+        {/if}
         {#if f.correct}
           <div class="answers">
-            <span class="a-col"><span class="muted small">Jouw antwoord</span><span class="a good">{f.userAnswer}</span></span>
+            <span class="a-col"><span class="muted small">{f.userAnswer.startsWith('__') ? 'Het antwoord' : 'Jouw antwoord'}</span><span class="a good">{f.userAnswer.startsWith('__') ? f.correctAnswer : f.userAnswer}</span></span>
           </div>
         {:else}
           <div class="answers two">
@@ -586,6 +644,42 @@
 {/snippet}
 
 <style>
+  .learned-line {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .learned-text {
+    display: flex;
+    flex-direction: column;
+  }
+  .learned-text h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: #146b47;
+  }
+  .learned-text span {
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+  .sentence.en {
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--ink-2);
+  }
+  .chip.pause {
+    background: #f4f4f4;
+    color: var(--ink);
+  }
+  .option.with-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-weight: 600;
+  }
   .shell {
     position: fixed;
     left: 0;
@@ -621,11 +715,6 @@
   }
   .shell.kb h1 {
     font-size: 28px;
-  }
-  .check-in h2 {
-    margin: 0;
-    font-size: 20px;
-    font-weight: 700;
   }
   .time {
     font-variant-numeric: tabular-nums;
@@ -663,18 +752,6 @@
   }
   .stats .bad dd {
     color: var(--bad);
-  }
-  .check-in-q {
-    margin: 6px 0 0;
-    font-size: 16px;
-    font-weight: 600;
-  }
-  .check-in-actions {
-    display: flex;
-    gap: 10px;
-  }
-  .check-in-actions > * {
-    flex: 1;
   }
   .tool.flagged {
     color: var(--bad);

@@ -33,6 +33,16 @@ let arr (el: JsonElement) (name: string) =
 let skipSenseTags =
     set [ "form-of"; "alt-of"; "obsolete"; "archaic"; "dialectal"; "rare"; "misspelling"; "nonstandard"; "dated"; "historical"; "abbreviation"; "initialism" ]
 
+/// Where a meaning is used, when that is not the Netherlands: a country code for its flag.
+let regionOf (tags: Set<string>) =
+    if tags.Contains "Netherlands" then ""
+    elif tags.Contains "Belgium" || tags.Contains "Flanders" || tags.Contains "Flemish" then "BE"
+    elif tags.Contains "Suriname" then "SR"
+    elif tags.Contains "Indonesia" then "ID"
+    elif tags.Contains "Antilles" then "CW"
+    elif tags.Contains "South-Africa" then "ZA"
+    else ""
+
 /// Forms we never ask for.
 let skipFormTags =
     set [ "archaic"; "subjunctive"; "Flanders"; "formal"; "colloquial"; "majestic"; "subordinate-clause"; "obsolete"; "dialectal"; "alternative"; "table-tags"; "inflection-template"; "class" ]
@@ -149,11 +159,23 @@ let parseEntry (el: JsonElement) : Out option =
                             | _ -> None)
                         |> List.tryHead
 
+                    let region = regionOf (tagsOf s)
+
                     match example with
-                    | Some(nl, en) -> Some [ gloss; nl; en ]
-                    | None -> Some [ gloss; ""; "" ])
+                    | Some(nl, en) -> Some [ gloss; nl; en; region ]
+                    | None -> Some [ gloss; ""; ""; region ])
             |> List.distinctBy List.head
             |> List.truncate 3
+            // A country on every meaning of a noun is usually a note about its gender or
+            // diminutive in that country (boek, boekske), not a different word: only a
+            // meaning that differs from the others counts.
+            |> fun ms ->
+                let regionsOf = ms |> List.map (fun m -> m.[3]) |> List.distinct
+
+                if t = "zn" && regionsOf.Length = 1 then
+                    ms |> List.map (fun m -> m.[0] :: m.[1] :: m.[2] :: [ "" ])
+                else
+                    ms
 
         if meanings.IsEmpty then
             None
@@ -490,7 +512,7 @@ let addSentences (sentences: (string * string)[]) (entries: Out list) =
                                 | Some(nl, en, _) ->
                                     taken.Add nl |> ignore
                                     filled <- filled + 1
-                                    [ m.[0]; nl; en ]
+                                    m.[0] :: nl :: en :: List.skip 3 m
                                 | None -> m)
 
                 { e with M = m; HasExamples = m |> List.exists (fun x -> x.[1] <> "") }
@@ -528,8 +550,8 @@ let addGenerated (file: string) (entries: Out list) =
                     | true, (_, _, "skip") -> Some m
                     | true, (_, _, ("vulgar" | "bad-gloss" | "drop")) -> Some m
                     // A reviewed replacement for a sentence that was ambiguous or wrong.
-                    | true, (nl, en, "override") when nl <> "" && en <> "" -> filled <- filled + 1; Some [ m.[0]; nl; en ]
-                    | true, (nl, en, _) when m.[1] = "" && nl <> "" && en <> "" -> filled <- filled + 1; Some [ m.[0]; nl; en ]
+                    | true, (nl, en, "override") when nl <> "" && en <> "" -> filled <- filled + 1; Some(m.[0] :: nl :: en :: List.skip 3 m)
+                    | true, (nl, en, _) when m.[1] = "" && nl <> "" && en <> "" -> filled <- filled + 1; Some(m.[0] :: nl :: en :: List.skip 3 m)
                     | _ -> Some m)
                 |> List.choose id
 

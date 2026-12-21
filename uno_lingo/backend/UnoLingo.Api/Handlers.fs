@@ -83,7 +83,8 @@ let remaining (dict: Dictionary) (st: UserState) (e: Entry) =
         let left =
             needed - (Map.tryFind i.Id st.Progress |> Option.map _.Reps |> Option.defaultValue 0)
 
-        if left = 1 then "Nog 1 keer" else sprintf "Nog %d keer" left
+        // Mastery is in points (right first time counts double), not in times.
+        if left = 1 then "Nog 1 punt" else sprintf "Nog %d punten" left
     | _, xs -> sprintf "Nog %d onderdelen" xs.Length
 
 let entryRow (dict: Dictionary) (st: UserState) (e: Entry) =
@@ -120,7 +121,8 @@ let entryDetail (dict: Dictionary) (st: UserState) (e: Entry) =
         |> List.map (fun m ->
             {| english = m.English
                exampleNl = m.ExampleNl
-               exampleEn = m.ExampleEn |})
+               exampleEn = m.ExampleEn
+               region = m.Region |})
        items =
         itemsOfEntry dict e.Id
         |> List.map (fun i ->
@@ -381,8 +383,34 @@ let private record (dict: Dictionary) (st: UserState) (sessionId: string) (item:
     let p = Map.tryFind item.Id st.Progress |> Option.defaultValue (fresh item.Id) |> update
     Db.saveProgress st.User.Id p
     let after = entryStatus entryItems (st.Progress.Add(p.ItemId, p)) (st.Known.Contains item.Entry.Id)
-    Db.logAnswer st.User.Id sessionId item.Id item.Entry.Id outcome (before = New) (before <> Learned && after = Learned) t
-    p, after
+    let newlyLearned = before <> Learned && after = Learned
+    Db.logAnswer st.User.Id sessionId item.Id item.Entry.Id outcome (before = New) newlyLearned t
+    p, after, newlyLearned
+
+/// Round numbers of learned words get a celebration of their own.
+let private milestones = set [ 10; 25; 50; 100; 250; 500; 1000; 2500; 5000; 10000; 25000; 50000 ]
+
+let private milestoneOf (dict: Dictionary) (user: User) =
+    let st = loadState user
+
+    let entries =
+        (st.Progress |> Seq.choose (fun kv -> dict.ItemById.TryFind kv.Key |> Option.map (fun i -> i.Entry.Id)))
+        |> Seq.append st.Known
+        |> Seq.distinct
+        |> Seq.choose dict.ById.TryFind
+
+    let learned = entries |> Seq.filter (fun e -> entryStatusOf dict st e = Learned) |> Seq.length
+
+    if milestones.Contains learned then
+        let days =
+            Db.firstAnswerAt user.Id
+            |> Option.map (fun first -> int ((now () - first) / 86_400_000L) + 1)
+            |> Option.defaultValue 1
+
+        let hardest = Db.hardestEntry user.Id |> Option.bind dict.ById.TryFind |> Option.map Entry.display
+        box {| count = learned; days = days; hardest = hardest |> Option.toObj |}
+    else
+        null
 
 let answer (dict: Dictionary) (user: User) : HttpHandler =
     fun next ctx ->
@@ -402,7 +430,7 @@ let answer (dict: Dictionary) (user: User) : HttpHandler =
                     | SpeakSentence, _ -> false
                     | _ -> isCorrect item direction req.Answer
 
-                let p, status =
+                let p, _, newlyLearned =
                     if isRight then
                         record dict st req.SessionId item Db.Correct (correct needed t)
                     else
@@ -416,9 +444,12 @@ let answer (dict: Dictionary) (user: User) : HttpHandler =
                            note = note item
                            entryId = item.Entry.Id
                            lemma = item.Entry.Lemma
+                           display = Entry.display item.Entry
                            repsDone = min p.Reps needed
                            repsTotal = needed
-                           wordLearned = (status = Learned) |}
+                           // Only the moment it becomes learned, not every review afterwards.
+                           wordLearned = newlyLearned
+                           milestone = (if newlyLearned then milestoneOf dict user else null) |}
                         next
                         ctx
             | _ -> return! badRequest "unknown item or direction" next ctx
@@ -483,6 +514,7 @@ let sessionSummary (dict: Dictionary) (user: User) (sessionId: string) : HttpHan
                ``type`` = WordType.code e.Type
                english = Entry.english e
                status = statusCode status
+               learnedNow = rows |> List.exists (fun r -> r.EntryId = e.Id && r.WordLearned)
                text =
                 match status with
                 | Learned -> "Geleerd"
@@ -495,6 +527,10 @@ let sessionSummary (dict: Dictionary) (user: User) (sessionId: string) : HttpHan
            learnedWords = rows |> List.filter _.WordLearned |> List.map _.EntryId |> List.distinct |> List.length
            newWords = rows |> List.filter _.NewWord |> List.map _.EntryId |> List.distinct |> List.length
            skipped = count "later"
+           minutes =
+            match rows with
+            | [] -> 0
+            | _ -> int ((rows |> List.map _.At |> List.max) - (rows |> List.map _.At |> List.min)) / 60_000
            words = practised |}
 
 /// Flags an exercise (or updates the reason of a flag); the id comes from the app.
@@ -528,6 +564,68 @@ let listFlags : HttpHandler =
                     itemId = f.ItemId
                     exercise = Text.Json.JsonDocument.Parse(f.Exercise).RootElement
                     reason = f.Reason
+                    who = f.Who
                     createdAt = DateTimeOffset.FromUnixTimeMilliseconds(f.CreatedAt).ToString("yyyy-MM-dd HH:mm") |}))
             next
             ctx
+
+/// Every form of every word, to find the dictionary word behind a word in a sentence:
+/// gekocht -> kopen (voltooid deelwoord), huizen -> huis (meervoud). Built once.
+let mutable private formIndex: Collections.Generic.Dictionary<string, Entry * string> option = None
+
+let private formsOf (dict: Dictionary) =
+    match formIndex with
+    | Some index -> index
+    | None ->
+        let index = Collections.Generic.Dictionary<string, Entry * string>()
+
+        // Entries come in leervolgorde, so the most common word wins a shared form.
+        let add (form: string) (e: Entry) (what: string) =
+            let k = form.ToLowerInvariant()
+            if not (k.Contains ' ') && not (index.ContainsKey k) then index.[k] <- (e, what)
+
+        for e in dict.Entries do
+            e.Plural |> Option.iter (fun p -> add p e "het meervoud")
+
+            for f in e.Forms do
+                let what =
+                    match f.Key with
+                    | "ik" | "jij" | "hij" | "wij" | "jullie" | "zij" -> "de tegenwoordige tijd"
+                    | "ik-vt" | "wij-vt" -> "de verleden tijd"
+                    | "vd" -> "het voltooid deelwoord"
+                    | "gb" -> "de gebiedende wijs"
+                    | "vergrotend" -> "de vergrotende trap"
+                    | "overtreffend" -> "de overtreffende trap"
+                    | _ -> "een verbogen vorm"
+
+                add f.Value e what
+
+        formIndex <- Some index
+        index
+
+/// The dictionary word behind a word as it appears in a sentence.
+let lookup (dict: Dictionary) : HttpHandler =
+    fun next ctx ->
+        let w = (ctx.TryGetQueryStringValue "w" |> Option.defaultValue "").Trim().ToLowerInvariant()
+        let first (e: Entry) = e.Meanings |> List.tryHead |> Option.map _.English |> Option.defaultValue ""
+
+        let answer (e: Entry) (form: string option) =
+            {| lemma = e.Lemma
+               ``type`` = WordType.code e.Type
+               english = first e
+               form = form |> Option.toObj |}
+
+        // A word of its own, or a form of another word: the more common one wins
+        // (huizen is a rare verb, but almost always the plural of huis).
+        let own = entriesOfLemma dict w |> List.sortBy _.Rank |> List.tryHead
+
+        let asForm =
+            match (formsOf dict).TryGetValue w with
+            | true, found -> Some found
+            | _ -> None
+
+        match own, asForm with
+        | Some e, Some(f, what) when f.Rank < e.Rank -> json (answer f (Some(what + " van " + f.Lemma))) next ctx
+        | Some e, _ -> json (answer e None) next ctx
+        | None, Some(f, what) -> json (answer f (Some(what + " van " + f.Lemma))) next ctx
+        | None, None -> notFound "unknown word" next ctx
