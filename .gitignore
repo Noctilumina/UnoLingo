@@ -11,3 +11,6 @@ uno_lingo/backend/UnoLingo.Api/wwwroot/
 *.user
 
 dist/
+
+# Pixabay sounds: the licence allows them in the app, not as files on their own.
+uno_lingo/frontend/public/sounds/

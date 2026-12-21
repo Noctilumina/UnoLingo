@@ -1,5 +1,9 @@
 # Wat is er nieuw
 
+## 0.13.4 – 21 december 2026
+
+- **Echte geluiden.** Een geleerd woord klinkt nu als bonuspunten, een mijlpaal als een overwinningsfanfare met bellen. Beide geluiden komen van Pixabay.
+
 ## 0.13.3 – 21 december 2026
 
 - **Confetti valt gelijkmatig.** De stukjes bleven halverwege het scherm even hangen; nu vallen ze in één beweging door en wiegen ze los daarvan heen en weer.

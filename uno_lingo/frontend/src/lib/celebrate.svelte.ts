@@ -136,6 +136,32 @@ function fanfare(ctx: AudioContext, out: AudioNode, t: number) {
   for (const f of [C5, E5, G5, C6]) brass(ctx, out, f, t + 1.0, 1.3, 0.08)
 }
 
+/**
+ * Recorded sounds from Pixabay, when the add-on has them: bonus points for a word, a
+ * victory fanfare for a milestone. They are not in the public repository (the licence
+ * forbids passing them on as files), so a build without them uses the generated sound.
+ */
+const recorded: Record<string, Promise<AudioBuffer | null>> = {}
+
+function loadSound(ctx: AudioContext, name: string) {
+  recorded[name] ??= fetch(`sounds/${name}.mp3`)
+    .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(r.status)))
+    .then((data) => ctx.decodeAudioData(data))
+    .catch(() => null)
+  return recorded[name]
+}
+
+/** Plays a recorded sound; false when there is none. */
+async function playRecorded(ctx: AudioContext, name: string) {
+  const buffer = await loadSound(ctx, name)
+  if (!buffer) return false
+  const src = ctx.createBufferSource()
+  src.buffer = buffer
+  src.connect(ctx.destination)
+  src.start()
+  return true
+}
+
 /** Applause and a cheering crowd; a milestone opens with a fanfare and gets a bigger crowd. */
 function cheerSound(big: boolean) {
   try {
@@ -161,8 +187,20 @@ function cheerSound(big: boolean) {
   }
 }
 
+/** The recorded sound if the add-on has it, otherwise applause and cheering. */
+async function celebrateSound(big: boolean) {
+  try {
+    audio ??= new AudioContext()
+    if (audio.state === 'suspended') await audio.resume()
+    if (await playRecorded(audio, big ? 'mijlpaal' : 'woord')) return
+  } catch {
+    // Fall through to the generated sound.
+  }
+  cheerSound(big)
+}
+
 /** A word was learned: vibrate and chime, as set on this device. */
 export function cheer(big = false) {
   if (celebrate.vibrate && canVibrate) navigator.vibrate(big ? [40, 60, 40, 60, 90] : [35, 50, 60])
-  if (celebrate.chime) cheerSound(big)
+  if (celebrate.chime) void celebrateSound(big)
 }
