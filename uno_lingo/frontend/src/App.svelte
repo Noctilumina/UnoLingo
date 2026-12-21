@@ -15,6 +15,7 @@
   import { router } from './lib/router.svelte'
   import { app } from './lib/session.svelte'
   import { isWordType } from './lib/wordTypes'
+  import { startScreenAwake } from './lib/screenAwake.svelte'
 
   /** The splash shows at least this long, so the tip can be read. */
   const minimumSplashMs = 1400
@@ -23,6 +24,7 @@
   let splashDone = $state(false)
 
   onMount(() => {
+    startScreenAwake()
     const timer = setTimeout(() => (splashDone = true), minimumSplashMs)
     api
       .me()

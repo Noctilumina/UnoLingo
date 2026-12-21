@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.12.0 – 21 December 2026
+
+- **The question stays in view when you type.** When the keyboard opens, the practice screen shrinks to the space above it: the question stays at the top, the field sits right above the keyboard, and the toolbar steps aside. If space runs out, the bottom gives way, never the question.
+- **Scherm aan houden.** A new setting in Profiel keeps your screen on while you use the app, with a timeout (5, 10, 15 or 30 minutes without tapping, or never) after which the phone's own screen timeout applies again. It is a setting per device.
+
 ## 0.11.3 – 21 December 2026
 
 - **Feedback is a toggle.** Tap Feedback again to take it back. A question you flagged earlier shows the red flag again when it comes back, so it can always be withdrawn.

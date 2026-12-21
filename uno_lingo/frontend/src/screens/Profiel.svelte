@@ -8,6 +8,8 @@
   import { back, links } from '../lib/router.svelte'
   import { app, inHomeAssistant } from '../lib/session.svelte'
   import { wordTypeOrder, wordTypes, type WordType } from '../lib/wordTypes'
+  import { awakeChoices, saveScreenAwake, screenAwake } from '../lib/screenAwake.svelte'
+  import { appKeyboard, saveAppKeyboard } from '../lib/appKeyboard.svelte'
 
   let settings = $state<Settings | null>(null)
   let help = $state<WordType | null>(null)
@@ -99,6 +101,66 @@
   {/if}
 
   <section>
+    <h2 class="label-caps">Toetsenbord</h2>
+    <div class="row">
+      <span class="row-main">
+        <span class="row-title toggle-title">Toetsenbord van de taal die je leert</span>
+        <span class="row-sub">Typ met een Nederlands toetsenbord met é, ë en ï, in plaats van het toetsenbord van je telefoon. Geldt voor dit toestel.</span>
+      </span>
+      <button
+        role="switch"
+        aria-checked={appKeyboard.on}
+        aria-label="Toetsenbord van de taal die je leert"
+        class={['switch', { on: appKeyboard.on }]}
+        onclick={() => {
+          appKeyboard.on = !appKeyboard.on
+          saveAppKeyboard()
+        }}><span></span></button
+      >
+    </div>
+  </section>
+
+  <section>
+    <h2 class="label-caps">Scherm</h2>
+    <div class="row">
+      <span class="row-main">
+        <span class="row-title toggle-title">Scherm aan houden</span>
+        <span class="row-sub">{screenAwake.supported ? 'Je scherm gaat niet uit terwijl je oefent. Geldt voor dit toestel.' : 'Deze browser kan het scherm niet aan houden.'}</span>
+      </span>
+      <button
+        role="switch"
+        aria-checked={screenAwake.on}
+        aria-label="Scherm aan houden"
+        disabled={!screenAwake.supported}
+        class={['switch', { on: screenAwake.on }]}
+        onclick={() => {
+          screenAwake.on = !screenAwake.on
+          saveScreenAwake()
+        }}><span></span></button
+      >
+    </div>
+    {#if screenAwake.on}
+      <div class="row">
+        <span class="row-main">
+          <span class="row-title toggle-title">Toch uit na</span>
+          <span class="row-sub">Zonder tikken gaat je scherm na deze tijd weer gewoon uit</span>
+        </span>
+        <select
+          class="awake-select"
+          aria-label="Toch uit na"
+          value={screenAwake.minutes}
+          onchange={(e) => {
+            screenAwake.minutes = Number(e.currentTarget.value)
+            saveScreenAwake()
+          }}
+        >
+          {#each awakeChoices as m (m)}<option value={m}>{m === 0 ? 'Nooit' : `${m} min`}</option>{/each}
+        </select>
+      </div>
+    {/if}
+  </section>
+
+  <section>
     <h2 class="label-caps">Over Uno Lingo</h2>
     <a class="row about" href={links.nieuw()}>
       <span class="row-main">
@@ -132,6 +194,16 @@
 {/if}
 
 <style>
+  .awake-select {
+    flex-shrink: 0;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 12px;
+    border: 1.5px solid var(--line-strong);
+    background: var(--paper);
+    color: var(--ink);
+    font: 600 15px Sora, sans-serif;
+  }
   .about {
     color: inherit;
     text-decoration: none;

@@ -3,6 +3,8 @@
   import Loading from '../components/Loading.svelte'
   import Segments from '../components/Segments.svelte'
   import Throbber from '../components/Throbber.svelte'
+  import DutchKeyboard from '../components/DutchKeyboard.svelte'
+  import { appKeyboard } from '../lib/appKeyboard.svelte'
   import SentenceText from '../components/SentenceText.svelte'
   import { api, type Exercise, type Feedback } from '../lib/api'
   import { go, links } from '../lib/router.svelte'
@@ -36,6 +38,38 @@
   let feedbackHeight = $state(0)
   let pending = $state<'submit' | 'next' | 'known' | 'good' | 'bad' | 'show' | null>(null)
   let lastItem = ''
+
+  // Session timer: runs while practising; every five minutes it asks whether to go on.
+  const checkInEveryMs = 5 * 60_000
+  /** The question itself waits for the design to be chosen; the counting already runs. */
+  const showCheckIn = false
+  const timerKey = `unolingo.timer.${sessionId}`
+  type Timer = { start: number; right: number; wrong: number; asked: number }
+  const loadTimer = (): Timer => {
+    try {
+      const t = JSON.parse(sessionStorage.getItem(timerKey) ?? 'null')
+      if (t && typeof t.start === 'number') return t
+    } catch {}
+    return { start: Date.now(), right: 0, wrong: 0, asked: 0 }
+  }
+  let timer = $state<Timer>(loadTimer())
+  let clock = $state(Date.now())
+  let checkIn = $state(false)
+  const saveTimer = () => {
+    try {
+      sessionStorage.setItem(timerKey, JSON.stringify(timer))
+    } catch {}
+  }
+  const elapsed = $derived(Math.max(0, clock - timer.start))
+  const mmss = (ms: number) => {
+    const sec = Math.floor(ms / 1000)
+    return `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`
+  }
+  function count(right: boolean) {
+    if (right) timer.right++
+    else timer.wrong++
+    saveTimer()
+  }
   // Flag: the learner thinks this exercise is wrong. It stays flagged; the reason is optional.
   let flagId = $state<string | null>(null)
   let flagOpen = $state(false)
@@ -44,10 +78,26 @@
   let flagField: HTMLTextAreaElement | undefined = $state()
 
   let input: HTMLInputElement | undefined = $state()
+
+  // The on-screen keyboard takes the bottom of the screen; the visual viewport says how much is left.
+  let keyboardOpen = $state(false)
+  let fullHeight = 0
+  function fitToKeyboard() {
+    const vv = window.visualViewport
+    const h = vv?.height ?? window.innerHeight
+    const root = document.documentElement.style
+    root.setProperty('--vvh', `${h}px`)
+    root.setProperty('--vv-top', `${vv?.offsetTop ?? 0}px`)
+    // Compared with the tallest the screen has been: a keyboard takes well over 150px.
+    fullHeight = Math.max(fullHeight, h)
+    keyboardOpen = fullHeight - h > 150 && document.activeElement?.tagName === 'INPUT'
+  }
   let continueButton: HTMLButtonElement | undefined = $state()
 
   const info = $derived(exercise ? wordTypes[exercise.type] : null)
   const isTyped = $derived(exercise?.kind === 'letters' || exercise?.kind === 'typing')
+  /** The app's Dutch keyboard is shown instead of the phone's. */
+  const ownKeyboard = $derived(appKeyboard.on && isTyped && !result)
   const canSubmit = $derived(
     !!exercise && !result && !busy && (isTyped ? typed.trim().length > 0 : selected !== null),
   )
@@ -85,12 +135,49 @@
     busy = false
     pending = null
     await tick()
-    if (isTyped) input?.focus()
+    if (isTyped && !appKeyboard.on) input?.focus()
   }
 
   onMount(() => {
+    fitToKeyboard()
+    const vv = window.visualViewport
+    vv?.addEventListener('resize', fitToKeyboard)
+    vv?.addEventListener('scroll', fitToKeyboard)
+    window.addEventListener('resize', fitToKeyboard)
+    document.addEventListener('focusin', fitToKeyboard)
+    document.addEventListener('focusout', fitToKeyboard)
+    const unfit = () => {
+      vv?.removeEventListener('resize', fitToKeyboard)
+      vv?.removeEventListener('scroll', fitToKeyboard)
+      window.removeEventListener('resize', fitToKeyboard)
+      document.removeEventListener('focusin', fitToKeyboard)
+      document.removeEventListener('focusout', fitToKeyboard)
+      document.documentElement.style.removeProperty('--vvh')
+      document.documentElement.style.removeProperty('--vv-top')
+    }
     load()
+    saveTimer()
+    const tick = setInterval(() => {
+      clock = Date.now()
+      // Past the next five-minute mark: ask once for that mark.
+      const mark = Math.floor((clock - timer.start) / checkInEveryMs)
+      if (showCheckIn && mark > timer.asked && !checkIn) {
+        timer.asked = mark
+        saveTimer()
+        flagOpen = false
+        checkIn = true
+      }
+    }, 1000)
+    return () => {
+      clearInterval(tick)
+      unfit()
+    }
   })
+
+  function stopPractice() {
+    checkIn = false
+    go(links.home())
+  }
 
   /** Multiple choice: a tap is the answer, checked straight away. */
   function pick(option: string) {
@@ -107,6 +194,7 @@
     const answer = isTyped ? typed : selected!
     const feedback = await api.answer(sessionId, exercise, answer)
     answered++
+    count(feedback.correct)
     result = { kind: 'answered', feedback }
     busy = false
     pending = null
@@ -120,6 +208,7 @@
     pending = good ? 'good' : 'bad'
     await api.answer(sessionId, exercise, good ? '__goed__' : '__fout__')
     answered++
+    count(good)
     await load()
   }
 
@@ -199,6 +288,27 @@
     flagOpen = false
   }
 
+  function typeKey(ch: string) {
+    if (!exercise || result || busy) return
+    if (exercise.kind === 'letters' && exercise.letterCount && typed.length >= exercise.letterCount) return
+    typed += ch
+  }
+
+  function backKey() {
+    if (result || busy) return
+    typed = typed.slice(0, -1)
+  }
+
+  /** A physical keyboard still works next to the app's own (on a computer). */
+  function onWindowKey(e: KeyboardEvent) {
+    if (!ownKeyboard || flagOpen || checkIn || e.ctrlKey || e.metaKey || e.altKey) return
+    if (e.key === 'Enter') submit()
+    else if (e.key === 'Backspace') backKey()
+    else if (e.key.length === 1 && /[\p{L}' -]/u.test(e.key)) typeKey(e.key.toLowerCase())
+    else return
+    e.preventDefault()
+  }
+
   function onKey(e: KeyboardEvent) {
     if (e.key === 'Enter') {
       e.preventDefault()
@@ -224,9 +334,13 @@
   )
 </script>
 
+<svelte:window onkeydown={onWindowKey} />
+
 {#if firstLoad}
   <Loading />
 {:else}
+  <!-- Exactly the visible screen above the keyboard: the question never scrolls away. -->
+  <div class={['shell', { kb: keyboardOpen }]}>
   <header>
     <a class="close" href={exitHref} aria-label="Stoppen met oefenen">
       <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
@@ -337,13 +451,15 @@
                 bind:value={typed}
                 maxlength={exercise.letterCount ?? undefined}
                 disabled={!!result}
+                readonly={appKeyboard.on}
+                inputmode={appKeyboard.on ? 'none' : undefined}
                 autocomplete="off"
                 autocapitalize="off"
                 spellcheck="false"
                 onkeydown={onKey}
               />
             </label>
-            {@render check()}
+            {#if !appKeyboard.on}{@render check()}{/if}
           </div>
           <span class="muted small center">{exercise.letterCount} letters</span>
         {:else if exercise.kind === 'typing'}
@@ -354,13 +470,15 @@
                 bind:this={input}
                 bind:value={typed}
                 disabled={!!result}
+                readonly={appKeyboard.on}
+                inputmode={appKeyboard.on ? 'none' : undefined}
                 autocomplete="off"
                 autocapitalize="off"
                 spellcheck="false"
                 onkeydown={onKey}
               />
             </label>
-            {@render check()}
+            {#if !appKeyboard.on}{@render check()}{/if}
           </div>
         {:else if exercise.kind === 'speaking'}
           <section class="speak">
@@ -384,6 +502,10 @@
     </main>
     {/key}
 
+    {#if ownKeyboard}
+      <DutchKeyboard onkey={typeKey} onback={backKey} onenter={submit} canEnter={canSubmit} />
+    {/if}
+
     {#if result}
       <section class="feedback" aria-live="polite" bind:clientHeight={feedbackHeight}>
         {#if result.kind === 'answered'}
@@ -401,6 +523,7 @@
       </section>
     {/if}
   {/if}
+  </div>
 {/if}
 
 {#if flagOpen && exercise}
@@ -411,6 +534,24 @@
     <textarea id="flag-reason" bind:this={flagField} bind:value={flagReason} oninput={onReason} rows="3" maxlength="2000"></textarea>
     <button class="btn-secondary" onclick={closeFlag}>Sluiten</button>
   </section>
+{/if}
+
+{#if checkIn}
+  <!-- Every five minutes: keep going? Taps outside do nothing, an answer is needed. -->
+  <div class="flag-backdrop" role="presentation"></div>
+  <div class={['flag-sheet', 'check-in', result ? 'from-top' : 'from-bottom']} role="dialog" aria-modal="true" aria-labelledby="check-in-title">
+    <h2 id="check-in-title">Je bent al <span class="time">{mmss(elapsed)}</span> bezig</h2>
+    <dl class="stats">
+      <div><dt>Beantwoord</dt><dd>{timer.right + timer.wrong}</dd></div>
+      <div class="good"><dt>Goed</dt><dd>{timer.right}</dd></div>
+      <div class="bad"><dt>Fout</dt><dd>{timer.wrong}</dd></div>
+    </dl>
+    <p class="check-in-q">Wil je doorgaan?</p>
+    <div class="check-in-actions">
+      <button class="btn-secondary" onclick={stopPractice}>Nee</button>
+      <button class="btn-primary" onclick={() => (checkIn = false)}>Ja</button>
+    </div>
+  </div>
 {/if}
 
 {#snippet check()}
@@ -445,6 +586,96 @@
 {/snippet}
 
 <style>
+  .shell {
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: var(--vv-top, 0px);
+    height: var(--vvh, 100dvh);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--paper);
+  }
+  .shell > header,
+  .shell > .toolbar,
+  .shell > .confirm-bar {
+    flex-shrink: 0;
+  }
+  .shell > main {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+  }
+  /* Keyboard open: room for the question first; the toolbar steps aside and
+     the answer area is clipped at the bottom rather than the question scrolling away. */
+  .shell.kb > .toolbar,
+  .shell.kb > .confirm-bar,
+  .shell.kb .chip {
+    display: none;
+  }
+  .shell.kb > main {
+    overflow: hidden;
+    padding-top: 14px;
+    gap: 14px;
+  }
+  .shell.kb h1 {
+    font-size: 28px;
+  }
+  .check-in h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .time {
+    font-variant-numeric: tabular-nums;
+    color: var(--ww);
+  }
+  .stats {
+    margin: 4px 0 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .stats div {
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: #f6f6f6;
+  }
+  .stats dt {
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+  .stats dd {
+    margin: 2px 0 0;
+    font-size: 24px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .stats .good {
+    background: var(--good-bg);
+  }
+  .stats .good dd {
+    color: var(--good);
+  }
+  .stats .bad {
+    background: var(--bad-bg);
+  }
+  .stats .bad dd {
+    color: var(--bad);
+  }
+  .check-in-q {
+    margin: 6px 0 0;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .check-in-actions {
+    display: flex;
+    gap: 10px;
+  }
+  .check-in-actions > * {
+    flex: 1;
+  }
   .tool.flagged {
     color: var(--bad);
   }
@@ -596,9 +827,6 @@
     gap: 24px;
     padding-top: 22px;
     padding-bottom: calc(20px + env(safe-area-inset-bottom));
-    /* Top bar 60px plus the toolbar: the answer zone sits at the bottom of the screen. */
-    min-height: calc(100vh - 129px);
-    min-height: calc(100dvh - 129px);
   }
   .answer-zone {
     margin-top: auto;
