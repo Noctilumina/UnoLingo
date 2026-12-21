@@ -17,7 +17,10 @@ export function currentSession(): string {
   return id
 }
 
+/** Ends the practice session: a new one, with its own timer, starts next time. */
 export function endSession() {
+  const id = sessionStorage.getItem(sessionKey)
+  if (id) sessionStorage.removeItem(`unolingo.timer.${id}`)
   sessionStorage.removeItem(sessionKey)
 }
 

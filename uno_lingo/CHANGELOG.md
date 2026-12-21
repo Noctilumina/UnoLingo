@@ -1,5 +1,9 @@
 # Wat is er nieuw
 
+## 0.14.3 – 21 december 2026
+
+- **Een eerlijke oefentimer.** De timer telt alleen nog de tijd dat je echt aan het oefenen bent: met het oefenscherm open en de app in beeld. Ga je naar een andere app, zet je je telefoon weg of kijk je in het woordenboek, dan staat hij stil, en tijdens de vraag Wil je doorgaan? ook. Stop je, met Nee of via het kruisje, dan begint de timer de volgende keer weer bij nul.
+
 ## 0.14.2 – 21 december 2026
 
 - **Tikken voelen.** Elke knop en elke toets van het toetsenbord geeft een heel korte trilling als je hem indrukt, zoals het toetsenbord van je telefoon. Uit te zetten in Profiel, onder Toetsenbord. Werkt op Android; een iPhone laat een website niet trillen.

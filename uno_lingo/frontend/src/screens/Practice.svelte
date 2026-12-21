@@ -14,7 +14,7 @@
   import SentenceText from '../components/SentenceText.svelte'
   import { api, type Exercise, type Feedback } from '../lib/api'
   import { go, links } from '../lib/router.svelte'
-  import { currentSession } from '../lib/session.svelte'
+  import { currentSession, endSession } from '../lib/session.svelte'
   import { wordTypes } from '../lib/wordTypes'
 
   let { focus }: { focus: string } = $props()
@@ -45,28 +45,30 @@
   let pending = $state<'submit' | 'next' | 'known' | 'good' | 'bad' | 'show' | null>(null)
   let lastItem = ''
 
-  // Session timer: runs while practising; every five minutes it asks whether to go on.
+  // Session timer: counts only the time you actually practise (this screen open and the app
+  // on screen); every five minutes of that it asks whether to go on.
   const checkInEveryMs = 5 * 60_000
   const timerKey = `unolingo.timer.${sessionId}`
-  type Timer = { start: number; right: number; wrong: number; asked: number }
+  type Timer = { active: number; right: number; wrong: number; asked: number }
   const loadTimer = (): Timer => {
     try {
       const t = JSON.parse(sessionStorage.getItem(timerKey) ?? 'null')
-      if (t && typeof t.start === 'number') return t
+      if (t && typeof t.active === 'number') return t
     } catch {}
-    return { start: Date.now(), right: 0, wrong: 0, asked: 0 }
+    return { active: 0, right: 0, wrong: 0, asked: 0 }
   }
   let timer = $state<Timer>(loadTimer())
-  let clock = $state(Date.now())
   /** The five-minute question is shown instead of the next exercise. */
   let checkIn = $state(false)
   let checkInDue = false
+  let ended = false
   const saveTimer = () => {
+    if (ended) return
     try {
       sessionStorage.setItem(timerKey, JSON.stringify(timer))
     } catch {}
   }
-  const elapsed = $derived(Math.max(0, clock - timer.start))
+  const elapsed = $derived(timer.active)
   const mmss = (ms: number) => {
     const sec = Math.floor(ms / 1000)
     return `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`
@@ -170,10 +172,18 @@
     }
     load()
     saveTimer()
+    let last = Date.now()
     const tick = setInterval(() => {
-      clock = Date.now()
+      const now = Date.now()
+      // Only while the app is on screen and you are not answering the five-minute question;
+      // a long gap (phone asleep) never counts.
+      const step = now - last
+      last = now
+      if (document.visibilityState !== 'visible' || checkIn || step > 5000) return
+      timer.active += step
+      if (timer.active % 10_000 < 1000) saveTimer()
       // Past the next five-minute mark: ask once for that mark.
-      const mark = Math.floor((clock - timer.start) / checkInEveryMs)
+      const mark = Math.floor(timer.active / checkInEveryMs)
       if (mark > timer.asked) {
         // Not in the middle of a question: it comes as the next one.
         timer.asked = mark
@@ -183,12 +193,16 @@
     }, 1000)
     return () => {
       clearInterval(tick)
+      saveTimer()
       unfit()
     }
   })
 
   function stopPractice() {
     checkIn = false
+    // Stopping ends the session: the timer starts again from zero next time.
+    ended = true
+    endSession()
     go(links.home())
   }
 

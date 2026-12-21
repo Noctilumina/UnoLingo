@@ -17,6 +17,8 @@
 
   $effect(() => {
     api.session(id).then((s) => (summary = s))
+    // Seeing the summary means you stopped: the next practice is a new session, timer at zero.
+    endSession()
   })
 
   function continuePractising() {
