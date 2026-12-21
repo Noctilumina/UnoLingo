@@ -1,5 +1,9 @@
 # Wat is er nieuw
 
+## 0.16.3 – 22 december 2026
+
+- **Vegen tussen schermen.** Veeg naar links of rechts om tussen Leren, Woordenboek en Voortgang te wisselen, in de volgorde van de balk onderaan.
+
 ## 0.16.2 – 21 december 2026
 
 - De witte kaarten op het oefenscherm zijn minder doorzichtig.

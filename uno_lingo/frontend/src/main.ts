@@ -3,6 +3,7 @@ import './app.css'
 import App from './App.svelte'
 import { inHomeAssistant } from './lib/session.svelte'
 import { listenForTaps } from './lib/haptics.svelte'
+import { listenForSwipes } from './lib/swipe'
 
 const app = mount(App, {
   target: document.getElementById('app')!,
@@ -14,5 +15,6 @@ if (!inHomeAssistant && 'serviceWorker' in navigator && location.protocol === 'h
 }
 
 listenForTaps()
+listenForSwipes()
 
 export default app
