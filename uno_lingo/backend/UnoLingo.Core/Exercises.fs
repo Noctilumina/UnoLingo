@@ -408,7 +408,8 @@ let accepted (item: Item) (direction: Direction) : string list =
         // both gaan and gaat fit, so every form of the word is right.
         @ (e.Forms |> List.map _.Value)
         @ (e.Plural |> Option.toList)
-    | NlToEn -> alternatives exp
+    // The whole meaning as shown ("to be, to exist") and each part of it.
+    | NlToEn -> exp :: alternatives exp
     | AskArticle -> exp :: (e.AltArticle |> Option.toList)
     | AskPlural -> [ exp; "de " + exp ]
     | AskForm ->
