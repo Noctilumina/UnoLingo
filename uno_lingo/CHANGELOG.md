@@ -1,5 +1,9 @@
 # Wat is er nieuw
 
+## 0.16.2 – 21 december 2026
+
+- De witte kaarten op het oefenscherm zijn minder doorzichtig.
+
 ## 0.16.1 – 21 december 2026
 
 - **De achtergrond hoort bij het oefenen.** De gekozen kleur met de vormen staat nu alleen op het oefenscherm (met vormen); de andere schermen zijn weer wit. Zinnen, antwoorden en balken op het oefenscherm hebben een witte achtergrond, zodat ze goed leesbaar blijven.

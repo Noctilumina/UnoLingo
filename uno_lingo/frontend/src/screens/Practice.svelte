@@ -885,7 +885,7 @@
     align-items: center;
     gap: 12px;
     padding: 0 20px 0 8px;
-    background: rgba(255, 255, 255, 0.88);
+    background: rgba(255, 255, 255, 0.95);
     border-bottom: 1px solid var(--line);
   }
   .close {
@@ -1360,13 +1360,13 @@
   .sentence,
   .answer-field,
   .toolbar {
-    background: rgba(255, 255, 255, 0.88);
+    background: rgba(255, 255, 255, 0.95);
   }
   .sentence-card,
   .sentence {
     border-radius: 16px;
   }
   .option:not(.picked):not(.right):not(.wrong) {
-    background: rgba(255, 255, 255, 0.92);
+    background: rgba(255, 255, 255, 0.97);
   }
 </style>
