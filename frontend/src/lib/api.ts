@@ -1,0 +1,176 @@
+/** Client for the F# API. URLs stay relative so the app works under HA Ingress. */
+import type { WordType } from './wordTypes'
+
+export interface User {
+  id: string
+  name: string
+  displayName: string
+}
+
+export type Status = 'new' | 'busy' | 'learned'
+
+export interface Overview {
+  started: boolean
+  learnedWords: number
+  totalWords: number
+  types: { type: WordType; learned: number; total: number }[]
+}
+
+export interface EntryRow {
+  id: string
+  lemma: string
+  display: string
+  type: WordType
+  english: string
+  forms: string
+  status: Status
+  learnedItems: number
+  totalItems: number
+  remaining: string
+}
+
+export interface WordPage {
+  total: number
+  counts: { learned: number; busy: number; new: number }
+  rows: EntryRow[]
+}
+
+export interface ItemInfo {
+  id: string
+  kind: 'meaning' | 'article' | 'plural' | 'form'
+  group: string | null
+  person: string | null
+  value: string
+  prompt: string | null
+  repsDone: number
+  repsTotal: number
+  learned: boolean
+}
+
+export interface EntryDetail {
+  row: EntryRow
+  known: boolean
+  article: string | null
+  plural: string | null
+  pronunciation: string | null
+  etymology: string | null
+  meanings: { english: string; exampleNl: string; exampleEn: string }[]
+  items: ItemInfo[]
+}
+
+export interface LemmaPage {
+  lemma: string
+  pronunciation: string | null
+  etymology: string | null
+  officialUrl: string
+  entries: EntryDetail[]
+}
+
+export interface LemmaRow {
+  lemma: string
+  type: WordType
+  english: string
+  meanings: number
+}
+
+export interface Settings {
+  repsWw: number
+  repsZn: number
+  repsBn: number
+  repsBw: number
+  bothDirections: boolean
+  skipArticles: boolean
+  speaking: boolean
+}
+
+export type ExerciseKind = 'choice' | 'sentence' | 'letters' | 'typing' | 'speaking'
+
+export interface Exercise {
+  kind: ExerciseKind
+  direction: string
+  itemId: string
+  entryId: string
+  lemma: string
+  type: WordType
+  chip: string
+  instruction: string
+  question: string
+  sentence: string | null
+  translation: string | null
+  options: string[]
+  letterCount: number | null
+  answer: string
+  repsDone: number
+  repsTotal: number
+}
+
+export interface Feedback {
+  correct: boolean
+  userAnswer: string
+  correctAnswer: string
+  note: string
+  entryId: string
+  lemma: string
+  repsDone: number
+  repsTotal: number
+  wordLearned: boolean
+}
+
+export interface SessionSummary {
+  exercises: number
+  correct: number
+  learnedWords: number
+  newWords: number
+  skipped: number
+  words: { id: string; display: string; type: WordType; english: string; status: Status; text: string }[]
+}
+
+export class ApiError extends Error {
+  constructor(
+    public status: number,
+    message: string,
+  ) {
+    super(message)
+  }
+}
+
+async function call<T>(method: string, path: string, body?: unknown): Promise<T> {
+  const response = await fetch(new URL(path, document.baseURI), {
+    method,
+    headers: { Accept: 'application/json', ...(body ? { 'Content-Type': 'application/json' } : {}) },
+    body: body ? JSON.stringify(body) : undefined,
+  })
+  if (!response.ok) throw new ApiError(response.status, `${method} ${path}: ${response.status}`)
+  return (await response.json()) as T
+}
+
+const get = <T>(path: string) => call<T>('GET', path)
+const post = <T>(path: string, body: unknown) => call<T>('POST', path, body)
+const enc = encodeURIComponent
+
+export const api = {
+  me: () => get<User>('api/me'),
+  overview: () => get<Overview>('api/overview'),
+  words: (type: string, status: Status, sort: 'leer' | 'az', offset: number, limit: number) =>
+    get<WordPage>(`api/types/${type}/words?status=${status}&sort=${sort}&offset=${offset}&limit=${limit}`),
+  entry: (id: string) => get<EntryDetail>(`api/entries/${enc(id)}`),
+  setKnown: (id: string, known: boolean, sessionId = '') =>
+    post<EntryDetail>(`api/entries/${enc(id)}/known`, { known, sessionId }),
+  lemma: (lemma: string) => get<LemmaPage>(`api/lemmas/${enc(lemma)}`),
+  search: (q: string) => get<LemmaRow[]>(`api/search?q=${enc(q)}`),
+  recent: () => get<LemmaRow[]>('api/recent'),
+  settings: () => get<Settings>('api/settings'),
+  saveSettings: (s: Settings) => call<Settings>('PUT', 'api/settings', s),
+  next: (focus: string, lastItem: string) =>
+    post<{ done: boolean; exercise?: Exercise }>('api/practice/next', { focus, lastItem }),
+  answer: (sessionId: string, ex: Exercise, answer: string) =>
+    post<Feedback>('api/practice/answer', {
+      sessionId,
+      itemId: ex.itemId,
+      direction: ex.direction,
+      answer,
+    }),
+  skip: (sessionId: string, itemId: string, action: 'later' | 'show') =>
+    post<{ ok: boolean; note?: string }>('api/practice/skip', { sessionId, itemId, action }),
+  session: (id: string) => get<SessionSummary>(`api/sessions/${enc(id)}`),
+}

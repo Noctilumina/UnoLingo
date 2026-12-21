@@ -1,0 +1,258 @@
+/// Words, their meanings and forms, and the items that get practised.
+module UnoLingo.Core.Dictionary
+
+open System
+open System.Text.Json
+
+type WordType =
+    | Ww // werkwoord
+    | Zn // zelfstandig naamwoord
+    | Bn // bijvoeglijk naamwoord
+    | Bw // bijwoord
+
+module WordType =
+    let code =
+        function
+        | Ww -> "ww"
+        | Zn -> "zn"
+        | Bn -> "bn"
+        | Bw -> "bw"
+
+    let tryParse =
+        function
+        | "ww" -> Some Ww
+        | "zn" -> Some Zn
+        | "bn" -> Some Bn
+        | "bw" -> Some Bw
+        | _ -> None
+
+    /// Singular Dutch name, as shown on labels.
+    let label =
+        function
+        | Ww -> "Werkwoord"
+        | Zn -> "Zelfstandig naamwoord"
+        | Bn -> "Bijvoeglijk naamwoord"
+        | Bw -> "Bijwoord"
+
+    let all = [ Ww; Zn; Bn; Bw ]
+
+type Meaning =
+    { English: string
+      ExampleNl: string
+      ExampleEn: string }
+
+/// One inflected form, e.g. "wij · Verleden tijd → liepen".
+type Form =
+    { Key: string
+      Group: string
+      Person: string
+      Value: string
+      /// Question shown when this form is practised.
+      Prompt: string }
+
+/// A dictionary entry: one lemma in one word type.
+type Entry =
+    { Id: string
+      Lemma: string
+      Type: WordType
+      Article: string option
+      Plural: string option
+      Meanings: Meaning list
+      Forms: Form list
+      Pronunciation: string option
+      Etymology: string option
+      /// Position in the leervolgorde (0 = most common).
+      Rank: int }
+
+module Entry =
+    /// "het huis" for nouns, the lemma otherwise.
+    let display (e: Entry) =
+        match e.Article with
+        | Some a -> a + " " + e.Lemma
+        | None -> e.Lemma
+
+    let english (e: Entry) =
+        e.Meanings |> List.map _.English |> String.concat "; "
+
+/// What exactly gets repeated.
+type ItemKind =
+    | MeaningItem of index: int
+    | ArticleItem
+    | PluralItem
+    | FormItem of key: string
+
+type Item =
+    { Id: string
+      Entry: Entry
+      Kind: ItemKind
+      /// Short Dutch name shown in lists ("lidwoord", "wij liepen").
+      Label: string
+      /// Leervolgorde of new items: a word's later items are spread out
+      /// between other words instead of all coming at once.
+      Order: int }
+
+let private item (e: Entry) kind label =
+    let suffix =
+        match kind with
+        | MeaningItem i -> sprintf "m%d" i
+        | ArticleItem -> "lidwoord"
+        | PluralItem -> "meervoud"
+        | FormItem key -> "f-" + key
+
+    { Id = e.Id + ":" + suffix
+      Entry = e
+      Kind = kind
+      Label = label
+      Order = 0 }
+
+/// All practisable items of an entry, in the order they are introduced.
+let itemsOf (e: Entry) : Item list =
+    [ yield! e.Meanings |> List.mapi (fun i m -> item e (MeaningItem i) ("betekenis: " + m.English))
+      if e.Type = Zn && e.Article.IsSome then
+          yield item e ArticleItem "lidwoord"
+      if e.Type = Zn && e.Plural.IsSome then
+          yield item e PluralItem "meervoud"
+      yield! e.Forms |> List.map (fun f -> item e (FormItem f.Key) ((f.Person + " " + f.Value).Trim())) ]
+    |> List.mapi (fun idx i -> { i with Order = e.Rank * 10 + idx * 40 })
+
+type Dictionary =
+    { Entries: Entry list
+      ById: Map<string, Entry>
+      Items: Item list
+      ItemById: Map<string, Item>
+      ItemsByEntry: Map<string, Item list>
+      ByLemma: Map<string, Entry list>
+      /// Entries per word type, in leervolgorde.
+      ByType: Map<WordType, Entry array> }
+
+let private verbForms (f: string array) =
+    let present = "Tegenwoordige tijd"
+    let past = "Verleden tijd"
+    let other = "Overig"
+
+    let mk key group person value prompt =
+        { Key = key
+          Group = group
+          Person = person
+          Value = value
+          Prompt = prompt }
+
+    [ mk "ik" present "ik" f.[0] "ik · tegenwoordige tijd"
+      mk "jij" present "jij" f.[1] "jij · tegenwoordige tijd"
+      mk "hij" present "hij/zij" f.[2] "hij/zij · tegenwoordige tijd"
+      mk "wij" present "wij" f.[3] "wij · tegenwoordige tijd"
+      mk "jullie" present "jullie" f.[3] "jullie · tegenwoordige tijd"
+      mk "zij" present "zij" f.[3] "zij (meervoud) · tegenwoordige tijd"
+      mk "ik-vt" past "ik" f.[4] "ik · verleden tijd"
+      mk "wij-vt" past "wij" f.[5] "wij · verleden tijd"
+      mk "vd" other "voltooid" f.[6] "voltooid deelwoord"
+      mk "gb" other "gebiedend" f.[7] "gebiedende wijs" ]
+    // Wiktionary does not list every form for every verb.
+    |> List.filter (fun form -> not (String.IsNullOrWhiteSpace form.Value))
+
+let private adjectiveForms (lemma: string) (f: string array) =
+    [ { Key = "verbogen"
+        Group = "Vormen"
+        Person = "verbogen"
+        Value = f.[0]
+        Prompt = "het ___ huis" }
+      { Key = "vergrotend"
+        Group = "Vormen"
+        Person = "vergrotend"
+        Value = f.[1]
+        Prompt = "vergrotende trap van " + lemma }
+      { Key = "overtreffend"
+        Group = "Vormen"
+        Person = "het"
+        Value = f.[2]
+        Prompt = "overtreffende trap van " + lemma } ]
+    |> List.filter (fun form -> not (String.IsNullOrWhiteSpace form.Value) && form.Value <> lemma)
+
+let private str (el: JsonElement) (name: string) =
+    match el.TryGetProperty name with
+    | true, v when v.ValueKind = JsonValueKind.String -> Some(v.GetString())
+    | _ -> None
+
+let private strings (el: JsonElement) (name: string) =
+    match el.TryGetProperty name with
+    | true, v when v.ValueKind = JsonValueKind.Array -> [| for x in v.EnumerateArray() -> x.GetString() |]
+    | _ -> [||]
+
+/// Builds the dictionary from the seed JSON (see seed/words.json for the format).
+let parseSeed (json: string) : Dictionary =
+    use doc = JsonDocument.Parse json
+
+    let entries =
+        [ for rank, el in doc.RootElement.GetProperty("words").EnumerateArray() |> Seq.indexed do
+              let t =
+                  str el "t"
+                  |> Option.bind WordType.tryParse
+                  |> Option.defaultWith (fun () -> failwithf "bad word type at %d" rank)
+
+              let lemma = (str el "w").Value
+
+              let meanings =
+                  match el.TryGetProperty "m" with
+                  | true, m ->
+                      [ for x in m.EnumerateArray() ->
+                            let parts = [| for p in x.EnumerateArray() -> p.GetString() |]
+
+                            { English = parts.[0]
+                              ExampleNl = (if parts.Length > 1 then parts.[1] else "")
+                              ExampleEn = (if parts.Length > 2 then parts.[2] else "") } ]
+                  | _ -> []
+
+              let f = strings el "f"
+
+              let forms =
+                  match t with
+                  | Ww when f.Length = 8 -> verbForms f
+                  | Bn when f.Length = 3 -> adjectiveForms lemma f
+                  | _ -> []
+
+              { Id = lemma + "-" + WordType.code t
+                Lemma = lemma
+                Type = t
+                Article = str el "a"
+                Plural = str el "pl"
+                Meanings = meanings
+                Forms = forms
+                Pronunciation = str el "ipa"
+                Etymology = str el "et"
+                Rank = rank } ]
+
+    // The same lemma and type twice would clash on its id: keep the first (most common).
+    let entries = entries |> List.distinctBy _.Id
+    let items = entries |> List.collect itemsOf |> List.sortBy _.Order
+
+    { Entries = entries
+      ById = entries |> List.map (fun e -> e.Id, e) |> Map.ofList
+      Items = items
+      ItemById = items |> List.map (fun i -> i.Id, i) |> Map.ofList
+      ItemsByEntry = items |> List.groupBy (fun i -> i.Entry.Id) |> Map.ofList
+      ByLemma = entries |> List.groupBy (fun e -> e.Lemma.ToLowerInvariant()) |> Map.ofList
+      ByType =
+        entries
+        |> List.groupBy _.Type
+        |> List.map (fun (t, es) -> t, es |> List.sortBy _.Rank |> Array.ofList)
+        |> Map.ofList }
+
+/// Reads the dictionary from a .json or .json.gz file.
+let load (path: string) =
+    use file = IO.File.OpenRead path
+
+    use stream: IO.Stream =
+        if path.EndsWith ".gz" then
+            new IO.Compression.GZipStream(file, IO.Compression.CompressionMode.Decompress)
+        else
+            file
+
+    use reader = new IO.StreamReader(stream)
+    parseSeed (reader.ReadToEnd())
+
+let itemsOfEntry (d: Dictionary) (entryId: string) =
+    d.ItemsByEntry.TryFind entryId |> Option.defaultValue []
+
+/// All entries sharing a lemma (e.g. "weer" as bijwoord and as zelfstandig naamwoord).
+let entriesOfLemma (d: Dictionary) (lemma: string) =
+    d.ByLemma.TryFind(lemma.ToLowerInvariant()) |> Option.defaultValue []

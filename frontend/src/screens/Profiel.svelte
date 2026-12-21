@@ -1,0 +1,234 @@
+<script lang="ts">
+  import AppHeader from '../components/AppHeader.svelte'
+  import Sheet from '../components/Sheet.svelte'
+  import WordTypeTile from '../components/WordTypeTile.svelte'
+  import { api, type Settings } from '../lib/api'
+  import { back, links } from '../lib/router.svelte'
+  import { app } from '../lib/session.svelte'
+  import { wordTypeOrder, wordTypes, type WordType } from '../lib/wordTypes'
+
+  let settings = $state<Settings | null>(null)
+  let help = $state<WordType | null>(null)
+  const helpInfo = $derived(help ? wordTypes[help] : null)
+
+  $effect(() => {
+    api.settings().then((s) => (settings = s))
+  })
+
+  const repsKey = (t: WordType) => (`reps${t[0].toUpperCase()}${t[1]}`) as 'repsWw' | 'repsZn' | 'repsBn' | 'repsBw'
+
+  let saving: Promise<unknown> = Promise.resolve()
+  function save() {
+    if (!settings) return
+    const snapshot = { ...settings }
+    saving = saving.then(() => api.saveSettings(snapshot))
+  }
+
+  function step(t: WordType, delta: number) {
+    if (!settings) return
+    const key = repsKey(t)
+    settings[key] = Math.max(1, Math.min(20, settings[key] + delta))
+    save()
+  }
+
+  const toggles: { key: 'bothDirections' | 'skipArticles' | 'speaking'; label: string; hint: string }[] = [
+    { key: 'bothDirections', label: 'Beide richtingen', hint: 'Engels naar Nederlands en andersom' },
+    { key: 'skipArticles', label: 'Lidwoorden overslaan', hint: 'de, het en een komen niet langs' },
+    { key: 'speaking', label: 'Spreekoefeningen', hint: 'Altijd over te slaan als het niet uitkomt' },
+  ]
+</script>
+
+<AppHeader title="Profiel" back={() => back(links.home())} avatar={false} />
+
+<main class="page">
+  <section class="me">
+    <span class="avatar" aria-hidden="true">{(app.user?.displayName ?? '?').slice(0, 1).toUpperCase()}</span>
+    <span class="name">{app.user?.displayName}</span>
+  </section>
+
+  {#if settings}
+    <section>
+      <h2 class="label-caps">Herhalingen per woordsoort</h2>
+      {#each wordTypeOrder as t (t)}
+        <div class="row rep">
+          <WordTypeTile type={t} size={30} radius={9} />
+          <span class="row-main">
+            <span class="type-name">
+              {wordTypes[t].singular}
+              <button class="help" onclick={() => (help = t)} aria-label="Wat is een {wordTypes[t].singular.toLowerCase()}?">
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9" /><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.4M12 17h.01" /></svg>
+              </button>
+            </span>
+            <span class="row-sub">{wordTypes[t].repsUnit}</span>
+          </span>
+          <span class="stepper">
+            <button onclick={() => step(t, -1)} aria-label="Minder herhalingen voor {wordTypes[t].singular.toLowerCase()}" disabled={settings[repsKey(t)] <= 1}>−</button>
+            <span class="n" aria-live="polite">{settings[repsKey(t)]}</span>
+            <button onclick={() => step(t, 1)} aria-label="Meer herhalingen voor {wordTypes[t].singular.toLowerCase()}" disabled={settings[repsKey(t)] >= 20}>+</button>
+          </span>
+        </div>
+      {/each}
+    </section>
+
+    <section>
+      <h2 class="label-caps">Oefenen</h2>
+      {#each toggles as t (t.key)}
+        <div class="row">
+          <span class="row-main">
+            <span class="row-title toggle-title">{t.label}</span>
+            <span class="row-sub">{t.hint}</span>
+          </span>
+          <button
+            role="switch"
+            aria-checked={settings[t.key]}
+            aria-label={t.label}
+            class={['switch', { on: settings[t.key] }]}
+            onclick={() => {
+              settings![t.key] = !settings![t.key]
+              save()
+            }}><span></span></button
+          >
+        </div>
+      {/each}
+    </section>
+  {/if}
+</main>
+
+{#if help && helpInfo}
+  <Sheet label="Uitleg {helpInfo.singular.toLowerCase()}" onclose={() => (help = null)}>
+    <div class="help-head">
+      <WordTypeTile type={help} size={44} />
+      <span>
+        <h2>{helpInfo.singular}</h2>
+        <span class="muted">In het Engels: {helpInfo.english}</span>
+      </span>
+    </div>
+    <p class="help-text">
+      {helpInfo.explanation}: {#each helpInfo.examples as ex, i (ex)}<em>{ex}</em>{i < helpInfo.examples.length - 1 ? ', ' : '.'}{/each}
+    </p>
+    <p class="help-note">{helpInfo.repsNote}</p>
+    <button class="btn-primary" onclick={() => (help = null)}>Sluiten</button>
+  </Sheet>
+{/if}
+
+<style>
+  .me {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 26px;
+    background: var(--ww-bg);
+    color: #4b2fc9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 700;
+  }
+  .name {
+    font-size: 20px;
+    font-weight: 700;
+  }
+  h2.label-caps {
+    margin-bottom: 4px;
+  }
+  .rep {
+    gap: 10px;
+    padding: 8px 0;
+  }
+  .type-name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 2px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+  .help {
+    width: 32px;
+    height: 32px;
+    border: 0;
+    background: none;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink-3);
+    cursor: pointer;
+  }
+  .stepper {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .stepper button {
+    width: 40px;
+    height: 40px;
+    border-radius: 20px;
+    border: 1px solid var(--line-strong);
+    background: #fff;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .n {
+    width: 26px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .toggle-title {
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .switch {
+    width: 50px;
+    height: 30px;
+    flex-shrink: 0;
+    border-radius: 15px;
+    border: 0;
+    padding: 3px;
+    display: flex;
+    background: var(--line-strong);
+    cursor: pointer;
+    transition: background 150ms;
+  }
+  .switch span {
+    width: 24px;
+    height: 24px;
+    border-radius: 12px;
+    background: #fff;
+    transition: transform 150ms;
+  }
+  .switch.on {
+    background: var(--ink);
+  }
+  .switch.on span {
+    transform: translateX(20px);
+  }
+  .help-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .help-head h2 {
+    margin: 0;
+    font-size: 20px;
+  }
+  .help-text {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  .help-note {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink-2);
+  }
+</style>

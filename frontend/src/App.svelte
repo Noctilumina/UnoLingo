@@ -1,0 +1,73 @@
+<script lang="ts">
+  import { onMount } from 'svelte'
+  import Splash from './components/Splash.svelte'
+  import Category from './screens/Category.svelte'
+  import Entry from './screens/Entry.svelte'
+  import Home from './screens/Home.svelte'
+  import Lemma from './screens/Lemma.svelte'
+  import Practice from './screens/Practice.svelte'
+  import Profiel from './screens/Profiel.svelte'
+  import Sessie from './screens/Sessie.svelte'
+  import Voortgang from './screens/Voortgang.svelte'
+  import Woordenboek from './screens/Woordenboek.svelte'
+  import { api, ApiError } from './lib/api'
+  import { router } from './lib/router.svelte'
+  import { app } from './lib/session.svelte'
+  import { isWordType } from './lib/wordTypes'
+
+  /** The splash shows at least this long, so the tip can be read. */
+  const minimumSplashMs = 1400
+
+  let error = $state<string | null>(null)
+  let splashDone = $state(false)
+
+  onMount(() => {
+    const timer = setTimeout(() => (splashDone = true), minimumSplashMs)
+    api
+      .me()
+      .then((me) => (app.user = me))
+      .catch((e) => {
+        error =
+          e instanceof ApiError && e.status === 401
+            ? 'Je bent niet ingelogd. Open Uno Lingo via Home Assistant.'
+            : 'Uno Lingo is even niet bereikbaar. Probeer het straks opnieuw.'
+      })
+    return () => clearTimeout(timer)
+  })
+
+  const route = $derived(router.route)
+</script>
+
+{#if error}
+  <main class="error" role="alert">{error}</main>
+{:else if !app.user || !splashDone}
+  <Splash />
+{:else if route.name === 'home'}
+  <Home />
+{:else if route.name === 'woordenboek'}
+  <Woordenboek />
+{:else if route.name === 'woord'}
+  {#key route.lemma}<Lemma lemma={route.lemma} />{/key}
+{:else if route.name === 'voortgang'}
+  <Voortgang />
+{:else if route.name === 'soort' && isWordType(route.type)}
+  {#key `${route.type}-${route.tab}`}<Category type={route.type} tab={route.tab} />{/key}
+{:else if route.name === 'entry'}
+  {#key route.id}<Entry id={route.id} />{/key}
+{:else if route.name === 'oefenen'}
+  {#key route.focus}<Practice focus={route.focus} />{/key}
+{:else if route.name === 'sessie'}
+  {#key route.id}<Sessie id={route.id} />{/key}
+{:else if route.name === 'profiel'}
+  <Profiel />
+{:else}
+  <Home />
+{/if}
+
+<style>
+  .error {
+    padding: 40px 24px;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+</style>

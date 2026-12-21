@@ -1,0 +1,72 @@
+/**
+ * Minimal hash router. Hash URLs (#/woordenboek) keep working behind
+ * Home Assistant Ingress, where the real path is a long proxy prefix.
+ */
+
+export type Route =
+  | { name: 'home' }
+  | { name: 'woordenboek' }
+  | { name: 'woord'; lemma: string }
+  | { name: 'voortgang' }
+  | { name: 'soort'; type: string; tab: string }
+  | { name: 'entry'; id: string }
+  | { name: 'oefenen'; focus: string }
+  | { name: 'sessie'; id: string }
+  | { name: 'profiel' }
+
+function parse(hash: string): Route {
+  const [path, query = ''] = hash.replace(/^#\/?/, '').split('?')
+  const params = new URLSearchParams(query)
+  const [head, arg] = path.split('/').map((s) => decodeURIComponent(s))
+  switch (head) {
+    case 'woordenboek':
+      return { name: 'woordenboek' }
+    case 'woord':
+      return arg ? { name: 'woord', lemma: arg } : { name: 'woordenboek' }
+    case 'voortgang':
+      return { name: 'voortgang' }
+    case 'soort':
+      return arg ? { name: 'soort', type: arg, tab: params.get('tab') ?? 'learned' } : { name: 'voortgang' }
+    case 'entry':
+      return arg ? { name: 'entry', id: arg } : { name: 'voortgang' }
+    case 'oefenen':
+      return { name: 'oefenen', focus: params.get('focus') ?? '' }
+    case 'sessie':
+      return arg ? { name: 'sessie', id: arg } : { name: 'home' }
+    case 'profiel':
+      return { name: 'profiel' }
+    default:
+      return { name: 'home' }
+  }
+}
+
+export const router = $state({ route: parse(location.hash) })
+
+window.addEventListener('hashchange', () => {
+  router.route = parse(location.hash)
+  window.scrollTo(0, 0)
+})
+
+const enc = encodeURIComponent
+
+export const links = {
+  home: () => '#/',
+  woordenboek: () => '#/woordenboek',
+  woord: (lemma: string) => `#/woord/${enc(lemma)}`,
+  voortgang: () => '#/voortgang',
+  soort: (type: string, tab?: string) => `#/soort/${type}${tab ? `?tab=${tab}` : ''}`,
+  entry: (id: string) => `#/entry/${enc(id)}`,
+  oefenen: (focus?: string) => (focus ? `#/oefenen?focus=${enc(focus)}` : '#/oefenen'),
+  sessie: (id: string) => `#/sessie/${enc(id)}`,
+  profiel: () => '#/profiel',
+}
+
+export const go = (hash: string) => {
+  location.hash = hash
+}
+
+/** Back if there is history inside the app, otherwise to `fallback`. */
+export const back = (fallback: string) => {
+  if (history.length > 1) history.back()
+  else go(fallback)
+}

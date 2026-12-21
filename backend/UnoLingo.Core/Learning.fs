@@ -1,0 +1,206 @@
+/// Spaced repetition: when an item comes back, when it counts as learned.
+module UnoLingo.Core.Learning
+
+open UnoLingo.Core.Dictionary
+
+type Settings =
+    { RepsWw: int
+      RepsZn: int
+      RepsBn: int
+      RepsBw: int
+      BothDirections: bool
+      SkipArticles: bool
+      Speaking: bool }
+
+module Settings =
+    let defaults =
+        { RepsWw = 8
+          RepsZn = 4
+          RepsBn = 5
+          RepsBw = 4
+          BothDirections = true
+          SkipArticles = true
+          Speaking = true }
+
+    /// Correct answers an item of this word type needs before it is learned.
+    let repsFor (s: Settings) =
+        function
+        | Ww -> s.RepsWw
+        | Zn -> s.RepsZn
+        | Bn -> s.RepsBn
+        | Bw -> s.RepsBw
+
+    let clamp (s: Settings) =
+        let c v = max 1 (min 20 v)
+
+        { s with
+            RepsWw = c s.RepsWw
+            RepsZn = c s.RepsZn
+            RepsBn = c s.RepsBn
+            RepsBw = c s.RepsBw }
+
+/// Per user, per item.
+type Progress =
+    { ItemId: string
+      Reps: int
+      /// Unix milliseconds.
+      Due: int64
+      Mastered: bool
+      Seen: int }
+
+let private minute = 60_000L
+let private day = 24L * 60L * minute
+
+/// Wait after the n-th correct answer. Short steps first, so an item returns
+/// within the same practice session, then days and weeks.
+let interval (reps: int) =
+    match reps with
+    | 1 -> 2L * minute
+    | 2 -> 10L * minute
+    | 3 -> day
+    | 4 -> 3L * day
+    | 5 -> 7L * day
+    | 6 -> 14L * day
+    | 7 -> 30L * day
+    | _ -> 45L * day
+
+/// How long a learned item rests before it pops up once more.
+let reviewAfter = 60L * day
+
+let fresh itemId =
+    { ItemId = itemId
+      Reps = 0
+      Due = 0L
+      Mastered = false
+      Seen = 0 }
+
+let correct (needed: int) (now: int64) (p: Progress) =
+    let reps = p.Reps + 1
+
+    if reps >= needed then
+        { p with
+            Reps = max reps needed
+            Mastered = true
+            Due = now + reviewAfter
+            Seen = p.Seen + 1 }
+    else
+        { p with
+            Reps = reps
+            Due = now + interval reps
+            Seen = p.Seen + 1 }
+
+/// A wrong answer keeps the count and brings the item back soon.
+let wrong (needed: int) (now: int64) (p: Progress) =
+    { p with
+        Reps = (if p.Mastered then needed - 1 else p.Reps)
+        Mastered = false
+        Due = now + 45_000L
+        Seen = p.Seen + 1 }
+
+/// "Later": come back after a while, no judgement.
+let later (now: int64) (p: Progress) = { p with Due = now + 10L * minute }
+
+/// "Toon antwoord": not wrong, but the item returns soon.
+let shown (now: int64) (p: Progress) =
+    { p with
+        Due = now + 45_000L
+        Seen = p.Seen + 1 }
+
+type WordStatus =
+    | New
+    | Busy
+    | Learned
+
+/// Status of an entry given the user's progress and "al bekend" marks.
+let entryStatus (items: Item list) (progress: Map<string, Progress>) (known: bool) =
+    if known then
+        Learned
+    else
+        let states = items |> List.map (fun i -> Map.tryFind i.Id progress)
+
+        if states |> List.forall Option.isNone then New
+        elif states |> List.forall (Option.exists _.Mastered) then Learned
+        else Busy
+
+let isItemLearned (progress: Map<string, Progress>) (known: bool) (item: Item) =
+    known || (Map.tryFind item.Id progress |> Option.exists _.Mastered)
+
+/// Filter for the practice stream.
+type Focus =
+    | Everything
+    | OfType of WordType
+    | OfEntry of string
+    | OfItem of string
+
+/// Picks the next item: due items first (oldest first), then new items in the
+/// leervolgorde, then the item that is due soonest. Avoids repeating `lastItem`.
+let rec next
+    (dict: Dictionary)
+    (settings: Settings)
+    (progress: Map<string, Progress>)
+    (known: Set<string>)
+    (focus: Focus)
+    (lastItem: string option)
+    (now: int64)
+    : Item option =
+    let inFocus (i: Item) =
+        match focus with
+        | Everything -> true
+        | OfType t -> i.Entry.Type = t
+        | OfEntry id -> i.Entry.Id = id
+        | OfItem id -> i.Id = id
+
+    let practisable (i: Item) =
+        inFocus i
+        && (not (known.Contains i.Entry.Id) || (match focus with
+                                                | OfEntry _
+                                                | OfItem _ -> true
+                                                | _ -> false))
+        && not (settings.SkipArticles && i.Entry.Lemma |> fun l -> l = "de" || l = "het" || l = "een")
+
+    let candidates = dict.Items |> List.filter practisable
+    let notLast (i: Item) = Some i.Id <> lastItem
+
+    let pick (items: Item list) =
+        match items |> List.filter notLast with
+        | first :: _ -> Some first
+        | [] -> List.tryHead items
+
+    let seen, unseen =
+        candidates |> List.partition (fun i -> progress.ContainsKey i.Id)
+
+    let due =
+        seen
+        |> List.filter (fun i -> progress.[i.Id].Due <= now)
+        |> List.sortBy (fun i -> progress.[i.Id].Due)
+
+    // Practising one word on request: its open items that are new or due,
+    // then back to the normal stream (the word returns when it is due).
+    let entryOpen =
+        match focus with
+        | OfEntry _ ->
+            candidates
+            |> List.filter (fun i ->
+                match Map.tryFind i.Id progress with
+                | None -> true
+                | Some p -> not p.Mastered && p.Due <= now)
+        | _ -> []
+
+    match focus with
+    | OfItem _ when not candidates.IsEmpty ->
+        // One form or part on request: offer it once, due or not.
+        pick candidates
+    | OfEntry _ when not entryOpen.IsEmpty -> pick entryOpen
+    | OfEntry _
+    | OfItem _ -> next dict settings progress known Everything lastItem now
+    | _ ->
+        match pick due with
+        | Some i -> Some i
+        | None ->
+            match pick unseen with
+            | Some i -> Some i
+            | None ->
+                seen
+                |> List.filter (fun i -> not progress.[i.Id].Mastered)
+                |> List.sortBy (fun i -> progress.[i.Id].Due)
+                |> pick

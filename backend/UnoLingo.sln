@@ -1,0 +1,34 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{F2A71F9B-5D33-465A-A702-920D77279786}") = "UnoLingo.Core", "UnoLingo.Core\UnoLingo.Core.fsproj", "{7FF1141A-A7BF-40F2-AC45-B7FE71B3EF3D}"
+EndProject
+Project("{F2A71F9B-5D33-465A-A702-920D77279786}") = "UnoLingo.Api", "UnoLingo.Api\UnoLingo.Api.fsproj", "{4A3F2DCB-919E-4AC8-B050-79A01D32B2D9}"
+EndProject
+Project("{F2A71F9B-5D33-465A-A702-920D77279786}") = "UnoLingo.Import", "UnoLingo.Import\UnoLingo.Import.fsproj", "{141E4146-0349-40BE-BC8E-46F1311ECBE6}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{7FF1141A-A7BF-40F2-AC45-B7FE71B3EF3D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7FF1141A-A7BF-40F2-AC45-B7FE71B3EF3D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7FF1141A-A7BF-40F2-AC45-B7FE71B3EF3D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7FF1141A-A7BF-40F2-AC45-B7FE71B3EF3D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4A3F2DCB-919E-4AC8-B050-79A01D32B2D9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4A3F2DCB-919E-4AC8-B050-79A01D32B2D9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4A3F2DCB-919E-4AC8-B050-79A01D32B2D9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4A3F2DCB-919E-4AC8-B050-79A01D32B2D9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{141E4146-0349-40BE-BC8E-46F1311ECBE6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{141E4146-0349-40BE-BC8E-46F1311ECBE6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{141E4146-0349-40BE-BC8E-46F1311ECBE6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{141E4146-0349-40BE-BC8E-46F1311ECBE6}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

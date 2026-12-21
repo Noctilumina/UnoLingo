@@ -1,0 +1,395 @@
+/// Turns an item into an exercise, and checks answers.
+module UnoLingo.Core.Exercises
+
+open System
+open System.Text.RegularExpressions
+open UnoLingo.Core.Dictionary
+open UnoLingo.Core.Learning
+
+type ExerciseKind =
+    | Choice
+    | Sentence // which meaning is meant in this sentence
+    | Letters
+    | Typing
+    | Speaking
+
+module ExerciseKind =
+    let code =
+        function
+        | Choice -> "choice"
+        | Sentence -> "sentence"
+        | Letters -> "letters"
+        | Typing -> "typing"
+        | Speaking -> "speaking"
+
+/// What is asked: decides which answer is right.
+type Direction =
+    | EnToNl
+    | NlToEn
+    | AskArticle
+    | AskPlural
+    | AskForm
+    | SpeakSentence
+
+module Direction =
+    let code =
+        function
+        | EnToNl -> "en-nl"
+        | NlToEn -> "nl-en"
+        | AskArticle -> "article"
+        | AskPlural -> "plural"
+        | AskForm -> "form"
+        | SpeakSentence -> "speak"
+
+    let tryParse =
+        function
+        | "en-nl" -> Some EnToNl
+        | "nl-en" -> Some NlToEn
+        | "article" -> Some AskArticle
+        | "plural" -> Some AskPlural
+        | "form" -> Some AskForm
+        | "speak" -> Some SpeakSentence
+        | _ -> None
+
+type Exercise =
+    { Kind: ExerciseKind
+      Direction: Direction
+      Item: Item
+      /// Chip above the question, e.g. "Werkwoord · verleden tijd".
+      Chip: string
+      Instruction: string
+      Question: string
+      /// Sentence with ___ for a blank or [[word]] for a highlighted word.
+      Sentence: string option
+      Translation: string option
+      Options: string list
+      LetterCount: int option
+      Answer: string
+      RepsDone: int
+      RepsTotal: int }
+
+let private shuffle (seed: int) (xs: 'a list) =
+    let rnd = Random seed
+    xs |> List.map (fun x -> rnd.Next(), x) |> List.sortBy fst |> List.map snd
+
+let private seedOf (item: Item) (reps: int) (now: int64) =
+    hash (item.Id, reps, now / 60_000L)
+
+let private wordPattern (word: string) =
+    Regex(@"(?<![\p{L}'])" + Regex.Escape word + @"(?![\p{L}'])", RegexOptions.IgnoreCase)
+
+/// Replaces the word in the sentence with ___ (None if it doesn't occur).
+let private blankOut (sentence: string) (word: string) =
+    let re = wordPattern word
+
+    if String.IsNullOrWhiteSpace sentence || not (re.IsMatch sentence) then
+        None
+    else
+        Some(re.Replace(sentence, "___", 1))
+
+let private highlight (sentence: string) (word: string) =
+    let re = wordPattern word
+
+    if re.IsMatch sentence then
+        Some(re.Replace(sentence, (fun (m: Match) -> "[[" + m.Value + "]]"), 1))
+    else
+        None
+
+let private meaningOf (item: Item) =
+    match item.Kind with
+    | MeaningItem i -> item.Entry.Meanings |> List.tryItem i
+    | _ -> List.tryHead item.Entry.Meanings
+    |> Option.defaultValue
+        { English = ""
+          ExampleNl = ""
+          ExampleEn = "" }
+
+let private formOf (item: Item) =
+    match item.Kind with
+    | FormItem key -> item.Entry.Forms |> List.tryFind (fun f -> f.Key = key)
+    | _ -> None
+
+/// Neighbours in the leervolgorde of the same word type, for wrong options.
+let private neighbours (dict: Dictionary) (entry: Entry) =
+    let all = dict.ByType.TryFind entry.Type |> Option.defaultValue [||]
+    let at = all |> Array.tryFindIndex (fun e -> e.Id = entry.Id) |> Option.defaultValue 0
+    let window = all.[max 0 (at - 40) .. min (all.Length - 1) (at + 40)]
+
+    window
+    |> Array.filter (fun e -> e.Lemma <> entry.Lemma && Entry.english e <> Entry.english entry)
+    |> Array.sortBy (fun e -> abs (e.Rank - entry.Rank))
+    |> List.ofArray
+
+let private choices (seed: int) (correct: string) (wrong: string list) =
+    let distinct = wrong |> List.distinct |> List.filter (fun w -> w <> correct) |> List.truncate 3
+    shuffle seed (correct :: distinct)
+
+let private pluralGuesses (lemma: string) =
+    [ lemma + "en"; lemma + "s"; lemma + "'s"; lemma + "e"; lemma + "eren" ]
+
+/// The expected answer for an item asked in a direction.
+let expected (item: Item) (direction: Direction) =
+    let e = item.Entry
+    let m = meaningOf item
+
+    match direction with
+    | EnToNl -> Entry.display e
+    | NlToEn -> m.English
+    | AskArticle -> e.Article |> Option.defaultValue ""
+    | AskPlural -> e.Plural |> Option.defaultValue ""
+    | AskForm -> formOf item |> Option.map _.Value |> Option.defaultValue ""
+    | SpeakSentence -> if m.ExampleNl <> "" then m.ExampleNl else Entry.display e
+
+/// Builds the exercise for an item at the user's current repetition count.
+let create (dict: Dictionary) (settings: Settings) (reps: int) (now: int64) (item: Item) : Exercise =
+    let e = item.Entry
+    let m = meaningOf item
+    let seed = seedOf item reps now
+    let total = Settings.repsFor settings e.Type
+    let typeLabel = WordType.label e.Type
+    let ambiguous = (entriesOfLemma dict e.Lemma).Length > 1
+
+    let blank =
+        { Kind = Choice
+          Direction = EnToNl
+          Item = item
+          Chip = typeLabel
+          Instruction = ""
+          Question = ""
+          Sentence = None
+          Translation = None
+          Options = []
+          LetterCount = None
+          Answer = ""
+          RepsDone = min reps total
+          RepsTotal = total }
+
+    let withAnswer ex =
+        { ex with Answer = expected item ex.Direction }
+
+    match item.Kind with
+    | ArticleItem ->
+        withAnswer
+            { blank with
+                Direction = AskArticle
+                Chip = typeLabel + " · lidwoord"
+                Instruction = "Kies het juiste lidwoord."
+                Question = "___ " + e.Lemma
+                Options = [ "de"; "het" ] }
+
+    | PluralItem ->
+        let pl = e.Plural |> Option.defaultValue ""
+
+        if reps = 0 then
+            withAnswer
+                { blank with
+                    Direction = AskPlural
+                    Chip = typeLabel + " · meervoud"
+                    Instruction = "Wat is het meervoud?"
+                    Question = Entry.display e
+                    Options = choices seed pl (pluralGuesses e.Lemma |> shuffle seed) }
+        else
+            withAnswer
+                { blank with
+                    Kind = Typing
+                    Direction = AskPlural
+                    Chip = typeLabel + " · meervoud"
+                    Instruction = "Wat is het meervoud?"
+                    Question = Entry.display e
+                    Sentence = Some "twee ___"
+                    Translation = Some m.English }
+
+    | FormItem _ ->
+        let form = (formOf item).Value
+        let chip = typeLabel + " · " + form.Group.ToLowerInvariant()
+        let instruction = "Vervoeg " + e.Lemma + "."
+
+        let others =
+            e.Forms |> List.map _.Value |> List.filter (fun v -> v <> form.Value)
+
+        let typed kind =
+            withAnswer
+                { blank with
+                    Kind = kind
+                    Direction = AskForm
+                    Chip = chip
+                    Instruction = instruction
+                    Question = form.Prompt
+                    Translation = Some m.English
+                    LetterCount = (if kind = Letters then Some form.Value.Length else None) }
+
+        if reps = 0 then
+            withAnswer
+                { blank with
+                    Direction = AskForm
+                    Chip = chip
+                    Instruction = instruction
+                    Question = form.Prompt
+                    Translation = Some m.English
+                    Options = choices seed form.Value (shuffle seed others) }
+        elif reps = 1 && not (form.Value.Contains ' ') then
+            typed Letters
+        else
+            typed Typing
+
+    | MeaningItem _ ->
+        let nb = neighbours dict e
+        let nlOptions = nb |> List.map Entry.display
+        let enOptions = nb |> List.map Entry.english
+
+        let choiceEnNl () =
+            withAnswer
+                { blank with
+                    Direction = EnToNl
+                    Instruction = "Hoe zeg je dit in het Nederlands?"
+                    Question = m.English
+                    Options = choices seed (Entry.display e) nlOptions }
+
+        let choiceNlEn () =
+            withAnswer
+                { blank with
+                    Direction = NlToEn
+                    Instruction = "Wat betekent dit?"
+                    Question = Entry.display e
+                    Options = choices seed m.English enOptions }
+
+        let letters () =
+            withAnswer
+                { blank with
+                    Kind = Letters
+                    Direction = EnToNl
+                    Instruction = "Vul het Nederlandse woord in."
+                    Question = m.English
+                    Sentence = blankOut m.ExampleNl e.Lemma
+                    LetterCount = Some e.Lemma.Length }
+            |> fun ex -> { ex with Answer = e.Lemma }
+
+        let typingEnNl () =
+            withAnswer
+                { blank with
+                    Kind = Typing
+                    Direction = EnToNl
+                    Instruction = "Typ het Nederlandse woord."
+                    Question = m.English
+                    Sentence = blankOut m.ExampleNl e.Lemma }
+
+        let typingNlEn () =
+            withAnswer
+                { blank with
+                    Kind = Typing
+                    Direction = NlToEn
+                    Instruction = "Typ de Engelse betekenis."
+                    Question = Entry.display e
+                    Sentence = (if m.ExampleNl <> "" then Some m.ExampleNl else None) }
+
+        let sentence () =
+            let others =
+                entriesOfLemma dict e.Lemma
+                |> List.filter (fun x -> x.Id <> e.Id)
+                |> List.map Entry.english
+
+            withAnswer
+                { blank with
+                    Kind = Sentence
+                    Direction = NlToEn
+                    Chip = "Woord met meerdere betekenissen"
+                    Instruction = "Wat betekent " + e.Lemma + " in deze zin?"
+                    Question = e.Lemma
+                    Sentence = highlight m.ExampleNl e.Lemma
+                    Options = choices seed m.English (others @ enOptions) }
+
+        let speaking () =
+            withAnswer
+                { blank with
+                    Kind = Speaking
+                    Direction = SpeakSentence
+                    Chip = typeLabel + " · spreken"
+                    Instruction = "Zeg dit in het Nederlands."
+                    Question = (if m.ExampleEn <> "" then m.ExampleEn else m.English) }
+
+        let canHighlight = ambiguous && (highlight m.ExampleNl e.Lemma).IsSome
+
+        match reps with
+        | 0 -> choiceEnNl ()
+        | 1 when canHighlight -> sentence ()
+        | 1 when settings.BothDirections -> choiceNlEn ()
+        | 1
+        | 2 -> letters ()
+        | r when settings.Speaking && r % 3 = 0 -> speaking ()
+        | r when settings.BothDirections && r % 2 = 1 -> typingNlEn ()
+        | _ -> typingEnNl ()
+
+// ---------------------------------------------------------------- checking
+
+let normalize (s: string) =
+    let s = (if isNull s then "" else s).Trim().ToLowerInvariant().Replace('’', '\'').Replace('‘', '\'')
+    let s = Regex.Replace(s, @"\s+", " ")
+    s.TrimEnd('.', '!', '?', ',', ';').Trim()
+
+let private alternatives (english: string) =
+    english.Split([| ','; ';' |], StringSplitOptions.RemoveEmptyEntries)
+    |> Array.map normalize
+    |> Array.collect (fun a ->
+        let stripped =
+            [ "to "; "the "; "a "; "an " ]
+            |> List.fold (fun (x: string) p -> if x.StartsWith p then x.Substring p.Length else x) a
+
+        [| a; stripped |])
+    |> Array.distinct
+    |> List.ofArray
+
+/// Every answer that counts as right.
+let accepted (item: Item) (direction: Direction) : string list =
+    let e = item.Entry
+    let exp = expected item direction
+
+    match direction with
+    | EnToNl -> [ e.Lemma; Entry.display e ]
+    | NlToEn -> alternatives exp
+    | AskArticle -> [ exp ]
+    | AskPlural -> [ exp; "de " + exp ]
+    | AskForm ->
+        let value = normalize exp
+
+        match item.Kind with
+        | FormItem "vd" ->
+            // A participle may come with its auxiliary: "gelopen", "heb gelopen", "ik ben gegaan".
+            value :: ([ "heb"; "ben"; "ik heb"; "ik ben"; "hebben"; "zijn" ] |> List.map (fun aux -> aux + " " + value))
+        | _ -> [ value ]
+    | SpeakSentence -> [ exp ]
+    |> List.map normalize
+    |> List.distinct
+
+let isCorrect (item: Item) (direction: Direction) (answer: string) =
+    let given = normalize answer
+    given <> "" && (accepted item direction |> List.contains given)
+
+/// One line of context shown under the right answer.
+let note (item: Item) =
+    let e = item.Entry
+    let english = Entry.english e
+
+    match e.Type with
+    | Zn ->
+        [ Some(Entry.display e)
+          e.Plural |> Option.map (fun p -> "de " + p)
+          Some english ]
+        |> List.choose id
+        |> String.concat " · "
+    | Ww ->
+        let f key =
+            e.Forms |> List.tryFind (fun x -> x.Key = key) |> Option.map _.Value
+
+        let summary =
+            [ f "ik-vt" |> Option.map (fun v -> "ik " + v)
+              f "wij-vt" |> Option.map (fun v -> "wij " + v)
+              f "vd" ]
+            |> List.choose id
+            |> String.concat ", "
+
+        if summary = "" then
+            e.Lemma + " · " + english
+        else
+            e.Lemma + " · " + english + " · " + summary
+    | Bn -> (e.Lemma :: (e.Forms |> List.map _.Value)) @ [ english ] |> String.concat " · "
+    | Bw -> e.Lemma + " · " + english

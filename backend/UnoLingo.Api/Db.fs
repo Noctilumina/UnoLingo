@@ -1,0 +1,222 @@
+/// User progress in SQLite. The dictionary itself is read-only and lives in memory.
+module UnoLingo.Api.Db
+
+open System
+open System.IO
+open System.Text.Json
+open Microsoft.Data.Sqlite
+open UnoLingo.Core.Learning
+
+let mutable private connectionString = ""
+
+let private schema =
+    """
+    CREATE TABLE IF NOT EXISTS progress (
+        user_id TEXT NOT NULL,
+        item_id TEXT NOT NULL,
+        reps INTEGER NOT NULL,
+        due INTEGER NOT NULL,
+        mastered INTEGER NOT NULL,
+        seen INTEGER NOT NULL,
+        PRIMARY KEY (user_id, item_id));
+    CREATE TABLE IF NOT EXISTS known (
+        user_id TEXT NOT NULL,
+        entry_id TEXT NOT NULL,
+        PRIMARY KEY (user_id, entry_id));
+    CREATE TABLE IF NOT EXISTS settings (
+        user_id TEXT PRIMARY KEY,
+        json TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS recent (
+        user_id TEXT NOT NULL,
+        lemma TEXT NOT NULL,
+        at INTEGER NOT NULL,
+        PRIMARY KEY (user_id, lemma));
+    CREATE TABLE IF NOT EXISTS answers (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        user_id TEXT NOT NULL,
+        session_id TEXT NOT NULL,
+        item_id TEXT NOT NULL,
+        entry_id TEXT NOT NULL,
+        outcome TEXT NOT NULL,
+        new_word INTEGER NOT NULL,
+        word_learned INTEGER NOT NULL,
+        at INTEGER NOT NULL);
+    CREATE INDEX IF NOT EXISTS answers_session ON answers (user_id, session_id);
+    """
+
+let init (dataDir: string) =
+    Directory.CreateDirectory dataDir |> ignore
+    connectionString <- SqliteConnectionStringBuilder(DataSource = Path.Combine(dataDir, "progress.db")).ToString()
+    use conn = new SqliteConnection(connectionString)
+    conn.Open()
+    use cmd = conn.CreateCommand()
+    cmd.CommandText <- "PRAGMA journal_mode=WAL;" + schema
+    cmd.ExecuteNonQuery() |> ignore
+
+let private open' () =
+    let conn = new SqliteConnection(connectionString)
+    conn.Open()
+    conn
+
+let private command (conn: SqliteConnection) (sql: string) (args: (string * obj) list) =
+    let cmd = conn.CreateCommand()
+    cmd.CommandText <- sql
+
+    for name, value in args do
+        cmd.Parameters.AddWithValue(name, (if isNull value then box DBNull.Value else value)) |> ignore
+
+    cmd
+
+let private exec sql args =
+    use conn = open' ()
+    use cmd = command conn sql args
+    cmd.ExecuteNonQuery() |> ignore
+
+let private query sql args (read: SqliteDataReader -> 'a) =
+    use conn = open' ()
+    use cmd = command conn sql args
+    use reader = cmd.ExecuteReader()
+
+    [ while reader.Read() do
+          yield read reader ]
+
+// ---------------------------------------------------------------- progress
+
+let progress (userId: string) : Map<string, Progress> =
+    query
+        "SELECT item_id, reps, due, mastered, seen FROM progress WHERE user_id = $u"
+        [ "$u", box userId ]
+        (fun r ->
+            { ItemId = r.GetString 0
+              Reps = r.GetInt32 1
+              Due = r.GetInt64 2
+              Mastered = r.GetInt32 3 = 1
+              Seen = r.GetInt32 4 })
+    |> List.map (fun p -> p.ItemId, p)
+    |> Map.ofList
+
+let saveProgress (userId: string) (p: Progress) =
+    exec
+        """INSERT INTO progress (user_id, item_id, reps, due, mastered, seen)
+           VALUES ($u, $i, $r, $d, $m, $s)
+           ON CONFLICT (user_id, item_id) DO UPDATE SET
+             reps = excluded.reps, due = excluded.due, mastered = excluded.mastered, seen = excluded.seen"""
+        [ "$u", box userId
+          "$i", box p.ItemId
+          "$r", box p.Reps
+          "$d", box p.Due
+          "$m", box (if p.Mastered then 1 else 0)
+          "$s", box p.Seen ]
+
+// ---------------------------------------------------------------- known
+
+let known (userId: string) : Set<string> =
+    query "SELECT entry_id FROM known WHERE user_id = $u" [ "$u", box userId ] (fun r -> r.GetString 0)
+    |> Set.ofList
+
+let setKnown (userId: string) (entryId: string) (isKnown: bool) =
+    if isKnown then
+        exec "INSERT OR IGNORE INTO known (user_id, entry_id) VALUES ($u, $e)" [ "$u", box userId; "$e", box entryId ]
+    else
+        exec "DELETE FROM known WHERE user_id = $u AND entry_id = $e" [ "$u", box userId; "$e", box entryId ]
+
+// ---------------------------------------------------------------- settings
+
+[<CLIMutable>]
+type SettingsDto =
+    { RepsWw: int
+      RepsZn: int
+      RepsBn: int
+      RepsBw: int
+      BothDirections: bool
+      SkipArticles: bool
+      Speaking: bool }
+
+let toDto (s: Settings) : SettingsDto =
+    { RepsWw = s.RepsWw
+      RepsZn = s.RepsZn
+      RepsBn = s.RepsBn
+      RepsBw = s.RepsBw
+      BothDirections = s.BothDirections
+      SkipArticles = s.SkipArticles
+      Speaking = s.Speaking }
+
+let fromDto (d: SettingsDto) : Settings =
+    Settings.clamp
+        { RepsWw = d.RepsWw
+          RepsZn = d.RepsZn
+          RepsBn = d.RepsBn
+          RepsBw = d.RepsBw
+          BothDirections = d.BothDirections
+          SkipArticles = d.SkipArticles
+          Speaking = d.Speaking }
+
+let settings (userId: string) : Settings =
+    query "SELECT json FROM settings WHERE user_id = $u" [ "$u", box userId ] (fun r -> r.GetString 0)
+    |> List.tryHead
+    |> Option.map (fun json -> JsonSerializer.Deserialize<SettingsDto> json |> fromDto)
+    |> Option.defaultValue Settings.defaults
+
+let saveSettings (userId: string) (s: Settings) =
+    exec
+        "INSERT INTO settings (user_id, json) VALUES ($u, $j) ON CONFLICT (user_id) DO UPDATE SET json = excluded.json"
+        [ "$u", box userId; "$j", box (JsonSerializer.Serialize(toDto s)) ]
+
+// ---------------------------------------------------------------- recent lookups
+
+let addRecent (userId: string) (lemma: string) (now: int64) =
+    exec
+        "INSERT INTO recent (user_id, lemma, at) VALUES ($u, $l, $a) ON CONFLICT (user_id, lemma) DO UPDATE SET at = excluded.at"
+        [ "$u", box userId; "$l", box lemma; "$a", box now ]
+
+let recent (userId: string) =
+    query
+        "SELECT lemma FROM recent WHERE user_id = $u ORDER BY at DESC LIMIT 8"
+        [ "$u", box userId ]
+        (fun r -> r.GetString 0)
+
+// ---------------------------------------------------------------- answers and sessions
+
+type Outcome =
+    | Correct
+    | Wrong
+    | Later
+    | Shown
+    | Known
+
+let private outcomeCode =
+    function
+    | Correct -> "correct"
+    | Wrong -> "wrong"
+    | Later -> "later"
+    | Shown -> "shown"
+    | Known -> "known"
+
+let logAnswer userId sessionId itemId entryId outcome (newWord: bool) (wordLearned: bool) (now: int64) =
+    exec
+        """INSERT INTO answers (user_id, session_id, item_id, entry_id, outcome, new_word, word_learned, at)
+           VALUES ($u, $s, $i, $e, $o, $n, $w, $a)"""
+        [ "$u", box userId
+          "$s", box sessionId
+          "$i", box itemId
+          "$e", box entryId
+          "$o", box (outcomeCode outcome)
+          "$n", box (if newWord then 1 else 0)
+          "$w", box (if wordLearned then 1 else 0)
+          "$a", box now ]
+
+type SessionRow =
+    { EntryId: string
+      Outcome: string
+      NewWord: bool
+      WordLearned: bool }
+
+let session (userId: string) (sessionId: string) =
+    query
+        "SELECT entry_id, outcome, new_word, word_learned FROM answers WHERE user_id = $u AND session_id = $s ORDER BY id"
+        [ "$u", box userId; "$s", box sessionId ]
+        (fun r ->
+            { EntryId = r.GetString 0
+              Outcome = r.GetString 1
+              NewWord = r.GetInt32 2 = 1
+              WordLearned = r.GetInt32 3 = 1 })

@@ -1,0 +1,212 @@
+@import '@fontsource/sora/400.css';
+@import '@fontsource/sora/500.css';
+@import '@fontsource/sora/600.css';
+@import '@fontsource/sora/700.css';
+
+/* Huisstijl tokens (style 25 from the mockups) */
+:root {
+  --ink: #111;
+  --ink-2: #555;
+  --ink-3: #6b6b6b;
+  --line: #eaeaea;
+  --line-strong: #dadada;
+  --paper: #fff;
+  --good: #146b47;
+  --good-line: #1e8a5e;
+  --good-bg: #eaf7f0;
+  --bad: #b42318;
+  --bad-line: #d64545;
+  --bad-bg: #fff0f0;
+  --busy: #9a5c00;
+
+  /* Word types: colour, tint and shape travel together everywhere. */
+  --ww: #7c5cff;
+  --ww-bg: #efeaff;
+  --zn: #2ec4b6;
+  --zn-bg: #e3f7f4;
+  --bn: #f4a73b;
+  --bn-bg: #fff3d6;
+  --bw: #f25c5c;
+  --bw-bg: #ffe5e5;
+
+  --radius-card: 20px;
+  --radius-tile: 16px;
+  --tap: 44px;
+
+  font-family: Sora, system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+#app {
+  min-height: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+.btn-primary {
+  height: 52px;
+  border-radius: 26px;
+  border: 0;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+  font-size: 16px;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  cursor: pointer;
+}
+
+.btn-secondary {
+  height: 48px;
+  border-radius: 24px;
+  border: 1px solid var(--line-strong);
+  background: #fff;
+  font-weight: 500;
+  font-size: 15px;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  cursor: pointer;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---- shared page parts ---- */
+.page {
+  flex: 1;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.label-caps {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-3);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+  color: var(--ink);
+}
+.row-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.row-title {
+  font-size: 15px;
+  font-weight: 600;
+}
+.row-sub {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+.muted {
+  color: var(--ink-3);
+}
+.text-link {
+  min-height: var(--tap);
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  display: inline-flex;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-2);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.pill-link {
+  height: 44px;
+  border-radius: 22px;
+  border: 1px solid var(--line-strong);
+  background: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 18px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+.status-learned {
+  color: var(--good-line);
+}
+.status-busy {
+  color: var(--busy);
+}
+.status-new {
+  color: var(--ink-3);
+}
+.chevron {
+  flex-shrink: 0;
+  color: #9a9a9a;
+}
+button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+:focus-visible {
+  outline: 2px solid var(--ww);
+  outline-offset: 2px;
+}

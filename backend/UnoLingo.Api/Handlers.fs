@@ -1,0 +1,475 @@
+/// HTTP endpoints. All JSON is shaped for the Svelte app.
+module UnoLingo.Api.Handlers
+
+open System
+open Microsoft.AspNetCore.Http
+open Giraffe
+open UnoLingo.Core
+open UnoLingo.Core.Users
+open UnoLingo.Core.Dictionary
+open UnoLingo.Core.Learning
+open UnoLingo.Core.Exercises
+
+let now () = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()
+
+/// Everything we know about one user, loaded per request (small tables).
+type UserState =
+    { User: User
+      Settings: Settings
+      Progress: Map<string, Progress>
+      Known: Set<string> }
+
+let loadState (user: User) =
+    { User = user
+      Settings = Db.settings user.Id
+      Progress = Db.progress user.Id
+      Known = Db.known user.Id }
+
+let badRequest (msg: string) =
+    setStatusCode 400 >=> json {| error = msg |}
+
+let notFound (msg: string) =
+    setStatusCode 404 >=> json {| error = msg |}
+
+// ---------------------------------------------------------------- word summaries
+
+let statusCode =
+    function
+    | New -> "new"
+    | Busy -> "busy"
+    | Learned -> "learned"
+
+let entryStatusOf (dict: Dictionary) (st: UserState) (e: Entry) =
+    entryStatus (itemsOfEntry dict e.Id) st.Progress (st.Known.Contains e.Id)
+
+/// "liep · gelopen", "meervoud: huizen", "groter · grootst".
+let formsSummary (e: Entry) =
+    let f key =
+        e.Forms |> List.tryFind (fun x -> x.Key = key) |> Option.map _.Value
+
+    match e.Type with
+    | Ww -> [ f "ik-vt"; f "vd" ] |> List.choose id |> String.concat " · "
+    | Zn -> e.Plural |> Option.map (fun p -> "meervoud: " + p) |> Option.defaultValue ""
+    | Bn -> [ f "vergrotend"; f "overtreffend" ] |> List.choose id |> String.concat " · "
+    | Bw -> ""
+
+/// What is left before an entry counts as learned, in words.
+let remaining (dict: Dictionary) (st: UserState) (e: Entry) =
+    let items = itemsOfEntry dict e.Id
+    let known = st.Known.Contains e.Id
+    let open' = items |> List.filter (not << isItemLearned st.Progress known)
+
+    match e.Type, open' with
+    | _, [] -> "Geleerd"
+    | Ww, xs ->
+        let forms = xs |> List.filter (fun i -> i.Kind.IsFormItem) |> List.length
+
+        if forms = 0 then "Nog: betekenis"
+        elif forms = 1 then "Nog 1 vorm"
+        else sprintf "Nog %d vormen" forms
+    | Bn, xs when xs.Length > 1 -> sprintf "Nog %d vormen" xs.Length
+    | Zn, xs ->
+        xs
+        |> List.map (fun i ->
+            match i.Kind with
+            | ArticleItem -> "lidwoord"
+            | PluralItem -> "meervoud"
+            | _ -> "betekenis")
+        |> String.concat ", "
+        |> sprintf "Nog: %s"
+    | _, [ i ] ->
+        let needed = Settings.repsFor st.Settings e.Type
+
+        let left =
+            needed - (Map.tryFind i.Id st.Progress |> Option.map _.Reps |> Option.defaultValue 0)
+
+        if left = 1 then "Nog 1 keer" else sprintf "Nog %d keer" left
+    | _, xs -> sprintf "Nog %d onderdelen" xs.Length
+
+let entryRow (dict: Dictionary) (st: UserState) (e: Entry) =
+    let items = itemsOfEntry dict e.Id
+    let known = st.Known.Contains e.Id
+
+    {| id = e.Id
+       lemma = e.Lemma
+       display = Entry.display e
+       ``type`` = WordType.code e.Type
+       english = Entry.english e
+       forms = formsSummary e
+       status = statusCode (entryStatusOf dict st e)
+       learnedItems = items |> List.filter (isItemLearned st.Progress known) |> List.length
+       totalItems = items.Length
+       remaining = remaining dict st e |}
+
+let entryDetail (dict: Dictionary) (st: UserState) (e: Entry) =
+    let needed = Settings.repsFor st.Settings e.Type
+    let known = st.Known.Contains e.Id
+
+    {| row = entryRow dict st e
+       known = known
+       article = e.Article |> Option.toObj
+       plural = e.Plural |> Option.toObj
+       pronunciation = e.Pronunciation |> Option.toObj
+       etymology = e.Etymology |> Option.toObj
+       meanings =
+        e.Meanings
+        |> List.map (fun m ->
+            {| english = m.English
+               exampleNl = m.ExampleNl
+               exampleEn = m.ExampleEn |})
+       items =
+        itemsOfEntry dict e.Id
+        |> List.map (fun i ->
+            let p = Map.tryFind i.Id st.Progress
+            let form = match i.Kind with FormItem k -> e.Forms |> List.tryFind (fun f -> f.Key = k) | _ -> None
+
+            {| id = i.Id
+               kind =
+                match i.Kind with
+                | MeaningItem _ -> "meaning"
+                | ArticleItem -> "article"
+                | PluralItem -> "plural"
+                | FormItem _ -> "form"
+               group = form |> Option.map _.Group |> Option.toObj
+               person = form |> Option.map _.Person |> Option.toObj
+               value =
+                match i.Kind with
+                | FormItem _ -> form |> Option.map _.Value |> Option.defaultValue ""
+                | ArticleItem -> e.Article |> Option.defaultValue ""
+                | PluralItem -> e.Plural |> Option.defaultValue ""
+                | MeaningItem _ -> Entry.english e
+               prompt = form |> Option.map _.Prompt |> Option.toObj
+               repsDone = p |> Option.map (fun p -> min p.Reps needed) |> Option.defaultValue 0
+               repsTotal = needed
+               learned = isItemLearned st.Progress known i |}) |}
+
+// ---------------------------------------------------------------- overview & lists
+
+let overview (dict: Dictionary) (user: User) : HttpHandler =
+    let st = loadState user
+
+    let byType =
+        WordType.all
+        |> List.map (fun t ->
+            let entries = dict.Entries |> List.filter (fun e -> e.Type = t)
+
+            let learned =
+                entries |> List.filter (fun e -> entryStatusOf dict st e = Learned) |> List.length
+
+            {| ``type`` = WordType.code t
+               learned = learned
+               total = entries.Length |})
+
+    json
+        {| started = not st.Progress.IsEmpty || not st.Known.IsEmpty
+           learnedWords = byType |> List.sumBy _.learned
+           totalWords = dict.Entries.Length
+           types = byType |}
+
+let wordList (dict: Dictionary) (user: User) (typeCode: string) : HttpHandler =
+    fun next ctx ->
+        match WordType.tryParse typeCode with
+        | None -> notFound "unknown word type" next ctx
+        | Some t ->
+            let st = loadState user
+            let q (name: string) (def: string) = ctx.TryGetQueryStringValue name |> Option.defaultValue def
+            let status = q "status" "learned"
+            let sort = q "sort" "leer"
+            let offset = q "offset" "0" |> int |> max 0
+            let limit = q "limit" "50" |> int |> max 1 |> min 200
+
+            // One status pass over this word type, used for the counts and the filter.
+            let withStatus =
+                dict.ByType.TryFind t
+                |> Option.defaultValue [||]
+                |> Array.map (fun e -> e, statusCode (entryStatusOf dict st e))
+
+            let count code = withStatus |> Array.filter (fun (_, s) -> s = code) |> Array.length
+
+            let entries =
+                withStatus
+                |> Array.filter (fun (_, s) -> s = status)
+                |> Array.map fst
+                |> fun xs ->
+                    if sort = "az" then
+                        xs |> Array.sortWith (fun a b -> String.Compare(a.Lemma, b.Lemma, StringComparison.CurrentCultureIgnoreCase))
+                    else
+                        xs
+
+            json
+                {| total = entries.Length
+                   counts =
+                    {| learned = count "learned"
+                       busy = count "busy"
+                       ``new`` = count "new" |}
+                   rows = entries |> Array.skip (min offset entries.Length) |> Array.truncate limit |> Array.map (entryRow dict st) |}
+                next
+                ctx
+
+let entry (dict: Dictionary) (user: User) (id: string) : HttpHandler =
+    match dict.ById.TryFind id with
+    | Some e -> json (entryDetail dict (loadState user) e)
+    | None -> notFound "unknown word"
+
+let lemma (dict: Dictionary) (user: User) (word: string) : HttpHandler =
+    match entriesOfLemma dict word with
+    | [] -> notFound "unknown word"
+    | entries ->
+        Db.addRecent user.Id entries.Head.Lemma (now ())
+        let st = loadState user
+
+        json
+            {| lemma = entries.Head.Lemma
+               pronunciation = entries |> List.tryPick _.Pronunciation |> Option.toObj
+               etymology = entries |> List.tryPick _.Etymology |> Option.toObj
+               officialUrl = "https://woordenlijst.org/zoeken/?q=" + Uri.EscapeDataString entries.Head.Lemma
+               entries = entries |> List.map (entryDetail dict st) |}
+
+let private lemmaRow (dict: Dictionary) (entries: Entry list) =
+    let first = entries |> List.minBy _.Rank
+
+    {| lemma = first.Lemma
+       ``type`` = WordType.code first.Type
+       english = entries |> List.map Entry.english |> String.concat " · "
+       meanings = entries |> List.sumBy _.Meanings.Length |}
+
+let search (dict: Dictionary) : HttpHandler =
+    fun next ctx ->
+        let q = ctx.TryGetQueryStringValue "q" |> Option.defaultValue "" |> normalize
+
+        if q = "" then
+            json [] next ctx
+        else
+            let score (e: Entry) =
+                let l = e.Lemma.ToLowerInvariant()
+
+                if l = q then Some 0
+                elif l.StartsWith q then Some 1
+                elif (Entry.english e).ToLowerInvariant().Contains q then Some 3
+                elif l.Contains q then Some 2
+                else None
+
+            let rows =
+                dict.Entries
+                |> List.choose (fun e -> score e |> Option.map (fun s -> s, e))
+                |> List.groupBy (fun (_, e) -> e.Lemma)
+                |> List.map (fun (_, xs) -> (xs |> List.map fst |> List.min), (xs |> List.map snd))
+                |> List.sortBy (fun (s, es) -> s, (es |> List.map _.Rank |> List.min))
+                |> List.truncate 30
+                |> List.map (fun (_, es) -> lemmaRow dict es)
+
+            json rows next ctx
+
+let recent (dict: Dictionary) (user: User) : HttpHandler =
+    Db.recent user.Id
+    |> List.choose (fun l ->
+        match entriesOfLemma dict l with
+        | [] -> None
+        | es -> Some(lemmaRow dict es))
+    |> json
+
+// ---------------------------------------------------------------- settings
+
+let getSettings (user: User) : HttpHandler = json (Db.toDto (Db.settings user.Id))
+
+let putSettings (user: User) : HttpHandler =
+    fun next ctx ->
+        task {
+            let! dto = ctx.BindJsonAsync<Db.SettingsDto>()
+            let s = Db.fromDto dto
+            Db.saveSettings user.Id s
+            return! json (Db.toDto s) next ctx
+        }
+
+// ---------------------------------------------------------------- practice
+
+[<CLIMutable>]
+type NextRequest = { Focus: string; LastItem: string }
+
+[<CLIMutable>]
+type AnswerRequest =
+    { SessionId: string
+      ItemId: string
+      Direction: string
+      Answer: string }
+
+[<CLIMutable>]
+type SkipRequest =
+    { SessionId: string
+      ItemId: string
+      Action: string }
+
+[<CLIMutable>]
+type KnownRequest = { Known: bool; SessionId: string }
+
+let private parseFocus (focus: string) =
+    match (if isNull focus then "" else focus).Split(':', 2) with
+    | [| "type"; t |] -> WordType.tryParse t |> Option.map OfType |> Option.defaultValue Everything
+    | [| "entry"; id |] -> OfEntry id
+    | [| "item"; id |] -> OfItem id
+    | _ -> Everything
+
+let exerciseJson (ex: Exercise) =
+    {| kind = ExerciseKind.code ex.Kind
+       direction = Direction.code ex.Direction
+       itemId = ex.Item.Id
+       entryId = ex.Item.Entry.Id
+       lemma = ex.Item.Entry.Lemma
+       ``type`` = WordType.code ex.Item.Entry.Type
+       chip = ex.Chip
+       instruction = ex.Instruction
+       question = ex.Question
+       sentence = ex.Sentence |> Option.toObj
+       translation = ex.Translation |> Option.toObj
+       options = ex.Options
+       letterCount = ex.LetterCount |> Option.toNullable
+       answer = ex.Answer
+       repsDone = ex.RepsDone
+       repsTotal = ex.RepsTotal |}
+
+let nextExercise (dict: Dictionary) (user: User) : HttpHandler =
+    fun next ctx ->
+        task {
+            let! req = ctx.BindJsonAsync<NextRequest>()
+            let st = loadState user
+            let t = now ()
+            let last = if String.IsNullOrEmpty req.LastItem then None else Some req.LastItem
+
+            match Learning.next dict st.Settings st.Progress st.Known (parseFocus req.Focus) last t with
+            | None -> return! json {| ``done`` = true |} next ctx
+            | Some item ->
+                let reps = Map.tryFind item.Id st.Progress |> Option.map _.Reps |> Option.defaultValue 0
+                let ex = Exercises.create dict st.Settings reps t item
+                return! json {| ``done`` = false; exercise = exerciseJson ex |} next ctx
+        }
+
+/// Display form of the right answer (nouns with their article).
+let private shownAnswer (item: Item) (direction: Direction) =
+    match direction with
+    | EnToNl -> Entry.display item.Entry
+    | AskPlural -> "de " + expected item direction
+    | AskArticle -> expected item direction + " " + item.Entry.Lemma
+    | _ -> expected item direction
+
+let private record (dict: Dictionary) (st: UserState) (sessionId: string) (item: Item) outcome (update: Progress -> Progress) =
+    let t = now ()
+    let entryItems = itemsOfEntry dict item.Entry.Id
+    let before = entryStatus entryItems st.Progress (st.Known.Contains item.Entry.Id)
+    let p = Map.tryFind item.Id st.Progress |> Option.defaultValue (fresh item.Id) |> update
+    Db.saveProgress st.User.Id p
+    let after = entryStatus entryItems (st.Progress.Add(p.ItemId, p)) (st.Known.Contains item.Entry.Id)
+    Db.logAnswer st.User.Id sessionId item.Id item.Entry.Id outcome (before = New) (before <> Learned && after = Learned) t
+    p, after
+
+let answer (dict: Dictionary) (user: User) : HttpHandler =
+    fun next ctx ->
+        task {
+            let! req = ctx.BindJsonAsync<AnswerRequest>()
+
+            match dict.ItemById.TryFind req.ItemId, Direction.tryParse req.Direction with
+            | Some item, Some direction ->
+                let st = loadState user
+                let needed = Settings.repsFor st.Settings item.Entry.Type
+                let t = now ()
+
+                // Speaking is checked by the learner: the app sends their verdict.
+                let isRight =
+                    match direction, req.Answer with
+                    | SpeakSentence, "__goed__" -> true
+                    | SpeakSentence, _ -> false
+                    | _ -> isCorrect item direction req.Answer
+
+                let p, status =
+                    if isRight then
+                        record dict st req.SessionId item Db.Correct (correct needed t)
+                    else
+                        record dict st req.SessionId item Db.Wrong (wrong needed t)
+
+                return!
+                    json
+                        {| correct = isRight
+                           userAnswer = req.Answer
+                           correctAnswer = shownAnswer item direction
+                           note = note item
+                           entryId = item.Entry.Id
+                           lemma = item.Entry.Lemma
+                           repsDone = min p.Reps needed
+                           repsTotal = needed
+                           wordLearned = (status = Learned) |}
+                        next
+                        ctx
+            | _ -> return! badRequest "unknown item or direction" next ctx
+        }
+
+let skip (dict: Dictionary) (user: User) : HttpHandler =
+    fun next ctx ->
+        task {
+            let! req = ctx.BindJsonAsync<SkipRequest>()
+
+            match dict.ItemById.TryFind req.ItemId with
+            | None -> return! badRequest "unknown item" next ctx
+            | Some item ->
+                let st = loadState user
+                let t = now ()
+
+                match req.Action with
+                | "later" ->
+                    record dict st req.SessionId item Db.Later (later t) |> ignore
+                    return! json {| ok = true |} next ctx
+                | "show" ->
+                    record dict st req.SessionId item Db.Shown (shown t) |> ignore
+                    return! json {| ok = true; note = note item |} next ctx
+                | _ -> return! badRequest "unknown action" next ctx
+        }
+
+let setKnown (dict: Dictionary) (user: User) (entryId: string) : HttpHandler =
+    fun next ctx ->
+        task {
+            let! req = ctx.BindJsonAsync<KnownRequest>()
+
+            match dict.ById.TryFind entryId with
+            | None -> return! notFound "unknown word" next ctx
+            | Some e ->
+                let st = loadState user
+                let before = entryStatusOf dict st e
+                Db.setKnown user.Id entryId req.Known
+
+                if req.Known && not (String.IsNullOrEmpty req.SessionId) then
+                    let first = (itemsOfEntry dict entryId).Head
+                    Db.logAnswer user.Id req.SessionId first.Id entryId Db.Known (before = New) (before <> Learned) (now ())
+
+                return! json (entryDetail dict (loadState user) e) next ctx
+        }
+
+let sessionSummary (dict: Dictionary) (user: User) (sessionId: string) : HttpHandler =
+    let rows = Db.session user.Id sessionId
+    let st = loadState user
+    let count o = rows |> List.filter (fun r -> r.Outcome = o) |> List.length
+
+    let practised =
+        rows
+        |> List.map _.EntryId
+        |> List.distinct
+        |> List.choose dict.ById.TryFind
+        |> List.map (fun e ->
+            let isNew = rows |> List.exists (fun r -> r.EntryId = e.Id && r.NewWord)
+            let status = entryStatusOf dict st e
+
+            {| id = e.Id
+               display = Entry.display e
+               ``type`` = WordType.code e.Type
+               english = Entry.english e
+               status = statusCode status
+               text =
+                match status with
+                | Learned -> "Geleerd"
+                | _ when isNew -> "Voor het eerst"
+                | _ -> remaining dict st e |})
+
+    json
+        {| exercises = count "correct" + count "wrong" + count "shown"
+           correct = count "correct"
+           learnedWords = rows |> List.filter _.WordLearned |> List.map _.EntryId |> List.distinct |> List.length
+           newWords = rows |> List.filter _.NewWord |> List.map _.EntryId |> List.distinct |> List.length
+           skipped = count "later"
+           words = practised |}

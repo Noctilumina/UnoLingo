@@ -1,0 +1,17 @@
+name: Uno Lingo
+version: "0.2.0"
+slug: uno_lingo
+description: Nederlands leren, woord voor woord.
+url: https://github.com/Noctilumina/UnoLingo
+arch:
+  - amd64
+  - aarch64
+init: false
+# Home Assistant handles login; the app is reached through Ingress only.
+ingress: true
+ingress_port: 8099
+panel_icon: mdi:translate
+panel_title: Uno Lingo
+# Progress lives in the add-on's private /data folder (part of HA backups).
+# Prebuilt by .github/workflows/addon.yml from the Dockerfile in the repository root.
+image: ghcr.io/noctilumina/unolingo-{arch}
