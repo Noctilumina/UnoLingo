@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.1 – 21 December 2026
+
+- **No more two right answers in a fill-in sentence.** Sentences like "Morgen ___ ze weer", where ze can be one woman or several people and both gaat and gaan fit, are replaced by sentences with only one right form (Wij gaan morgen vroeg weer weg). Should a form of the right word still fit, it now counts as right: the exercise is about knowing the word.
+
 ## 0.10.0 – 21 December 2026
 
 - **Clearer progress per word.** The bar at the top now shows the word being asked straight away, without filling or emptying from the previous one, and only moves when your answer changes it. Beside it you see your points for this word (2/4) and, after answering, +1, +2 or −2.

@@ -438,6 +438,17 @@ let glossHit (gloss: string) (english: string) =
     let words = latinRe.Matches(english.ToLowerInvariant()) |> Seq.map _.Value |> List.ofSeq
     keys |> List.exists (fun k -> words |> List.exists (fun w -> if k.Length <= 3 then w = k || w = k + "s" || w = k + "es" || w = k + "ing" else w.StartsWith k))
 
+/// Is the word right next to "ze" or "zij", which can be one woman or several people?
+let ambiguousSubject (sentence: string) (word: string) =
+    let toks = tokenRe.Matches(sentence.ToLowerInvariant()) |> Seq.map _.Value |> Array.ofSeq
+
+    toks
+    |> Array.indexed
+    |> Array.exists (fun (i, t) ->
+        t = word
+        && ((i > 0 && (toks.[i - 1] = "ze" || toks.[i - 1] = "zij"))
+            || (i + 1 < toks.Length && (toks.[i + 1] = "ze" || toks.[i + 1] = "zij"))))
+
 /// Fills meanings that have no example with a Tatoeba sentence containing the word
 /// itself. With several meanings, the translation must show which one is meant.
 let addSentences (sentences: (string * string)[]) (entries: Out list) =
@@ -471,7 +482,8 @@ let addSentences (sentences: (string * string)[]) (entries: Out list) =
                             |> Seq.filter (fun (nl, _) -> not (taken.Contains nl))
                             |> Seq.map (fun (nl, en) -> nl, en, glossHit m.[0] en)
                             |> Seq.filter (fun (_, _, hit) -> hit || not multi)
-                            |> Seq.sortBy (fun (nl, _, hit) -> (if hit then 0 else 1), abs (nl.Length - 40))
+                            // A verb next to ze/zij fits two forms (ze gaat, ze gaan): such sentences last.
+                            |> Seq.sortBy (fun (nl, _, hit) -> (if e.T = "ww" && ambiguousSubject nl e.W then 1 else 0), (if hit then 0 else 1), abs (nl.Length - 40))
                             |> Seq.tryHead
                             |> function
                                 | Some(nl, en, _) ->
@@ -514,6 +526,8 @@ let addGenerated (file: string) (entries: Out list) =
                     | true, (_, _, ("vulgar" | "bad-gloss" | "rare" | "drop")) when e.M.Length > 1 -> dropped <- dropped + 1; None
                     | true, (_, _, "skip") -> Some m
                     | true, (_, _, ("vulgar" | "bad-gloss" | "drop")) -> Some m
+                    // A reviewed replacement for a sentence that was ambiguous or wrong.
+                    | true, (nl, en, "override") when nl <> "" && en <> "" -> filled <- filled + 1; Some [ m.[0]; nl; en ]
                     | true, (nl, en, _) when m.[1] = "" && nl <> "" && en <> "" -> filled <- filled + 1; Some [ m.[0]; nl; en ]
                     | _ -> Some m)
                 |> List.choose id

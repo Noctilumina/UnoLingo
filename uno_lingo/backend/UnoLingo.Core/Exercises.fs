@@ -376,12 +376,13 @@ let accepted (item: Item) (direction: Direction) : string list =
 
     match direction with
     | EnToNl ->
-        [ e.Lemma
-          Entry.display e
-          // Both articles are real Dutch: "de raam" is right too.
-          match e.AltArticle with
-          | Some alt -> alt + " " + e.Lemma
-          | None -> () ]
+        [ e.Lemma; Entry.display e ]
+        // Both articles are real Dutch: "de raam" is right too.
+        @ (e.AltArticle |> Option.map (fun alt -> alt + " " + e.Lemma) |> Option.toList)
+        // Recalling the word is what counts, not its form: in "Morgen ___ ze weer"
+        // both gaan and gaat fit, so every form of the word is right.
+        @ (e.Forms |> List.map _.Value)
+        @ (e.Plural |> Option.toList)
     | NlToEn -> alternatives exp
     | AskArticle -> exp :: (e.AltArticle |> Option.toList)
     | AskPlural -> [ exp; "de " + exp ]
