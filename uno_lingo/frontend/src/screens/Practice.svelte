@@ -32,6 +32,8 @@
   let result = $state<Result | null>(null)
   let answered = $state(0)
   /** Which action is waiting for the server, so its button can show a spinner. */
+  /** Height of the answer panel at the top, so the exercise moves down beneath it. */
+  let feedbackHeight = $state(0)
   let pending = $state<'submit' | 'next' | 'known' | 'good' | 'bad' | 'show' | null>(null)
   let lastItem = ''
 
@@ -183,7 +185,7 @@
     </main>
   {:else if exercise && info}
     {#key exercise.itemId}
-    <main class={['page', 'exercise', { 'with-feedback': !!result }]}>
+    <main class={['page', 'exercise', { 'with-feedback': !!result }]} style:padding-top={result ? `${feedbackHeight + 12}px` : null}>
       <div class="ask">
         <span class="chip" style:background={info.tint} style:color={info.ink}>
           <svg aria-hidden="true" width="12" height="12" viewBox="0 0 54 54"><path d={info.shape} fill={info.color} /></svg>
@@ -298,7 +300,7 @@
     {/key}
 
     {#if result}
-      <section class="feedback" aria-live="polite">
+      <section class="feedback" aria-live="polite" bind:clientHeight={feedbackHeight}>
         {#if result.kind === 'answered'}
           {@render answeredFeedback(result.feedback)}
         {:else}
@@ -377,7 +379,7 @@
     }
   }
   .with-feedback {
-    padding-bottom: 320px;
+    transition: padding-top 200ms ease-out;
   }
   .ask {
     display: flex;
@@ -618,20 +620,20 @@
   .feedback {
     position: fixed;
     left: 50%;
-    bottom: 0;
-    z-index: 5;
+    top: 0;
+    z-index: 30;
     width: 100%;
     max-width: 560px;
     transform: translateX(-50%);
     background: var(--paper);
-    border-top: 1px solid var(--line);
-    border-radius: 24px 24px 0 0;
-    padding: 22px 20px calc(26px + env(safe-area-inset-bottom));
+    border-bottom: 1px solid var(--line);
+    border-radius: 0 0 24px 24px;
+    padding: calc(22px + env(safe-area-inset-top)) 20px 22px;
     display: flex;
     flex-direction: column;
     gap: 14px;
-    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.08);
-    animation: up 200ms ease-out;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    animation: down 200ms ease-out;
   }
   .feedback h2 {
     margin: 0;
@@ -723,9 +725,10 @@
   .done h1 {
     font-size: 26px;
   }
-  @keyframes up {
+  /* The panel slides down from the top, where the eyes and thumb already are. */
+  @keyframes down {
     from {
-      transform: translate(-50%, 40px);
+      transform: translate(-50%, -40px);
       opacity: 0;
     }
   }

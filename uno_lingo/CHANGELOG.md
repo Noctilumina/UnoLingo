@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.1 – 21 December 2026
+
+- **Answer panel at the top.** After answering, the panel with Goed or Niet goed slides down from the top, where you were already reading. The exercise moves down beneath it, so your answer stays visible.
+
 ## 0.9.0 – 21 December 2026
 
 - **Example sentences for the 10,000 most common words.** Another 3,100 sentences written by Claude and each one read and checked: 99% of the meanings of the top 10,000 words now have a sentence, 20,302 meanings in all.
