@@ -262,7 +262,8 @@ let parseEntry (el: JsonElement) : Out option =
                   FromNl = false
                   Syn = wordList el senses "synonyms"
                   Ant = wordList el senses "antonyms"
-                  Rel = wordList el senses "related" @ wordList el senses "derived" }
+                  // Only related, not derived: kunst is derived from kunnen but means something else.
+                  Rel = wordList el senses "related" }
     | _ -> None
 
 /// An entry from the Dutch Wiktionary (nlwiktionary via kaikki.org). Its definitions are
@@ -379,7 +380,7 @@ let parseNlEntry (el: JsonElement) : Out option =
                   FromNl = true
                   Syn = wordList el (arr el "senses") "synonyms"
                   Ant = wordList el (arr el "senses") "antonyms"
-                  Rel = wordList el (arr el "senses") "related" @ wordList el (arr el "senses") "derived" }
+                  Rel = wordList el (arr el "senses") "related" }
     | _ -> None
 
 // ------------------------------------------------------------------ Tatoeba sentences
@@ -620,7 +621,7 @@ let main argv =
                 | Some w, Some t ->
                     let el = doc.RootElement
                     let ss = arr el "senses"
-                    nlLinks.[w + "-" + t] <- (wordList el ss "synonyms", wordList el ss "antonyms", wordList el ss "related" @ wordList el ss "derived")
+                    nlLinks.[w + "-" + t] <- (wordList el ss "synonyms", wordList el ss "antonyms", wordList el ss "related")
                 | _ -> ()
 
                 match parseNlEntry doc.RootElement with

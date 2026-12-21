@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.11.1 – 21 December 2026
+
+- **Feedback button.** Melden is now called Feedback, and the four buttons at the top sit in four equal columns on one line each. The panel only asks: Wat klopt er niet, optioneel.
+- **Related words make sense.** Words that only share their origin (kunst under kunnen) no longer show as related; what remains is related in meaning, like gebouw, appartement and pand for huis.
+
 ## 0.11.0 – 21 December 2026
 
 - **New practice layout.** At the top: the question, and right above it a toolbar with Al bekend, Weet ik niet, Later and Melden. At the bottom, under your thumb: the answers, or the field to type in with its check button. The answer panel slides up from the bottom again.
