@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.0 – 21 December 2026
+
+- **15,500 more words**, from the Dutch Wiktionary: 61,466 in all. Among them einde, ervan, gisteravond, hoelang and ongelofelijk. Meanings come from its English translations.
+- **Loading states.** Screens show grey placeholders in their own shape while they load, buttons show a spinner while your answer is checked, and the search field spins while it searches.
+
 ## 0.5.1 – 21 December 2026
 
 - One loading tip fewer.

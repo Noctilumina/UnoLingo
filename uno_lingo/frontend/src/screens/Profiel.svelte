@@ -1,4 +1,6 @@
 <script lang="ts">
+  import Skeleton from '../components/Skeleton.svelte'
+  import SkeletonRows from '../components/SkeletonRows.svelte'
   import AppHeader from '../components/AppHeader.svelte'
   import Sheet from '../components/Sheet.svelte'
   import WordTypeTile from '../components/WordTypeTile.svelte'
@@ -91,6 +93,8 @@
         </div>
       {/each}
     </section>
+  {:else}
+    <SkeletonRows count={7} />
   {/if}
 </main>
 

@@ -2,6 +2,7 @@
   import { onMount, tick, untrack } from 'svelte'
   import Loading from '../components/Loading.svelte'
   import Segments from '../components/Segments.svelte'
+  import Throbber from '../components/Throbber.svelte'
   import SentenceText from '../components/SentenceText.svelte'
   import { api, type Exercise, type Feedback } from '../lib/api'
   import { go, links } from '../lib/router.svelte'
@@ -30,6 +31,8 @@
   let spoken = $state(false)
   let result = $state<Result | null>(null)
   let answered = $state(0)
+  /** Which action is waiting for the server, so its button can show a spinner. */
+  let pending = $state<'submit' | 'next' | 'known' | 'good' | 'bad' | null>(null)
   let lastItem = ''
 
   let input: HTMLInputElement | undefined = $state()
@@ -44,6 +47,7 @@
 
   async function load() {
     busy = true
+    if (!firstLoad) pending = 'next'
     const started = Date.now()
     const res = await api.next(currentFocus, lastItem)
     if (firstLoad) await new Promise((r) => setTimeout(r, Math.max(0, minimumLoadingMs - (Date.now() - started))))
@@ -62,6 +66,7 @@
     }
     firstLoad = false
     busy = false
+    pending = null
     await tick()
     if (isTyped) input?.focus()
   }
@@ -73,11 +78,13 @@
   async function submit() {
     if (!exercise || !canSubmit) return
     busy = true
+    pending = 'submit'
     const answer = isTyped ? typed : selected!
     const feedback = await api.answer(sessionId, exercise, answer)
     answered++
     result = { kind: 'answered', feedback }
     busy = false
+    pending = null
     await tick()
     continueButton?.focus()
   }
@@ -85,6 +92,7 @@
   async function speakVerdict(good: boolean) {
     if (!exercise) return
     busy = true
+    pending = good ? 'good' : 'bad'
     await api.answer(sessionId, exercise, good ? '__goed__' : '__fout__')
     answered++
     await load()
@@ -112,6 +120,7 @@
   async function markKnown() {
     if (!exercise) return
     busy = true
+    pending = 'known'
     await api.setKnown(exercise.entryId, true, sessionId)
     answered++
     await load()
@@ -240,8 +249,8 @@
             <p class="spoken-answer">{exercise.answer}</p>
             <span class="muted">Zei je het goed?</span>
             <div class="verdict">
-              <button class="btn-secondary" disabled={busy} onclick={() => speakVerdict(false)}>Nog niet</button>
-              <button class="btn-primary" disabled={busy} onclick={() => speakVerdict(true)}>Goed gezegd</button>
+              <button class={['btn-secondary', { loading: pending === 'bad' }]} disabled={busy} onclick={() => speakVerdict(false)}>{#if pending === 'bad'}<Throbber />{:else}Nog niet{/if}</button>
+              <button class={['btn-primary', { loading: pending === 'good' }]} disabled={busy} onclick={() => speakVerdict(true)}>{#if pending === 'good'}<Throbber />{:else}Goed gezegd{/if}</button>
             </div>
           {/if}
         </section>
@@ -252,7 +261,7 @@
           {#if confirmKnown}
             <p class="confirm" role="status">Zeker weten? Dan komt <strong>{exercise.lemma}</strong> niet meer langs bij het oefenen.</p>
             <div class="links">
-              <button class="known-yes" disabled={busy} onclick={markKnown}>Ja, ik ken het</button>
+              <button class={['known-yes', { loading: pending === 'known' }]} disabled={busy} onclick={markKnown}>{#if pending === 'known'}<Throbber size={16} />{:else}Ja, ik ken het{/if}</button>
               <button class="text-link" onclick={() => (confirmKnown = false)}>Annuleer</button>
             </div>
           {:else}
@@ -268,7 +277,7 @@
             </div>
           {/if}
           {#if exercise.kind !== 'speaking'}
-            <button class="btn-primary" disabled={!canSubmit || confirmKnown} onclick={submit}>Volgende</button>
+            <button class={['btn-primary', { loading: pending === 'submit' }]} disabled={!canSubmit || confirmKnown} onclick={submit}>{#if pending === 'submit'}<Throbber label="Controleren…" />{:else}Volgende{/if}</button>
           {/if}
         </div>
       {/if}
@@ -287,7 +296,7 @@
         {/if}
         <div class="feedback-actions">
           <a class="btn-secondary" href={links.woord(exercise.lemma)}>Bekijk woord</a>
-          <button bind:this={continueButton} class="btn-primary" disabled={busy} onclick={load}>Verder</button>
+          <button bind:this={continueButton} class={['btn-primary', { loading: pending === 'next' }]} disabled={busy} onclick={load}>{#if pending === 'next'}<Throbber label="Volgende oefening laden…" />{:else}Verder{/if}</button>
         </div>
       </section>
     {/if}

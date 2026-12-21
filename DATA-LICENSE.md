@@ -5,6 +5,9 @@ The dictionary in `uno_lingo/backend/UnoLingo.Api/seed/dictionary.json.gz` is ge
 
 * **Wiktionary** (English Wiktionary, Dutch entries), extracted by
   [kaikki.org](https://kaikki.org/dictionary/Dutch/) using Wiktextract.
+* **Dutch Wiktionary** (WikiWoordenboek), extracted by
+  [kaikki.org](https://kaikki.org/nlwiktionary/Nederlands/) using Wiktextract,
+  for words the English edition lacks.
   Licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
   The generated dictionary is a derivative work and is shared under the same licence.
 * **FrequencyWords** by Hermit Dave, `content/2018/nl/nl_50k.txt`
@@ -13,4 +16,4 @@ The dictionary in `uno_lingo/backend/UnoLingo.Api/seed/dictionary.json.gz` is ge
 
 To rebuild it, download both files into `data/raw/` and run:
 
-    dotnet run --project uno_lingo/backend/UnoLingo.Import -c Release -- data/raw/kaikki-nl.jsonl.gz data/raw/nl_50k.txt uno_lingo/backend/UnoLingo.Api/seed/dictionary.json.gz
+    dotnet run --project uno_lingo/backend/UnoLingo.Import -c Release -- data/raw/kaikki-nl.jsonl.gz data/raw/nl_50k.txt uno_lingo/backend/UnoLingo.Api/seed/dictionary.json.gz data/raw/kaikki-nlwiktionary-nl.jsonl.gz

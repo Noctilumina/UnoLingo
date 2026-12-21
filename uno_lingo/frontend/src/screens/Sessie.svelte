@@ -1,4 +1,6 @@
 <script lang="ts">
+  import Skeleton from '../components/Skeleton.svelte'
+  import SkeletonRows from '../components/SkeletonRows.svelte'
   import AppHeader from '../components/AppHeader.svelte'
   import WordTypeTile from '../components/WordTypeTile.svelte'
   import { api, type SessionSummary } from '../lib/api'
@@ -59,6 +61,14 @@
     </section>
 
     <button class="btn-primary" onclick={continuePractising}>Verder oefenen</button>
+  {:else}
+    <div class="top" role="status" aria-label="Laden…">
+      <Skeleton width="102px" height={70} radius={16} />
+      <Skeleton width="140px" height={26} />
+      <Skeleton width="200px" height={13} />
+    </div>
+    <Skeleton height={70} radius={12} />
+    <SkeletonRows count={4} />
   {/if}
 </main>
 

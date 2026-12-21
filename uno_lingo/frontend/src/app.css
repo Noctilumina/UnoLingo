@@ -288,3 +288,9 @@ button:disabled {
     transform: translateX(4px);
   }
 }
+
+/* A button waiting for the server keeps its colour and shows a spinner. */
+button.loading:disabled {
+  opacity: 1;
+  cursor: progress;
+}

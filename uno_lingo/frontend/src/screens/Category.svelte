@@ -1,4 +1,6 @@
 <script lang="ts">
+  import Skeleton from '../components/Skeleton.svelte'
+  import SkeletonRows from '../components/SkeletonRows.svelte'
   import { untrack } from 'svelte'
   import AppHeader from '../components/AppHeader.svelte'
   import BottomNav from '../components/BottomNav.svelte'
@@ -121,6 +123,8 @@
         </VirtualList>
       {/key}
     {/if}
+  {:else}
+    <SkeletonRows count={8} tile={false} trailing={tab === 'new'} />
   {/if}
 </main>
 

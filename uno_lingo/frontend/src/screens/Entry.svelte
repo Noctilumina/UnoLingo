@@ -1,4 +1,6 @@
 <script lang="ts">
+  import Skeleton from '../components/Skeleton.svelte'
+  import SkeletonRows from '../components/SkeletonRows.svelte'
   import AppHeader from '../components/AppHeader.svelte'
   import Segments from '../components/Segments.svelte'
   import Sheet from '../components/Sheet.svelte'
@@ -107,6 +109,13 @@
         {detail.known ? 'Toch weer oefenen' : 'Markeer als al bekend'}
       </button>
     </div>
+  {:else}
+    <section class="head" role="status" aria-label="Laden…">
+      <Skeleton width="64px" height={64} radius={18} />
+      <div><Skeleton width="160px" height={30} /><Skeleton width="200px" height={13} /></div>
+    </section>
+    <Skeleton height={6} radius={3} />
+    <SkeletonRows count={6} tile={false} />
   {/if}
 </main>
 

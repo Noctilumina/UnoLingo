@@ -1,4 +1,6 @@
 <script lang="ts">
+  import Skeleton from '../components/Skeleton.svelte'
+  import SkeletonRows from '../components/SkeletonRows.svelte'
   import AppHeader from '../components/AppHeader.svelte'
   import BottomNav from '../components/BottomNav.svelte'
   import WordTypeTile from '../components/WordTypeTile.svelte'
@@ -66,6 +68,12 @@
         <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" /></svg>
       </a>
     </div>
+  {:else}
+    <div class="head" role="status" aria-label="Laden…">
+      <Skeleton width="140px" height={34} />
+      <Skeleton width="120px" height={13} />
+    </div>
+    <SkeletonRows count={3} />
   {/if}
 </main>
 

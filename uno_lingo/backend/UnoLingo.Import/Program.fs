@@ -95,7 +95,9 @@ type Out =
       /// Forms that count towards the frequency of this word.
       AllForms: string list
       HasExamples: bool
-      Etym: int }
+      Etym: int
+      /// Only in the Dutch Wiktionary.
+      FromNl: bool }
 
 let firstForm (forms: (string * Set<string>) list) (need: string list) (avoid: string list) =
     forms
@@ -239,15 +241,130 @@ let parseEntry (el: JsonElement) : Out option =
                   Et = str el "etymology_text" |> Option.bind shortEtymology
                   AllForms = word :: (forms |> List.map fst |> List.filter (fun f -> not (f.Contains ' ')))
                   HasExamples = meanings |> List.exists (fun m -> m.[1] <> "")
-                  Etym = str el "etymology_number" |> Option.map int |> Option.defaultValue 1 }
+                  Etym = str el "etymology_number" |> Option.map int |> Option.defaultValue 1
+                  FromNl = false }
+    | _ -> None
+
+/// An entry from the Dutch Wiktionary (nlwiktionary via kaikki.org). Its definitions are
+/// in Dutch, so the English meanings come from its translation tables instead.
+let auxiliaries =
+    set [ "heb"; "hebt"; "heeft"; "hebben"; "had"; "hadden"; "ben"; "bent"; "is"; "zijn"; "was"; "waren"; "zal"; "zult"; "zullen"; "zou"; "zouden"; "word"; "wordt"; "worden"; "werd"; "werden" ]
+
+let reflexive = set [ "me"; "mij"; "je"; "jou"; "zich"; "ons"; "u" ]
+
+let parseNlEntry (el: JsonElement) : Out option =
+    match str el "word", str el "pos" |> Option.bind posCode with
+    | Some word, Some t when validLemma word && word.Length >= 2 && not ((tagsOf el).Contains "form-of") ->
+        let living =
+            arr el "senses"
+            |> List.exists (fun s -> Set.intersect (tagsOf s) skipSenseTags |> Set.isEmpty)
+
+        let meanings =
+            arr el "translations"
+            |> List.filter (fun x -> str x "lang_code" = Some "en")
+            |> List.choose (fun x ->
+                match str x "word" with
+                | Some w when w.Length <= 40 -> Some(str x "sense" |> Option.defaultValue "", cleanGloss w)
+                | _ -> None)
+            |> List.filter (fun (_, w) -> w <> "")
+            |> List.groupBy fst
+            |> List.map (fun (_, ws) -> ws |> List.map snd |> List.distinct |> List.truncate 2 |> String.concat ", ")
+            |> List.distinct
+            |> List.truncate 3
+            |> List.map (fun g -> [ g; ""; "" ])
+
+        if not living || meanings.IsEmpty then
+            None
+        else
+            let forms =
+                arr el "forms"
+                |> List.choose (fun f ->
+                    match str f "form" with
+                    // Reflexive forms carry a pronoun (beroemen ons): not asked for.
+                    | Some form when form <> "-" && form <> "" && not (form.Contains '.') && not (form.Contains '/') && not (form.Split(' ') |> Array.skip 1 |> Array.exists reflexive.Contains) ->
+                        let tags = tagsOf f
+                        if Set.intersect tags skipFormTags |> Set.isEmpty then Some(form, tags) else None
+                    | _ -> None)
+
+            let tags = Set.unionMany (tagsOf el :: (arr el "senses" |> List.map tagsOf))
+
+            let article =
+                if t <> "zn" then None
+                elif tags.Contains "neuter" && not (tags.Contains "masculine" || tags.Contains "feminine") then Some "het"
+                elif tags.Contains "masculine" || tags.Contains "feminine" then Some "de"
+                else None
+
+            let altArticle =
+                if t = "zn" && tags.Contains "neuter" && (tags.Contains "masculine" || tags.Contains "feminine") then
+                    Some(if article = Some "het" then "de" else "het")
+                else
+                    None
+
+            let article = if article.IsNone && altArticle.IsSome then Some "het" else article
+
+            // No gender given: only suffixes that decide it without exceptions.
+            let article =
+                match article with
+                | None when t = "zn" ->
+                    if [ "ing"; "heid"; "teit"; "tie"; "sie"; "ij"; "ster" ] |> List.exists word.EndsWith then Some "de"
+                    elif [ "je"; "isme"; "ment" ] |> List.exists word.EndsWith then Some "het"
+                    else None
+                | a -> a
+
+            let plural =
+                if t = "zn" then
+                    forms
+                    |> List.tryFind (fun (_, tags) -> tags.Contains "plural" && not (tags.Contains "diminutive"))
+                    // Sometimes two plurals in one form ("einden, eindes"): the first is the usual one.
+                    |> Option.map (fun (p, _) -> p.Split(',').[0].Trim())
+                else
+                    None
+
+            let notCompound = [ "perfect"; "future"; "infinitive" ]
+
+            let f =
+                match t with
+                | "ww" ->
+                    [ firstForm forms [ "first-person"; "present"; "singular" ] ("imperative" :: notCompound)
+                      firstForm forms [ "second-person"; "present"; "singular" ] ("imperative" :: notCompound)
+                      firstForm forms [ "third-person"; "present"; "singular" ] notCompound
+                      firstForm forms [ "plural"; "present" ] ("imperative" :: notCompound)
+                      firstForm forms [ "first-person"; "past"; "singular" ] notCompound
+                      firstForm forms [ "past"; "plural" ] notCompound
+                      firstForm forms [ "participle"; "past" ] notCompound
+                      firstForm forms [ "imperative" ] notCompound ]
+                | "bn" ->
+                    [ firstForm forms [ "inflected"; "positive" ] []
+                      firstForm forms [ "comparative"; "uninflected" ] []
+                      firstForm forms [ "superlative"; "uninflected" ] [] ]
+                | _ -> []
+
+            let ipa =
+                arr el "sounds" |> List.tryPick (fun s -> str s "ipa") |> Option.map (fun s -> s.Trim('/', '[', ']'))
+
+            Some
+                { T = t
+                  W = word
+                  A = article
+                  AA = altArticle
+                  Pl = plural
+                  M = meanings
+                  F = (if f |> List.forall String.IsNullOrEmpty then [] else f)
+                  Ipa = ipa
+                  Et = None
+                  // Conjugation tables also list the auxiliaries (hebt, zal, zou) on their own.
+                  AllForms = word :: (forms |> List.map fst |> List.filter (fun f -> not (f.Contains ' ') && not (auxiliaries.Contains f)))
+                  HasExamples = false
+                  Etym = 1
+                  FromNl = true }
     | _ -> None
 
 // ------------------------------------------------------------------ main
 
 [<EntryPoint>]
 let main argv =
-    if argv.Length <> 3 then
-        eprintfn "usage: UnoLingo.Import <kaikki-nl.jsonl.gz> <nl_50k.txt> <out.json.gz>"
+    if argv.Length <> 3 && argv.Length <> 4 then
+        eprintfn "usage: UnoLingo.Import <kaikki-nl.jsonl.gz> <nl_50k.txt> <out.json.gz> [nlwiktionary.jsonl.gz]"
         2
     else
         let freq = Dictionary<string, int64>()
@@ -302,6 +419,35 @@ let main argv =
 
             line <- reader.ReadLine()
 
+        // Optional: the Dutch Wiktionary adds words the English edition doesn't have.
+        let mutable addedNl = 0
+
+        // Words that are also names (Carter, Spencer): subtitles count the name.
+        let nameLemmas = HashSet<string>()
+        let knownForms = HashSet<string>(byKey.Values |> Seq.collect _.AllForms)
+
+        if argv.Length = 4 then
+            use nlInput = new GZipStream(File.OpenRead argv.[3], CompressionMode.Decompress)
+            use nlReader = new StreamReader(nlInput)
+            let mutable nlLine = nlReader.ReadLine()
+
+            while not (isNull nlLine) do
+                use doc = JsonDocument.Parse nlLine
+
+                match str doc.RootElement "word", str doc.RootElement "pos" with
+                | Some w, Some "name" -> nameLemmas.Add(w.ToLowerInvariant()) |> ignore
+                | _ -> ()
+
+                match parseNlEntry doc.RootElement with
+                // Only words the English edition lacks completely: not another word type of a
+                // known word (ik as a noun) and not a form of one (dieren, spullen).
+                | Some e when not (allLemmas.Contains e.W) && not (knownForms.Contains e.W) ->
+                    byKey.[e.W + "-" + e.T] <- e
+                    addedNl <- addedNl + 1
+                | _ -> ()
+
+                nlLine <- nlReader.ReadLine()
+
         let entries = List.ofSeq byKey.Values
         let lemmaPos = entries |> List.countBy _.W |> Map.ofList
 
@@ -352,7 +498,9 @@ let main argv =
             let own = lemmaFreq e.W
             let rest = formsMass e (fun f -> f = e.W || ownForms f)
 
-            if e.T <> "ww" && functionLemmas.Contains e.W then
+            if e.FromNl && nameLemmas.Contains e.W then
+                (own + rest) / 20L
+            elif e.T <> "ww" && functionLemmas.Contains e.W then
                 // Mainly a function word (een, in, van): its rare noun/adverb use comes much later.
                 (own + rest) / 200L
             elif e.T = "ww" && formOfOther.ContainsKey e.W then
@@ -412,5 +560,6 @@ let main argv =
 
         let count t = ranked |> List.filter (fun e -> e.T = t) |> List.length
         printfn "read %d Wiktionary entries, kept %d words (ww %d, zn %d, bn %d, bw %d)" read ranked.Length (count "ww") (count "zn") (count "bn") (count "bw")
+        printfn "added %d words from the Dutch Wiktionary" addedNl
         printfn "top 30: %s" (ranked |> List.truncate 30 |> List.map (fun e -> e.W + "/" + e.T) |> String.concat ", ")
         0

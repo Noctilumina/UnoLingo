@@ -1,5 +1,6 @@
 <script lang="ts" generics="T">
   import { untrack, type Snippet } from 'svelte'
+  import Skeleton from './Skeleton.svelte'
 
   /**
    * Endless, virtualised list on the page's own scroll: only the rows near the
@@ -68,7 +69,7 @@
       {#if v.item}
         {@render row(v.item, v.index)}
       {:else}
-        <span class="placeholder" aria-hidden="true"></span>
+        <span class="placeholder" aria-hidden="true"><Skeleton width="{45 + ((v.index * 37) % 30)}%" height={14} /><Skeleton width="30%" height={11} /></span>
       {/if}
     </li>
   {/each}
@@ -87,9 +88,11 @@
     right: 0;
   }
   .placeholder {
-    display: block;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
     height: 100%;
     border-bottom: 1px solid var(--line);
-    background: linear-gradient(90deg, transparent 0 0, transparent);
   }
 </style>

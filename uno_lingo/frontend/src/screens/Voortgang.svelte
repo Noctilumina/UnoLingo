@@ -1,4 +1,6 @@
 <script lang="ts">
+  import Skeleton from '../components/Skeleton.svelte'
+  import SkeletonRows from '../components/SkeletonRows.svelte'
   import AppHeader from '../components/AppHeader.svelte'
   import BottomNav from '../components/BottomNav.svelte'
   import Segments from '../components/Segments.svelte'
@@ -54,6 +56,13 @@
       <div class="soon"><span>Leesniveau-toets</span><span>Binnenkort</span></div>
     </section>
     </div>
+  {:else}
+    <div class="total" role="status" aria-label="Laden…">
+      <Skeleton width="120px" height={40} />
+      <Skeleton width="80%" height={14} />
+      <Skeleton height={6} radius={3} />
+    </div>
+    <SkeletonRows count={4} />
   {/if}
 </main>
 

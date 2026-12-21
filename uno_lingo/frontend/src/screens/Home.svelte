@@ -1,4 +1,6 @@
 <script lang="ts">
+  import Skeleton from '../components/Skeleton.svelte'
+  import SkeletonRows from '../components/SkeletonRows.svelte'
   import AppHeader from '../components/AppHeader.svelte'
   import BottomNav from '../components/BottomNav.svelte'
   import Segments from '../components/Segments.svelte'
@@ -59,6 +61,19 @@
         </a>
       {/each}
     </div>
+    </div>
+  {:else}
+    <div class="home-grid" role="status" aria-label="Laden…">
+      <section class="hero">
+        <Skeleton width="110px" height={80} radius={16} />
+        <Skeleton width="60%" height={24} />
+        <Skeleton width="100%" height={52} radius={26} />
+      </section>
+      <div class="types">
+        {#each Array(4) as _, i (i)}
+          <span class="type"><Skeleton height={90} radius={16} /><Skeleton width="70%" height={13} /><Skeleton width="45%" height={11} /></span>
+        {/each}
+      </div>
     </div>
   {/if}
 </main>

@@ -1,6 +1,8 @@
 <script lang="ts">
   import AppHeader from '../components/AppHeader.svelte'
   import BottomNav from '../components/BottomNav.svelte'
+  import SkeletonRows from '../components/SkeletonRows.svelte'
+  import Throbber from '../components/Throbber.svelte'
   import WordTypeTile from '../components/WordTypeTile.svelte'
   import { api, type LemmaRow } from '../lib/api'
   import { links } from '../lib/router.svelte'
@@ -8,7 +10,10 @@
   const queryKey = 'unolingo.search'
   let query = $state(sessionStorage.getItem(queryKey) ?? '')
   let results = $state<LemmaRow[]>([])
-  let recent = $state<LemmaRow[]>([])
+  let recent = $state<LemmaRow[] | null>(null)
+  /** The query the shown results belong to; differs while a search is running. */
+  let resultsFor = $state<string | null>(null)
+  const searching = $derived(query.trim() !== '' && resultsFor !== query.trim())
 
   $effect(() => {
     api.recent().then((r) => (recent = r))
@@ -19,11 +24,15 @@
     sessionStorage.setItem(queryKey, query)
     if (!q) {
       results = []
+      resultsFor = null
       return
     }
     const timer = setTimeout(() => {
       api.search(q).then((r) => {
-        if (q === query.trim()) results = r
+        if (q === query.trim()) {
+          results = r
+          resultsFor = q
+        }
       })
     }, 120)
     return () => clearTimeout(timer)
@@ -34,7 +43,11 @@
 
 <main class="page narrow">
   <label class={['search', { active: query.length > 0 }]}>
-    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg>
+    {#if searching}
+      <Throbber size={18} label="Zoeken…" />
+    {:else}
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg>
+    {/if}
     <input
       type="search"
       bind:value={query}
@@ -51,13 +64,17 @@
     {/if}
   </label>
 
-  {#if query.trim()}
-    <section>
+  {#if query.trim() && searching && resultsFor === null}
+    <SkeletonRows count={6} />
+  {:else if query.trim()}
+    <section class={{ stale: searching }}>
       <h2 class="label-caps">{results.length === 1 ? '1 resultaat' : `${results.length} resultaten`}</h2>
       {#each results as r (r.lemma)}
         {@render lemmaRow(r)}
       {/each}
     </section>
+  {:else if recent === null}
+    <SkeletonRows count={4} />
   {:else if recent.length}
     <section>
       <h2 class="label-caps">Laatst gezocht</h2>
@@ -81,6 +98,10 @@
 <BottomNav />
 
 <style>
+  .stale {
+    opacity: 0.55;
+    transition: opacity 150ms ease;
+  }
   .search {
     display: flex;
     align-items: center;
