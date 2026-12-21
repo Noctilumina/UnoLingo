@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.1 – 21 December 2026
+
+- **Ik weet het niet.** Stuck? The button at the bottom shows the right answer, in multiple choice too. It doesn't count as wrong; the question comes back soon. Once you type something it turns back into Volgende.
+
 ## 0.8.0 – 21 December 2026
 
 - **Tap and know.** In multiple choice, tapping an answer checks it straight away: no more Volgende in between.

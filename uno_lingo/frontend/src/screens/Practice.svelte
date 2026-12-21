@@ -32,7 +32,7 @@
   let result = $state<Result | null>(null)
   let answered = $state(0)
   /** Which action is waiting for the server, so its button can show a spinner. */
-  let pending = $state<'submit' | 'next' | 'known' | 'good' | 'bad' | null>(null)
+  let pending = $state<'submit' | 'next' | 'known' | 'good' | 'bad' | 'show' | null>(null)
   let lastItem = ''
 
   let input: HTMLInputElement | undefined = $state()
@@ -115,12 +115,15 @@
   }
 
   async function showAnswer() {
-    if (!exercise) return
+    if (!exercise || result || busy) return
     busy = true
+    confirmKnown = false
+    pending = 'show'
     const res = await api.skip(sessionId, exercise.itemId, 'show')
     answered++
     result = { kind: 'shown', answer: exercise.answer, note: res.note ?? '' }
     busy = false
+    pending = null
     await tick()
     continueButton?.focus()
   }
@@ -143,6 +146,7 @@
 
   /** Option state while feedback is shown. */
   function optionState(option: string) {
+    if (result?.kind === 'shown') return option === exercise?.answer ? 'right' : 'dim'
     if (!result || result.kind !== 'answered') return selected === option ? 'picked' : ''
     if (option === exercise?.answer || option === result.feedback.correctAnswer) return 'right'
     if (option === selected) return 'wrong'
@@ -276,16 +280,17 @@
             <div class="links">
               {#if exercise.kind === 'speaking'}
                 <button class="text-link" disabled={busy} onclick={later}>Kan nu niet praten</button>
-              {:else if isTyped}
-                <button class="text-link" disabled={busy} onclick={showAnswer}>Toon antwoord</button>
               {:else}
                 <button class="text-link" disabled={busy} onclick={() => (confirmKnown = true)}>Al bekend</button>
               {/if}
               <button class="text-link" disabled={busy} onclick={later}>Later</button>
             </div>
           {/if}
-          {#if isTyped}
+          {#if isTyped && typed.trim()}
             <button class={['btn-primary', { loading: pending === 'submit' }]} disabled={!canSubmit || confirmKnown} onclick={submit}>{#if pending === 'submit'}<Throbber label="Controleren…" />{:else}Volgende{/if}</button>
+          {:else if exercise.kind !== 'speaking'}
+            <!-- Stuck: show the answer. The item comes back soon without counting as wrong. -->
+            <button class={['btn-secondary', 'give-up', { loading: pending === 'show' }]} disabled={busy || confirmKnown} onclick={showAnswer}>{#if pending === 'show'}<Throbber label="Antwoord ophalen…" />{:else}Ik weet het niet{/if}</button>
           {/if}
         </div>
       {/if}
