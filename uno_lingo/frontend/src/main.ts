@@ -2,6 +2,7 @@ import { mount } from 'svelte'
 import './app.css'
 import App from './App.svelte'
 import { inHomeAssistant } from './lib/session.svelte'
+import { listenForTaps } from './lib/haptics.svelte'
 
 const app = mount(App, {
   target: document.getElementById('app')!,
@@ -11,5 +12,7 @@ const app = mount(App, {
 if (!inHomeAssistant && 'serviceWorker' in navigator && location.protocol === 'https:') {
   navigator.serviceWorker.register('./sw.js').catch(() => {})
 }
+
+listenForTaps()
 
 export default app

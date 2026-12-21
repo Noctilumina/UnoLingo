@@ -11,6 +11,7 @@
   import { awakeChoices, saveScreenAwake, screenAwake } from '../lib/screenAwake.svelte'
   import { appKeyboard, saveAppKeyboard } from '../lib/appKeyboard.svelte'
   import { canVibrate, celebrate, cheer, saveCelebrate } from '../lib/celebrate.svelte'
+  import { haptics, saveHaptics } from '../lib/haptics.svelte'
   import Confetti from '../components/Confetti.svelte'
   import Milestone from '../components/Milestone.svelte'
 
@@ -134,6 +135,24 @@
         }}><span></span></button
       >
     </div>
+    {#if canVibrate}
+    <div class="row">
+      <span class="row-main">
+        <span class="row-title toggle-title">Tikken voelen</span>
+        <span class="row-sub">Een heel korte trilling bij elke knop en toets die je indrukt. Geldt voor dit toestel.</span>
+      </span>
+      <button
+        role="switch"
+        aria-checked={haptics.on}
+        aria-label="Tikken voelen"
+        class={['switch', { on: haptics.on }]}
+        onclick={() => {
+          haptics.on = !haptics.on
+          saveHaptics()
+        }}><span></span></button
+      >
+    </div>
+    {/if}
   </section>
 
   <section>

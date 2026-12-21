@@ -1,5 +1,9 @@
 # Wat is er nieuw
 
+## 0.14.2 – 21 december 2026
+
+- **Tikken voelen.** Elke knop en elke toets van het toetsenbord geeft een heel korte trilling als je hem indrukt, zoals het toetsenbord van je telefoon. Uit te zetten in Profiel, onder Toetsenbord. Werkt op Android; een iPhone laat een website niet trillen.
+
 ## 0.14.1 – 21 december 2026
 
 - **Niet meer per ongeluk verder.** De Verder-knop zit op dezelfde plek als de Enter-toets. Een snelle tweede tik vlak na het antwoorden doet daarom niets meer: Verder werkt pas na een fractie van een seconde, zodat je de uitleg altijd te zien krijgt.
