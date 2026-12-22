@@ -1,5 +1,9 @@
 # Wat is er nieuw
 
+## 0.19.1 – 22 december 2026
+
+- **Vormen blijven op hun plek.** Op het laadscherm groeien en krimpen de vormen alleen; ze schuiven niet meer. Het draaien zit in de golf van groeien en krimpen.
+
 ## 0.19.0 – 22 december 2026
 
 - **Als volgende leren.** Op de pagina van een woord dat je nog niet leert, zet je het met één tik vooraan: bij het oefenen is het dan het eerstvolgende nieuwe woord.
