@@ -154,7 +154,8 @@ export interface FlagRow {
   id: string
   userId: string
   itemId: string
-  exercise: Exercise & { userAnswer?: string; outcome: string }
+  /** What was on screen. Words: the exercise; Topografie: course "topo" with the place and area. */
+  exercise: Exercise & { userAnswer?: string; outcome: string; course?: string; place?: string; areaName?: string }
   reason: string
   who: string
   createdAt: string

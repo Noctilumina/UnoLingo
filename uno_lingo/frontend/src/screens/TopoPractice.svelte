@@ -5,6 +5,7 @@
    * mountain range. The server keeps the repetition schedule; the questions are made here.
    */
   import TopoMap from '../components/TopoMap.svelte'
+  import FeedbackFlag from '../components/FeedbackFlag.svelte'
   import Throbber from '../components/Throbber.svelte'
   import { links } from '../lib/router.svelte'
   import { kindInfo, loadArea, makeQuestion, nextPlace, topoApi, type Area, type Kind, type Place, type PlaceProgress, type Question } from '../lib/topo'
@@ -22,6 +23,21 @@
   let right = $state(0)
   let finished = $state(false)
   let last: string | null = null
+  const sessionId = crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}`
+  // What was on screen, for feedback on this question.
+  const snapshot = () => ({
+    course: 'topo',
+    area: areaId,
+    areaName: area?.name,
+    type: q?.type,
+    question: q?.prompt,
+    place: q?.place.name,
+    itemId: q?.place.id,
+    options: q?.options,
+    answer: q?.answer,
+    userAnswer: picked ?? tapped?.name ?? '',
+    outcome: result === 'right' ? 'correct' : result === 'wrong' ? 'wrong' : result ?? 'open',
+  })
 
   const focusKind = $derived((kind || null) as Kind | null)
 
@@ -100,6 +116,10 @@
     </span>
     <span class="count">{done}/{ROUND}</span>
   </header>
+  {#if q && !finished}
+    <!-- Feedback on this question, as in every course. -->
+    <div class="tools">{#key q.place.id + done}<FeedbackFlag {sessionId} itemId={q.place.id} {snapshot} fromTop={!!result} />{/key}</div>
+  {/if}
 
   {#if finished}
     <main class="end">
@@ -191,6 +211,12 @@
   .count {
     font-size: 12px;
     color: var(--ink-3);
+  }
+  .tools {
+    display: flex;
+    justify-content: flex-end;
+    padding: 0 16px;
+    margin-bottom: -6px;
   }
   .ask {
     flex: 1;

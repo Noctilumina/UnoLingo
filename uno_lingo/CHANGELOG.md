@@ -1,5 +1,9 @@
 # Wat is er nieuw
 
+## 0.22.3 – 22 december 2026
+
+- **Feedback bij Topografie.** Ook bij topografievragen staat nu de knop Feedback, net als bij de woorden. Wat je meldt staat met de vraag, de keuzes en het gebied in de lijst met feedback.
+
 ## 0.22.2 – 22 december 2026
 
 - **Rivieren kloppen.** Bij Nederland lichtte een rivier soms niet op: de Eems en de Schelde liggen hier bijna helemaal in het water (de Dollard, de Westerschelde) en zijn eruit. In de kaartgegevens liep de Rijn verder over de Waal; dat is rechtgezet, zodat de Waal de Waal is en de Rijn overgaat in de Nederrijn.

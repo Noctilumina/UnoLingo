@@ -31,15 +31,24 @@
     {#each flags as { exercise: ex, ...f } (f.id)}
       <article>
         <header>
-          <WordTypeTile type={ex.type} size={34} radius={10} />
+          {#if ex.course === 'topo'}
+            <span class="topo-tile" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14" /></svg></span>
+          {:else}
+            <WordTypeTile type={ex.type} size={34} radius={10} />
+          {/if}
           <span class="head">
-            <a class="lemma" href={links.entry(ex.entryId)}>{ex.lemma}</a>
+            {#if ex.course === 'topo'}
+              <a class="lemma" href={links.atlas(ex.itemId)}>{ex.place}</a>
+            {:else}
+              <a class="lemma" href={links.entry(ex.entryId)}>{ex.lemma}</a>
+            {/if}
             <span class="meta">{f.who || 'Onbekend'} · {f.createdAt}</span>
           </span>
         </header>
         {#if f.reason}<p class="reason">{f.reason}</p>{:else}<p class="reason none">Geen toelichting</p>{/if}
         <dl>
-          <div><dt>Vraag</dt><dd>{ex.instruction.replace(/\*\*/g, '')} <strong>{ex.question}</strong></dd></div>
+          {#if ex.course === 'topo'}<div><dt>Vraag</dt><dd>Topografie · {ex.areaName}: <strong>{ex.question}</strong></dd></div>
+          {:else}<div><dt>Vraag</dt><dd>{ex.instruction.replace(/\*\*/g, '')} <strong>{ex.question}</strong></dd></div>{/if}
           {#if ex.sentence}<div><dt>Zin</dt><dd>{ex.sentence.replace(/\[\[|\]\]/g, '')}</dd></div>{/if}
           {#if ex.options?.length}<div><dt>Keuzes</dt><dd>{ex.options.join(' · ')}</dd></div>{/if}
           <div><dt>Antwoord</dt><dd>{ex.answer}</dd></div>
@@ -52,6 +61,17 @@
 </main>
 
 <style>
+  .topo-tile {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #e4eeff;
+    color: #1f5fcc;
+  }
   .empty,
   .count {
     margin: 0;
