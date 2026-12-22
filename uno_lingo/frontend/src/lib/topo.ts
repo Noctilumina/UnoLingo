@@ -157,7 +157,7 @@ export function makeQuestion(area: Area, place: Place, reps: number): Question {
     }
     case 'city': {
       const prov = byId(area, place.in)
-      return { type: 'city', place, show: place, prompt: 'Welke stad is dit?', hint: prov ? `Hij ligt in ${prov.name}.` : undefined, options: opts(place.name), answer: place.name }
+      return { type: 'city', place, show: place, prompt: 'Welke stad is dit?', hint: prov ? `Deze stad ligt in ${prov.name}.` : undefined, options: opts(place.name), answer: place.name }
     }
     case 'river':
       return { type: 'river', place, show: place, prompt: 'Welke rivier is dit?', options: opts(place.name), answer: place.name }
@@ -167,7 +167,8 @@ export function makeQuestion(area: Area, place: Place, reps: number): Question {
       const one = kindInfo[place.kind].one
       // First recognise it, then find it yourself; tiny countries are only recognised.
       if (reps % 2 === 1 && !place.small) return { type: 'locate', place, show: place, prompt: `Waar ligt ${place.name}?`, hint: 'Tik op de kaart.', options: [], answer: place.name }
-      return { type: 'name', place, show: place, prompt: `Welke ${one} is dit?`, options: opts(place.name), answer: place.name }
+      // Land is a het-word: welk land; provincie and gemeente take welke.
+      return { type: 'name', place, show: place, prompt: `${place.kind === 'country' ? 'Welk' : 'Welke'} ${one} is dit?`, options: opts(place.name), answer: place.name }
     }
   }
 }

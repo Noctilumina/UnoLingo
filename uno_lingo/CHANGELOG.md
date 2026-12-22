@@ -1,5 +1,9 @@
 # Wat is er nieuw
 
+## 0.22.1 – 22 december 2026
+
+- **Welk land.** De vraag is nu "Welk land is dit?" in plaats van "Welke land", want het is het land.
+
 ## 0.22.0 – 22 december 2026
 
 - **Elke provincie apart.** Kies in Topografie bij Provincie een van de twaalf provincies en oefen alle gemeenten (342 in totaal, met de grenzen van het CBS), de grote steden en de rivieren die erdoor stromen. De foute antwoorden zijn buurgemeenten, dus je moet echt op de kaart kijken.
