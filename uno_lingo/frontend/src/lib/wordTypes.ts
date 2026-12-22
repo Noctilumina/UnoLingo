@@ -1,5 +1,5 @@
-/** The four word types the app teaches. Colour, tint and shape travel together. */
-export type WordType = 'ww' | 'zn' | 'bn' | 'bw'
+/** The five word types the app teaches. Colour, tint and shape travel together. */
+export type WordType = 'ww' | 'zn' | 'bn' | 'bw' | 'fw'
 
 export interface WordTypeInfo {
   key: WordType
@@ -80,8 +80,22 @@ export const wordTypes: Record<WordType, WordTypeInfo> = {
     ink: '#a12c2c',
     shape: 'M27 4l7 15 16 2-12 11 3 16-14-8-14 8 3-16L4 21l16-2z',
   },
+  fw: {
+    key: 'fw',
+    name: 'Functiewoorden',
+    singular: 'Functiewoord',
+    english: 'function word',
+    explanation: 'Een woord dat de zin aan elkaar houdt: voornaamwoorden, voorzetsels, voegwoorden, telwoorden en tussenwerpsels',
+    examples: ['omdat', 'tussen', 'niemand'],
+    repsNote: 'Functiewoorden veranderen niet van vorm. Je oefent ze vooral in zinnen: welk woord past op de lege plek?',
+    repsUnit: 'per betekenis',
+    color: 'var(--fw)',
+    tint: 'var(--fw-bg)',
+    ink: '#1f5fcc',
+    shape: 'M27 3l23 24-23 24L4 27z',
+  },
 }
 
-export const wordTypeOrder: WordType[] = ['ww', 'zn', 'bn', 'bw']
+export const wordTypeOrder: WordType[] = ['ww', 'zn', 'bn', 'bw', 'fw']
 
 export const isWordType = (s: string): s is WordType => s in wordTypes

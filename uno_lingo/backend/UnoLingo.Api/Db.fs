@@ -147,6 +147,7 @@ type SettingsDto =
       RepsZn: int
       RepsBn: int
       RepsBw: int
+      RepsFw: int
       BothDirections: bool
       SkipArticles: bool
       Speaking: bool
@@ -159,6 +160,7 @@ let toDto (s: Settings) : SettingsDto =
       RepsZn = s.RepsZn
       RepsBn = s.RepsBn
       RepsBw = s.RepsBw
+      RepsFw = s.RepsFw
       BothDirections = s.BothDirections
       SkipArticles = s.SkipArticles
       Speaking = s.Speaking
@@ -172,6 +174,8 @@ let fromDto (d: SettingsDto) : Settings =
           RepsZn = d.RepsZn
           RepsBn = d.RepsBn
           RepsBw = d.RepsBw
+          // Saved before functiewoorden existed: the default.
+          RepsFw = (if d.RepsFw = 0 then 4 else d.RepsFw)
           BothDirections = d.BothDirections
           SkipArticles = d.SkipArticles
           Speaking = d.Speaking

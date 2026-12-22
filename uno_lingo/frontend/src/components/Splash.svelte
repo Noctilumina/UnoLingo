@@ -7,14 +7,11 @@
 <div class="splash" role="status" aria-label="Uno Lingo wordt geladen">
   <div class="centre">
     <svg class="logo" viewBox="0 0 120 120" width="120" height="120" aria-hidden="true">
-      <path class="shape s1" d="M30 6l24 42H6z" fill="#7C5CFF" />
-      <rect class="shape s2" x="66" y="8" width="44" height="40" rx="6" fill="#2EC4B6" />
-      <path
-        class="shape s3"
-        d="M88 64l6 13 14 2-10 10 2 14-12-7-12 7 2-14-10-10 14-2z"
-        fill="#F25C5C"
-      />
-      <circle class="shape s4" cx="30" cy="88" r="22" fill="#F4A73B" />
+      <g transform="translate(40.0 8.0) scale(0.7407)"><path class="shape s1" d="M27 4l23 40H4z" fill="#7C5CFF" /></g>
+      <g transform="translate(73.3 32.2) scale(0.7407)"><path class="shape s2" d="M12 6h30a6 6 0 0 1 6 6v30a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6V12a6 6 0 0 1 6-6z" fill="#2EC4B6" /></g>
+      <g transform="translate(60.6 71.3) scale(0.7407)"><path class="shape s3" d="M27 4l7 15 16 2-12 11 3 16-14-8-14 8 3-16L4 21l16-2z" fill="#F25C5C" /></g>
+      <g transform="translate(19.4 71.3) scale(0.7407)"><path class="shape s4" d="M27 4a23 23 0 1 0 0.01 0z" fill="#F4A73B" /></g>
+      <g transform="translate(6.7 32.2) scale(0.7407)"><path class="shape s5" d="M27 3l23 24-23 24L4 27z" fill="#3A86FF" /></g>
     </svg>
     <div class="name">
       <span class="title">Uno Lingo</span>
@@ -49,7 +46,7 @@
     align-items: center;
     gap: 6px;
   }
-  /* An endless loader: the four shapes grow into view one by one,
+  /* An endless loader: the five shapes, in a circle, grow into view one after another around it,
      stay a moment, and shrink away again. */
   .shape {
     transform-box: fill-box;
@@ -64,6 +61,9 @@
   }
   .s4 {
     animation-delay: 450ms;
+  }
+  .s5 {
+    animation-delay: 600ms;
   }
   @keyframes shape-pulse {
     0% {

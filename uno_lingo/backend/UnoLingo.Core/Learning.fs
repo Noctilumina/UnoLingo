@@ -8,6 +8,7 @@ type Settings =
       RepsZn: int
       RepsBn: int
       RepsBw: int
+      RepsFw: int
       BothDirections: bool
       SkipArticles: bool
       Speaking: bool
@@ -24,6 +25,7 @@ module Settings =
           RepsZn = 4
           RepsBn = 5
           RepsBw = 4
+          RepsFw = 4
           BothDirections = true
           SkipArticles = true
           Speaking = true
@@ -38,6 +40,7 @@ module Settings =
         | Zn -> s.RepsZn
         | Bn -> s.RepsBn
         | Bw -> s.RepsBw
+        | Fw -> s.RepsFw
 
     let clamp (s: Settings) =
         let c v = max 1 (min 20 v)
@@ -47,6 +50,7 @@ module Settings =
             RepsZn = c s.RepsZn
             RepsBn = c s.RepsBn
             RepsBw = c s.RepsBw
+            RepsFw = c s.RepsFw
             Background = (if List.contains s.Background [ "blauw"; "mint"; "room"; "wit" ] then s.Background else "blauw") }
 
 /// Per user, per item.

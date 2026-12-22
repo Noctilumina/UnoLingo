@@ -65,7 +65,7 @@
       <WordTypeTile type={detail.row.type} size={64} radius={18} />
       <div>
         <h1>{detail.row.display}</h1>
-        <span class="sub">{detail.row.english} · {info.singular.toLowerCase()}</span>
+        <span class="sub">{detail.row.english} · {detail.wordClass ?? info.singular.toLowerCase()}</span>
         {#if detail.altArticle}<span class="sub">ook goed: {detail.altArticle} {detail.row.lemma}</span>{/if}
       </div>
     </section>

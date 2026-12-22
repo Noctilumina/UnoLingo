@@ -811,7 +811,7 @@ let main argv =
                         byKey.[key] <-
                             { T = t
                               W = w
-                              A = (if t = "zn" then article else None)
+                              A = (if t = "zn" || t = "fw" then article else None)
                               AA = (if t = "zn" then alt else None)
                               Pl = (if t = "zn" then opt p.[4] else None)
                               // gloss, example, translation, region (the panel follows in addReview)
@@ -883,7 +883,7 @@ let main argv =
 
             if e.FromNl && nameLemmas.Contains e.W then
                 (own + rest) / 20L
-            elif e.T <> "ww" && functionLemmas.Contains e.W then
+            elif e.T <> "ww" && e.T <> "fw" && functionLemmas.Contains e.W then
                 // Mainly a function word (een, in, van): its rare noun/adverb use comes much later.
                 (own + rest) / 200L
             elif e.T = "ww" && formOfOther.ContainsKey e.W then
@@ -985,7 +985,8 @@ let main argv =
                     let o = JsonObject()
                     o.["t"] <- JsonValue.Create e.T
                     o.["w"] <- JsonValue.Create e.W
-                    e.A |> Option.iter (fun a -> o.["a"] <- JsonValue.Create a)
+                    // A functiewoord keeps its class (voegwoord) where nouns keep their article.
+                    e.A |> Option.iter (fun a -> o.[(if e.T = "fw" then "wc" else "a")] <- JsonValue.Create a)
                     e.AA |> Option.iter (fun a -> o.["aa"] <- JsonValue.Create a)
                     e.Pl |> Option.iter (fun p -> o.["pl"] <- JsonValue.Create p)
                     o.["m"] <- JsonArray(e.M |> List.map (fun m -> JsonArray(m |> List.map (fun s -> JsonValue.Create s :> JsonNode) |> Array.ofList) :> JsonNode) |> Array.ofList)
@@ -1034,6 +1035,7 @@ let main argv =
 
         let count t = ranked |> List.filter (fun e -> e.T = t) |> List.length
         printfn "read %d Wiktionary entries, kept %d words (ww %d, zn %d, bn %d, bw %d)" read ranked.Length (count "ww") (count "zn") (count "bn") (count "bw")
+        printfn "functiewoorden: %d" (count "fw")
         printfn "added %d words from the Dutch Wiktionary, %d example sentences from Tatoeba" addedNl filled
         printfn "%d sentences written by Claude, %d flagged meanings dropped" generated dropped
         printfn "meanings with an example: %d of %d" (ranked |> List.sumBy (fun e -> e.M |> List.filter (fun m -> m.[1] <> "") |> List.length)) (ranked |> List.sumBy (fun e -> e.M.Length))

@@ -83,7 +83,7 @@
           <li>
             <WordTypeTile type={entry.row.type} size={40} radius={12} />
             <span class="m-main">
-              <span class="label-caps small">{wordTypes[entry.row.type].singular}</span>
+              <span class="label-caps small">{wordTypes[entry.row.type].singular}{entry.wordClass ? ` · ${entry.wordClass}` : ''}</span>
               <a class="m-title" href={links.entry(entry.row.id)}>{entry.article ? `${entry.article} ${page.lemma} · ` : ''}{m.english}</a>
               {#if regions[m.region]}<span class="region"><span aria-hidden="true">{regions[m.region].flag}</span> Gebruikt in {regions[m.region].name}</span>{/if}
               {#if entry.altArticle}<span class="muted forms">ook goed: {entry.altArticle} {page.lemma}</span>{/if}

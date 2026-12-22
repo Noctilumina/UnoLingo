@@ -210,7 +210,11 @@ let create (dict: Dictionary) (settings: Settings) (reps: int) (now: int64) (ite
     let m = meaningOf item
     let seed = seedOf item reps now
     let total = Settings.repsFor settings e.Type
-    let typeLabel = WordType.label e.Type
+    let typeLabel =
+        match e.Type, e.WordClass with
+        // "Functiewoord · voegwoord"
+        | Fw, Some c -> WordType.label e.Type + " · " + c
+        | _ -> WordType.label e.Type
     let ambiguous = (entriesOfLemma dict e.Lemma).Length > 1
 
     let blank =
@@ -487,3 +491,4 @@ let note (item: Item) =
             e.Lemma + " · " + english + " · " + summary
     | Bn -> (e.Lemma :: (e.Forms |> List.map _.Value)) @ [ english ] |> String.concat " · "
     | Bw -> e.Lemma + " · " + english
+    | Fw -> [ Some e.Lemma; e.WordClass; Some english ] |> List.choose id |> String.concat " · "

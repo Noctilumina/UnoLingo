@@ -52,6 +52,7 @@ let formsSummary (e: Entry) =
     | Zn -> e.Plural |> Option.map (fun p -> "meervoud: " + p) |> Option.defaultValue ""
     | Bn -> [ f "vergrotend"; f "overtreffend" ] |> List.choose id |> String.concat " · "
     | Bw -> ""
+    | Fw -> ""
 
 /// What is left before an entry counts as learned, in words.
 let remaining (dict: Dictionary) (st: UserState) (e: Entry) =
@@ -111,6 +112,7 @@ let entryDetail (dict: Dictionary) (st: UserState) (e: Entry) =
        known = known
        article = e.Article |> Option.toObj
        altArticle = e.AltArticle |> Option.toObj
+       wordClass = e.WordClass |> Option.toObj
        plural = e.Plural |> Option.toObj
        pronunciation = e.Pronunciation |> Option.toObj
        etymology = e.Etymology |> Option.toObj

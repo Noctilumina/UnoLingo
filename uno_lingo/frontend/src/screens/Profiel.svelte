@@ -44,7 +44,7 @@
     api.settings().then((s) => (settings = s))
   })
 
-  const repsKey = (t: WordType) => (`reps${t[0].toUpperCase()}${t[1]}`) as 'repsWw' | 'repsZn' | 'repsBn' | 'repsBw'
+  const repsKey = (t: WordType) => (`reps${t[0].toUpperCase()}${t[1]}`) as 'repsWw' | 'repsZn' | 'repsBn' | 'repsBw' | 'repsFw'
 
   let saving: Promise<unknown> = Promise.resolve()
   function save() {

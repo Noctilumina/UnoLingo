@@ -55,6 +55,8 @@ export interface EntryDetail {
   article: string | null
   /** A second correct article (regional): de raam next to het raam. */
   altArticle: string | null
+  /** For a functiewoord: voornaamwoord, voorzetsel, voegwoord, telwoord, tussenwerpsel. */
+  wordClass: string | null
   plural: string | null
   pronunciation: string | null
   etymology: string | null
@@ -87,6 +89,7 @@ export interface Settings {
   repsZn: number
   repsBn: number
   repsBw: number
+  repsFw: number
   bothDirections: boolean
   skipArticles: boolean
   speaking: boolean

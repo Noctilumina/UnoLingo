@@ -65,7 +65,7 @@
         <Skeleton width="100%" height={52} radius={26} />
       </section>
       <div class="types">
-        {#each Array(4) as _, i (i)}
+        {#each Array(5) as _, i (i)}
           <span class="type"><Skeleton height={90} radius={16} /><Skeleton width="70%" height={13} /><Skeleton width="45%" height={11} /></span>
         {/each}
       </div>
@@ -125,6 +125,10 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
+  }
+  /* Five word types: the last one takes the whole row, so none is left hanging. */
+  .type:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
   .type {
     display: flex;

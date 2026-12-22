@@ -1,5 +1,10 @@
 # Wat is er nieuw
 
+## 0.18.0 – 22 december 2026
+
+- **Functiewoorden.** Een vijfde woordsoort met ruim 400 woorden die de zin aan elkaar houden: voornaamwoorden (ik, niemand), voorzetsels (tussen, zonder), voegwoorden (omdat, terwijl), telwoorden en tussenwerpsels. Bij elk woord staat welk soort het is. Ze hebben een eigen kleur en vorm: de blauwe ruit.
+- **Vijf vormen in een kring.** Het logo en het laadscherm hebben nu vijf vormen, die op het laadscherm in een kring om de beurt verschijnen.
+
 ## 0.17.0 – 22 december 2026
 
 - **Ruim 2.100 nieuwe woorden.** Veelgebruikte woorden die nog ontbraken, zoals keus, immers, hersens, kilo en doorlichten, met de of het, vormen, betekenissen en voorbeeldzinnen. Gevonden door de woordenboeken te vergelijken met hoe vaak woorden in ondertitels voorkomen, en elk woord is nagekeken.

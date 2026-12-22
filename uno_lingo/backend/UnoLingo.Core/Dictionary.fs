@@ -9,6 +9,7 @@ type WordType =
     | Zn // zelfstandig naamwoord
     | Bn // bijvoeglijk naamwoord
     | Bw // bijwoord
+    | Fw // functiewoord: voornaamwoord, voorzetsel, voegwoord, telwoord, tussenwerpsel
 
 module WordType =
     let code =
@@ -17,6 +18,7 @@ module WordType =
         | Zn -> "zn"
         | Bn -> "bn"
         | Bw -> "bw"
+        | Fw -> "fw"
 
     let tryParse =
         function
@@ -24,6 +26,7 @@ module WordType =
         | "zn" -> Some Zn
         | "bn" -> Some Bn
         | "bw" -> Some Bw
+        | "fw" -> Some Fw
         | _ -> None
 
     /// Singular Dutch name, as shown on labels.
@@ -33,8 +36,9 @@ module WordType =
         | Zn -> "Zelfstandig naamwoord"
         | Bn -> "Bijvoeglijk naamwoord"
         | Bw -> "Bijwoord"
+        | Fw -> "Functiewoord"
 
-    let all = [ Ww; Zn; Bn; Bw ]
+    let all = [ Ww; Zn; Bn; Bw; Fw ]
 
 type Meaning =
     { English: string
@@ -78,7 +82,10 @@ type Entry =
       Antonyms: string list
       Related: string list
       /// Other correct forms by form key ("pl", "ik-vt", "vd"): orden next to ordes.
-      AltForms: (string * string) list }
+      AltForms: (string * string) list
+      /// For a functiewoord its class: voornaamwoord, voorzetsel, voegwoord, telwoord,
+      /// tussenwerpsel or voornaamwoordelijk bijwoord.
+      WordClass: string option }
 
 module Entry =
     /// "het huis" for nouns, the lemma otherwise.
@@ -289,7 +296,8 @@ let parseSeed (json: string) : Dictionary =
                 AltForms =
                   strings el "alt"
                   |> Array.choose (fun s -> match s.Split(':', 2) with | [| k; v |] -> Some(k, v) | _ -> None)
-                  |> List.ofArray } ]
+                  |> List.ofArray
+                WordClass = str el "wc" } ]
 
     // The same lemma and type twice would clash on its id: keep the first (most common).
     let entries = entries |> List.distinctBy _.Id
