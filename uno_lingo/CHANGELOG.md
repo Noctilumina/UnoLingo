@@ -1,5 +1,9 @@
 # Wat is er nieuw
 
+## 0.16.7 – 22 december 2026
+
+- **Een levend laadscherm.** De vier vormen van het logo groeien om de beurt in beeld en verdwijnen weer, zolang de app laadt.
+
 ## 0.16.6 – 22 december 2026
 
 - **Een voorbeeldzin bij bijna elke betekenis.** Ruim 48.000 nieuwe oefenzinnen en 61.000 extra zinnen voor na het antwoorden, zodat vrijwel elke betekenis van elk woord nu een eigen zin heeft. Alles is nagelezen en een tweede keer gecontroleerd.
