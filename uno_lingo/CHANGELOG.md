@@ -1,5 +1,11 @@
 # Wat is er nieuw
 
+## 0.16.6 – 22 december 2026
+
+- **Een voorbeeldzin bij bijna elke betekenis.** Ruim 48.000 nieuwe oefenzinnen en 61.000 extra zinnen voor na het antwoorden, zodat vrijwel elke betekenis van elk woord nu een eigen zin heeft. Alles is nagelezen en een tweede keer gecontroleerd.
+- **De en het verbeterd.** Bij ruim 1.200 woorden klopte het lidwoord niet of ontbrak het, zoals het viaduct en het ethos.
+- **Verzonnen betekenissen opgeruimd.** Betekenissen die niet echt bestaan worden niet meer geoefend.
+
 ## 0.16.5 – 22 december 2026
 
 - **Een Nederlandse kubus.** Het blok op het beginscherm is nu een stapel van drie afgeronde plakken: rood, wit en blauw, als de Nederlandse vlag.
