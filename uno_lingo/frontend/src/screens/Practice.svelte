@@ -8,6 +8,7 @@
   import Milestone from '../components/Milestone.svelte'
   import WordTypeTile from '../components/WordTypeTile.svelte'
   import Listen from '../components/Listen.svelte'
+  import { ruleForWord } from '../lib/rules'
   import LookupText from '../components/LookupText.svelte'
   import GrammarText from '../components/GrammarText.svelte'
   import { cheer } from '../lib/celebrate.svelte'
@@ -516,6 +517,10 @@
         <p class="instruction"><GrammarText text={exercise.instruction} /></p>
         {#if exercise.kind === 'sentence' && exercise.sentence}
           <h1 class="sentence-card"><SentenceText text={exercise.sentence} accent={info.color} lookup answer={exercise.lemma} /></h1>
+        {:else if exercise.kind === 'gap' && exercise.sentence}
+          <!-- A functiewoord: which word fits the gap? The translation shows what is meant. -->
+          <h1 class="sentence-card"><SentenceText text={exercise.sentence} accent={info.color} lookup answer={exercise.lemma} /></h1>
+          {#if exercise.translation}<span class="muted translation">{exercise.translation}</span>{/if}
         {:else}
           {#if exercise.spoken}
             <div class="q-row">
@@ -533,7 +538,7 @@
       </div>
 
       <div class="answer-zone">
-        {#if exercise.kind === 'choice' || exercise.kind === 'sentence'}
+        {#if exercise.kind === 'choice' || exercise.kind === 'sentence' || exercise.kind === 'gap'}
           <div role="radiogroup" aria-label="Antwoorden" class={['options', { grid: exercise.options.every((o) => o.length <= 14) }]}>
             {#each exercise.options as option, i (option)}
               <span class="opt-wrap">
@@ -692,10 +697,21 @@
           </div>
         {/if}
         <span class="note">{f.note}</span>
+        {#if exercise?.type === 'fw'}
+          {@const rule = ruleForWord(exercise.lemma, exercise.chip.split(' · ')[1] ?? null)}
+          {#if rule}<a class="how" href={links.regel(rule.id)}>Meer uitleg: {rule.title} →</a>{/if}
+        {/if}
         {#if f.example}<span class="panel-example"><em><LookupText text={f.example.nl} /></em><span>{f.example.en}</span></span>{/if}
 {/snippet}
 
 <style>
+  .how {
+    align-self: flex-start;
+    color: var(--ww);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+  }
   .learned-line {
     display: flex;
     align-items: center;

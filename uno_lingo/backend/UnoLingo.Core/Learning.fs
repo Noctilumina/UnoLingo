@@ -168,6 +168,7 @@ let rec next
     (settings: Settings)
     (progress: Map<string, Progress>)
     (known: Set<string>)
+    (queued: string list)
     (focus: Focus)
     (lastItem: string option)
     (now: int64)
@@ -245,7 +246,7 @@ let rec next
         pick candidates
     | OfEntry _ when not entryOpen.IsEmpty -> pick entryOpen
     | OfEntry _
-    | OfItem _ -> next dict settings progress known Everything lastItem now
+    | OfItem _ -> next dict settings progress known queued Everything lastItem now
     | _ ->
         match pick due with
         | Some i -> Some i
@@ -255,7 +256,12 @@ let rec next
                 i.Core
                 || entryStatus (dict.ItemsByEntry.TryFind i.Entry.Id |> Option.defaultValue []) progress (known.Contains i.Entry.Id) = Learned
 
-            match unseen |> Seq.filter ready |> Seq.filter notLast |> Seq.tryHead |> Option.orElse (unseen |> Seq.filter ready |> Seq.tryHead) with
+            // Words the user asked to learn next come first, in the order asked.
+            let queuedFirst =
+                queued
+                |> List.tryPick (fun id -> unseen |> List.filter (fun i -> i.Entry.Id = id && i.Core) |> List.filter notLast |> List.tryHead)
+
+            match queuedFirst |> Option.orElse (unseen |> Seq.filter ready |> Seq.filter notLast |> Seq.tryHead) |> Option.orElse (unseen |> Seq.filter ready |> Seq.tryHead) with
             | Some i -> Some i
             | None ->
                 seen

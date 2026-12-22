@@ -1,5 +1,12 @@
 # Wat is er nieuw
 
+## 0.19.0 – 22 december 2026
+
+- **Als volgende leren.** Op de pagina van een woord dat je nog niet leert, zet je het met één tik vooraan: bij het oefenen is het dan het eerstvolgende nieuwe woord.
+- **Vegen volgt je vinger.** Het scherm schuift mee terwijl je veegt. Op de pagina van een woordsoort veeg je zo tussen Geleerd, Aan het leren en Nog niet, en voorbij Nog niet verder naar het woordenboek.
+- **Functiewoorden in zinnen.** Je oefent ze nu vooral met een zin: welk woord past op de lege plek? Bij elk functiewoord staat een link naar de regel, zoals Bijzin bij omdat. Nieuwe regels: Voorzetsels en Getallen.
+- **Laadscherm als draaiend rondje.** De vormen groeien en krimpen in een gelijkmatige golf die rondgaat.
+
 ## 0.18.0 – 22 december 2026
 
 - **Functiewoorden.** Een vijfde woordsoort met ruim 400 woorden die de zin aan elkaar houden: voornaamwoorden (ik, niemand), voorzetsels (tussen, zonder), voegwoorden (omdat, terwijl), telwoorden en tussenwerpsels. Bij elk woord staat welk soort het is. Ze hebben een eigen kleur en vorm: de blauwe ruit.

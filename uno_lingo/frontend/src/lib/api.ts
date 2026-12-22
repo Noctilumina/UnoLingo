@@ -57,6 +57,8 @@ export interface EntryDetail {
   altArticle: string | null
   /** For a functiewoord: voornaamwoord, voorzetsel, voegwoord, telwoord, tussenwerpsel. */
   wordClass: string | null
+  /** Put first in line for the next new word ("Als volgende leren"). */
+  queued: boolean
   plural: string | null
   pronunciation: string | null
   etymology: string | null
@@ -100,7 +102,7 @@ export interface Settings {
   hideShapes: boolean
 }
 
-export type ExerciseKind = 'choice' | 'sentence' | 'letters' | 'typing' | 'speaking'
+export type ExerciseKind = 'choice' | 'sentence' | 'letters' | 'typing' | 'speaking' | 'gap'
 
 export interface Exercise {
   kind: ExerciseKind
@@ -203,6 +205,8 @@ export const api = {
   entry: (id: string) => get<EntryDetail>(`api/entries/${enc(id)}`),
   setKnown: (id: string, known: boolean, sessionId = '') =>
     post<EntryDetail>(`api/entries/${enc(id)}/known`, { known, sessionId }),
+  /** "Als volgende leren": first in line for the next new word, or off again. */
+  setNextUp: (id: string, on: boolean) => post<EntryDetail>(`api/entries/${enc(id)}/next`, { on }),
   lemma: (lemma: string) => get<LemmaPage>(`api/lemmas/${enc(lemma)}`),
   /** The dictionary word behind a word in a sentence (gekocht -> kopen). */
   lookup: (w: string) =>

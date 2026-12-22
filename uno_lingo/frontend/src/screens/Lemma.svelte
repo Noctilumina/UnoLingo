@@ -12,6 +12,7 @@
   import { api, ApiError, type LemmaPage, type Status } from '../lib/api'
   import { back, links } from '../lib/router.svelte'
   import { wordTypes } from '../lib/wordTypes'
+  import { ruleForWord } from '../lib/rules'
 
   let { lemma }: { lemma: string } = $props()
 
@@ -58,6 +59,18 @@
     const related = uniq(page.entries.flatMap((e) => e.related)).filter((w) => !synonyms.includes(w) && !antonyms.includes(w)).slice(0, 12)
     return { synonyms, antonyms, related }
   })
+  let queuing = $state(false)
+  /** "Als volgende leren": the entry goes first in line; the page shows the new state. */
+  async function nextUp(on: boolean) {
+    if (!page || !practise || queuing) return
+    queuing = true
+    try {
+      const d = await api.setNextUp(practise.row.id, on)
+      page = { ...page, entries: page.entries.map((e) => (e.row.id === d.row.id ? d : e)) }
+    } finally {
+      queuing = false
+    }
+  }
   const practise = $derived(page ? (page.entries.find((e) => e.row.status !== 'learned') ?? page.entries[0]) : null)
 </script>
 
@@ -89,6 +102,10 @@
               {#if entry.altArticle}<span class="muted forms">ook goed: {entry.altArticle} {page.lemma}</span>{/if}
               {#if m.exampleNl}<span class="ex"><em><LookupText text={m.exampleNl} /></em></span>{/if}
               {#if entry.row.forms}<span class="muted forms">{entry.row.forms}</span>{/if}
+              {#if entry.row.type === 'fw' && i === 0}
+                {@const rule = ruleForWord(page.lemma, entry.wordClass)}
+                {#if rule}<a class="how" href={links.regel(rule.id)}>Zo gebruik je het: {rule.title} →</a>{/if}
+              {/if}
               <span class="status status-{entry.known ? 'learned' : entry.row.status}">{entry.known ? 'Geleerd' : statusText[entry.row.status]}</span>
             </span>
           </li>
@@ -135,6 +152,16 @@
     <div class="actions">
       {#if practise}
         <a class="btn-primary" href={links.oefenen(`entry:${practise.row.id}`)}>Oefen dit woord</a>
+        {#if practise.row.status === 'new' && !practise.known}
+          {#if practise.queued}
+            <p class="queued" role="status">
+              <span>Komt als volgende nieuwe woord</span>
+              <button class="text-link" disabled={queuing} onclick={() => nextUp(false)}>Ongedaan maken</button>
+            </p>
+          {:else}
+            <button class="btn-secondary" disabled={queuing} onclick={() => nextUp(true)}>Als volgende leren</button>
+          {/if}
+        {/if}
       {/if}
       <a class="btn-secondary" href={page.officialUrl} target="_blank" rel="noopener noreferrer">
         Bekijk in officieel woordenboek
@@ -153,6 +180,26 @@
 <BottomNav />
 
 <style>
+  .queued {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: var(--radius-card);
+    background: var(--good-bg);
+    color: var(--good);
+    font-weight: 600;
+  }
+  .how {
+    align-self: flex-start;
+    margin-top: 4px;
+    color: var(--ww);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+  }
   .rule-link {
     color: inherit;
     text-decoration: underline dotted var(--ww) 2px;

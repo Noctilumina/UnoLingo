@@ -20,6 +20,11 @@ let private schema =
         mastered INTEGER NOT NULL,
         seen INTEGER NOT NULL,
         PRIMARY KEY (user_id, item_id));
+    CREATE TABLE IF NOT EXISTS queue (
+        user_id TEXT NOT NULL,
+        entry_id TEXT NOT NULL,
+        added INTEGER NOT NULL,
+        PRIMARY KEY (user_id, entry_id));
     CREATE TABLE IF NOT EXISTS known (
         user_id TEXT NOT NULL,
         entry_id TEXT NOT NULL,
@@ -138,6 +143,18 @@ let setKnown (userId: string) (entryId: string) (isKnown: bool) =
         exec "INSERT OR IGNORE INTO known (user_id, entry_id) VALUES ($u, $e)" [ "$u", box userId; "$e", box entryId ]
     else
         exec "DELETE FROM known WHERE user_id = $u AND entry_id = $e" [ "$u", box userId; "$e", box entryId ]
+
+// ---------------------------------------------------------------- learn next
+
+/// Words the user asked to learn next, in the order they asked.
+let queued (userId: string) : string list =
+    query "SELECT entry_id FROM queue WHERE user_id = $u ORDER BY added" [ "$u", box userId ] (fun r -> r.GetString 0)
+
+let setQueued (userId: string) (entryId: string) (on: bool) (now: int64) =
+    if on then
+        exec "INSERT OR IGNORE INTO queue (user_id, entry_id, added) VALUES ($u, $e, $t)" [ "$u", box userId; "$e", box entryId; "$t", box now ]
+    else
+        exec "DELETE FROM queue WHERE user_id = $u AND entry_id = $e" [ "$u", box userId; "$e", box entryId ]
 
 // ---------------------------------------------------------------- settings
 

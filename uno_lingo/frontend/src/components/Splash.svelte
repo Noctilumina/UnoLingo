@@ -48,40 +48,42 @@
   }
   /* An endless loader: the five shapes, in a circle, grow into view one after another around it,
      stay a moment, and shrink away again. */
+  /* A throbber: one cycle of 1s, the five shapes evenly spaced around it (200 ms apart), so a
+     wave of growing and shrinking runs round the circle without pause. Negative delays start it
+     mid-cycle, so the circle is never empty. */
   .shape {
     transform-box: fill-box;
     transform-origin: center;
-    animation: shape-pulse 1.2s linear infinite both;
+    animation: shape-pulse 1s linear infinite both;
+  }
+  .s1 {
+    animation-delay: -1000ms;
   }
   .s2 {
-    animation-delay: 150ms;
+    animation-delay: -800ms;
   }
   .s3 {
-    animation-delay: 300ms;
+    animation-delay: -600ms;
   }
   .s4 {
-    animation-delay: 450ms;
+    animation-delay: -400ms;
   }
   .s5 {
-    animation-delay: 600ms;
+    animation-delay: -200ms;
   }
   @keyframes shape-pulse {
     0% {
       opacity: 0;
-      transform: scale(0);
+      transform: scale(0.15);
     }
-    16% {
+    15% {
       opacity: 1;
       transform: scale(1);
     }
-    34% {
-      opacity: 1;
-      transform: scale(1);
-    }
-    50%,
+    55%,
     100% {
       opacity: 0;
-      transform: scale(0);
+      transform: scale(0.15);
     }
   }
   @media (prefers-reduced-motion: reduce) {

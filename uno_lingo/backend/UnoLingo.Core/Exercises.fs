@@ -12,6 +12,8 @@ type ExerciseKind =
     | Letters
     | Typing
     | Speaking
+    /// A Dutch sentence with a gap: which word fits? For functiewoorden.
+    | Gap
 
 module ExerciseKind =
     let code =
@@ -21,6 +23,7 @@ module ExerciseKind =
         | Letters -> "letters"
         | Typing -> "typing"
         | Speaking -> "speaking"
+        | Gap -> "gap"
 
 /// What is asked: decides which answer is right.
 type Direction =
@@ -391,10 +394,35 @@ let create (dict: Dictionary) (settings: Settings) (reps: int) (now: int64) (ite
                     Instruction = "Zeg dit in het Nederlands."
                     Question = (if m.ExampleEn <> "" then m.ExampleEn else m.English) }
 
+        // Functiewoorden live in sentences: which one fits the gap? The other options are
+        // words of the same kind (voegwoorden for omdat), so the sentence decides.
+        let gap () =
+            let sameClass =
+                dict.ByType.TryFind Fw
+                |> Option.defaultValue [||]
+                |> Array.filter (fun x -> x.Lemma <> e.Lemma && x.WordClass = e.WordClass)
+                |> List.ofArray
+                |> shuffle seed
+                |> List.map Entry.display
+
+            withAnswer
+                { blank with
+                    Kind = Gap
+                    Direction = EnToNl
+                    Instruction = "Welk woord past in de zin?"
+                    Question = e.Lemma
+                    Sentence = blankOut m.ExampleNl e.Lemma
+                    Translation = (if m.ExampleEn <> "" then Some m.ExampleEn else None)
+                    Options = choices seed (Entry.display e) (sameClass @ nlOptions) }
+
         let canHighlight = ambiguous && (highlight m.ExampleNl e.Lemma).IsSome
+        let canGap = e.Type = Fw && (blankOut m.ExampleNl e.Lemma).IsSome
 
         match reps with
         | 0 -> choiceEnNl ()
+        | r when canGap && (r % 2 = 1 || not settings.BothDirections) -> gap ()
+        | r when canGap && r % 4 = 2 -> choiceNlEn ()
+        | _ when canGap -> typingEnNl ()
         | 1 when canHighlight -> sentence ()
         | 1 when settings.BothDirections -> choiceNlEn ()
         | 1

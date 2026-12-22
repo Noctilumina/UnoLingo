@@ -8,7 +8,8 @@
   import VirtualList from '../components/VirtualList.svelte'
   import WordTypeTile from '../components/WordTypeTile.svelte'
   import { api, type EntryRow, type Status, type WordPage } from '../lib/api'
-  import { links } from '../lib/router.svelte'
+  import { go, links } from '../lib/router.svelte'
+  import { setSwipeTarget } from '../lib/swipe'
   import { wordTypes, type WordType } from '../lib/wordTypes'
 
   let { type, tab: initialTab }: { type: WordType; tab: string } = $props()
@@ -22,6 +23,19 @@
 
   const startTab = untrack(() => initialTab)
   let tab = $state<Status>((['learned', 'busy', 'new'].includes(startTab) ? startTab : 'learned') as Status)
+  // Swiping moves between the tabs; past the last one on to the dictionary, before the first
+  // one back to the overview.
+  $effect(() =>
+    setSwipeTarget({
+      can: () => true,
+      go: (side) => {
+        const at = tabs.findIndex((t) => t.key === tab) + side
+        if (at < 0) go(links.voortgang())
+        else if (at >= tabs.length) go(links.woordenboek())
+        else tab = tabs[at].key
+      },
+    }),
+  )
   // The sort order is deliberately not remembered: every visit starts in leervolgorde.
   let sort = $state<'leer' | 'az'>('leer')
   let page = $state<WordPage | null>(null)

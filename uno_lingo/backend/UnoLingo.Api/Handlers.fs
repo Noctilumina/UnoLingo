@@ -17,13 +17,16 @@ type UserState =
     { User: User
       Settings: Settings
       Progress: Map<string, Progress>
-      Known: Set<string> }
+      Known: Set<string>
+      /// Words to learn next, in order ("Als volgende leren").
+      Queued: string list }
 
 let loadState (user: User) =
     { User = user
       Settings = Db.settings user.Id
       Progress = Db.progress user.Id
-      Known = Db.known user.Id }
+      Known = Db.known user.Id
+      Queued = Db.queued user.Id }
 
 let badRequest (msg: string) =
     setStatusCode 400 >=> json {| error = msg |}
@@ -113,6 +116,7 @@ let entryDetail (dict: Dictionary) (st: UserState) (e: Entry) =
        article = e.Article |> Option.toObj
        altArticle = e.AltArticle |> Option.toObj
        wordClass = e.WordClass |> Option.toObj
+       queued = List.contains e.Id st.Queued
        plural = e.Plural |> Option.toObj
        pronunciation = e.Pronunciation |> Option.toObj
        etymology = e.Etymology |> Option.toObj
@@ -399,6 +403,9 @@ type FlagRequest =
 [<CLIMutable>]
 type KnownRequest = { Known: bool; SessionId: string }
 
+[<CLIMutable>]
+type NextUpRequest = { On: bool }
+
 let private parseFocus (focus: string) =
     match (if isNull focus then "" else focus).Split(':', 2) with
     | [| "type"; t |] -> WordType.tryParse t |> Option.map OfType |> Option.defaultValue Everything
@@ -448,7 +455,7 @@ let nextExercise (dict: Dictionary) (user: User) : HttpHandler =
             let t = now ()
             let last = if String.IsNullOrEmpty req.LastItem then None else Some req.LastItem
 
-            match Learning.next dict st.Settings st.Progress st.Known (parseFocus req.Focus) last t with
+            match Learning.next dict st.Settings st.Progress st.Known st.Queued (parseFocus req.Focus) last t with
             | None -> return! json {| ``done`` = true |} next ctx
             | Some item ->
                 let reps = Map.tryFind item.Id st.Progress |> Option.map _.Reps |> Option.defaultValue 0
@@ -609,6 +616,19 @@ let setKnown (dict: Dictionary) (user: User) (entryId: string) : HttpHandler =
                     let first = (itemsOfEntry dict entryId).Head
                     Db.logAnswer user.Id req.SessionId first.Id entryId Db.Known (before = New) (before <> Learned) (now ())
 
+                return! json (entryDetail dict (loadState user) e) next ctx
+        }
+
+/// "Als volgende leren": puts a word first in line for the next new word, or takes it off.
+let setNextUp (dict: Dictionary) (user: User) (entryId: string) : HttpHandler =
+    fun next ctx ->
+        task {
+            let! req = ctx.BindJsonAsync<NextUpRequest>()
+
+            match dict.ById.TryFind entryId with
+            | None -> return! notFound "unknown word" next ctx
+            | Some e ->
+                Db.setQueued user.Id entryId req.On (now ())
                 return! json (entryDetail dict (loadState user) e) next ctx
         }
 

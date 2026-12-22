@@ -341,7 +341,49 @@ export const rules: Rule[] = [
   },
 ]
 
+rules.push(
+  {
+    id: 'voorzetsels',
+    title: 'Voorzetsels',
+    summary: 'In, op, aan, om: kleine woorden voor plaats en tijd.',
+    keywords: ['voorzetsel', 'voorzetsels', 'in', 'op', 'aan', 'om', 'bij', 'naar', 'tijd', 'plaats'],
+    blocks: [
+      { text: 'Een voorzetsel staat voor een woord en zegt waar, wanneer of hoe. Vaak is er geen vaste regel en leer je het voorzetsel mee met de uitdrukking.' },
+      { head: 'Plaats', table: [['in', 'binnen iets', 'in de kamer, in Utrecht'], ['op', 'bovenop, of een plek', 'op de tafel, op school'], ['aan', 'vast aan, tegen', 'aan de muur, aan zee'], ['bij', 'dichtbij, bij iemand thuis', 'bij het station, bij oma']] },
+      { head: 'Tijd', table: [['om', 'een klokuur', 'om drie uur'], ['op', 'een dag', 'op maandag, op 5 mei'], ['in', 'een maand, jaar, seizoen', 'in mei, in 2024, in de zomer'], ['over', 'na een tijd vanaf nu', 'over een week']] },
+      { head: 'Vaste combinaties', text: 'Veel werkwoorden hebben een eigen voorzetsel.', examples: ['wachten **op**', 'denken **aan**', 'houden **van**', 'kijken **naar**'] },
+    ],
+    related: ['er', 'woordvolgorde'],
+  },
+  {
+    id: 'telwoorden',
+    title: 'Getallen',
+    summary: 'Eenentwintig, honderd, de derde.',
+    keywords: ['telwoord', 'telwoorden', 'getal', 'getallen', 'tellen', 'rangtelwoord', 'derde', 'eerste'],
+    blocks: [
+      { head: 'Na twintig: eerst de eenheid', text: 'Je zegt eerst de eenheid, dan en, dan het tiental, als één woord.', examples: ['21 = **eenentwintig**', '35 = **vijfendertig**', '99 = **negenennegentig**'] },
+      { head: 'Grote getallen', examples: ['100 = honderd', '250 = tweehonderdvijftig', '1000 = duizend', '2024 = tweeduizendvierentwintig'] },
+      { head: 'Rangtelwoorden', text: 'Voor een volgorde: meestal **-de**, vanaf twintig en bij acht **-ste**. Onregelmatig: eerste, derde.', examples: ['de twee**de**, de vier**de**', 'de acht**ste**, de twintig**ste**', 'de **eerste**, de **derde**'] },
+    ],
+    related: ['de-het'],
+  },
+)
+
 export const ruleById = new Map(rules.map((r) => [r.id, r]))
+
+/** The grammar rule for a functiewoord: by the word itself first, then by its class. */
+export function ruleForWord(lemma: string, wordClass: string | null): Rule | undefined {
+  const byWord: Record<string, string> = {
+    niet: 'niet-geen', geen: 'niet-geen', deze: 'aanwijzend', die: 'aanwijzend', dit: 'aanwijzend', dat: 'aanwijzend',
+    zich: 'wederkerend', zichzelf: 'wederkerend', er: 'er', want: 'bijzin', maar: 'bijzin', te: 'te-infinitief', om: 'te-infinitief',
+    wat: 'betrekkelijk', wie: 'vragen', waar: 'vragen', hoe: 'vragen', welke: 'vragen', welk: 'vragen', wanneer: 'vragen',
+  }
+  const byClass: Record<string, string> = {
+    voegwoord: 'bijzin', voornaamwoord: 'voornaamwoorden', voorzetsel: 'voorzetsels', telwoord: 'telwoorden', 'voornaamwoordelijk bijwoord': 'er',
+  }
+  const id = byWord[lemma] ?? (wordClass ? byClass[wordClass] : undefined)
+  return id ? ruleById.get(id) : undefined
+}
 
 /** Which rule the tap-to-explain terms in questions lead to. */
 export const ruleForTerm: Record<string, string> = {
