@@ -1,5 +1,9 @@
 # Wat is er nieuw
 
+## 0.22.4 – 22 december 2026
+
+- **Twee keer de Vecht.** Er zijn twee rivieren die Vecht heten, en bij de vraag lichtten ze allebei op. Nu heten ze apart: de Utrechtse Vecht en de Overijsselse Vecht.
+
 ## 0.22.3 – 22 december 2026
 
 - **Feedback bij Topografie.** Ook bij topografievragen staat nu de knop Feedback, net als bij de woorden. Wat je meldt staat met de vraag, de keuzes en het gebied in de lijst met feedback.

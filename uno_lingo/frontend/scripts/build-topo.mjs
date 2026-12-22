@@ -135,6 +135,12 @@ const capitalOf = (a3) =>
         if (side && run.length > 1) parts[side].push(run)
       }
       for (const [name, ls] of Object.entries(parts)) if (ls.length) dutchRivers.push({ name, geometry: { type: 'MultiLineString', coordinates: ls } })
+    } else if (n === 'Vecht') {
+      // Two different rivers share this name: the Utrechtse Vecht (Utrecht to the Vinkeveen
+      // lakes) and the Overijsselse Vecht (Germany to Zwolle). Name them apart by longitude.
+      const ls = lines(f.geometry)
+      const lon = ls.flat().reduce((s, p) => s + p[0], 0) / ls.flat().length
+      dutchRivers.push({ name: lon < 5.6 ? 'Utrechtse Vecht' : 'Overijsselse Vecht', geometry: f.geometry })
     } else if (riverNames[n]) dutchRivers.push({ name: riverNames[n], geometry: f.geometry })
   }
   const items = []
@@ -158,7 +164,7 @@ const capitalOf = (a3) =>
     const nm = f.name
     if (nm) for (const l of lines(f.geometry)) for (const pt of l) if (provinces.some((pf) => inPoly(pt, pf.geometry))) overLand[nm] = (overLand[nm] ?? 0) + 1
   }
-  for (const [name, d] of Object.entries(byRiver)) if (d && (overLand[name] ?? 0) >= 10) items.push({ id: 'nl-river-' + name.toLowerCase(), kind: 'river', name, d })
+  for (const [name, d] of Object.entries(byRiver)) if (d && (overLand[name] ?? 0) >= 10) items.push({ id: 'nl-river-' + name.toLowerCase().replace(/[^a-z]/g, ''), kind: 'river', name, d })
   write('nl', {
     id: 'nl', name: 'Nederland', w: v.w, h: v.h, base, land,
     // The Netherlands as a whole: rivers are drawn inside it only.
@@ -203,7 +209,7 @@ const capitalOf = (a3) =>
       // Only rivers that actually cross this province.
       if (nm && lines(r.geometry).some((l) => l.some((p) => inPoly(p, f.geometry)))) byR[nm] = (byR[nm] ?? '') + pv.line(r.geometry, 0.6)
     }
-    for (const [nm, d] of Object.entries(byR)) if (d) items.push({ id: `${id}-river-${nm.toLowerCase()}`, kind: 'river', name: nm, d })
+    for (const [nm, d] of Object.entries(byR)) if (d) items.push({ id: `${id}-river-${nm.toLowerCase().replace(/[^a-z]/g, '')}`, kind: 'river', name: nm, d })
     // Around it: the other provinces and the neighbouring countries, pale.
     const base = [
       ...countries50.filter((x) => ['BEL', 'DEU', 'FRA', 'LUX'].includes(x.properties.ADM0_A3)).map((x) => pv.area(x.geometry, 1.5)),
