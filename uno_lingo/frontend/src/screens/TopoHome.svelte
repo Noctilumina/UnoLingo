@@ -7,9 +7,10 @@
   import Skeleton from '../components/Skeleton.svelte'
   import { course, setArea } from '../lib/course.svelte'
   import { links } from '../lib/router.svelte'
-  import { areas, kindInfo, loadArea, mainKind, topoApi, type Area, type PlaceProgress } from '../lib/topo'
+  import { areas, isProvince, kindInfo, loadArea, mainKind, provinceAreas, topoApi, type Area, type PlaceProgress } from '../lib/topo'
 
   let area = $state<Area | null>(null)
+  let choosingProvince = $state(false)
   let progress = $state<Map<string, PlaceProgress>>(new Map())
 
   $effect(() => {
@@ -41,14 +42,28 @@
 
 <main class="page">
   <div class="areas" data-no-swipe role="tablist" aria-label="Gebied">
-    {#each areas as a (a.id)}
+    {#each areas.slice(0, 1) as a (a.id)}
+      <button role="tab" aria-selected={course.area === a.id} class={{ on: course.area === a.id }} onclick={() => setArea(a.id)}>{a.name}</button>
+    {/each}
+    <!-- One province at a time: its municipalities, towns and rivers. -->
+    <button role="tab" aria-selected={isProvince(course.area)} aria-haspopup="listbox" class={{ on: isProvince(course.area) }} onclick={() => (choosingProvince = !choosingProvince)}>
+      {isProvince(course.area) ? provinceAreas.find((p) => p.id === course.area)?.name : 'Provincie'} ▾
+    </button>
+    {#each areas.slice(1) as a (a.id)}
       <button role="tab" aria-selected={course.area === a.id} class={{ on: course.area === a.id }} onclick={() => setArea(a.id)}>{a.name}</button>
     {/each}
   </div>
+  {#if choosingProvince}
+    <div class="provinces" role="listbox" aria-label="Kies een provincie">
+      {#each provinceAreas as p (p.id)}
+        <button role="option" aria-selected={course.area === p.id} class={{ on: course.area === p.id }} onclick={() => { setArea(p.id); choosingProvince = false }}>{p.name}</button>
+      {/each}
+    </div>
+  {/if}
 
   {#if area}
     <section class="hero">
-      <div class="map"><TopoMap {area} {fills} rivers={area.id === 'nl'} label="Kaart van {area.name}" /></div>
+      <div class="map"><TopoMap {area} {fills} rivers={!!area.clip} label="Kaart van {area.name}" /></div>
       <div class="legend" aria-hidden="true">
         <span><i style:background={DONE}></i>Geleerd</span>
         <span><i style:background={LEARNING}></i>Aan het leren</span>
@@ -109,6 +124,30 @@
     cursor: pointer;
   }
   .areas button.on {
+    background: var(--ink);
+    color: #fff;
+  }
+  .provinces {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: -4px 0 14px;
+    padding: 10px;
+    border-radius: var(--radius-card);
+    background: #f6f6f6;
+  }
+  .provinces button {
+    padding: 10px 6px;
+    border: 0;
+    border-radius: 12px;
+    background: #fff;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .provinces button.on {
     background: var(--ink);
     color: #fff;
   }

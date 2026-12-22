@@ -4,7 +4,7 @@
  */
 import { get, post } from './api'
 
-export type Kind = 'prov' | 'country' | 'cap' | 'city' | 'river' | 'region'
+export type Kind = 'prov' | 'country' | 'gem' | 'cap' | 'city' | 'river' | 'region'
 
 export interface Place {
   id: string
@@ -57,10 +57,20 @@ export const areas: { id: string; name: string; sub: string }[] = [
   { id: 'oc', name: 'Oceanië', sub: 'Landen en hoofdsteden' },
 ]
 
+/** Each province as an area of its own: its municipalities, towns and rivers. */
+export const provinceAreas: { id: string; name: string }[] = [
+  ['GR', 'Groningen'], ['FR', 'Friesland'], ['DR', 'Drenthe'], ['OV', 'Overijssel'], ['FL', 'Flevoland'], ['GE', 'Gelderland'],
+  ['UT', 'Utrecht'], ['NH', 'Noord-Holland'], ['ZH', 'Zuid-Holland'], ['ZE', 'Zeeland'], ['NB', 'Noord-Brabant'], ['LI', 'Limburg'],
+].map(([c, name]) => ({ id: 'p' + c, name }))
+
+export const areaName = (id: string) => [...areas, ...provinceAreas].find((a) => a.id === id)?.name ?? id
+export const isProvince = (id: string) => provinceAreas.some((a) => a.id === id)
+
 /** Colour, tint and icon per kind of place; the topography counterpart of the word types. */
 export const kindInfo: Record<Kind, { label: string; one: string; color: string; tint: string; icon: string }> = {
   prov: { label: 'Provincies', one: 'provincie', color: '#7C5CFF', tint: '#EFEAFF', icon: 'M14 8l14-4 14 8 6 14-6 16-18 8-12-10-2-16z' },
   country: { label: 'Landen', one: 'land', color: '#7C5CFF', tint: '#EFEAFF', icon: 'M14 8l14-4 14 8 6 14-6 16-18 8-12-10-2-16z' },
+  gem: { label: 'Gemeenten', one: 'gemeente', color: '#7C5CFF', tint: '#EFEAFF', icon: 'M10 10h16v10h18v24H10z' },
   cap: { label: 'Hoofdsteden', one: 'hoofdstad', color: '#F4A73B', tint: '#FFF3D6', icon: 'M27 6l6 13 14 2-10 10 3 15-13-7-13 7 3-15L7 21l14-2z' },
   city: { label: 'Steden', one: 'stad', color: '#2EC4B6', tint: '#E3F7F4', icon: 'M27 9a18 18 0 1 0 0.01 0zM27 18a9 9 0 1 1-0.01 0z' },
   river: { label: 'Rivieren', one: 'rivier', color: '#3A86FF', tint: '#E4EEFF', icon: 'M4 18c8-8 15 8 23 0s15 8 23 0M4 30c8-8 15 8 23 0s15 8 23 0M4 42c8-8 15 8 23 0s15 8 23 0' },
@@ -88,7 +98,7 @@ export const topoApi = {
 }
 
 /** The kind whose places colour the map: provinces in the Netherlands, countries elsewhere. */
-export const mainKind = (a: Area): Kind => (a.items.some((i) => i.kind === 'prov') ? 'prov' : 'country')
+export const mainKind = (a: Area): Kind => (a.items.some((i) => i.kind === 'prov') ? 'prov' : a.items.some((i) => i.kind === 'gem') ? 'gem' : 'country')
 
 /** Rough middle of a place, for picking nearby places as wrong options. */
 export function centre(p: Place): [number, number] {
@@ -174,7 +184,7 @@ export function nextPlace(area: Area, progress: Map<string, PlaceProgress>, kind
     .sort((a, b) => progress.get(a.id)!.due - progress.get(b.id)!.due)
   if (due.length) return due[0]
   // New places: the area's main kind first (provinces before their capitals).
-  const order: Kind[] = ['prov', 'country', 'cap', 'river', 'city', 'region']
+  const order: Kind[] = ['prov', 'country', 'gem', 'cap', 'river', 'city', 'region']
   const fresh = pool.filter((i) => !progress.has(i.id)).sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind))
   if (fresh.length) return fresh[0]
   // Everything seen and nothing due: the one due soonest.

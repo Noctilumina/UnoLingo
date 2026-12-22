@@ -76,7 +76,7 @@
   // On the map: after a tap the right place turns green, a wrong one red.
   const fills = $derived.by(() => {
     const f: Record<string, string> = {}
-    if (q && result && (q.show.kind === 'prov' || q.show.kind === 'country')) f[q.show.id] = '#8FD9B6'
+    if (q && result && (q.show.kind === 'prov' || q.show.kind === 'country' || q.show.kind === 'gem')) f[q.show.id] = '#8FD9B6'
     if (tapped && result === 'wrong') f[tapped.id] = '#F2A7A7'
     if (q && !result && q.type === 'locate') return {}
     return f
@@ -119,7 +119,7 @@
             {area}
             fills={fills}
             show={q.type === 'locate' && !result ? null : q.show}
-            rivers={q.type === 'river' || area.id === 'nl'}
+            rivers={q.type === 'river' || !!area.clip}
             dots={dots}
             onTap={q.type === 'locate' && !result ? tap : undefined}
             label={q.type === 'locate' ? `Kaart van ${area.name}: tik op ${q.place.name}` : `Kaart van ${area.name}`}

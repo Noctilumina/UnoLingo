@@ -9,7 +9,7 @@
   import Skeleton from '../components/Skeleton.svelte'
   import { course } from '../lib/course.svelte'
   import { links } from '../lib/router.svelte'
-  import { areas, kindInfo, loadArea, topoApi, type Area, type Place, type PlaceProgress } from '../lib/topo'
+  import { areaName, kindInfo, loadArea, topoApi, type Area, type Place, type PlaceProgress } from '../lib/topo'
 
   let { id }: { id: string } = $props()
 
@@ -56,7 +56,7 @@
   <main class="page narrow">
     <h1>{place.name}</h1>
     <p class="sub">{describe(place)} · {status(place)}</p>
-    <div class="map"><TopoMap {area} show={shown} {dots} rivers={place.kind === 'river' || area.id === 'nl'} regions={place.kind === 'region'} label="{place.name} op de kaart" /></div>
+    <div class="map"><TopoMap {area} show={shown} {dots} rivers={place.kind === 'river' || !!area.clip} regions={place.kind === 'region'} label="{place.name} op de kaart" /></div>
     {#if capitalOf(place) || citiesIn(place).length}
       <ul class="list">
         {#each [capitalOf(place), ...citiesIn(place)].filter((x) => !!x) as c (c!.id)}
@@ -71,10 +71,10 @@
   <main class="page">
     <label class="search">
       <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg>
-      <input type="search" bind:value={query} placeholder="Zoek in {areas.find((a) => a.id === areaId)?.name ?? ''}" />
+      <input type="search" bind:value={query} placeholder="Zoek in {areaName(areaId)}" />
     </label>
     {#if area}
-      {#if !query.trim()}<div class="map"><TopoMap {area} rivers={area.id === 'nl'} label="Kaart van {area.name}" /></div>{/if}
+      {#if !query.trim()}<div class="map"><TopoMap {area} rivers={!!area.clip} label="Kaart van {area.name}" /></div>{/if}
       {#each area.kinds as [k, name] (k)}
         {@const rows = results.filter((r) => r.kind === k)}
         {#if rows.length}

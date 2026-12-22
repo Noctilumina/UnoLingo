@@ -1,5 +1,9 @@
 # Wat is er nieuw
 
+## 0.22.0 – 22 december 2026
+
+- **Elke provincie apart.** Kies in Topografie bij Provincie een van de twaalf provincies en oefen alle gemeenten (342 in totaal, met de grenzen van het CBS), de grote steden en de rivieren die erdoor stromen. De foute antwoorden zijn buurgemeenten, dus je moet echt op de kaart kijken.
+
 ## 0.21.0 – 22 december 2026
 
 - **Topografie.** Tik bovenaan het beginscherm op Nederlands om van cursus te wisselen. In Topografie kies je een gebied: Nederland, Europa, de hele wereld of een werelddeel. Je oefent met een echte kaart: welk land of welke provincie is dit, waar ligt het (tik op de kaart), wat is de hoofdstad, welke rivier of welk gebergte is dit. In Nederland ook de grote steden en rivieren, in Europa ook de grote rivieren en gebergten en wouden, zoals de Alpen en de Ardennen.

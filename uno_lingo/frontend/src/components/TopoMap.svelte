@@ -30,12 +30,12 @@
   const LAND = '#E1E6EB'
   const HI = '#7C5CFF'
   const id = `clip-${Math.random().toString(36).slice(2, 8)}`
-  const lands = $derived(area.items.filter((i) => (i.kind === 'prov' || i.kind === 'country') && i.d))
+  const lands = $derived(area.items.filter((i) => (i.kind === 'prov' || i.kind === 'country' || i.kind === 'gem') && i.d))
   const riverItems = $derived(area.items.filter((i) => i.kind === 'river'))
   const regionItems = $derived(area.items.filter((i) => i.kind === 'region'))
   // Strokes stay about one screen pixel wide whatever the size of the map.
   const unit = $derived(area.w / 360)
-  const shownArea = $derived(show && (show.kind === 'prov' || show.kind === 'country') ? show : null)
+  const shownArea = $derived(show && (show.kind === 'prov' || show.kind === 'country' || show.kind === 'gem') ? show : null)
   const fillOf = (p: Place) => fills[p.id] ?? (shownArea?.id === p.id ? HI : LAND)
 </script>
 

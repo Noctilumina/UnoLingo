@@ -19,7 +19,7 @@ The dictionary in `uno_lingo/backend/UnoLingo.Api/seed/dictionary.json.gz` is ge
   Licensed under the [Revised BSD License or CC BY 3.0](https://github.com/OpenTaal/opentaal-wordlist/blob/master/LICENSE.txt).
 * **Maps for Topografie** in `uno_lingo/frontend/public/topo/`, built by
   `uno_lingo/frontend/scripts/build-topo.mjs`:
-  province boundaries of the Netherlands from CBS (generalised, via
+  province and municipality boundaries of the Netherlands from CBS (generalised, via
   [github.com/cartomap/nl](https://github.com/cartomap/nl)), and countries, capitals, rivers and
   mountain ranges from [Natural Earth](https://www.naturalearthdata.com) (public domain).
 * **Tatoeba** ([tatoeba.org](https://tatoeba.org)), Dutch sentences with their English

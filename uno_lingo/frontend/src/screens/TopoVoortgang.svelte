@@ -4,28 +4,32 @@
   import BottomNav from '../components/BottomNav.svelte'
   import { setArea } from '../lib/course.svelte'
   import { go, links } from '../lib/router.svelte'
-  import { areas, loadArea, mainKind, topoApi, type Area, type PlaceProgress } from '../lib/topo'
+  import { areas, loadArea, mainKind, provinceAreas, topoApi, type Area, type PlaceProgress } from '../lib/topo'
 
   type Row = { id: string; name: string; main: string; learned: number; learning: number; total: number }
   let rows = $state<Row[]>([])
 
   $effect(() => {
     // Areas load one by one; most users only have a few started.
-    areas.forEach((a, i) => {
-      Promise.all([loadArea(a.id), topoApi.progress(a.id)]).then(([area, p]: [Area, PlaceProgress[]]) => {
+    // Provinces only once started; the big areas always.
+    const all = [...areas, ...provinceAreas]
+    all.forEach((a, i) => {
+      topoApi.progress(a.id).then(async (p: PlaceProgress[]) => {
+        if (a.id.startsWith('p') && !p.length) return
+        const area: Area = await loadArea(a.id)
         const k = mainKind(area)
         const mine = area.items.filter((x) => x.kind === k)
         const by = new Map(p.map((x) => [x.itemId, x]))
         const row = {
           id: a.id,
           name: a.name,
-          main: k === 'prov' ? 'provincies' : 'landen',
+          main: k === 'prov' ? 'provincies' : k === 'gem' ? 'gemeenten' : 'landen',
           learned: mine.filter((x) => by.get(x.id)?.mastered).length,
           learning: mine.filter((x) => by.has(x.id) && !by.get(x.id)!.mastered).length,
           total: mine.length,
         }
         const next = [...rows.filter((r) => r.id !== a.id), row]
-        rows = next.sort((x, y) => areas.findIndex((q) => q.id === x.id) - areas.findIndex((q) => q.id === y.id))
+        rows = next.sort((x, y) => all.findIndex((q) => q.id === x.id) - all.findIndex((q) => q.id === y.id))
         void i
       })
     })

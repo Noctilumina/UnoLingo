@@ -126,6 +126,63 @@ const capitalOf = (a3) =>
     kinds: [['prov', 'Provincies'], ['cap', 'Hoofdsteden'], ['city', 'Steden'], ['river', 'Rivieren']],
     items,
   })
+
+  // ---------------------------------------------------------------- each province on its own
+
+  const gemeenten = load('gemeente.geojson')
+  // A municipality belongs to the province its middle lies in.
+  const inside = ([x, y], ring) => {
+    let hit = false
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const [xi, yi] = ring[i], [xj, yj] = ring[j]
+      if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) hit = !hit
+    }
+    return hit
+  }
+  const inPoly = (pt, g) => polys(g).some((poly) => inside(pt, poly[0]) && !poly.slice(1).some((h) => inside(pt, h)))
+  const middle = (g) => {
+    // The middle of the largest ring, nudged onto the land when it falls in a bay.
+    const ring = polys(g).map((p) => p[0]).sort((a, b) => b.length - a.length)[0]
+    const c = [ring.reduce((s, p) => s + p[0], 0) / ring.length, ring.reduce((s, p) => s + p[1], 0) / ring.length]
+    return inside(c, ring) ? c : ring[Math.floor(ring.length / 2)]
+  }
+  const provOf = (pt) => provinces.find((f) => inPoly(pt, f.geometry))
+  for (const f of provinces) {
+    const c = code[f.properties.statnaam]
+    const pname = display[f.properties.statnaam] ?? f.properties.statnaam
+    const pts = polys(f.geometry).flat(2)
+    const lons = pts.map((p) => p[0]), lats = pts.map((p) => p[1])
+    const padX = (Math.max(...lons) - Math.min(...lons)) * 0.06, padY = (Math.max(...lats) - Math.min(...lats)) * 0.06
+    const pv = view([Math.min(...lons) - padX, Math.min(...lats) - padY, Math.max(...lons) + padX, Math.max(...lats) + padY])
+    const id = 'p' + c
+    const items = []
+    for (const g of gemeenten) {
+      const pf = provOf(middle(g.geometry))
+      if (pf !== f) continue
+      const d = pv.area(g.geometry, 0.8)
+      const small = size(d) < 300
+      items.push({ id: `${id}-gem-${g.properties.statcode.slice(2)}`, kind: 'gem', name: g.properties.statnaam, d, small, ...(small ? { p: pv.point(middle(g.geometry)) } : {}) })
+    }
+    // The province capital and the big cities, as points.
+    const [capName, capLon, capLat] = capitals[c]
+    items.push({ id: `${id}-city-${capName.toLowerCase().replace(/[^a-z]/g, '')}`, kind: 'city', name: capName, p: pv.point([capLon, capLat]), capital: true })
+    for (const [name, lon, lat, prov] of cities) if (prov === c) items.push({ id: `${id}-city-${name.toLowerCase().replace(/[^a-z]/g, '')}`, kind: 'city', name, p: pv.point([lon, lat]) })
+    const byR = {}
+    for (const r of rivers) {
+      const nm = riverNames[r.properties.name]
+      // Only rivers that actually cross this province.
+      if (nm && lines(r.geometry).some((l) => l.some((p) => inPoly(p, f.geometry)))) byR[nm] = (byR[nm] ?? '') + pv.line(r.geometry, 0.6)
+    }
+    for (const [nm, d] of Object.entries(byR)) if (d) items.push({ id: `${id}-river-${nm.toLowerCase()}`, kind: 'river', name: nm, d })
+    // Around it: the other provinces and the neighbouring countries, pale.
+    const base = [
+      ...countries50.filter((x) => ['BEL', 'DEU', 'FRA', 'LUX'].includes(x.properties.ADM0_A3)).map((x) => pv.area(x.geometry, 1.5)),
+      ...provinces.filter((x) => x !== f).map((x) => pv.area(x.geometry, 0.8)),
+    ].filter(Boolean)
+    const kinds = [['gem', 'Gemeenten'], ['city', 'Steden']]
+    if (Object.keys(byR).length) kinds.push(['river', 'Rivieren'])
+    write(id, { id, name: pname, w: pv.w, h: pv.h, base, clip: pv.area(f.geometry, 0.8), kinds, items })
+  }
 }
 
 // ------------------------------------------------------------------ Europa and the continents
