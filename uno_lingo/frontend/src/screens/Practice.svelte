@@ -517,7 +517,14 @@
         {#if exercise.kind === 'sentence' && exercise.sentence}
           <h1 class="sentence-card"><SentenceText text={exercise.sentence} accent={info.color} lookup answer={exercise.lemma} /></h1>
         {:else}
-          <h1 class={{ long: exercise.question.length > 22 }}>{exercise.question}</h1>
+          {#if exercise.spoken}
+            <div class="q-row">
+              <h1 class={{ long: exercise.question.length > 22 }}>{exercise.question}</h1>
+              <Listen word={exercise.spoken} audio={exercise.audio} />
+            </div>
+          {:else}
+            <h1 class={{ long: exercise.question.length > 22 }}>{exercise.question}</h1>
+          {/if}
           {#if exercise.translation}<span class="muted translation">{exercise.translation}</span>{/if}
           {#if isTyped && exercise.sentence}<p class="sentence"><SentenceText text={exercise.sentence} lookup answer={exercise.lemma} /></p>{/if}
           <!-- English to Dutch: the English example shows which meaning is meant. -->
@@ -528,14 +535,20 @@
       <div class="answer-zone">
         {#if exercise.kind === 'choice' || exercise.kind === 'sentence'}
           <div role="radiogroup" aria-label="Antwoorden" class={['options', { grid: exercise.options.every((o) => o.length <= 14) }]}>
-            {#each exercise.options as option (option)}
-              <button
-                role="radio"
-                aria-checked={selected === option}
-                class="option {optionState(option)}"
-                disabled={!!result || busy}
-                onclick={() => pick(option)}>{option}</button
-              >
+            {#each exercise.options as option, i (option)}
+              <span class="opt-wrap">
+                <button
+                  role="radio"
+                  aria-checked={selected === option}
+                  class={['option', optionState(option), { 'has-listen': result && exercise.optionAudio.length > 0 }]}
+                  disabled={!!result || busy}
+                  onclick={() => pick(option)}>{option}</button
+                >
+                <!-- Dutch options can be heard once answered, so listening gives nothing away. -->
+                {#if result && exercise.optionAudio.length > 0}
+                  <span class="opt-listen"><Listen word={option} audio={exercise.optionAudio[i]} size={32} /></span>
+                {/if}
+              </span>
             {/each}
           </div>
         {:else if exercise.kind === 'letters'}
@@ -1048,6 +1061,40 @@
   }
   .options.grid .option {
     text-align: center;
+  }
+  .opt-wrap {
+    position: relative;
+    display: flex;
+  }
+  .opt-wrap .option {
+    flex: 1;
+    min-width: 0;
+  }
+  .option.has-listen {
+    padding-right: 48px;
+  }
+  .opt-listen {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    animation: opt-listen-in 200ms ease both;
+  }
+  @keyframes opt-listen-in {
+    from {
+      opacity: 0;
+    }
+  }
+  .q-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .q-row h1 {
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
   .option {
     min-height: 56px;

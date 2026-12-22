@@ -1,5 +1,10 @@
 # Wat is er nieuw
 
+## 0.16.8 – 22 december 2026
+
+- **Uitspraak bij de vragen.** Staat er een Nederlands woord in de vraag, dan kun je het met het luisterknopje meteen horen. Bij Engels → Nederlands krijgen de antwoorden na het antwoorden een luisterknopje, zodat je ook de andere woorden kunt horen.
+- **Vlotter laadscherm.** De vormen gaan sneller rond en blijven korter staan.
+
 ## 0.16.7 – 22 december 2026
 
 - **Een levend laadscherm.** De vier vormen van het logo groeien om de beurt in beeld en verdwijnen weer, zolang de app laadt.

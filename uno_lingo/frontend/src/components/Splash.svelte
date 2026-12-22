@@ -54,31 +54,31 @@
   .shape {
     transform-box: fill-box;
     transform-origin: center;
-    animation: shape-pulse 1.6s linear infinite both;
+    animation: shape-pulse 1.2s linear infinite both;
   }
   .s2 {
-    animation-delay: 120ms;
+    animation-delay: 150ms;
   }
   .s3 {
-    animation-delay: 240ms;
+    animation-delay: 300ms;
   }
   .s4 {
-    animation-delay: 360ms;
+    animation-delay: 450ms;
   }
   @keyframes shape-pulse {
     0% {
       opacity: 0;
       transform: scale(0);
     }
-    15% {
+    16% {
       opacity: 1;
       transform: scale(1);
     }
-    70% {
+    34% {
       opacity: 1;
       transform: scale(1);
     }
-    85%,
+    50%,
     100% {
       opacity: 0;
       transform: scale(0);

@@ -116,6 +116,11 @@ export interface Exercise {
   answer: string
   repsDone: number
   repsTotal: number
+  /** The Dutch question word to hear, with its Commons recording; null when the question is English. */
+  spoken: string | null
+  audio: string | null
+  /** Recordings of the Dutch options (English to Dutch), heard once answered. */
+  optionAudio: (string | null)[]
 }
 
 export interface Feedback {

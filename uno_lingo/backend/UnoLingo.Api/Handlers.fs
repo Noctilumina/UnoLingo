@@ -404,7 +404,18 @@ let private parseFocus (focus: string) =
     | [| "item"; id |] -> OfItem id
     | _ -> Everything
 
-let exerciseJson (ex: Exercise) =
+let exerciseJson (dict: Dictionary) (ex: Exercise) =
+    let bare (w: string) =
+        [ "de "; "het " ] |> List.fold (fun (x: string) p -> if x.StartsWith p then x.Substring p.Length else x) w
+    // Pronunciation (variant B): the Dutch question word can be heard before answering;
+    // Dutch options only after, so listening gives nothing away.
+    let spoken =
+        match ex.Direction, ex.Kind with
+        | (EnToNl | SpeakSentence), _ -> None
+        | _, Sentence -> None
+        | AskArticle, _ -> Some ex.Item.Entry.Lemma
+        | _ -> Some ex.Question
+    let dutchOptions = ex.Direction = EnToNl && ex.Kind = Choice
     {| kind = ExerciseKind.code ex.Kind
        direction = Direction.code ex.Direction
        itemId = ex.Item.Id
@@ -420,7 +431,12 @@ let exerciseJson (ex: Exercise) =
        letterCount = ex.LetterCount |> Option.toNullable
        answer = ex.Answer
        repsDone = ex.RepsDone
-       repsTotal = ex.RepsTotal |}
+       repsTotal = ex.RepsTotal
+       spoken = spoken |> Option.toObj
+       audio = spoken |> Option.bind (bare >> audioOf dict) |> Option.toObj
+       // Recordings of the Dutch options, shown once answered; null where there are none.
+       optionAudio =
+        if dutchOptions then ex.Options |> List.map (bare >> audioOf dict >> Option.toObj) else [] |}
 
 let nextExercise (dict: Dictionary) (user: User) : HttpHandler =
     fun next ctx ->
@@ -441,7 +457,7 @@ let nextExercise (dict: Dictionary) (user: User) : HttpHandler =
                     |> Option.map (fun (id, reason) -> {| id = id; reason = reason |})
                     |> Option.toObj
 
-                return! json {| ``done`` = false; exercise = exerciseJson ex; flag = flag |} next ctx
+                return! json {| ``done`` = false; exercise = exerciseJson dict ex; flag = flag |} next ctx
         }
 
 /// Display form of the right answer (nouns with their article).
