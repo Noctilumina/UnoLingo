@@ -1,5 +1,10 @@
 # Wat is er nieuw
 
+## 0.25.1 – 22 december 2026
+
+- **Water op de kaarten van Nederland**: rivieren, kanalen en havens die door het land lopen, zoals de Nieuwe Maas, de Nieuwe Waterweg en het IJ, zijn nu weer water. Steden als Rotterdam en Amsterdam worden niet meer over de rivier heen ingekleurd.
+- **De Krim** is nu ingekleurd als deel van Oekraïne.
+
 ## 0.25.0 – 22 december 2026
 
 - **Nieuwe cursus: Geschiedenis.** Kies hem bovenin bij de cursussen. 155 gebeurtenissen en personen in de tien tijdvakken die ook op school worden gebruikt, van de neanderthalers tot koning Willem-Alexander, met alle onderwerpen van de Canon van Nederland.

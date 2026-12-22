@@ -39,6 +39,8 @@ export interface Area {
   base: string[]
   /** The outline rivers are drawn inside (the Netherlands). */
   clip?: string
+  /** Wide water inside the land (rivers, canals, harbours), drawn over it. */
+  wet?: string
   kinds: [Kind, string][]
   items: Place[]
 }

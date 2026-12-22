@@ -38,6 +38,15 @@ const pdokWoods = load('pdok/forests.geojson')
 const slug = (s) => s.toLowerCase().normalize('NFD').replace(/[^a-z]/g, '')
 
 const polys = (g) => (g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : [])
+// Natural Earth draws Crimea as part of Russia; here it is coloured as Ukraine, as internationally recognised.
+for (const src of [countries50, countries110]) {
+  const rus = src.find((c) => c.properties.ADM0_A3 === 'RUS'), ukr = src.find((c) => c.properties.ADM0_A3 === 'UKR')
+  const inCrimea = (poly) => poly[0].every(([x, y]) => x > 32.4 && x < 36.7 && y > 44.3 && y < 46.3)
+  const crimea = rus.geometry.coordinates.filter(inCrimea)
+  if (crimea.length !== 1) throw new Error('Krim niet gevonden')
+  rus.geometry.coordinates = rus.geometry.coordinates.filter((p) => !inCrimea(p))
+  ukr.geometry = { type: 'MultiPolygon', coordinates: [...polys(ukr.geometry), ...crimea] }
+}
 // Point in polygon (even-odd), for municipalities in provinces and rivers over land.
 const inside = ([x, y], ring) => {
   let hit = false
@@ -310,6 +319,22 @@ const capitalOf = (a3) =>
   }
   // Points along an extra, for finding the provinces it belongs to.
   const extraPts = (e) => [...(e.lines ?? []).flatMap((g) => lines(g).flat()), ...e.areas.flatMap((g) => polys(g).flatMap((p) => p[0]))]
+  // All wide water that lies in the land (rivers, canals, harbours): the province shapes cover it,
+  // so the map draws it on top. Lakes asked about are drawn by themselves; the seas lie outside.
+  const asked = new Set(waters.flatMap(([, , src]) => (typeof src[0] === 'string' ? src : [])))
+  const wetAreas = pdokWater
+    .filter((w) => !asked.has(w.properties.name))
+    .filter((w) => {
+      const ring = polys(w.geometry)[0][0]
+      const step = Math.max(1, Math.floor(ring.length / 30))
+      let n = 0, hits = 0
+      for (let i = 0; i < ring.length; i += step, n++) if (provinces.some((pf) => inPoly(ring[i], pf.geometry))) hits++
+      return hits / n >= 0.3
+    })
+    .map((w) => w.geometry)
+  const wetIn = (pv, box) => wetAreas
+    .filter((g) => !box || polys(g)[0][0].some(([x, y]) => x > box[0] && x < box[2] && y > box[1] && y < box[3]))
+    .map((g) => pv.area(g, 0.5)).join('')
 
   const items = []
   const base = countries50.filter((c) => ['BEL', 'DEU', 'FRA', 'LUX'].includes(c.properties.ADM0_A3)).map((c) => v.area(c.geometry, 1.5))
@@ -339,7 +364,7 @@ const capitalOf = (a3) =>
   }
   const extraKinds = [['river2', 'Kleinere rivieren'], ['water', 'Meren en zeeën'], ['region', 'Streken, bossen en eilanden']]
   write('nl', {
-    id: 'nl', name: 'Nederland', w: v.w, h: v.h, base, land,
+    id: 'nl', name: 'Nederland', w: v.w, h: v.h, base, land, wet: wetIn(v),
     // The Netherlands as a whole: rivers are drawn inside it only.
     clip: land,
     kinds: [['prov', 'Provincies'], ['cap', 'Hoofdsteden'], ['city', 'Steden'], ['river', 'Grote rivieren'], ...extraKinds],
@@ -442,7 +467,8 @@ const capitalOf = (a3) =>
     const kinds = [['gem', 'Gemeenten'], ['city', 'Steden']]
     if (Object.keys(byR).length) kinds.push(['river', 'Grote rivieren'])
     for (const k of extraKinds) if (kindsHere.has(k[0])) kinds.push(k)
-    write(id, { id, name: pname, w: pv.w, h: pv.h, base, clip: pv.area(f.geometry, 0.8), kinds, items })
+    const pbox = [Math.min(...lons) - padX, Math.min(...lats) - padY, Math.max(...lons) + padX, Math.max(...lats) + padY]
+    write(id, { id, name: pname, w: pv.w, h: pv.h, base, clip: pv.area(f.geometry, 0.8), wet: wetIn(pv, pbox), kinds, items })
   }
 }
 

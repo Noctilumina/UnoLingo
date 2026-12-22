@@ -36,6 +36,8 @@
   const WATER = '#DCEBF7'
   const WATER_HI = '#5B9BE6'
   const RIVER_HI = '#1F5FCC'
+  /** Towns that are not asked about. */
+  const GREY = '#7A838C'
   const id = `clip-${Math.random().toString(36).slice(2, 8)}`
   const lands = $derived(area.items.filter((i) => (i.kind === 'prov' || i.kind === 'country' || i.kind === 'gem') && i.d))
   const riverItems = $derived(area.items.filter((i) => i.kind === 'river' || (i.kind === 'river2' && i.id === show?.id)))
@@ -86,6 +88,13 @@
       onclick={onTap ? () => onTap(p) : undefined}
     />
   {/each}
+  <!-- Towns drawn as their own outline lie under the water, so a river runs through them. -->
+  {#each dots.filter(outlined) as c (c.id)}
+    <!-- A stroke in the same colour joins the pieces of a town into one shape. -->
+    <path d={c.d} fill={c.id === show?.id ? HI : GREY} fill-opacity={c.id === show?.id ? 1 : 0.45} stroke={c.id === show?.id ? HI : GREY} stroke-opacity={c.id === show?.id ? 1 : 0.45} stroke-width={unit * 2.4} stroke-linejoin="round" />
+  {/each}
+  <!-- Rivers, canals and harbours inside the land, which the province shapes cover. -->
+  {#if area.wet}<path d={area.wet} fill={WATER} />{/if}
   {#each lakes as w (w.id)}
     <path d={w.d} fill={w.id === show?.id ? WATER_HI : WATER} stroke={w.id === show?.id ? RIVER_HI : 'none'} stroke-width={unit * 0.8} />
   {/each}
@@ -107,11 +116,8 @@
     <circle cx={show.p[0]} cy={show.p[1]} r={unit * 9} fill="none" stroke={show.kind === 'water' ? RIVER_HI : show.kind === 'region' ? '#2B7A53' : HI} stroke-width={unit * 2.4} />
   {/if}
   {#each dots as c (c.id)}
-    {#if outlined(c)}
-      <!-- A stroke in the same colour joins the pieces of a town into one shape. -->
-      <path d={c.d} fill={c.id === show?.id ? HI : '#555'} fill-opacity={c.id === show?.id ? 1 : 0.5} stroke={c.id === show?.id ? HI : '#555'} stroke-opacity={c.id === show?.id ? 1 : 0.5} stroke-width={unit * 2.4} stroke-linejoin="round" />
-    {:else if c.p}
-      <circle cx={c.p[0]} cy={c.p[1]} r={unit * (c.id === show?.id ? 5.5 : 3.4)} fill={c.id === show?.id ? HI : '#333'} stroke="#fff" stroke-width={unit * 1.3} />
+    {#if !outlined(c) && c.p}
+      <circle cx={c.p[0]} cy={c.p[1]} r={unit * (c.id === show?.id ? 5.5 : 3.4)} fill={c.id === show?.id ? HI : GREY} stroke="#fff" stroke-width={unit * 1.3} />
     {/if}
   {/each}
 </svg>
