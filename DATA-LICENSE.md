@@ -20,8 +20,12 @@ The dictionary in `uno_lingo/backend/UnoLingo.Api/seed/dictionary.json.gz` is ge
 * **Maps for Topografie** in `uno_lingo/frontend/public/topo/`, built by
   `uno_lingo/frontend/scripts/build-topo.mjs`:
   province and municipality boundaries of the Netherlands from CBS (generalised, via
-  [github.com/cartomap/nl](https://github.com/cartomap/nl)), and countries, capitals, rivers and
-  mountain ranges from [Natural Earth](https://www.naturalearthdata.com) (public domain).
+  [github.com/cartomap/nl](https://github.com/cartomap/nl)); Dutch water, smaller rivers, towns
+  and woods from **TOP250NL** by Kadaster, downloaded from [PDOK](https://www.pdok.nl)
+  (`top250nl_Compleet.gpkg`, extracted by `uno_lingo/frontend/scripts/pdok-extract.py`),
+  licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); and countries,
+  capitals, cities, rivers, lakes, seas and mountain ranges from
+  [Natural Earth](https://www.naturalearthdata.com) (public domain).
 * **Tatoeba** ([tatoeba.org](https://tatoeba.org)), Dutch sentences with their English
   translations from the per-language exports, as example sentences.
   Licensed under [CC BY 2.0 FR](https://creativecommons.org/licenses/by/2.0/fr/).

@@ -4,7 +4,7 @@
  */
 import { get, post } from './api'
 
-export type Kind = 'prov' | 'country' | 'gem' | 'cap' | 'city' | 'river' | 'region'
+export type Kind = 'prov' | 'country' | 'gem' | 'cap' | 'city' | 'river' | 'river2' | 'water' | 'region'
 
 export interface Place {
   id: string
@@ -20,8 +20,14 @@ export interface Place {
   of?: string
   /** For a city: the province it lies in. */
   in?: string
-  /** For a region: "Gebergte" or "Woud en heuvelland". */
+  /** What kind of region or water it is: "Gebergte", "Eiland", "Streek", "Meer", "Zee"… */
   sub?: string
+  /** For a smaller river: its wide stretches, drawn filled. */
+  f?: string
+  /** Seas: drawn under the land, so the coast shows. */
+  under?: boolean
+  /** Regions made of several parts (municipalities, woods): drawn without outlines. */
+  soft?: boolean
 }
 
 export interface Area {
@@ -47,8 +53,8 @@ export interface PlaceProgress {
 
 /** The areas, in the order of the row on the home screen. */
 export const areas: { id: string; name: string; sub: string }[] = [
-  { id: 'nl', name: 'Nederland', sub: 'Provincies, steden en rivieren' },
-  { id: 'eu', name: 'Europa', sub: 'Landen, rivieren en gebergten' },
+  { id: 'nl', name: 'Nederland', sub: 'Provincies, steden, water en streken' },
+  { id: 'eu', name: 'Europa', sub: 'Landen, steden, zeeën en gebergten' },
   { id: 'world', name: 'Wereld', sub: 'Alle landen en hoofdsteden' },
   { id: 'af', name: 'Afrika', sub: 'Landen en hoofdsteden' },
   { id: 'as', name: 'Azië', sub: 'Landen en hoofdsteden' },
@@ -74,7 +80,9 @@ export const kindInfo: Record<Kind, { label: string; one: string; color: string;
   cap: { label: 'Hoofdsteden', one: 'hoofdstad', color: '#F4A73B', tint: '#FFF3D6', icon: 'M27 6l6 13 14 2-10 10 3 15-13-7-13 7 3-15L7 21l14-2z' },
   city: { label: 'Steden', one: 'stad', color: '#2EC4B6', tint: '#E3F7F4', icon: 'M27 9a18 18 0 1 0 0.01 0zM27 18a9 9 0 1 1-0.01 0z' },
   river: { label: 'Rivieren', one: 'rivier', color: '#3A86FF', tint: '#E4EEFF', icon: 'M4 18c8-8 15 8 23 0s15 8 23 0M4 30c8-8 15 8 23 0s15 8 23 0M4 42c8-8 15 8 23 0s15 8 23 0' },
-  region: { label: 'Gebergten en wouden', one: 'gebied', color: '#3FA372', tint: '#E3F5EA', icon: 'M2 46l16-28 10 14 8-10 16 24z' },
+  river2: { label: 'Kleinere rivieren', one: 'rivier', color: '#5FA8E8', tint: '#E8F2FC', icon: 'M4 22c8-6 15 6 23 0s15 6 23 0M4 36c8-6 15 6 23 0s15 6 23 0' },
+  water: { label: 'Meren en zeeën', one: 'water', color: '#2F6FD0', tint: '#E1ECFA', icon: 'M6 27c0-10 10-17 21-17s21 7 21 17-10 17-21 17S6 37 6 27z' },
+  region: { label: 'Gebieden', one: 'gebied', color: '#3FA372', tint: '#E3F5EA', icon: 'M2 46l16-28 10 14 8-10 16 24z' },
 }
 
 const cache = new Map<string, Promise<Area>>()
@@ -112,7 +120,7 @@ export function centre(p: Place): [number, number] {
   return [(x0 + x1) / 2, (y0 + y1) / 2]
 }
 
-export type QuestionType = 'name' | 'locate' | 'capital' | 'city' | 'river' | 'region'
+export type QuestionType = 'name' | 'locate' | 'capital' | 'city' | 'river' | 'water' | 'region'
 
 export interface Question {
   type: QuestionType
@@ -138,15 +146,28 @@ const shuffle = <T,>(xs: T[]) => {
 function others(area: Area, place: Place) {
   const [x, y] = centre(place)
   const same = area.items.filter((i) => i.kind === place.kind && i.name !== place.name)
-  const near = same
-    .map((i) => ({ i, d: Math.hypot(centre(i)[0] - x, centre(i)[1] - y) }))
-    .sort((a, b) => a.d - b.d)
-    .slice(0, 7)
-    .map((o) => o.i.name)
+  const byDistance = (xs: Place[]) =>
+    xs
+      .map((i) => ({ i, d: Math.hypot(centre(i)[0] - x, centre(i)[1] - y) }))
+      .sort((a, b) => a.d - b.d)
+      .map((o) => o.i.name)
+  // Seas with seas and islands with islands, so the question does not give the answer away;
+  // others of the kind only when there are too few.
+  const alike = byDistance(same.filter((i) => i.sub === place.sub))
+  const near = alike.length >= 3 ? alike.slice(0, 7) : [...alike, ...byDistance(same.filter((i) => i.sub !== place.sub))].slice(0, Math.max(3, alike.length))
   return shuffle([...new Set(near)]).slice(0, 3)
 }
 
 const byId = (area: Area, id?: string) => area.items.find((i) => i.id === id)
+
+// Meer, water, eiland and gebergte are het-words (welk); zee, golf, zeestraat, oceaan and streek take welke.
+const waterPrompt: Record<string, string> = {
+  Meer: 'Welk meer is dit?', Zee: 'Welke zee is dit?', Zeearm: 'Welk water is dit?', Golf: 'Welke golf is dit?',
+  Zeestraat: 'Welke zeestraat is dit?', Oceaan: 'Welke oceaan is dit?',
+}
+const regionPrompt: Record<string, string> = {
+  Gebergte: 'Welk gebergte is dit?', Eiland: 'Welk eiland is dit?', Streek: 'Welke streek is dit?',
+}
 
 export function makeQuestion(area: Area, place: Place, reps: number): Question {
   const opts = (answer: string) => shuffle([answer, ...others(area, place)])
@@ -160,9 +181,12 @@ export function makeQuestion(area: Area, place: Place, reps: number): Question {
       return { type: 'city', place, show: place, prompt: 'Welke stad is dit?', hint: prov ? `Deze stad ligt in ${prov.name}.` : undefined, options: opts(place.name), answer: place.name }
     }
     case 'river':
+    case 'river2':
       return { type: 'river', place, show: place, prompt: 'Welke rivier is dit?', options: opts(place.name), answer: place.name }
+    case 'water':
+      return { type: 'water', place, show: place, prompt: waterPrompt[place.sub ?? ''] ?? 'Welk water is dit?', options: opts(place.name), answer: place.name }
     case 'region':
-      return { type: 'region', place, show: place, prompt: place.sub === 'Gebergte' ? 'Welk gebergte is dit?' : 'Welk gebied is dit?', options: opts(place.name), answer: place.name }
+      return { type: 'region', place, show: place, prompt: regionPrompt[place.sub ?? ''] ?? 'Welk gebied is dit?', options: opts(place.name), answer: place.name }
     default: {
       const one = kindInfo[place.kind].one
       // First recognise it, then find it yourself; tiny countries are only recognised.
@@ -185,7 +209,7 @@ export function nextPlace(area: Area, progress: Map<string, PlaceProgress>, kind
     .sort((a, b) => progress.get(a.id)!.due - progress.get(b.id)!.due)
   if (due.length) return due[0]
   // New places: the area's main kind first (provinces before their capitals).
-  const order: Kind[] = ['prov', 'country', 'gem', 'cap', 'river', 'city', 'region']
+  const order: Kind[] = ['prov', 'country', 'gem', 'cap', 'river', 'city', 'water', 'river2', 'region']
   const fresh = pool.filter((i) => !progress.has(i.id)).sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind))
   if (fresh.length) return fresh[0]
   // Everything seen and nothing due: the one due soonest.

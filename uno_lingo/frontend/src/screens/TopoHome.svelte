@@ -80,7 +80,7 @@
         <a class="kind" href={links.topoOefenen(area.id, k)}>
           <span class="tile" style:background={kindInfo[k].tint}>
             <svg aria-hidden="true" width="40" height="40" viewBox="0 0 54 54">
-              {#if k === 'river'}
+              {#if k === 'river' || k === 'river2'}
                 <path d={kindInfo[k].icon} fill="none" stroke={kindInfo[k].color} stroke-width="5" stroke-linecap="round" />
               {:else}
                 <path d={kindInfo[k].icon} fill={kindInfo[k].color} fill-rule="evenodd" />

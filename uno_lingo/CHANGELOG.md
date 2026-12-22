@@ -1,5 +1,13 @@
 # Wat is er nieuw
 
+## 0.23.0 – 22 december 2026
+
+- **Water en streken bij Nederland.** Nieuw zijn de meren en zeeën (IJsselmeer, Waddenzee, Oosterschelde, Westerschelde en meer), de kleinere rivieren als eigen onderdeel naast de grote (Linge, Dommel, Amstel, Merwede en zo verder), en de streken, bossen en eilanden: Twente, de Achterhoek, de Veluwe, Texel, Walcheren en meer.
+- **Meer steden per provincie.** Elke provincie heeft nu de hoofdstad en tien grote plaatsen, en ook het water, de rivieren en de streken die erbij horen.
+- **Europa.** Er zijn steden bij gekomen (München, Barcelona, Milaan en ruim zestig andere), en de zeeën en grote meren.
+- **Kleine meren en gebieden** krijgen een ring op de kaart, net als kleine landen. De foute keuzes zijn van dezelfde soort: zeeën bij een zee, eilanden bij een eiland.
+- De kaarten voor Nederland gebruiken nu ook TOP250NL van het Kadaster.
+
 ## 0.22.4 – 22 december 2026
 
 - **Twee keer de Vecht.** Er zijn twee rivieren die Vecht heten, en bij de vraag lichtten ze allebei op. Nu heten ze apart: de Utrechtse Vecht en de Overijsselse Vecht.

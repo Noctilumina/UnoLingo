@@ -43,7 +43,8 @@
   const describe = (p: Place) => {
     if (p.kind === 'cap') return `Hoofdstad van ${byId(p.of)?.name ?? ''}`
     if (p.kind === 'city') return `Stad in ${byId(p.in)?.name ?? ''}`
-    if (p.kind === 'region') return p.sub ?? 'Gebied'
+    if (p.kind === 'region' || p.kind === 'water') return p.sub ?? 'Gebied'
+    if (p.kind === 'river2') return 'Kleinere rivier'
     const cap = capitalOf(p)
     return `${kindInfo[p.kind].one[0].toUpperCase()}${kindInfo[p.kind].one.slice(1)}${cap ? ` · hoofdstad ${cap.name}` : ''}`
   }
@@ -86,6 +87,7 @@
           </ul>
         {/if}
       {/each}
+      <p class="credit">Kaarten: Kadaster (TOP250NL, CC BY 4.0), CBS en Natural Earth.</p>
     {:else}
       <Skeleton height={280} radius={14} />
     {/if}
@@ -126,6 +128,11 @@
   }
   h2 {
     margin: 18px 0 4px;
+  }
+  .credit {
+    margin: 8px 0 24px;
+    color: var(--ink-3);
+    font-size: 12px;
   }
   .list {
     list-style: none;
