@@ -1,5 +1,9 @@
 # Wat is er nieuw
 
+## 0.22.2 – 22 december 2026
+
+- **Rivieren kloppen.** Bij Nederland lichtte een rivier soms niet op: de Eems en de Schelde liggen hier bijna helemaal in het water (de Dollard, de Westerschelde) en zijn eruit. In de kaartgegevens liep de Rijn verder over de Waal; dat is rechtgezet, zodat de Waal de Waal is en de Rijn overgaat in de Nederrijn.
+
 ## 0.22.1 – 22 december 2026
 
 - **Welk land.** De vraag is nu "Welk land is dit?" in plaats van "Welke land", want het is het land.

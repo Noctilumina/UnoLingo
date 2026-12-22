@@ -25,6 +25,16 @@ const rivers = [...load('rivers.geojson'), ...load('rivers_europe.geojson')]
 const regions = load('regions10.geojson')
 
 const polys = (g) => (g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : [])
+// Point in polygon (even-odd), for municipalities in provinces and rivers over land.
+const inside = ([x, y], ring) => {
+  let hit = false
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i], [xj, yj] = ring[j]
+    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) hit = !hit
+  }
+  return hit
+}
+const inPoly = (pt, g) => polys(g).some((poly) => inside(pt, poly[0]) && !poly.slice(1).some((h) => inside(pt, h)))
 const lines = (g) => (g.type === 'LineString' ? [g.coordinates] : g.type === 'MultiLineString' ? g.coordinates : [])
 
 /** An equirectangular view of [lon0, lat0, lon1, lat1], 1000 units wide. */
@@ -103,7 +113,30 @@ const capitalOf = (a3) =>
     ['Hilversum', 5.176, 52.223, 'NH'], ['Den Helder', 4.759, 52.958, 'NH'], ['Vlissingen', 3.573, 51.443, 'ZE'], ['Emmen', 6.906, 52.786, 'DR'],
     ['Gouda', 4.709, 52.011, 'ZH'], ['Roermond', 5.987, 51.194, 'LI'], ['Harlingen', 5.421, 53.174, 'FR'], ['Kampen', 5.912, 52.556, 'OV'],
   ]
-  const riverNames = { Rhine: 'Rijn', Nederrijn: 'Nederrijn', Lek: 'Lek', Waal: 'Waal', IJssel: 'IJssel', Maas: 'Maas', Schelde: 'Schelde', Ems: 'Eems', Vecht: 'Vecht' }
+  const riverNames = { Nederrijn: 'Rijn', Lek: 'Lek', IJssel: 'IJssel', Maas: 'Maas', Schelde: 'Schelde', Ems: 'Eems', Vecht: 'Vecht' }
+  // In Natural Earth the Rhine runs on along the Waal through the Netherlands, and its "Waal" is
+  // really the Merwede. Here the Rhine line is split at the fork near Lobith (lon 6.05): east of it
+  // the Rijn (going on as the Nederrijn), west of it the Waal.
+  const dutchRivers = []
+  for (const f of rivers) {
+    const n = f.properties.name
+    if (n === 'Rhine') {
+      const parts = { Rijn: [], Waal: [] }
+      for (const l of lines(f.geometry)) {
+        let run = [], side = null
+        for (const pt of l) {
+          const s2 = pt[0] < 6.05 ? 'Waal' : 'Rijn'
+          if (side && s2 !== side) {
+            parts[side].push([...run, pt])
+            run = [pt]
+          } else run.push(pt)
+          side = s2
+        }
+        if (side && run.length > 1) parts[side].push(run)
+      }
+      for (const [name, ls] of Object.entries(parts)) if (ls.length) dutchRivers.push({ name, geometry: { type: 'MultiLineString', coordinates: ls } })
+    } else if (riverNames[n]) dutchRivers.push({ name: riverNames[n], geometry: f.geometry })
+  }
   const items = []
   const base = countries50.filter((c) => ['BEL', 'DEU', 'FRA', 'LUX'].includes(c.properties.ADM0_A3)).map((c) => v.area(c.geometry, 1.5))
   const land = provinces.map((f) => v.area(f.geometry, 0.6)).join('')
@@ -114,11 +147,18 @@ const capitalOf = (a3) =>
   for (const [c, [name, lon, lat]] of Object.entries(capitals)) items.push({ id: 'nl-cap-' + c, kind: 'cap', name, p: v.point([lon, lat]), of: 'nl-prov-' + c })
   for (const [name, lon, lat, prov] of cities) items.push({ id: 'nl-city-' + name.toLowerCase().replace(/[^a-z]/g, ''), kind: 'city', name, p: v.point([lon, lat]), in: 'nl-prov-' + prov })
   const byRiver = {}
-  for (const f of rivers) {
-    const nm = riverNames[f.properties.name]
+  for (const f of dutchRivers) {
+    const nm = f.name
     if (nm) byRiver[nm] = (byRiver[nm] ?? '') + v.line(f.geometry, 0.6)
   }
-  for (const [name, d] of Object.entries(byRiver)) if (d) items.push({ id: 'nl-river-' + name.toLowerCase(), kind: 'river', name, d })
+  // Only rivers that run over Dutch land: the Eems and the Schelde lie here almost wholly in
+  // water (the Dollard, the Westerschelde) and would not show on the map.
+  const overLand = {}
+  for (const f of dutchRivers) {
+    const nm = f.name
+    if (nm) for (const l of lines(f.geometry)) for (const pt of l) if (provinces.some((pf) => inPoly(pt, pf.geometry))) overLand[nm] = (overLand[nm] ?? 0) + 1
+  }
+  for (const [name, d] of Object.entries(byRiver)) if (d && (overLand[name] ?? 0) >= 10) items.push({ id: 'nl-river-' + name.toLowerCase(), kind: 'river', name, d })
   write('nl', {
     id: 'nl', name: 'Nederland', w: v.w, h: v.h, base, land,
     // The Netherlands as a whole: rivers are drawn inside it only.
@@ -130,16 +170,6 @@ const capitalOf = (a3) =>
   // ---------------------------------------------------------------- each province on its own
 
   const gemeenten = load('gemeente.geojson')
-  // A municipality belongs to the province its middle lies in.
-  const inside = ([x, y], ring) => {
-    let hit = false
-    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-      const [xi, yi] = ring[i], [xj, yj] = ring[j]
-      if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) hit = !hit
-    }
-    return hit
-  }
-  const inPoly = (pt, g) => polys(g).some((poly) => inside(pt, poly[0]) && !poly.slice(1).some((h) => inside(pt, h)))
   const middle = (g) => {
     // The middle of the largest ring, nudged onto the land when it falls in a bay.
     const ring = polys(g).map((p) => p[0]).sort((a, b) => b.length - a.length)[0]
@@ -168,8 +198,8 @@ const capitalOf = (a3) =>
     items.push({ id: `${id}-city-${capName.toLowerCase().replace(/[^a-z]/g, '')}`, kind: 'city', name: capName, p: pv.point([capLon, capLat]), capital: true })
     for (const [name, lon, lat, prov] of cities) if (prov === c) items.push({ id: `${id}-city-${name.toLowerCase().replace(/[^a-z]/g, '')}`, kind: 'city', name, p: pv.point([lon, lat]) })
     const byR = {}
-    for (const r of rivers) {
-      const nm = riverNames[r.properties.name]
+    for (const r of dutchRivers) {
+      const nm = r.name
       // Only rivers that actually cross this province.
       if (nm && lines(r.geometry).some((l) => l.some((p) => inPoly(p, f.geometry)))) byR[nm] = (byR[nm] ?? '') + pv.line(r.geometry, 0.6)
     }
