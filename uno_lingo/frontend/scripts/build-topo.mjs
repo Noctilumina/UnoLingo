@@ -48,6 +48,19 @@ const inside = ([x, y], ring) => {
   return hit
 }
 const inPoly = (pt, g) => polys(g).some((poly) => inside(pt, poly[0]) && !poly.slice(1).some((h) => inside(pt, h)))
+// The outline of a Dutch town from TOP250NL (a town can be several pieces: all within 12 km),
+// so a big city is drawn as its own shape rather than a dot. Almere is "Almere-Stad", "Almere-Buiten"…
+const townShapes = (name, [lon, lat]) => {
+  const nm = name === 'Den Haag' ? "'s-Gravenhage" : name
+  return pdokTownAreas
+    .filter((f) => f.properties.name === nm || f.properties.name.startsWith(nm + '-'))
+    .filter((f) => polys(f.geometry).some((poly) => poly[0].some(([x, y]) => Math.hypot((x - lon) * 68, (y - lat) * 111) < 12)))
+    .map((f) => f.geometry)
+}
+const townD = (pv, name, pt) => {
+  const d = townShapes(name, pt).map((g) => pv.area(g, 0.4)).join('')
+  return d ? { d } : {}
+}
 const lines = (g) => (g.type === 'LineString' ? [g.coordinates] : g.type === 'MultiLineString' ? g.coordinates : [])
 
 /** An equirectangular view of [lon0, lat0, lon1, lat1], 1000 units wide. */
@@ -305,8 +318,8 @@ const capitalOf = (a3) =>
     const c = code[f.properties.statnaam]
     items.push({ id: 'nl-prov-' + c, kind: 'prov', name: display[f.properties.statnaam] ?? f.properties.statnaam, d: v.area(f.geometry, 0.6) })
   }
-  for (const [c, [name, lon, lat]] of Object.entries(capitals)) items.push({ id: 'nl-cap-' + c, kind: 'cap', name, p: v.point([lon, lat]), of: 'nl-prov-' + c })
-  for (const [name, lon, lat, prov] of cities) items.push({ id: 'nl-city-' + name.toLowerCase().replace(/[^a-z]/g, ''), kind: 'city', name, p: v.point([lon, lat]), in: 'nl-prov-' + prov })
+  for (const [c, [name, lon, lat]] of Object.entries(capitals)) items.push({ id: 'nl-cap-' + c, kind: 'cap', name, p: v.point([lon, lat]), ...townD(v, name, [lon, lat]), of: 'nl-prov-' + c })
+  for (const [name, lon, lat, prov] of cities) items.push({ id: 'nl-city-' + name.toLowerCase().replace(/[^a-z]/g, ''), kind: 'city', name, p: v.point([lon, lat]), ...townD(v, name, [lon, lat]), in: 'nl-prov-' + prov })
   const byRiver = {}
   for (const f of dutchRivers) {
     const nm = f.name
@@ -370,11 +383,11 @@ const capitalOf = (a3) =>
     }
     // The province capital and the big cities, as points.
     const [capName, capLon, capLat] = capitals[c]
-    items.push({ id: `${id}-city-${capName.toLowerCase().replace(/[^a-z]/g, '')}`, kind: 'city', name: capName, p: pv.point([capLon, capLat]), capital: true })
+    items.push({ id: `${id}-city-${capName.toLowerCase().replace(/[^a-z]/g, '')}`, kind: 'city', name: capName, p: pv.point([capLon, capLat]), ...townD(pv, capName, [capLon, capLat]), capital: true })
     const placed = [[capLon, capLat]]
     for (const [name, lon, lat, prov] of cities) {
       if (prov !== c) continue
-      items.push({ id: `${id}-city-${name.toLowerCase().replace(/[^a-z]/g, '')}`, kind: 'city', name, p: pv.point([lon, lat]) })
+      items.push({ id: `${id}-city-${name.toLowerCase().replace(/[^a-z]/g, '')}`, kind: 'city', name, p: pv.point([lon, lat]), ...townD(pv, name, [lon, lat]) })
       placed.push([lon, lat])
     }
     // Then the largest other towns, up to ten besides the capital; none on top of another.
@@ -384,7 +397,7 @@ const capitalOf = (a3) =>
       if (items.some((i) => i.kind === 'city' && (i.name === t.name || t.name.startsWith(i.name + '-')))) continue
       // In TOP250NL this village carries the inhabitants of all of Zaanstad.
       if (t.name === 'Krommeniedijk') continue
-      items.push({ id: `${id}-city-${slug(t.name)}`, kind: 'city', name: t.name, p: pv.point(t.pt) })
+      items.push({ id: `${id}-city-${slug(t.name)}`, kind: 'city', name: t.name, p: pv.point(t.pt), ...townD(pv, t.name, t.pt) })
       placed.push(t.pt)
     }
     const byR = {}

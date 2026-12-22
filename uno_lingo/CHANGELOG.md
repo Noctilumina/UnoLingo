@@ -1,5 +1,10 @@
 # Wat is er nieuw
 
+## 0.23.1 – 22 december 2026
+
+- **Inzoomen bij steden.** Bij "Welke stad is dit?" zie je alleen de provincie (of in Europa het land) waar de stad ligt, zodat je beter ziet waar hij ligt. In de Atlas zoomt de kaart ook in op de provincie of het land.
+- **Steden met hun echte vorm.** Grote steden zoals Rotterdam en Amsterdam staan op de kaart als hun eigen gebied in plaats van een stip. Is een stad daarvoor te klein, dan blijft het een stip.
+
 ## 0.23.0 – 22 december 2026
 
 - **Water en streken bij Nederland.** Nieuw zijn de meren en zeeën (IJsselmeer, Waddenzee, Oosterschelde, Westerschelde en meer), de kleinere rivieren als eigen onderdeel naast de grote (Linge, Dommel, Amstel, Merwede en zo verder), en de streken, bossen en eilanden: Twente, de Achterhoek, de Veluwe, Texel, Walcheren en meer.

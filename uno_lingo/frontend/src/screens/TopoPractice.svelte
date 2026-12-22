@@ -8,7 +8,7 @@
   import FeedbackFlag from '../components/FeedbackFlag.svelte'
   import Throbber from '../components/Throbber.svelte'
   import { links } from '../lib/router.svelte'
-  import { kindInfo, loadArea, makeQuestion, nextPlace, topoApi, type Area, type Kind, type Place, type PlaceProgress, type Question } from '../lib/topo'
+  import { byId, kindInfo, loadArea, makeQuestion, nextPlace, topoApi, type Area, type Kind, type Place, type PlaceProgress, type Question } from '../lib/topo'
 
   let { areaId, kind }: { areaId: string; kind: string } = $props()
 
@@ -141,6 +141,7 @@
             show={q.type === 'locate' && !result ? null : q.show}
             rivers={q.type === 'river' || !!area.clip}
             dots={dots}
+            focus={q.type === 'city' ? byId(area, q.place.in) : null}
             onTap={q.type === 'locate' && !result ? tap : undefined}
             label={q.type === 'locate' ? `Kaart van ${area.name}: tik op ${q.place.name}` : `Kaart van ${area.name}`}
           />

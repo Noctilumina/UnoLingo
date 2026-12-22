@@ -108,15 +108,26 @@ export const topoApi = {
 /** The kind whose places colour the map: provinces in the Netherlands, countries elsewhere. */
 export const mainKind = (a: Area): Kind => (a.items.some((i) => i.kind === 'prov') ? 'prov' : a.items.some((i) => i.kind === 'gem') ? 'gem' : 'country')
 
-/** Rough middle of a place, for picking nearby places as wrong options. */
-export function centre(p: Place): [number, number] {
-  if (p.p) return p.p
-  const nums = (p.d ?? '').match(/-?\d+(\.\d+)?/g)?.map(Number) ?? [0, 0]
+const boxes = new WeakMap<Place, [number, number, number, number]>()
+/** The box [x0, y0, x1, y1] around a place's outline (or its point), on the map. */
+export function bounds(p: Place): [number, number, number, number] {
+  const known = boxes.get(p)
+  if (known) return known
+  const nums = (p.d ?? '').match(/-?\d+(\.\d+)?/g)?.map(Number) ?? [...(p.p ?? [0, 0])]
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity
   for (let i = 0; i + 1 < nums.length; i += 2) {
     x0 = Math.min(x0, nums[i]); x1 = Math.max(x1, nums[i])
     y0 = Math.min(y0, nums[i + 1]); y1 = Math.max(y1, nums[i + 1])
   }
+  const b: [number, number, number, number] = [x0, y0, x1, y1]
+  boxes.set(p, b)
+  return b
+}
+
+/** Rough middle of a place, for picking nearby places as wrong options. */
+export function centre(p: Place): [number, number] {
+  if (p.p) return p.p
+  const [x0, y0, x1, y1] = bounds(p)
   return [(x0 + x1) / 2, (y0 + y1) / 2]
 }
 
@@ -158,7 +169,7 @@ function others(area: Area, place: Place) {
   return shuffle([...new Set(near)]).slice(0, 3)
 }
 
-const byId = (area: Area, id?: string) => area.items.find((i) => i.id === id)
+export const byId = (area: Area, id?: string) => area.items.find((i) => i.id === id)
 
 // Meer, water, eiland and gebergte are het-words (welk); zee, golf, zeestraat, oceaan and streek take welke.
 const waterPrompt: Record<string, string> = {

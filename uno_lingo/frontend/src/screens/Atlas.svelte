@@ -50,6 +50,14 @@
   }
   const shown = $derived(place ? (place.kind === 'cap' ? byId(place.of) ?? place : place) : null)
   const dots = $derived(place ? (place.kind === 'cap' || place.kind === 'city' ? [place] : citiesIn(place)) : [])
+  // Zoomed in on the province or country the place belongs to (not on the smallest countries).
+  const focus = $derived.by(() => {
+    if (!place) return null
+    if (place.kind === 'city') return byId(place.in) ?? null
+    if (place.kind === 'cap') return byId(place.of) ?? null
+    if ((place.kind === 'prov' || place.kind === 'country') && !place.small) return place
+    return null
+  })
 </script>
 
 {#if place && area}
@@ -57,7 +65,7 @@
   <main class="page narrow">
     <h1>{place.name}</h1>
     <p class="sub">{describe(place)} · {status(place)}</p>
-    <div class="map"><TopoMap {area} show={shown} {dots} rivers={place.kind === 'river' || !!area.clip} regions={place.kind === 'region'} label="{place.name} op de kaart" /></div>
+    <div class="map"><TopoMap {area} show={shown} {dots} {focus} rivers={place.kind === 'river' || !!area.clip} regions={place.kind === 'region'} label="{place.name} op de kaart" /></div>
     {#if capitalOf(place) || citiesIn(place).length}
       <ul class="list">
         {#each [capitalOf(place), ...citiesIn(place)].filter((x) => !!x) as c (c!.id)}
