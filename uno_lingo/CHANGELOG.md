@@ -1,5 +1,9 @@
 # Wat is er nieuw
 
+## 0.20.0 – 22 december 2026
+
+- **Nog eens ruim 2.700 woorden.** De volgende laag veelgebruikte woorden die ontbraken, zoals apekool, werksfeer, quizmaster en doorlichten, plus 39 extra functiewoorden. Elk woord is geschreven en daarna nagekeken.
+
 ## 0.19.1 – 22 december 2026
 
 - **Vormen blijven op hun plek.** Op het laadscherm groeien en krimpen de vormen alleen; ze schuiven niet meer. Het draaien zit in de golf van groeien en krimpen.
