@@ -12,6 +12,7 @@
   import Sessie from './screens/Sessie.svelte'
   import Voortgang from './screens/Voortgang.svelte'
   import Woordenboek from './screens/Woordenboek.svelte'
+  import Regel from './screens/Regel.svelte'
   import { api, ApiError } from './lib/api'
   import { router } from './lib/router.svelte'
   import { app } from './lib/session.svelte'
@@ -76,6 +77,8 @@
   <Profiel />
 {:else if route.name === 'nieuw'}
   <Nieuw />
+{:else if route.name === 'regel'}
+  {#key route.id}<Regel id={route.id} />{/key}
 {:else if route.name === 'feedback'}
   <FeedbackList />
 {:else}

@@ -13,6 +13,10 @@ The dictionary in `uno_lingo/backend/UnoLingo.Api/seed/dictionary.json.gz` is ge
 * **FrequencyWords** by Hermit Dave, `content/2018/nl/nl_50k.txt`
   (word counts from OpenSubtitles 2018), used only to order the words.
   Licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+* **OpenTaal word list** ([github.com/OpenTaal/opentaal-wordlist](https://github.com/OpenTaal/opentaal-wordlist)),
+  used to confirm second correct forms (ordes next to orden, vraagde next to vroeg) in
+  `uno_lingo/backend/UnoLingo.Import/alt-forms.tsv`.
+  Licensed under the [Revised BSD License or CC BY 3.0](https://github.com/OpenTaal/opentaal-wordlist/blob/master/LICENSE.txt).
 * **Tatoeba** ([tatoeba.org](https://tatoeba.org)), Dutch sentences with their English
   translations from the per-language exports, as example sentences.
   Licensed under [CC BY 2.0 FR](https://creativecommons.org/licenses/by/2.0/fr/).

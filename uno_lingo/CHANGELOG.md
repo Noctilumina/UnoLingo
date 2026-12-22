@@ -1,5 +1,10 @@
 # Wat is er nieuw
 
+## 0.16.9 – 22 december 2026
+
+- **Grammatica opzoeken.** Typ in het woordenboek bijvoorbeeld meervoud, verleden tijd of niet geen, en je krijgt een korte uitleg met voorbeelden. Er zijn nu 23 regels, van de of het tot het woordje er. Ook via Grammatica opzoeken onder het zoekveld, via Meer uitleg in de uitleg bij een vraag, en via de kopjes bij de vervoeging op een woordpagina.
+- **Twee goede vormen.** Bij woorden op -e zijn beide meervouden goed (gedachtes en gedachten), en een paar werkwoorden hebben twee goede verleden tijden (vroeg en vraagde, zei en zegde). Gecontroleerd met de OpenTaal-woordenlijst.
+
 ## 0.16.8 – 22 december 2026
 
 - **Uitspraak bij de vragen.** Staat er een Nederlands woord in de vraag, dan kun je het met het luisterknopje meteen horen. Bij Engels → Nederlands krijgen de antwoorden na het antwoorden een luisterknopje, zodat je ook de andere woorden kunt horen.

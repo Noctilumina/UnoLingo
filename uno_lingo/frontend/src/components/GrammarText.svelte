@@ -4,6 +4,8 @@
    * for a short explanation with an example. **bold** stays bold.
    */
   import { grammar, type Term } from '../lib/grammar'
+  import { ruleForTerm } from '../lib/rules'
+  import { links } from '../lib/router.svelte'
 
   let { text }: { text: string } = $props()
 
@@ -23,17 +25,17 @@
       }),
   )
 
-  let open = $state<{ term: Term; top: number } | null>(null)
+  let open = $state<{ term: Term; top: number; rule: string | null } | null>(null)
 
-  function show(e: MouseEvent, term: Term) {
+  function show(e: MouseEvent, term: Term, key: string) {
     const r = (e.currentTarget as HTMLElement).getBoundingClientRect()
-    open = { term, top: r.bottom + 10 }
+    open = { term, top: r.bottom + 10, rule: ruleForTerm[key] ?? null }
   }
 
   const example = (s: string) => s.split(/(\*\*.+?\*\*)/).map((t) => ({ t: t.replace(/\*\*/g, ''), b: t.startsWith('**') }))
 </script>
 
-{#each parts as p, i (i)}{#if p.term}<button class={['term', { bold: p.bold }]} onclick={(e) => show(e, p.term!)}>{p.text}</button>{:else if p.bold}<strong>{p.text}</strong>{:else}{p.text}{/if}{/each}
+{#each parts as p, i (i)}{#if p.term}<button class={['term', { bold: p.bold }]} onclick={(e) => show(e, p.term!, p.text)}>{p.text}</button>{:else if p.bold}<strong>{p.text}</strong>{:else}{p.text}{/if}{/each}
 
 {#if open}
   <span class="backdrop" role="presentation" onclick={() => (open = null)}></span>
@@ -41,10 +43,18 @@
     <span class="title">{open.term.title}</span>
     <span class="text">{open.term.text}</span>
     <span class="example"><em>{#each example(open.term.example) as x, i (i)}{#if x.b}<strong>{x.t}</strong>{:else}{x.t}{/if}{/each}</em></span>
+    {#if open.rule}<a class="more" href={links.regel(open.rule)} onclick={() => (open = null)}>Meer uitleg →</a>{/if}
   </span>
 {/if}
 
 <style>
+  .more {
+    align-self: flex-start;
+    color: var(--ww);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+  }
   .term {
     border: 0;
     background: none;

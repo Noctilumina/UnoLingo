@@ -76,7 +76,9 @@ type Entry =
       /// Other words in the dictionary: same meaning, opposite, related.
       Synonyms: string list
       Antonyms: string list
-      Related: string list }
+      Related: string list
+      /// Other correct forms by form key ("pl", "ik-vt", "vd"): orden next to ordes.
+      AltForms: (string * string) list }
 
 module Entry =
     /// "het huis" for nouns, the lemma otherwise.
@@ -283,7 +285,11 @@ let parseSeed (json: string) : Dictionary =
                 Rank = rank
                 Synonyms = strings el "syn" |> List.ofArray
                 Antonyms = strings el "ant" |> List.ofArray
-                Related = strings el "rel" |> List.ofArray } ]
+                Related = strings el "rel" |> List.ofArray
+                AltForms =
+                  strings el "alt"
+                  |> Array.choose (fun s -> match s.Split(':', 2) with | [| k; v |] -> Some(k, v) | _ -> None)
+                  |> List.ofArray } ]
 
     // The same lemma and type twice would clash on its id: keep the first (most common).
     let entries = entries |> List.distinctBy _.Id

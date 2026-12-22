@@ -422,6 +422,7 @@ let private alternatives (english: string) =
 let accepted (item: Item) (direction: Direction) : string list =
     let e = item.Entry
     let exp = expected item direction
+    let alt key = e.AltForms |> List.filter (fun (k, _) -> k = key) |> List.map snd
 
     match direction with
     | EnToNl ->
@@ -432,18 +433,23 @@ let accepted (item: Item) (direction: Direction) : string list =
         // both gaan and gaat fit, so every form of the word is right.
         @ (e.Forms |> List.map _.Value)
         @ (e.Plural |> Option.toList)
+        @ (e.AltForms |> List.map snd)
     // The whole meaning as shown ("to be, to exist") and each part of it.
     | NlToEn -> exp :: alternatives exp
     | AskArticle -> exp :: (e.AltArticle |> Option.toList)
-    | AskPlural -> [ exp; "de " + exp ]
+    // Both plurals of a word on -e are right: ordes and orden.
+    | AskPlural -> [ exp; "de " + exp ] @ (alt "pl" |> List.collect (fun p -> [ p; "de " + p ]))
     | AskForm ->
-        let value = normalize exp
+        let key = match item.Kind with | FormItem k -> k | _ -> ""
+        // A second correct form (vraagde next to vroeg) counts too.
+        let values = normalize exp :: (alt key |> List.map normalize)
 
         match item.Kind with
         | FormItem "vd" ->
             // A participle may come with its auxiliary: "gelopen", "heb gelopen", "ik ben gegaan".
-            value :: ([ "heb"; "ben"; "ik heb"; "ik ben"; "hebben"; "zijn" ] |> List.map (fun aux -> aux + " " + value))
-        | _ -> [ value ]
+            values
+            |> List.collect (fun value -> value :: ([ "heb"; "ben"; "ik heb"; "ik ben"; "hebben"; "zijn" ] |> List.map (fun aux -> aux + " " + value)))
+        | _ -> values
     | SpeakSentence -> [ exp ]
     |> List.map normalize
     |> List.distinct

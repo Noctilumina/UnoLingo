@@ -6,6 +6,7 @@
   import WordTypeTile from '../components/WordTypeTile.svelte'
   import { api, type LemmaRow } from '../lib/api'
   import { links } from '../lib/router.svelte'
+  import { searchRules } from '../lib/rules'
 
   const queryKey = 'unolingo.search'
   let query = $state(sessionStorage.getItem(queryKey) ?? '')
@@ -13,6 +14,8 @@
   let recent = $state<LemmaRow[] | null>(null)
   /** The query the shown results belong to; differs while a search is running. */
   let resultsFor = $state<string | null>(null)
+  /** Grammar rules matching the search, shown above the words. */
+  const ruleHits = $derived(searchRules(query))
   const searching = $derived(query.trim() !== '' && resultsFor !== query.trim())
 
   $effect(() => {
@@ -64,6 +67,23 @@
     {/if}
   </label>
 
+  {#if ruleHits.length}
+    <section class="rules">
+      <h2 class="label-caps">Grammatica</h2>
+      {#each ruleHits as r (r.id)}
+        <a class="row" href={links.regel(r.id)}>
+          <span class="rule-tile" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z" /><path d="M4 19V5M9 7h6" /></svg>
+          </span>
+          <span class="row-main">
+            <span class="row-title">{r.title}</span>
+            <span class="row-sub">{r.summary}</span>
+          </span>
+        </a>
+      {/each}
+    </section>
+  {/if}
+
   {#if query.trim() && searching && resultsFor === null}
     <SkeletonRows count={6} />
   {:else if query.trim()}
@@ -83,6 +103,9 @@
       {/each}
     </section>
   {/if}
+  {#if !query.trim()}
+    <a class="grammar-link" href={links.regels()}>Grammatica opzoeken<span aria-hidden="true">→</span></a>
+  {/if}
 </main>
 
 {#snippet lemmaRow(r: LemmaRow)}
@@ -98,6 +121,31 @@
 <BottomNav />
 
 <style>
+  .rule-tile {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #efeaff;
+    color: var(--ww);
+  }
+  .rules {
+    margin-bottom: 8px;
+  }
+  .grammar-link {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: none;
+  }
   .stale {
     opacity: 0.55;
     transition: opacity 150ms ease;

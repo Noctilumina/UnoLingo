@@ -98,9 +98,9 @@
 
     {#if conj}
       <section class="conj" aria-labelledby="conj-title">
-        <h2 id="conj-title" class="label-caps">Vervoeging</h2>
+        <h2 id="conj-title" class="label-caps"><a class="rule-link" href={links.regel('tegenwoordige-tijd')}>Vervoeging</a></h2>
         <table>
-          <thead><tr><th scope="col"><span class="sr-only">Persoon</span></th><th scope="col">Nu</th><th scope="col">Verleden tijd</th></tr></thead>
+          <thead><tr><th scope="col"><span class="sr-only">Persoon</span></th><th scope="col"><a class="rule-link" href={links.regel('tegenwoordige-tijd')}>Nu</a></th><th scope="col"><a class="rule-link" href={links.regel('verleden-tijd')}>Verleden tijd</a></th></tr></thead>
           <tbody>
             {#each conj.rows as [person, now, past] (person)}
               <tr><th scope="row">{person}</th><td>{@render say(now)}</td><td>{@render say(past)}</td></tr>
@@ -108,8 +108,8 @@
           </tbody>
         </table>
         <dl class="conj-extra">
-          {#if conj.participle}<div><dt>Voltooid deelwoord</dt><dd>{@render say(conj.participle)}</dd></div>{/if}
-          {#if conj.imperative}<div><dt>Gebiedende wijs</dt><dd>{conj.imperative}!</dd></div>{/if}
+          {#if conj.participle}<div><dt><a class="rule-link" href={links.regel('voltooide-tijd')}>Voltooid deelwoord</a></dt><dd>{@render say(conj.participle)}</dd></div>{/if}
+          {#if conj.imperative}<div><dt><a class="rule-link" href={links.regel('gebiedende-wijs')}>Gebiedende wijs</a></dt><dd>{conj.imperative}!</dd></div>{/if}
         </dl>
       </section>
     {/if}
@@ -153,6 +153,11 @@
 <BottomNav />
 
 <style>
+  .rule-link {
+    color: inherit;
+    text-decoration: underline dotted var(--ww) 2px;
+    text-underline-offset: 4px;
+  }
   .head-row {
     display: flex;
     align-items: center;

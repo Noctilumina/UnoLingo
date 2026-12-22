@@ -908,6 +908,21 @@ let main argv =
                 let rel = tidy e (e.Rel @ nRel) 40 |> List.filter (fun w -> not (List.contains w syn || List.contains w ant)) |> List.truncate 10
                 { e with Syn = syn; Ant = ant; Rel = rel })
 
+        // Other correct forms, checked against the OpenTaal word list (alt-forms.tsv: word, type,
+        // form key, form): ordes next to orden, vraagde next to vroeg.
+        let altForms = Dictionary<string, string list>()
+        if argv.Length = 6 then
+            let path = Path.Combine(Path.GetDirectoryName(Path.GetFullPath argv.[5]), "alt-forms.tsv")
+            if File.Exists path then
+                for l in File.ReadLines path |> Seq.skip 1 do
+                    match l.Split '\t' with
+                    | [| w; t; k; v |] ->
+                        let key = w + "|" + t
+                        let have = match altForms.TryGetValue key with | true, xs -> xs | _ -> []
+                        altForms.[key] <- have @ [ k + ":" + v ]
+                    | _ -> ()
+        printfn "alternative forms for %d entries" altForms.Count
+
         let json =
             JsonArray(
                 ranked
@@ -929,6 +944,9 @@ let main argv =
                     list "syn" e.Syn
                     list "ant" e.Ant
                     list "rel" e.Rel
+                    match altForms.TryGetValue(e.W + "|" + e.T) with
+                    | true, xs -> list "alt" xs
+                    | _ -> ()
                     o :> JsonNode)
                 |> Array.ofList)
 
