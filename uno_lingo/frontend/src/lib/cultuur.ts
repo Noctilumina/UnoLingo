@@ -1,11 +1,12 @@
 /**
- * Cultuur: Dutch holidays, food, art, buildings, the royal family, customs, sport, books and music.
+ * Cultuur: Dutch holidays, food, art, buildings, the royal family, politics, customs, sport, books
+ * and music.
  * The items come from public/cultuur/items.json (made by scripts/build-cultuur.mjs); progress is
  * kept by the server like topography progress, under item ids that start with "cu-".
  */
 import { topoApi, type PlaceProgress } from './topo'
 
-export type TopicId = 'feest' | 'eten' | 'kunst' | 'gebouw' | 'koning' | 'gewoonte' | 'sport' | 'boek'
+export type TopicId = 'feest' | 'eten' | 'kunst' | 'gebouw' | 'koning' | 'politiek' | 'gewoonte' | 'sport' | 'boek'
 
 export interface CultureItem {
   id: string
@@ -32,6 +33,7 @@ export const topics: { id: TopicId; name: string; color: string; tint: string; i
   { id: 'kunst', name: 'Kunst', color: '#5B3FD9', tint: '#EFEAFF', icon: 'M3 4h18v16H3zM3 16l5-5 4 4 3-3 6 6' },
   { id: 'gebouw', name: 'Gebouwen en plekken', color: '#14857A', tint: '#E3F7F4', icon: 'M12 10L6 4M12 10l6-6M12 10l-6 6M12 10l6 6M10 21l1.2-8h1.6L14 21z' },
   { id: 'koning', name: 'Koningshuis', color: '#B5530C', tint: '#FFEBD6', icon: 'M3 19h18M4 16L3 7l5 4 4-6 4 6 5-4-1 9z' },
+  { id: 'politiek', name: 'Politiek', color: '#3E4C63', tint: '#E7EBF1', icon: 'M3 21h18M5 21V10M9.5 21V10M14.5 21V10M19 21V10M2 10l10-6 10 6z' },
   { id: 'gewoonte', name: 'Gewoontes', color: '#2D5299', tint: '#E3EBF8', icon: 'M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM20 9a2 2 0 0 1 2 2v9l-3-2h-6' },
   { id: 'sport', name: 'Sport', color: '#17804C', tint: '#E1F5EA', icon: 'M12 10a5 5 0 1 0 0.01 0M8 3l4 7 4-7' },
   { id: 'boek', name: 'Boeken en muziek', color: '#9B3566', tint: '#F8E3EE', icon: 'M4 19a2 2 0 0 1 2-2h13V3H6a2 2 0 0 0-2 2zM4 19a2 2 0 0 0 2 2h13v-4' },

@@ -1,5 +1,9 @@
 # Wat is er nieuw
 
+## 0.24.1 – 22 december 2026
+
+- **Politiek bij Cultuur.** Een nieuw onderwerp met zeventien dingen: de Tweede en Eerste Kamer, het kabinet en de coalitie, stemmen met het rode potlood, de gemeente, de provincie en de waterschappen, de Grondwet en artikel 1, het vrouwenkiesrecht, het poldermodel, Prinsjesdag en de Miljoenennota, de Europese Unie en de Raad van State.
+
 ## 0.24.0 – 22 december 2026
 
 - **Nieuwe cursus: Cultuur.** Kies hem bovenin bij de cursussen. Acht onderwerpen met samen 118 dingen om te leren: feestdagen, eten en drinken, kunst, gebouwen en plekken, het koningshuis, gewoontes, sport, en boeken en muziek.

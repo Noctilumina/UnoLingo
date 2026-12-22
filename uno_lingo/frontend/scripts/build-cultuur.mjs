@@ -16,9 +16,9 @@ const pub = path.join(here, '..', 'public', 'cultuur')
 const imgDir = path.join(pub, 'img')
 const creditsFile = path.join(here, 'cultuur', 'credits.json')
 
-const topics = ['feest', 'eten', 'kunst', 'gebouw', 'koning', 'gewoonte', 'sport', 'boek']
+const topics = ['feest', 'eten', 'kunst', 'gebouw', 'koning', 'politiek', 'gewoonte', 'sport', 'boek']
 // Which picture question a topic's items get by default (an item can set its own `pk`).
-const defaultPk = { feest: 'none', eten: 'eten', kunst: 'none', gebouw: 'plek', koning: 'none', gewoonte: 'none', sport: 'none', boek: 'none' }
+const defaultPk = { feest: 'none', eten: 'eten', kunst: 'none', gebouw: 'plek', koning: 'none', politiek: 'none', gewoonte: 'none', sport: 'none', boek: 'none' }
 
 const slug = (s) => s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
