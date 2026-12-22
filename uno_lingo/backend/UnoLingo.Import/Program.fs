@@ -541,6 +541,12 @@ let addReview (dir: string) (entries: Out list) =
     for p in read "claude-panel.tsv" do
         if p.Length >= 5 && p.[3] <> "" && p.[4] <> "" then panel.[key p.[0] p.[1] p.[2]] <- (p.[3], p.[4])
 
+    // Words written whole by Claude carry their own panel sentence, rank and region.
+    for p in read "claude-new-words.tsv" do
+        if p.Length >= 9 && p.[0] = "M" then
+            let k = key p.[1] p.[2] p.[3]
+            if p.[6] <> "" && p.[7] <> "" && not (panel.ContainsKey k) then panel.[k] <- (p.[6], p.[7])
+
     let related = Dictionary<string, string list>()
     for p in read "claude-related.tsv" do
         if p.Length >= 3 then related.[p.[0] + "|" + p.[1]] <- p.[2].Split(',', StringSplitOptions.RemoveEmptyEntries) |> Array.map _.Trim() |> List.ofArray
@@ -775,6 +781,55 @@ let main argv =
                 | _ -> ()
 
                 nlLine <- nlReader.ReadLine()
+
+        // Common words both Wiktionaries lack (keus, immers, hersens), written by Claude from the
+        // subtitle frequency list (claude-new-words.tsv): E rows are entries, M rows meanings.
+        let mutable addedNew = 0
+
+        if argv.Length = 6 then
+            let path = Path.Combine(Path.GetDirectoryName(Path.GetFullPath argv.[5]), "claude-new-words.tsv")
+            if File.Exists path then
+                let rows = File.ReadLines path |> Seq.skip 1 |> Seq.map (fun l -> l.Split '\t') |> List.ofSeq
+                let meanings =
+                    rows
+                    |> List.filter (fun p -> p.Length >= 7 && p.[0] = "M")
+                    |> List.groupBy (fun p -> p.[1] + "-" + p.[2])
+                    |> Map.ofList
+                let opt (s: string) = if s = "" then None else Some s
+
+                for p in rows |> List.filter (fun p -> p.Length >= 6 && p.[0] = "E") do
+                    let w, t = p.[1], p.[2]
+                    let key = w + "-" + t
+                    match meanings.TryFind key with
+                    | Some ms when not (byKey.ContainsKey key) ->
+                        let forms = p.[5].Split(',') |> Array.map _.Trim() |> List.ofArray
+                        let article, alt =
+                            match p.[3] with
+                            | "de, het" -> Some "de", Some "het"
+                            | "het, de" -> Some "het", Some "de"
+                            | a -> opt a, None
+                        byKey.[key] <-
+                            { T = t
+                              W = w
+                              A = (if t = "zn" then article else None)
+                              AA = (if t = "zn" then alt else None)
+                              Pl = (if t = "zn" then opt p.[4] else None)
+                              // gloss, example, translation, region (the panel follows in addReview)
+                              M = ms |> List.map (fun m -> [ m.[3]; m.[4]; m.[5]; (if m.Length > 8 then m.[8] else "") ])
+                              F = (if (t = "ww" && forms.Length = 8) || (t = "bn" && forms.Length = 3) then forms else [])
+                              Ipa = None
+                              Et = None
+                              AllForms = w :: (forms @ Option.toList (opt p.[4])) |> List.filter ((<>) "")
+                              HasExamples = true
+                              Etym = 0
+                              FromNl = false
+                              Syn = []
+                              Ant = []
+                              Rel = [] }
+                        addedNew <- addedNew + 1
+                    | _ -> ()
+
+        printfn "added %d words written by Claude" addedNew
 
         let entries = List.ofSeq byKey.Values
         let lemmaPos = entries |> List.countBy _.W |> Map.ofList

@@ -1,5 +1,9 @@
 # Wat is er nieuw
 
+## 0.17.0 – 22 december 2026
+
+- **Ruim 2.100 nieuwe woorden.** Veelgebruikte woorden die nog ontbraken, zoals keus, immers, hersens, kilo en doorlichten, met de of het, vormen, betekenissen en voorbeeldzinnen. Gevonden door de woordenboeken te vergelijken met hoe vaak woorden in ondertitels voorkomen, en elk woord is nagekeken.
+
 ## 0.16.9 – 22 december 2026
 
 - **Grammatica opzoeken.** Typ in het woordenboek bijvoorbeeld meervoud, verleden tijd of niet geen, en je krijgt een korte uitleg met voorbeelden. Er zijn nu 23 regels, van de of het tot het woordje er. Ook via Grammatica opzoeken onder het zoekveld, via Meer uitleg in de uitleg bij een vraag, en via de kopjes bij de vervoeging op een woordpagina.
