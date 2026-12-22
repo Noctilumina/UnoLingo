@@ -20,6 +20,8 @@ export type Route =
   | { name: 'atlas'; id: string }
   | { name: 'cultuur-oefenen'; topic: string }
   | { name: 'gids'; id: string }
+  | { name: 'geschiedenis-oefenen'; tv: number | null }
+  | { name: 'tijdlijn'; id: string }
 
 function parse(hash: string): Route {
   const [path, query = ''] = hash.replace(/^#\/?/, '').split('?')
@@ -52,6 +54,10 @@ function parse(hash: string): Route {
       return { name: 'atlas', id: arg ?? '' }
     case 'cultuur':
       return { name: 'cultuur-oefenen', topic: params.get('topic') ?? '' }
+    case 'geschiedenis':
+      return { name: 'geschiedenis-oefenen', tv: Number(params.get('tijdvak')) || null }
+    case 'tijdlijn':
+      return { name: 'tijdlijn', id: arg ?? '' }
     case 'gids':
       return { name: 'gids', id: arg ?? '' }
     case 'grammatica':
@@ -88,6 +94,8 @@ export const links = {
   regel: (id: string) => `#/grammatica/${enc(id)}`,
   cultuurOefenen: (topic?: string) => (topic ? `#/cultuur/oefenen?topic=${enc(topic)}` : '#/cultuur/oefenen'),
   gids: (id?: string) => (id ? `#/gids/${enc(id)}` : '#/gids'),
+  geschiedenisOefenen: (tv?: number) => (tv ? `#/geschiedenis/oefenen?tijdvak=${tv}` : '#/geschiedenis/oefenen'),
+  tijdlijn: (id?: string) => (id ? `#/tijdlijn/${enc(id)}` : '#/tijdlijn'),
 }
 
 export const go = (hash: string) => {

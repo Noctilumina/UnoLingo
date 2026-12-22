@@ -4,11 +4,11 @@
   import { go, links } from '../lib/router.svelte'
 
   let open = $state(false)
-  const courses: { id: CourseId | 'hist'; name: string; sub: string; soon?: boolean }[] = [
+  const courses: { id: CourseId; name: string; sub: string; soon?: boolean }[] = [
     { id: 'nl', name: 'Nederlands', sub: 'Woorden en grammatica' },
     { id: 'topo', name: 'Topografie', sub: 'Nederland, Europa en de rest van de wereld' },
     { id: 'cultuur', name: 'Cultuur', sub: 'Feestdagen, eten, kunst en gewoontes' },
-    { id: 'hist', name: 'Geschiedenis', sub: 'Tijdvakken, jaartallen en personen', soon: true },
+    { id: 'geschiedenis', name: 'Geschiedenis', sub: 'Tijdvakken, jaartallen en personen' },
   ]
   const current = $derived(courses.find((c) => c.id === course.id)!)
 
@@ -143,7 +143,7 @@
     background: #ffebd6;
     color: #b5530c;
   }
-  .icon.hist {
+  .icon.geschiedenis {
     background: #fff3d6;
     color: #8a5300;
   }

@@ -1,9 +1,10 @@
 /**
- * Which course the user is learning: Nederlands (words and grammar), Topografie or Cultuur. Chosen in
+ * Which course the user is learning: Nederlands (words and grammar), Topografie, Cultuur or
+ * Geschiedenis. Chosen in
  * the header of the home screen; each course has its own home, practice and reference tab.
  * For Topografie also the area (Nederland, Europa, …). Remembered on this device.
  */
-export type CourseId = 'nl' | 'topo' | 'cultuur'
+export type CourseId = 'nl' | 'topo' | 'cultuur' | 'geschiedenis'
 
 const read = (key: string, fallback: string) => {
   try {
@@ -14,7 +15,7 @@ const read = (key: string, fallback: string) => {
 }
 
 export const course = $state({
-  id: (['topo', 'cultuur'].includes(read('unolingo.course', 'nl')) ? read('unolingo.course', 'nl') : 'nl') as CourseId,
+  id: (['topo', 'cultuur', 'geschiedenis'].includes(read('unolingo.course', 'nl')) ? read('unolingo.course', 'nl') : 'nl') as CourseId,
   area: read('unolingo.area', 'nl'),
 })
 

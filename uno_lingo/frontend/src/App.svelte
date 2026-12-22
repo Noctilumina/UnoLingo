@@ -21,6 +21,10 @@
   import CultuurPractice from './screens/CultuurPractice.svelte'
   import CultuurVoortgang from './screens/CultuurVoortgang.svelte'
   import Gids from './screens/Gids.svelte'
+  import GeschiedenisHome from './screens/GeschiedenisHome.svelte'
+  import GeschiedenisPractice from './screens/GeschiedenisPractice.svelte'
+  import GeschiedenisVoortgang from './screens/GeschiedenisVoortgang.svelte'
+  import Tijdlijn from './screens/Tijdlijn.svelte'
   import { course } from './lib/course.svelte'
   import { api, ApiError } from './lib/api'
   import { router } from './lib/router.svelte'
@@ -67,11 +71,15 @@
 {:else if !app.user || !splashDone}
   <Splash />
 {:else if route.name === 'home'}
-  {#if course.id === 'topo'}<TopoHome />{:else if course.id === 'cultuur'}<CultuurHome />{:else}<Home />{/if}
+  {#if course.id === 'topo'}<TopoHome />{:else if course.id === 'cultuur'}<CultuurHome />{:else if course.id === 'geschiedenis'}<GeschiedenisHome />{:else}<Home />{/if}
 {:else if route.name === 'topo-oefenen'}
   {#key `${route.area}-${route.kind}`}<TopoPractice areaId={route.area} kind={route.kind} />{/key}
 {:else if route.name === 'cultuur-oefenen'}
   {#key route.topic}<CultuurPractice topic={route.topic} />{/key}
+{:else if route.name === 'geschiedenis-oefenen'}
+  {#key route.tv}<GeschiedenisPractice tv={route.tv} />{/key}
+{:else if route.name === 'tijdlijn'}
+  {#key route.id}<Tijdlijn id={route.id} />{/key}
 {:else if route.name === 'gids'}
   {#key route.id}<Gids id={route.id} />{/key}
 {:else if route.name === 'atlas'}
@@ -81,7 +89,7 @@
 {:else if route.name === 'woord'}
   {#key route.lemma}<Lemma lemma={route.lemma} />{/key}
 {:else if route.name === 'voortgang'}
-  {#if course.id === 'topo'}<TopoVoortgang />{:else if course.id === 'cultuur'}<CultuurVoortgang />{:else}<Voortgang />{/if}
+  {#if course.id === 'topo'}<TopoVoortgang />{:else if course.id === 'cultuur'}<CultuurVoortgang />{:else if course.id === 'geschiedenis'}<GeschiedenisVoortgang />{:else}<Voortgang />{/if}
 {:else if route.name === 'soort' && isWordType(route.type)}
   {#key `${route.type}-${route.tab}`}<Category type={route.type} tab={route.tab} />{/key}
 {:else if route.name === 'entry'}

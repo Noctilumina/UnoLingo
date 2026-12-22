@@ -1,5 +1,14 @@
 # Wat is er nieuw
 
+## 0.25.0 – 22 december 2026
+
+- **Nieuwe cursus: Geschiedenis.** Kies hem bovenin bij de cursussen. 155 gebeurtenissen en personen in de tien tijdvakken die ook op school worden gebruikt, van de neanderthalers tot koning Willem-Alexander, met alle onderwerpen van de Canon van Nederland.
+- **Een tijdbalk** op de startpagina, die per tijdvak kleur krijgt naarmate je meer weet. Daaronder de tien tijdvakken om apart te oefenen.
+- **Verschillende soorten vragen**: in welk jaar iets gebeurde, in welk tijdvak het hoort, "Wie is dit?" bij een portret, vragen over wat er gebeurde, en vier gebeurtenissen in de goede volgorde zetten (slepen of met de pijltjes).
+- **Na elk antwoord een korte uitleg** met de gebeurtenis op de tijdbalk. Onderstreepte woorden openen het woordenboek.
+- **De Tijdlijn** is het middelste tabblad: alles per tijdvak op volgorde van tijd, zoeken, en een pagina per gebeurtenis met de personen en woorden die erbij horen.
+- **Oefenen zonder rondes**, net als bij de andere cursussen: na elke vijf minuten vraagt de app of je wilt doorgaan.
+
 ## 0.24.1 – 22 december 2026
 
 - **Politiek bij Cultuur.** Een nieuw onderwerp met zeventien dingen: de Tweede en Eerste Kamer, het kabinet en de coalitie, stemmen met het rode potlood, de gemeente, de provincie en de waterschappen, de Grondwet en artikel 1, het vrouwenkiesrecht, het poldermodel, Prinsjesdag en de Miljoenennota, de Europese Unie en de Raad van State.

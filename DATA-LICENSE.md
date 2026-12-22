@@ -34,6 +34,15 @@ The dictionary in `uno_lingo/backend/UnoLingo.Api/seed/dictionary.json.gz` is ge
   in the app. Pictures under CC BY-SA keep that licence.
 * **Cultuur texts and questions** in `uno_lingo/frontend/scripts/cultuur/`, written by Claude
   (Anthropic).
+* **Pictures for Geschiedenis** in `uno_lingo/frontend/public/geschiedenis/img/`, fetched by
+  `uno_lingo/frontend/scripts/build-geschiedenis.mjs` in the same way as for Cultuur (free licences
+  only, also archive pictures marked "no restrictions"), resized to 480 pixels wide; PNG files
+  were saved as JPEG. Who made each picture, its licence and its file page are in
+  `uno_lingo/frontend/scripts/geschiedenis/credits.json` and shown with the picture in the app.
+  Pictures under CC BY-SA keep that licence.
+* **Geschiedenis texts and questions** in `uno_lingo/frontend/scripts/geschiedenis/`, written by
+  Claude (Anthropic), following the ten tijdvakken and the topics of the Canon van Nederland; no
+  text of the Canon is used.
 * **Tatoeba** ([tatoeba.org](https://tatoeba.org)), Dutch sentences with their English
   translations from the per-language exports, as example sentences.
   Licensed under [CC BY 2.0 FR](https://creativecommons.org/licenses/by/2.0/fr/).
