@@ -113,7 +113,15 @@
   })
   const dots = $derived.by(() => {
     if (!area || !q) return []
-    if (q.type === 'city') return [q.place]
+    // The other cities of the province, in grey, so there is something to go by.
+    if (q.type === 'city') {
+      const asked = q.place
+      const prov = asked.in
+      const others = area.items.filter(
+        (i) => i.id !== asked.id && (i.kind === 'city' || i.kind === 'cap') && (!prov || i.in === prov || i.of === prov),
+      )
+      return [...others, asked]
+    }
     if (q.type === 'capital' && result) return [q.place]
     return []
   })

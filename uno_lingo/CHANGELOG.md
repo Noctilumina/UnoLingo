@@ -1,5 +1,9 @@
 # Wat is er nieuw
 
+## 0.25.2 – 22 december 2026
+
+- **Bij "Welke stad is dit?"** staan de andere steden van de provincie nu in grijs op de kaart, zodat je weet waar je bent.
+
 ## 0.25.1 – 22 december 2026
 
 - **Water op de kaarten van Nederland**: rivieren, kanalen en havens die door het land lopen, zoals de Nieuwe Maas, de Nieuwe Waterweg en het IJ, zijn nu weer water. Steden als Rotterdam en Amsterdam worden niet meer over de rivier heen ingekleurd.
