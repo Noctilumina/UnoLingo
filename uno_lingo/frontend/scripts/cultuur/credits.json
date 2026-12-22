@@ -1,0 +1,584 @@
+{
+  "cu-feest-nieuwjaarsdag": {
+    "file": "cu-feest-nieuwjaarsdag.jpg",
+    "by": "Alexander Fritze",
+    "licence": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Nieuwjaarsduik.jpg"
+  },
+  "cu-feest-pasen": {
+    "file": "cu-feest-pasen.jpg",
+    "by": "Donar Reiskoffer",
+    "licence": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:20110423_Easter_eggs_(4).jpg"
+  },
+  "cu-feest-koningsdag": {
+    "file": "cu-feest-koningsdag.jpg",
+    "by": "onbekend",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Vrijmarkt_Den_Haag_Koninginnedag_30_april_2005_versie_2.JPG"
+  },
+  "cu-feest-dodenherdenking": {
+    "file": "cu-feest-dodenherdenking.jpg",
+    "by": "Nationaal Comité 4 en 5 mei, Jasper Juinen",
+    "licence": "Attribution",
+    "source": "https://commons.wikimedia.org/wiki/File:Eerste_Krans_door_de_Koning.jpg"
+  },
+  "cu-feest-bevrijdingsdag": {
+    "file": "cu-feest-bevrijdingsdag.jpg",
+    "by": "Archangel12",
+    "licence": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:5th_of_may_liberation_ride,_Enschede_(11417446373).jpg"
+  },
+  "cu-feest-keti-koti": {
+    "file": "cu-feest-keti-koti.png",
+    "by": "StarNieuws",
+    "licence": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bigi_spikri,_Suriname,_2018_-_1.png"
+  },
+  "cu-feest-prinsjesdag": {
+    "file": "cu-feest-prinsjesdag.jpg",
+    "by": "Rijksoverheid/Valerie Kuypers",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Prinsjesdag_2014_-_Koning_en_Koningin_nijgen_naar_het_vaandel.jpg"
+  },
+  "cu-feest-sint-maarten": {
+    "file": "cu-feest-sint-maarten.jpg",
+    "by": "Pieter Bruegel the Elder",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Bruegelsanmartin.jpg"
+  },
+  "cu-feest-intocht-van-sinterklaas": {
+    "file": "cu-feest-intocht-van-sinterklaas.jpg",
+    "by": "FaceMePLS from The Hague, The Netherlands",
+    "licence": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sinterklaas_2010_Den_Haag_(5171755437).jpg"
+  },
+  "cu-feest-pakjesavond": {
+    "file": "cu-feest-pakjesavond.jpg",
+    "by": "Original uploader was CrazyPhunk at nl.wikipedia (Original text : Gaby Kooiman)",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sinterklaas_2007.jpg"
+  },
+  "cu-feest-kerstmis": {
+    "file": "cu-feest-kerstmis.jpg",
+    "by": "self",
+    "licence": "CC BY-SA 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:XmasTreeExhibitChicagoMuseumOfScienceIndustry.jpg"
+  },
+  "cu-feest-oudejaarsavond": {
+    "file": "cu-feest-oudejaarsavond.jpg",
+    "by": "onbekend",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Oliebollen.jpg"
+  },
+  "cu-eten-stroopwafel": {
+    "file": "cu-eten-stroopwafel.jpg",
+    "by": "Takeaway",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Stroopwafels_01.jpg"
+  },
+  "cu-eten-haring": {
+    "file": "cu-eten-haring.jpg",
+    "by": "Takeaway",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Haring_03.jpg"
+  },
+  "cu-eten-bitterbal": {
+    "file": "cu-eten-bitterbal.jpg",
+    "by": "Takeaway",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bitterballen_mosterd_mayo.jpg"
+  },
+  "cu-eten-hagelslag": {
+    "file": "cu-eten-hagelslag.jpg",
+    "by": "No machine-readable author provided. DennisM assumed (based on copyright claims).",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Hagelslag.jpg"
+  },
+  "cu-eten-poffertjes": {
+    "file": "cu-eten-poffertjes.jpg",
+    "by": "Illustratedjc",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Poffertjes-Melkhuis_(cropped).jpg"
+  },
+  "cu-eten-erwtensoep": {
+    "file": "cu-eten-erwtensoep.jpg",
+    "by": "onbekend",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Snert.jpg"
+  },
+  "cu-eten-stamppot": {
+    "file": "cu-eten-stamppot.jpg",
+    "by": "Takeaway",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2015_1021_Andijviestamppot_met_speklap.jpg"
+  },
+  "cu-eten-kroket": {
+    "file": "cu-eten-kroket.jpg",
+    "by": "Takeaway",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Broodje_kroket.jpg"
+  },
+  "cu-eten-frikandel": {
+    "file": "cu-eten-frikandel.jpg",
+    "by": "Kliek",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Patat_met.jpg"
+  },
+  "cu-eten-appeltaart": {
+    "file": "cu-eten-appeltaart.jpg",
+    "by": "Dan Parsons",
+    "licence": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Apple_pie.jpg"
+  },
+  "cu-eten-oliebol": {
+    "file": "cu-eten-oliebol.jpg",
+    "by": "onbekend",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Oliebollen.jpg"
+  },
+  "cu-eten-pepernoten": {
+    "file": "cu-eten-pepernoten.jpg",
+    "by": "Hanno Lans",
+    "licence": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Stapeltje_kruidnoten.jpg"
+  },
+  "cu-eten-kibbeling": {
+    "file": "cu-eten-kibbeling.jpg",
+    "by": "Janericloebe",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Kibbeling_001.JPG"
+  },
+  "cu-eten-goudse-kaas": {
+    "file": "cu-eten-goudse-kaas.jpg",
+    "by": "onbekend",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gouda.jpg"
+  },
+  "cu-eten-jenever": {
+    "file": "cu-eten-jenever.jpg",
+    "by": "Paul Hermans at Dutch Wikipedia",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hasseltse_jenever.jpg"
+  },
+  "cu-eten-karnemelk": {
+    "file": "cu-eten-karnemelk.jpg",
+    "by": "DeargDoom1991",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Buttermilk12.jpg"
+  },
+  "cu-eten-speculaas": {
+    "file": "cu-eten-speculaas.jpg",
+    "by": "Zerohund",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Spekulatius_four_pieces_of.jpg"
+  },
+  "cu-eten-vla": {
+    "file": "cu-eten-vla.jpg",
+    "by": "Oscar",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chocoladevla.jpg"
+  },
+  "cu-kunst-de-nachtwacht": {
+    "file": "cu-kunst-de-nachtwacht.jpg",
+    "by": "Rembrandt",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:La_ronda_de_noche,_por_Rembrandt_van_Rijn.jpg"
+  },
+  "cu-kunst-het-melkmeisje": {
+    "file": "cu-kunst-het-melkmeisje.jpg",
+    "by": "Johannes Vermeer",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_Het_melkmeisje_-_Google_Art_Project.jpg"
+  },
+  "cu-kunst-meisje-met-de-parel": {
+    "file": "cu-kunst-meisje-met-de-parel.jpg",
+    "by": "Johannes Vermeer",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:1665_Girl_with_a_Pearl_Earring.jpg"
+  },
+  "cu-kunst-zonnebloemen": {
+    "file": "cu-kunst-zonnebloemen.jpg",
+    "by": "Vincent van Gogh",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Vincent_Willem_van_Gogh_128.jpg"
+  },
+  "cu-kunst-de-aardappeleters": {
+    "file": "cu-kunst-de-aardappeleters.jpg",
+    "by": "Vincent van Gogh",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:De_aardappeleters_-_s0005V1962_-_Van_Gogh_Museum.jpg"
+  },
+  "cu-kunst-de-staalmeesters": {
+    "file": "cu-kunst-de-staalmeesters.jpg",
+    "by": "Rembrandt",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Rembrandt_-_De_Staalmeesters-_het_college_van_staalmeesters_(waardijns)_van_het_Amsterdamse_lakenbereidersgilde_-_Google_Art_Project.jpg"
+  },
+  "cu-kunst-gezicht-op-delft": {
+    "file": "cu-kunst-gezicht-op-delft.jpg",
+    "by": "Johannes Vermeer",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Vermeer-view-of-delft.jpg"
+  },
+  "cu-kunst-de-tuin-der-lusten": {
+    "file": "cu-kunst-de-tuin-der-lusten.jpg",
+    "by": "Hieronymus Bosch",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Jheronimus_Bosch_023.jpg"
+  },
+  "cu-kunst-jan-steen": {
+    "file": "cu-kunst-jan-steen.jpg",
+    "by": "Jan Steen",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Jan_Steen_Vrolijke_huisgezin.jpg"
+  },
+  "cu-kunst-piet-mondriaan": {
+    "file": "cu-kunst-piet-mondriaan.jpg",
+    "by": "Piet Mondrian",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Piet_Mondriaan_Victory_Boogie_Woogie.jpg"
+  },
+  "cu-kunst-delfts-blauw": {
+    "file": "cu-kunst-delfts-blauw.jpg",
+    "by": "After Nicolaes Pieterszoon Berchem",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Delftware_plaque_with_the_Prophet_Elijah_fed_by_the_Ravens.jpg"
+  },
+  "cu-gebouw-rijksmuseum": {
+    "file": "cu-gebouw-rijksmuseum.jpg",
+    "by": "User:Voytikof",
+    "licence": "CC BY-SA 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Amsterdam_-_Rijksmuseum.jpg"
+  },
+  "cu-gebouw-paleis-op-de-dam": {
+    "file": "cu-gebouw-paleis-op-de-dam.jpg",
+    "by": "Deerpeter – Stadsfotos.nl",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Paleis_op_de_Dam_2026.jpg"
+  },
+  "cu-gebouw-erasmusbrug": {
+    "file": "cu-gebouw-erasmusbrug.jpg",
+    "by": "Michielverbeek",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rotterdam,_de_Erasmusbrug_vanaf_de_Holland-Amerikakade_IMG_1164_2022-04-17_19.32.jpg"
+  },
+  "cu-gebouw-domtoren": {
+    "file": "cu-gebouw-domtoren.jpg",
+    "by": "Massimo Catarinella",
+    "licence": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:DomTorenUtrechtNederland.jpg"
+  },
+  "cu-gebouw-afsluitdijk": {
+    "file": "cu-gebouw-afsluitdijk.jpg",
+    "by": "Condor3d",
+    "licence": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Afsluitdijk_kaart_OSM.jpg"
+  },
+  "cu-gebouw-oosterscheldekering": {
+    "file": "cu-gebouw-oosterscheldekering.jpg",
+    "by": "Vladimír Šiman (online)",
+    "licence": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Oosterscheldekering-pohled.jpg"
+  },
+  "cu-gebouw-anne-frank-huis": {
+    "file": "cu-gebouw-anne-frank-huis.jpg",
+    "by": "Massimo Catarinella",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:AnneFrankMuseum.jpg"
+  },
+  "cu-gebouw-grachtengordel": {
+    "file": "cu-gebouw-grachtengordel.jpg",
+    "by": "Amsterdam Municipal Department for the Preservation and Restoration of Historic Buildings and Sites (bMA). The author is BMZ (Bureau Monumentenzorg). Original uploader was Siebrand at nl.wikipedia Later version(s) were uploaded by Eriksw at nl.wikipedia.",
+    "licence": "Attribution",
+    "source": "https://commons.wikimedia.org/wiki/File:Amsterdam_airphoto.jpg"
+  },
+  "cu-gebouw-keukenhof": {
+    "file": "cu-gebouw-keukenhof.jpg",
+    "by": "Donar Reiskoffer",
+    "licence": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:20090501-03_Tulpenweekend_Nederland_(0169).jpg"
+  },
+  "cu-gebouw-zaanse-schans": {
+    "file": "cu-gebouw-zaanse-schans.jpg",
+    "by": "罗布泊",
+    "licence": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E8%8D%B7%E5%85%B0%E8%B5%9E%E4%B8%B9_Holland_Zaandam_China_Xinjiang_Urumqi_Welcome_you_to_tour_t_-_panoramio_(2).jpg"
+  },
+  "cu-gebouw-paleis-het-loo": {
+    "file": "cu-gebouw-paleis-het-loo.jpg",
+    "by": "Roger Veringmeier",
+    "licence": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Paleis_Het_Loo_Apeldoorn.jpg"
+  },
+  "cu-gebouw-martinitoren": {
+    "file": "cu-gebouw-martinitoren.jpg",
+    "by": "Ra-smit at Dutch Wikipedia",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Martini_Toren.JPG"
+  },
+  "cu-koning-koning-willem-alexander": {
+    "file": "cu-koning-koning-willem-alexander.jpg",
+    "by": "European Union",
+    "licence": "Attribution",
+    "source": "https://commons.wikimedia.org/wiki/File:King_Willem-Alexander_2025.jpg"
+  },
+  "cu-koning-koningin-ma-xima": {
+    "file": "cu-koning-koningin-ma-xima.jpg",
+    "by": "RVD, Jeroen van der Meyde",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Koningin-maxima-okt-15-s.jpg"
+  },
+  "cu-koning-prinses-amalia": {
+    "file": "cu-koning-prinses-amalia.jpg",
+    "by": "ChambreLux",
+    "licence": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Luxembourg,_trounwiessel_2025_chd.lu_(111)_-_Catharina-Amalia.jpg"
+  },
+  "cu-koning-prinses-beatrix": {
+    "file": "cu-koning-prinses-beatrix.jpg",
+    "by": "RVD Koninklijk Huis",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Prinses_Beatrix.jpg"
+  },
+  "cu-koning-koningin-juliana": {
+    "file": "cu-koning-koningin-juliana.jpg",
+    "by": "Max Koot",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_Queen_Juliana,_1973.jpg"
+  },
+  "cu-koning-koningin-wilhelmina": {
+    "file": "cu-koning-koningin-wilhelmina.jpg",
+    "by": "photographers: Mies Merkelbach &amp; Bobby Rosenboom; uploaded by G.Lanting",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Wilhelmina_der_NederlandenI71849.jpg"
+  },
+  "cu-koning-willem-van-oranje": {
+    "file": "cu-koning-willem-van-oranje.jpg",
+    "by": "Adriaen Thomasz. Key",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:WilliamOfOrange1580.jpg"
+  },
+  "cu-koning-het-wilhelmus": {
+    "file": "cu-koning-het-wilhelmus.jpg",
+    "by": "No machine-readable author provided. Wilhelmus~commonswiki assumed (based on copyright claims).",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Wilhelmus_bladmuziek.jpg"
+  },
+  "cu-koning-oranje": {
+    "file": "cu-koning-oranje.jpg",
+    "by": "No machine-readable author provided. FvS~commonswiki assumed (based on copyright claims).",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Netherlands-Australia_01.JPG"
+  },
+  "cu-koning-de-nederlandse-vlag": {
+    "file": "cu-koning-de-nederlandse-vlag.png",
+    "by": "Zscout370",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Netherlands.svg"
+  },
+  "cu-gewoonte-beschuit-met-muisjes": {
+    "file": "cu-gewoonte-beschuit-met-muisjes.jpg",
+    "by": "Glenn Ederveen",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Muisjes_op_beschuit-1525084222.jpeg"
+  },
+  "cu-sport-schaatsen": {
+    "file": "cu-sport-schaatsen.jpg",
+    "by": "David W. Carmichael",
+    "licence": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Korpi_09euro_by_Carmichael.jpg"
+  },
+  "cu-sport-elfstedentocht": {
+    "file": "cu-sport-elfstedentocht.jpg",
+    "by": "Rob Bogaerts for Anefo",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bartlehiem_v.l.n.r._Hans_Bouma_,_Jan_Kooiman_,_Rein_Jonker_,_Nanne_Semplonius,_Bestanddeelnr_933-5792.jpg"
+  },
+  "cu-sport-johan-cruijff": {
+    "file": "cu-sport-johan-cruijff.jpg",
+    "by": "Nationaal Archief",
+    "licence": "CC BY-SA 3.0 nl",
+    "source": "https://commons.wikimedia.org/wiki/File:Johan_Cruyff_in_trainingspak_Nederlands_Elftal_,_kop.jpg"
+  },
+  "cu-sport-korfbal": {
+    "file": "cu-sport-korfbal.jpg",
+    "by": "Korfbal",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Korfbal_doskok.jpg"
+  },
+  "cu-sport-hockey": {
+    "file": "cu-sport-hockey.jpg",
+    "by": "Michelangelo-36",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:2_AG-ARGENTINA_AUSTRALIA.jpg"
+  },
+  "cu-sport-max-verstappen": {
+    "file": "cu-sport-max-verstappen.jpg",
+    "by": "Steffen Prößdorf",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2024-08-25_Motorsport,_Formel_1,_Gro%C3%9Fer_Preis_der_Niederlande_2024_STP_3973_by_Stepro_(medium_crop).jpg"
+  },
+  "cu-sport-ireen-wu-st": {
+    "file": "cu-sport-ireen-wu-st.jpg",
+    "by": "Jladage",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ireen_W%C3%BCst_(NED)_2013.jpg"
+  },
+  "cu-sport-fanny-blankers-koen": {
+    "file": "cu-sport-fanny-blankers-koen.jpg",
+    "by": "Daan Noske / Anefo",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Olympische_dag_in_Amsterdam._Fanny_Blankers-Koen,_Bestanddeelnr_903-4520.jpg"
+  },
+  "cu-boek-het-achterhuis": {
+    "file": "cu-boek-het-achterhuis.jpg",
+    "by": "Unknown photographer; Collectie Anne Frank Stichting Amsterdam",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:AnneFrankSchoolPhoto.jpg"
+  },
+  "cu-boek-max-havelaar": {
+    "file": "cu-boek-max-havelaar.jpg",
+    "by": "onbekend",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Portret_van_de_schrijver_Multatuli_(cropped).jpg"
+  },
+  "cu-boek-annie-m-g-schmidt": {
+    "file": "cu-boek-annie-m-g-schmidt.jpg",
+    "by": "Marcel Antonisse / Anefo",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Annie_MG_Schmidt_(1984).jpg"
+  },
+  "cu-boek-erasmus": {
+    "file": "cu-boek-erasmus.jpg",
+    "by": "Hans Holbein the Younger",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Holbein-erasmus.jpg"
+  },
+  "cu-boek-de-avonden": {
+    "file": "cu-boek-de-avonden.jpg",
+    "by": "Creator:Joost Evers",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gerard_Reve_1969-crop.jpg"
+  },
+  "cu-boek-de-aanslag": {
+    "file": "cu-boek-de-aanslag.jpg",
+    "by": "Mauritsvink",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Harry_Mulisch_2010.JPG"
+  },
+  "cu-boek-joost-van-den-vondel": {
+    "file": "cu-boek-joost-van-den-vondel.jpg",
+    "by": "Philips Koninck",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:J_vondel.jpg"
+  },
+  "cu-boek-andre-rieu": {
+    "file": "cu-boek-andre-rieu.jpg",
+    "by": "Karl-Heinz Meurer (--Charlie1965nrw 21:47, 11. Jan. 2009 (CET))",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Andre_Rieu_2009.jpg"
+  },
+  "cu-boek-tie-sto": {
+    "file": "cu-boek-tie-sto.jpg",
+    "by": "Julia Keiser",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ti%C3%ABsto_@_Airbeat_One_2017.jpg"
+  },
+  "cu-boek-duncan-laurence": {
+    "file": "cu-boek-duncan-laurence.jpg",
+    "by": "Martin Fjellanger, EuroVisionary",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Duncan_Laurence_with_the_2019_Eurovision_Trophy_(cropped).jpg"
+  },
+  "cu-boek-golden-earring": {
+    "file": "cu-boek-golden-earring.png",
+    "by": "AVRO",
+    "licence": "CC BY-SA 3.0 nl",
+    "source": "https://commons.wikimedia.org/wiki/File:Golden_Earring_-_TopPop_1974_7.png"
+  },
+  "cu-boek-andre-hazes": {
+    "file": "cu-boek-andre-hazes.jpg",
+    "by": "Hans van Dijk for Anefo",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Opnamen_in_Flint_in_Amersfoort_van_programma_over_zanger_Andre_Hazes_dat_de_TROS,_Bestanddeelnr_931-9549.jpg"
+  },
+  "cu-eten-patat": {
+    "file": "cu-eten-patat.jpg",
+    "by": "Popo le Chien",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Fries_2.jpg"
+  },
+  "cu-eten-tompouce": {
+    "file": "cu-eten-tompouce.jpg",
+    "by": "onbekend",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tom_Pouce_Dutch_pastry.JPG"
+  },
+  "cu-gebouw-binnenhof": {
+    "file": "cu-gebouw-binnenhof.jpg",
+    "by": "Rijksvastgoedbedrijf",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Binnenhof_luchtfoto.jpg"
+  },
+  "cu-gebouw-molens-van-kinderdijk": {
+    "file": "cu-gebouw-molens-van-kinderdijk.jpg",
+    "by": "Lucas Hirschegger",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:KinderdijkMolens02.jpg"
+  },
+  "cu-gebouw-markthal": {
+    "file": "cu-gebouw-markthal.jpg",
+    "by": "Paul Arps from The Netherlands",
+    "licence": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Markthal_Rotterdam_bij_avond.jpg"
+  },
+  "cu-koning-paleis-huis-ten-bosch": {
+    "file": "cu-koning-paleis-huis-ten-bosch.jpg",
+    "by": "PeteBobb",
+    "licence": "CC BY-SA 3.0 nl",
+    "source": "https://commons.wikimedia.org/wiki/File:Huis_ten_Bosch.jpg"
+  },
+  "cu-sport-het-nederlands-elftal": {
+    "file": "cu-sport-het-nederlands-elftal.jpg",
+    "by": "elisfkc3",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Netherlands_v_Tunisia_2026_World_Cup_-_55374906960.jpg"
+  },
+  "cu-sport-de-vierdaagse": {
+    "file": "cu-sport-de-vierdaagse.jpg",
+    "by": "Roger Veringmeier",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Aankomst_deelnemers_van_de_Vierdaagse_Nijmegen_2019_op_de_Sint_Anna_straat_St_Annastraat_Via_Gladiola.jpg"
+  },
+  "cu-eten-drop": {
+    "file": "cu-eten-drop.jpg",
+    "by": "Michiel1972",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Liquorice2.jpg"
+  },
+  "cu-eten-edammer": {
+    "file": "cu-eten-edammer.jpg",
+    "by": "Hanno Lans",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Nederlandse_kaas_31.jpg"
+  },
+  "cu-kunst-het-puttertje": {
+    "file": "cu-kunst-het-puttertje.jpg",
+    "by": "Carel Fabritius",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Fabritius-vink.jpg"
+  },
+  "cu-gebouw-kubuswoningen": {
+    "file": "cu-gebouw-kubuswoningen.jpg",
+    "by": "Wikifrits",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Rotterdam_stad_kolk.jpg"
+  },
+  "cu-gewoonte-fietsen": {
+    "file": "cu-gewoonte-fietsen.jpg",
+    "by": "Jacobson, M.A. Looij, Pieter van (II) (1853-1930)",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Affiche_van_Viets_Van_Leeuwen,_Inventarisnummer_NL-HlmNHA_53004647.JPG"
+  }
+}

@@ -18,6 +18,8 @@ export type Route =
   | { name: 'regel'; id: string }
   | { name: 'topo-oefenen'; area: string; kind: string }
   | { name: 'atlas'; id: string }
+  | { name: 'cultuur-oefenen'; topic: string }
+  | { name: 'gids'; id: string }
 
 function parse(hash: string): Route {
   const [path, query = ''] = hash.replace(/^#\/?/, '').split('?')
@@ -48,6 +50,10 @@ function parse(hash: string): Route {
       return { name: 'topo-oefenen', area: params.get('area') ?? 'nl', kind: params.get('kind') ?? '' }
     case 'atlas':
       return { name: 'atlas', id: arg ?? '' }
+    case 'cultuur':
+      return { name: 'cultuur-oefenen', topic: params.get('topic') ?? '' }
+    case 'gids':
+      return { name: 'gids', id: arg ?? '' }
     case 'grammatica':
       return { name: 'regel', id: arg ?? '' }
     default:
@@ -80,6 +86,8 @@ export const links = {
   topoOefenen: (area: string, kind?: string) => `#/topografie/oefenen?area=${enc(area)}${kind ? `&kind=${enc(kind)}` : ''}`,
   atlas: (id?: string) => (id ? `#/atlas/${enc(id)}` : '#/atlas'),
   regel: (id: string) => `#/grammatica/${enc(id)}`,
+  cultuurOefenen: (topic?: string) => (topic ? `#/cultuur/oefenen?topic=${enc(topic)}` : '#/cultuur/oefenen'),
+  gids: (id?: string) => (id ? `#/gids/${enc(id)}` : '#/gids'),
 }
 
 export const go = (hash: string) => {

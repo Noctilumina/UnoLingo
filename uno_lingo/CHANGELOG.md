@@ -1,5 +1,13 @@
 # Wat is er nieuw
 
+## 0.24.0 – 22 december 2026
+
+- **Nieuwe cursus: Cultuur.** Kies hem bovenin bij de cursussen. Acht onderwerpen met samen 118 dingen om te leren: feestdagen, eten en drinken, kunst, gebouwen en plekken, het koningshuis, gewoontes, sport, en boeken en muziek.
+- **Vragen met foto's.** "Wat is dit?" bij een stroopwafel, "Welk schilderij is dit?" bij De Nachtwacht, "Wie is dit?" bij de koning, en vragen als "Wanneer is Koningsdag?". De foto's komen van Wikimedia Commons; bij elke foto staat wie hem maakte.
+- **Na elk antwoord een korte uitleg** in eenvoudig Nederlands. Onderstreepte woorden openen het woordenboek.
+- **De Gids** is het middelste tabblad bij Cultuur: zoeken, alle onderwerpen, de feestdagen als kalender door het jaar, en een pagina per onderwerp met de woorden die erbij horen.
+- **Oefenen zonder rondes**, nu ook bij Topografie en Cultuur: de vragen gaan door tot je stopt, en na elke vijf minuten vraagt de app of je wilt doorgaan, net als bij Nederlands. Bovenin zie je hoe ver je bent met de plek of het onderwerp van de vraag.
+
 ## 0.23.1 – 22 december 2026
 
 - **Inzoomen bij steden.** Bij "Welke stad is dit?" zie je alleen de provincie (of in Europa het land) waar de stad ligt, zodat je beter ziet waar hij ligt. In de Atlas zoomt de kaart ook in op de provincie of het land.

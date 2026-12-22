@@ -26,6 +26,14 @@ The dictionary in `uno_lingo/backend/UnoLingo.Api/seed/dictionary.json.gz` is ge
   licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); and countries,
   capitals, cities, rivers, lakes, seas and mountain ranges from
   [Natural Earth](https://www.naturalearthdata.com) (public domain).
+* **Pictures for Cultuur** in `uno_lingo/frontend/public/cultuur/img/`, fetched by
+  `uno_lingo/frontend/scripts/build-cultuur.mjs`: the lead images of nl.wikipedia articles, from
+  [Wikimedia Commons](https://commons.wikimedia.org), only under free licences (public domain,
+  CC0, CC BY, CC BY-SA), resized to 480 pixels wide. Who made each picture, its licence and its
+  file page are in `uno_lingo/frontend/scripts/cultuur/credits.json` and shown with the picture
+  in the app. Pictures under CC BY-SA keep that licence.
+* **Cultuur texts and questions** in `uno_lingo/frontend/scripts/cultuur/`, written by Claude
+  (Anthropic).
 * **Tatoeba** ([tatoeba.org](https://tatoeba.org)), Dutch sentences with their English
   translations from the per-language exports, as example sentences.
   Licensed under [CC BY 2.0 FR](https://creativecommons.org/licenses/by/2.0/fr/).

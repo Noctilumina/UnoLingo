@@ -9,6 +9,7 @@
       case 'woordenboek':
       case 'woord':
       case 'atlas':
+      case 'gids':
         return 'woordenboek'
       case 'voortgang':
       case 'soort':
@@ -21,12 +22,14 @@
     }
   })
 
-  // In Topografie the middle tab is the Atlas.
+  // In Topografie the middle tab is the Atlas, in Cultuur the Gids.
   const items = $derived([
     { key: 'home', label: 'Leren', href: links.home(), icon: 'M3 10.5L12 3l9 7.5V21h-6v-6H9v6H3z' },
     course.id === 'topo'
       ? { key: 'woordenboek', label: 'Atlas', href: links.atlas(), icon: 'M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14' }
-      : { key: 'woordenboek', label: 'Woordenboek', href: links.woordenboek(), icon: 'M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14zM20 20l-4-4' },
+      : course.id === 'cultuur'
+        ? { key: 'woordenboek', label: 'Gids', href: links.gids(), icon: 'M4 19a2 2 0 0 1 2-2h13V3H6a2 2 0 0 0-2 2zM4 19a2 2 0 0 0 2 2h13v-4' }
+        : { key: 'woordenboek', label: 'Woordenboek', href: links.woordenboek(), icon: 'M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14zM20 20l-4-4' },
     { key: 'voortgang', label: 'Voortgang', href: links.voortgang(), icon: 'M4 20V10M10 20V4M16 20v-7M22 20H2' },
   ])
 </script>

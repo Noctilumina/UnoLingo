@@ -1,18 +1,24 @@
 <script lang="ts">
   /**
-   * Practising topography: a round of ten questions about one area (or one kind of place in it).
+   * Practising topography: questions about one area (or one kind of place in it), without end;
+   * every five minutes it asks whether to go on, as in Nederlands.
    * Recognise a highlighted place, find one on the map, or name a capital, city, river or
    * mountain range. The server keeps the repetition schedule; the questions are made here.
    */
   import TopoMap from '../components/TopoMap.svelte'
   import FeedbackFlag from '../components/FeedbackFlag.svelte'
+  import CheckIn from '../components/CheckIn.svelte'
+  import { practiceClock } from '../lib/checkIn.svelte'
   import Throbber from '../components/Throbber.svelte'
-  import { links } from '../lib/router.svelte'
+  import { go, links } from '../lib/router.svelte'
   import { byId, kindInfo, loadArea, makeQuestion, nextPlace, topoApi, type Area, type Kind, type Place, type PlaceProgress, type Question } from '../lib/topo'
 
   let { areaId, kind }: { areaId: string; kind: string } = $props()
 
-  const ROUND = 10
+  // Right answers needed to learn it (as on the server).
+  const NEEDED = 3
+  const pc = practiceClock()
+  let checkIn = $state(false)
   let area = $state<Area | null>(null)
   let progress = $state(new Map<string, PlaceProgress>())
   let q = $state<Question | null>(null)
@@ -20,7 +26,6 @@
   let tapped = $state<Place | null>(null)
   let result = $state<'right' | 'wrong' | 'shown' | null>(null)
   let done = $state(0)
-  let right = $state(0)
   let finished = $state(false)
   let last: string | null = null
   const sessionId = crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}`
@@ -67,7 +72,7 @@
     if (!q) return
     result = outcome === 'correct' ? 'right' : outcome
     done++
-    if (outcome === 'correct') right++
+    pc.count(outcome === 'correct')
     const p = await topoApi.answer(q.place.id, outcome)
     progress = new Map(progress).set(p.itemId, p)
   }
@@ -85,9 +90,18 @@
   }
 
   function proceed() {
-    if (done >= ROUND) finished = true
+    if (pc.askNow()) checkIn = true
     else ask()
   }
+
+  function keepGoing() {
+    checkIn = false
+    pc.resume()
+    ask()
+  }
+
+  $effect(() => pc.start())
+  const reps = $derived(q ? Math.min(progress.get(q.place.id)?.reps ?? 0, NEEDED) : 0)
 
   // On the map: after a tap the right place turns green, a wrong one red.
   const fills = $derived.by(() => {
@@ -111,23 +125,25 @@
     <a class="close" href={links.home()} aria-label="Stoppen">
       <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
     </a>
-    <span class="bar" aria-label="{done} van {ROUND}">
-      {#each Array(ROUND) as _, i (i)}<span class={{ on: i < done }}></span>{/each}
-    </span>
-    <span class="count">{done}/{ROUND}</span>
+    {#if q && !checkIn && !finished}
+      <span class="bar" aria-label="Voortgang met deze plek: {reps} van {NEEDED}">
+        {#each Array(NEEDED) as _, i (i)}<span class={{ on: i < reps }}></span>{/each}
+      </span>
+      <span class="count">{reps}/{NEEDED}</span>
+    {/if}
   </header>
-  {#if q && !finished}
+  {#if q && !finished && !checkIn}
     <!-- Feedback on this question, as in every course. -->
     <div class="tools">{#key q.place.id + done}<FeedbackFlag {sessionId} itemId={q.place.id} {snapshot} fromTop={!!result} />{/key}</div>
   {/if}
 
   {#if finished}
     <main class="end">
-      <h1>Klaar!</h1>
-      <p>{right} van {done} goed.</p>
-      <button class="btn-primary" onclick={() => { done = 0; right = 0; finished = false; ask() }}>Nog een ronde</button>
+      <h1>Niets te oefenen</h1>
       <a class="btn-secondary" href={links.home()}>Naar Topografie</a>
     </main>
+  {:else if checkIn}
+    <CheckIn active={pc.clock.active} right={pc.clock.right} wrong={pc.clock.wrong} onStop={() => go(links.home())} onGo={keepGoing} />
   {:else if area && q}
     {#key q.place.id + done}
       <main class="ask">
