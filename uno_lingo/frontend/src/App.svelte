@@ -13,6 +13,11 @@
   import Voortgang from './screens/Voortgang.svelte'
   import Woordenboek from './screens/Woordenboek.svelte'
   import Regel from './screens/Regel.svelte'
+  import TopoHome from './screens/TopoHome.svelte'
+  import TopoPractice from './screens/TopoPractice.svelte'
+  import TopoVoortgang from './screens/TopoVoortgang.svelte'
+  import Atlas from './screens/Atlas.svelte'
+  import { course } from './lib/course.svelte'
   import { api, ApiError } from './lib/api'
   import { router } from './lib/router.svelte'
   import { app } from './lib/session.svelte'
@@ -58,13 +63,17 @@
 {:else if !app.user || !splashDone}
   <Splash />
 {:else if route.name === 'home'}
-  <Home />
+  {#if course.id === 'topo'}<TopoHome />{:else}<Home />{/if}
+{:else if route.name === 'topo-oefenen'}
+  {#key `${route.area}-${route.kind}`}<TopoPractice areaId={route.area} kind={route.kind} />{/key}
+{:else if route.name === 'atlas'}
+  {#key route.id}<Atlas id={route.id} />{/key}
 {:else if route.name === 'woordenboek'}
   <Woordenboek />
 {:else if route.name === 'woord'}
   {#key route.lemma}<Lemma lemma={route.lemma} />{/key}
 {:else if route.name === 'voortgang'}
-  <Voortgang />
+  {#if course.id === 'topo'}<TopoVoortgang />{:else}<Voortgang />{/if}
 {:else if route.name === 'soort' && isWordType(route.type)}
   {#key `${route.type}-${route.tab}`}<Category type={route.type} tab={route.tab} />{/key}
 {:else if route.name === 'entry'}

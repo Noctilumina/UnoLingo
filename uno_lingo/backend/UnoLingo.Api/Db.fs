@@ -20,6 +20,14 @@ let private schema =
         mastered INTEGER NOT NULL,
         seen INTEGER NOT NULL,
         PRIMARY KEY (user_id, item_id));
+    CREATE TABLE IF NOT EXISTS topo_progress (
+        user_id TEXT NOT NULL,
+        item_id TEXT NOT NULL,
+        reps INTEGER NOT NULL,
+        due INTEGER NOT NULL,
+        mastered INTEGER NOT NULL,
+        seen INTEGER NOT NULL,
+        PRIMARY KEY (user_id, item_id));
     CREATE TABLE IF NOT EXISTS queue (
         user_id TEXT NOT NULL,
         entry_id TEXT NOT NULL,
@@ -122,6 +130,45 @@ let progress (userId: string) : Map<string, Progress> =
 let saveProgress (userId: string) (p: Progress) =
     exec
         """INSERT INTO progress (user_id, item_id, reps, due, mastered, seen)
+           VALUES ($u, $i, $r, $d, $m, $s)
+           ON CONFLICT (user_id, item_id) DO UPDATE SET
+             reps = excluded.reps, due = excluded.due, mastered = excluded.mastered, seen = excluded.seen"""
+        [ "$u", box userId
+          "$i", box p.ItemId
+          "$r", box p.Reps
+          "$d", box p.Due
+          "$m", box (if p.Mastered then 1 else 0)
+          "$s", box p.Seen ]
+
+// ---------------------------------------------------------------- topography
+
+/// Progress on the places of one topography area (item ids start with the area: "eu-country-POL").
+let topoProgress (userId: string) (area: string) : Progress list =
+    query
+        "SELECT item_id, reps, due, mastered, seen FROM topo_progress WHERE user_id = $u AND item_id LIKE $a"
+        [ "$u", box userId; "$a", box (area + "-%") ]
+        (fun r ->
+            { ItemId = r.GetString 0
+              Reps = r.GetInt32 1
+              Due = r.GetInt64 2
+              Mastered = r.GetInt32 3 = 1
+              Seen = r.GetInt32 4 })
+
+let topoOne (userId: string) (itemId: string) : Progress option =
+    query
+        "SELECT item_id, reps, due, mastered, seen FROM topo_progress WHERE user_id = $u AND item_id = $i"
+        [ "$u", box userId; "$i", box itemId ]
+        (fun r ->
+            { ItemId = r.GetString 0
+              Reps = r.GetInt32 1
+              Due = r.GetInt64 2
+              Mastered = r.GetInt32 3 = 1
+              Seen = r.GetInt32 4 })
+    |> List.tryHead
+
+let saveTopo (userId: string) (p: Progress) =
+    exec
+        """INSERT INTO topo_progress (user_id, item_id, reps, due, mastered, seen)
            VALUES ($u, $i, $r, $d, $m, $s)
            ON CONFLICT (user_id, item_id) DO UPDATE SET
              reps = excluded.reps, due = excluded.due, mastered = excluded.mastered, seen = excluded.seen"""

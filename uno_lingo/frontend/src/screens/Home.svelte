@@ -3,13 +3,12 @@
   import Skeleton from '../components/Skeleton.svelte'
   import SkeletonRows from '../components/SkeletonRows.svelte'
   import AppHeader from '../components/AppHeader.svelte'
+  import CourseSwitcher from '../components/CourseSwitcher.svelte'
   import BottomNav from '../components/BottomNav.svelte'
   import Segments from '../components/Segments.svelte'
   import WordTypeTile from '../components/WordTypeTile.svelte'
   import { api, type Overview } from '../lib/api'
-  import { greeting } from '../lib/greeting'
   import { links } from '../lib/router.svelte'
-  import { app } from '../lib/session.svelte'
   import { wordTypes } from '../lib/wordTypes'
 
   let overview = $state<Overview | null>(null)
@@ -18,11 +17,11 @@
     api.overview().then((o) => (overview = o))
   })
 
-  const name = $derived(app.user?.displayName ?? '')
   const pct = (learned: number, total: number) => (total ? Math.round((learned / total) * 100) : 0)
 </script>
 
-<AppHeader title={overview?.started ? `${greeting()}, ${name}` : `Welkom, ${name}`} />
+<!-- The course in the header: tap it to switch to Topografie. -->
+<AppHeader><CourseSwitcher /></AppHeader>
 
 <main class="page">
   {#if overview}

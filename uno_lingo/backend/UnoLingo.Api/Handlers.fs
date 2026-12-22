@@ -619,6 +619,41 @@ let setKnown (dict: Dictionary) (user: User) (entryId: string) : HttpHandler =
                 return! json (entryDetail dict (loadState user) e) next ctx
         }
 
+// ---------------------------------------------------------------- topography
+
+/// Correct answers (in points: right first time counts double) before a place is learned.
+let private topoNeeded = 3
+
+let private topoJson (p: Progress) =
+    {| itemId = p.ItemId; reps = p.Reps; due = p.Due; mastered = p.Mastered; seen = p.Seen |}
+
+let topoProgress (user: User) (area: string) : HttpHandler =
+    fun next ctx -> json (Db.topoProgress user.Id area |> List.map topoJson) next ctx
+
+[<CLIMutable>]
+type TopoAnswer = { ItemId: string; Outcome: string }
+
+/// One answer on a topography question: right, wrong or shown. The questions themselves are
+/// made in the app from the map files; the server keeps the repetition schedule.
+let topoAnswer (user: User) : HttpHandler =
+    fun next ctx ->
+        task {
+            let! req = ctx.BindJsonAsync<TopoAnswer>()
+
+            if String.IsNullOrWhiteSpace req.ItemId || req.ItemId.Length > 80 then
+                return! badRequest "unknown place" next ctx
+            else
+                let t = now ()
+                let p = Db.topoOne user.Id req.ItemId |> Option.defaultValue (fresh req.ItemId)
+                let p' =
+                    match req.Outcome with
+                    | "correct" -> Learning.correct topoNeeded t p
+                    | "shown" -> Learning.shown t p
+                    | _ -> Learning.wrong topoNeeded t p
+                Db.saveTopo user.Id p'
+                return! json (topoJson p') next ctx
+        }
+
 /// "Als volgende leren": puts a word first in line for the next new word, or takes it off.
 let setNextUp (dict: Dictionary) (user: User) (entryId: string) : HttpHandler =
     fun next ctx ->

@@ -17,6 +17,11 @@ The dictionary in `uno_lingo/backend/UnoLingo.Api/seed/dictionary.json.gz` is ge
   used to confirm second correct forms (ordes next to orden, vraagde next to vroeg) in
   `uno_lingo/backend/UnoLingo.Import/alt-forms.tsv`.
   Licensed under the [Revised BSD License or CC BY 3.0](https://github.com/OpenTaal/opentaal-wordlist/blob/master/LICENSE.txt).
+* **Maps for Topografie** in `uno_lingo/frontend/public/topo/`, built by
+  `uno_lingo/frontend/scripts/build-topo.mjs`:
+  province boundaries of the Netherlands from CBS (generalised, via
+  [github.com/cartomap/nl](https://github.com/cartomap/nl)), and countries, capitals, rivers and
+  mountain ranges from [Natural Earth](https://www.naturalearthdata.com) (public domain).
 * **Tatoeba** ([tatoeba.org](https://tatoeba.org)), Dutch sentences with their English
   translations from the per-language exports, as example sentences.
   Licensed under [CC BY 2.0 FR](https://creativecommons.org/licenses/by/2.0/fr/).

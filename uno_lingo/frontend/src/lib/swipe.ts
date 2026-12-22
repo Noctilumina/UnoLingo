@@ -8,6 +8,7 @@
  * next one slides in from the other side; otherwise it springs back.
  */
 import { go, links, router } from './router.svelte'
+import { course } from './course.svelte'
 
 /** -1: the content to the left (finger moves right), +1: the content to the right. */
 export type Side = -1 | 1
@@ -19,15 +20,16 @@ export interface SwipeTarget {
   go: (side: Side) => void
 }
 
-const screens = [links.home(), links.woordenboek(), links.voortgang()]
-const names = ['home', 'woordenboek', 'voortgang']
+// The middle screen is the dictionary, or the Atlas in Topografie.
+const screensNow = () => [links.home(), course.id === 'topo' ? links.atlas() : links.woordenboek(), links.voortgang()]
+const namesNow = () => ['home', course.id === 'topo' ? 'atlas' : 'woordenboek', 'voortgang']
 
 const mainScreens: SwipeTarget = {
   can: (side) => {
-    const at = names.indexOf(router.route.name)
-    return at >= 0 && at + side >= 0 && at + side < screens.length
+    const at = namesNow().indexOf(router.route.name)
+    return at >= 0 && at + side >= 0 && at + side < 3
   },
-  go: (side) => go(screens[names.indexOf(router.route.name) + side]),
+  go: (side) => go(screensNow()[namesNow().indexOf(router.route.name) + side]),
 }
 
 let custom: SwipeTarget | null = null
@@ -94,7 +96,8 @@ export function listenForSwipes() {
         start = null
         return
       }
-      const isMain = names.includes(router.route.name)
+      // The Atlas with a place open is a detail page, not a main screen.
+      const isMain = namesNow().includes(router.route.name) && !(router.route.name === 'atlas' && router.route.id)
       if (!custom && !isMain) {
         start = null
         return

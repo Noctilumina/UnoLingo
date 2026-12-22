@@ -53,6 +53,8 @@ let api (source: IdentitySource) (dict: Dictionary.Dictionary) : HttpHandler =
               GET >=> routef "/types/%s/words" (fun t -> u (fun user -> Handlers.wordList dict user t))
               GET >=> routef "/entries/%s" (fun id -> u (fun user -> Handlers.entry dict user id))
               POST >=> routef "/entries/%s/known" (fun id -> u (fun user -> Handlers.setKnown dict user id))
+              GET >=> routef "/topo/progress/%s" (fun area -> u (fun user -> Handlers.topoProgress user area))
+              POST >=> route "/topo/answer" >=> u (fun user -> Handlers.topoAnswer user)
               POST >=> routef "/entries/%s/next" (fun id -> u (fun user -> Handlers.setNextUp dict user id))
               GET >=> routef "/lemmas/%s" (fun l -> u (fun user -> Handlers.lemma dict user l))
               GET >=> route "/search" >=> Handlers.search dict

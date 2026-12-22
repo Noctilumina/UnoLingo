@@ -1,5 +1,10 @@
 # Wat is er nieuw
 
+## 0.21.0 – 22 december 2026
+
+- **Topografie.** Tik bovenaan het beginscherm op Nederlands om van cursus te wisselen. In Topografie kies je een gebied: Nederland, Europa, de hele wereld of een werelddeel. Je oefent met een echte kaart: welk land of welke provincie is dit, waar ligt het (tik op de kaart), wat is de hoofdstad, welke rivier of welk gebergte is dit. In Nederland ook de grote steden en rivieren, in Europa ook de grote rivieren en gebergten en wouden, zoals de Alpen en de Ardennen.
+- **Atlas.** Bij Topografie heet het middelste tabblad Atlas: zoek een plaats en zie hem op de kaart. Voortgang toont per gebied wat je kent; op de kaart is geleerd groen en aan het leren geel.
+
 ## 0.20.0 – 22 december 2026
 
 - **Nog eens ruim 2.700 woorden.** De volgende laag veelgebruikte woorden die ontbraken, zoals apekool, werksfeer, quizmaster en doorlichten, plus 39 extra functiewoorden. Elk woord is geschreven en daarna nagekeken.

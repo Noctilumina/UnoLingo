@@ -1,5 +1,6 @@
 <script lang="ts">
   import { links, router } from '../lib/router.svelte'
+  import { course } from '../lib/course.svelte'
   import { wordTypeOrder, wordTypes } from '../lib/wordTypes'
 
   /** On phones a bar at the bottom; on wide screens a sidebar on the left. */
@@ -7,6 +8,7 @@
     switch (router.route.name) {
       case 'woordenboek':
       case 'woord':
+      case 'atlas':
         return 'woordenboek'
       case 'voortgang':
       case 'soort':
@@ -19,11 +21,14 @@
     }
   })
 
-  const items = [
+  // In Topografie the middle tab is the Atlas.
+  const items = $derived([
     { key: 'home', label: 'Leren', href: links.home(), icon: 'M3 10.5L12 3l9 7.5V21h-6v-6H9v6H3z' },
-    { key: 'woordenboek', label: 'Woordenboek', href: links.woordenboek(), icon: 'M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14zM20 20l-4-4' },
+    course.id === 'topo'
+      ? { key: 'woordenboek', label: 'Atlas', href: links.atlas(), icon: 'M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14' }
+      : { key: 'woordenboek', label: 'Woordenboek', href: links.woordenboek(), icon: 'M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14zM20 20l-4-4' },
     { key: 'voortgang', label: 'Voortgang', href: links.voortgang(), icon: 'M4 20V10M10 20V4M16 20v-7M22 20H2' },
-  ]
+  ])
 </script>
 
 <nav aria-label="Hoofdmenu" class="main-nav">
