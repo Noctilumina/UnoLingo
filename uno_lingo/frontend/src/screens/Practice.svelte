@@ -18,6 +18,7 @@
   import { go, links } from '../lib/router.svelte'
   import { currentSession, endSession } from '../lib/session.svelte'
   import { wordTypes } from '../lib/wordTypes'
+  import { canRecognise, canRecord, compare, goodEnough, listen, record } from '../lib/hear'
 
   let { focus }: { focus: string } = $props()
   // A requested word or form is practised once; after that the normal stream continues.
@@ -38,7 +39,14 @@
   let selected = $state<string | null>(null)
   let typed = $state('')
   let confirmKnown = $state(false)
-  let spoken = $state(false)
+  // Speaking: listening to the learner, then what was heard against the sentence.
+  let hearing = $state<'idle' | 'listening' | 'recording' | 'done'>('idle')
+  let heardText = $state('')
+  let marks = $state<{ word: string; heard: boolean }[] | null>(null)
+  let myRecording = $state<string | null>(null)
+  let micNote = $state('')
+  let stopHearing: (() => void) | null = null
+  const heardWell = $derived(marks ? goodEnough(marks) : null)
   let result = $state<Result | null>(null)
   let answered = $state(0)
   /** Which action is waiting for the server, so its button can show a spinner. */
@@ -126,7 +134,14 @@
     selected = null
     typed = ''
     confirmKnown = false
-    spoken = false
+    stopHearing?.()
+    stopHearing = null
+    hearing = 'idle'
+    heardText = ''
+    marks = null
+    if (myRecording) URL.revokeObjectURL(myRecording)
+    myRecording = null
+    micNote = ''
     result = null
     flagId = null
     flagOpen = false
@@ -246,6 +261,59 @@
     pending = null
     await tick()
     continueButton?.focus()
+  }
+
+  /** The microphone: listen (or record) on the first tap, stop on the next. */
+  async function mic() {
+    if (!exercise) return
+    if (hearing === 'listening' || hearing === 'recording') {
+      stopHearing?.()
+      return
+    }
+    const id = exercise.itemId
+    const answer = exercise.answer
+    micNote = ''
+    if (canRecognise()) {
+      hearing = 'listening'
+      heardText = ''
+      try {
+        const l = listen((t) => exercise?.itemId === id && (heardText = t))
+        stopHearing = l.stop
+        const h = await l.done
+        if (exercise?.itemId !== id) return
+        heardText = h.text
+        marks = compare(answer, h)
+        hearing = 'done'
+      } catch (e) {
+        if (exercise?.itemId !== id) return
+        const why = e instanceof Error ? e.message : String(e)
+        hearing = 'idle'
+        micNote =
+          why === 'not-allowed' || why === 'service-not-allowed'
+            ? 'Uno Lingo mag de microfoon niet gebruiken. Sta het toe in je browser, of beoordeel jezelf.'
+            : why === 'no-speech' || why === 'aborted'
+              ? 'Ik hoorde niets. Tik op de microfoon en zeg het nog eens.'
+              : why === 'audio-capture'
+                ? 'Er is geen microfoon gevonden.'
+                : 'Luisteren lukte niet. Probeer het nog eens, of beoordeel jezelf.'
+      } finally {
+        stopHearing = null
+      }
+    } else if (canRecord()) {
+      try {
+        const r = await record()
+        hearing = 'recording'
+        stopHearing = async () => {
+          stopHearing = null
+          const url = await r.stop()
+          if (exercise?.itemId !== id) return URL.revokeObjectURL(url)
+          myRecording = url
+          hearing = 'done'
+        }
+      } catch {
+        micNote = 'Uno Lingo mag de microfoon niet gebruiken. Sta het toe in je browser, of beoordeel jezelf.'
+      }
+    } else hearing = 'done'
   }
 
   async function speakVerdict(good: boolean) {
@@ -601,19 +669,47 @@
           </div>
         {:else if exercise.kind === 'speaking'}
           <section class="speak">
-            {#if !spoken}
-              <button class="mic" onclick={() => (spoken = true)} aria-label="Ik heb het hardop gezegd">
-                <svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>
+            {#if hearing !== 'done'}
+              <button class={['mic', { live: hearing !== 'idle' }]} onclick={mic} aria-label={hearing === 'idle' ? 'Inspreken' : 'Stoppen'}>
+                {#if hearing === 'idle'}
+                  <svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>
+                {:else}
+                  <svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2" /></svg>
+                {/if}
               </button>
-              <span class="muted">Zeg het hardop en tik dan op de microfoon</span>
+              {#if hearing === 'listening'}
+                <span class="muted">Ik luister… Zeg het en tik als je klaar bent.</span>
+                {#if heardText}<p class="heard">{heardText}</p>{/if}
+              {:else if hearing === 'recording'}
+                <span class="muted">Opnemen… Tik als je klaar bent.</span>
+              {:else}
+                <span class="muted">Tik op de microfoon en zeg het hardop</span>
+              {/if}
+              {#if micNote}
+                <p class="mic-note">{micNote}</p>
+                <button class="text-link" onclick={() => (hearing = 'done')}>Zelf beoordelen</button>
+              {/if}
             {:else}
+              {#if marks}
+                <span class="label-caps">Ik hoorde</span>
+                <p class="heard">{heardText}</p>
+              {:else if myRecording}
+                <span class="label-caps">Jouw opname</span>
+                <audio controls src={myRecording}></audio>
+              {/if}
               <span class="label-caps">Zo zeg je het</span>
-              <p class="spoken-answer">{exercise.answer}</p>
-              <span class="muted">Zei je het goed?</span>
+              <p class="spoken-answer">
+                {#if marks}{#each marks as m, i (i)}<span class={{ missed: !m.heard }}>{m.word}</span>{' '}{/each}{:else}{exercise.answer}{/if}
+              </p>
+              <Listen word={exercise.answer} />
+              <span class="muted">
+                {#if heardWell === true}Dat klinkt goed!{:else if heardWell === false}Niet alles kwam goed door. Klopt dat?{:else}Zei je het goed?{/if}
+              </span>
               <div class="verdict">
-                <button class={['btn-secondary', { loading: pending === 'bad' }]} disabled={busy} onclick={() => speakVerdict(false)}>{#if pending === 'bad'}<Throbber />{:else}Nog niet{/if}</button>
-                <button class={['btn-primary', { loading: pending === 'good' }]} disabled={busy} onclick={() => speakVerdict(true)}>{#if pending === 'good'}<Throbber />{:else}Goed gezegd{/if}</button>
+                <button class={[heardWell === false ? 'btn-primary' : 'btn-secondary', { loading: pending === 'bad' }]} disabled={busy} onclick={() => speakVerdict(false)}>{#if pending === 'bad'}<Throbber />{:else}Nog niet{/if}</button>
+                <button class={[heardWell === false ? 'btn-secondary' : 'btn-primary', { loading: pending === 'good' }]} disabled={busy} onclick={() => speakVerdict(true)}>{#if pending === 'good'}<Throbber />{:else}Goed gezegd{/if}</button>
               </div>
+              {#if marks || myRecording}<button class="text-link" disabled={busy} onclick={() => { hearing = 'idle'; marks = null; heardText = ''; mic() }}>Nog een keer</button>{/if}
             {/if}
           </section>
         {/if}
@@ -1242,6 +1338,30 @@
     justify-content: center;
     box-shadow: 0 0 0 12px #f2f2f2;
     cursor: pointer;
+  }
+  .mic.live {
+    background: var(--bad);
+    animation: pulse 1.4s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    50% {
+      box-shadow: 0 0 0 20px #f7dede;
+    }
+  }
+  .heard {
+    margin: 0;
+    font-size: 18px;
+    color: var(--ink-2);
+  }
+  .mic-note {
+    margin: 0;
+    font-size: 14px;
+    color: var(--bad);
+  }
+  .spoken-answer .missed {
+    color: var(--bad);
+    text-decoration: underline wavy;
+    text-underline-offset: 4px;
   }
   .spoken-answer {
     margin: 0;

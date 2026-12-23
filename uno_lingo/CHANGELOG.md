@@ -1,5 +1,11 @@
 # Wat is er nieuw
 
+## 0.28.0 – 23 december 2026
+
+- **Spreekoefeningen luisteren nu echt.** Tik op de microfoon, zeg de zin en tik nog eens (of stop gewoon met praten). Je ziet wat er gehoord is, en woorden die niet goed doorkwamen zijn rood onderstreept. Klopt het oordeel niet, dan kies je zelf.
+- Kan je browser geen spraak herkennen, dan neemt hij je op, zodat je jezelf terug kunt luisteren naast het voorbeeld.
+- De herkenning gaat via de spraakdienst van je browser (bij Chrome is dat Google).
+
 ## 0.27.0 – 23 december 2026
 
 - **Dezelfde knoppen bij elke oefening.** Ook bij Topografie, Cultuur en Geschiedenis staan nu boven elke vraag **Al bekend**, **Weet ik niet**, **Later** en **Feedback**, net als bij Nederlands.
