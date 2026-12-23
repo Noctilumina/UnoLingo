@@ -1,5 +1,11 @@
 # Wat is er nieuw
 
+## 0.26.0 – 23 december 2026
+
+- **Nieuw onderwerp bij Cultuur: Spreekwoorden.** 64 spreekwoorden en uitdrukkingen die Nederlanders elke dag gebruiken, zoals "met de deur in huis vallen" en "de appel valt niet ver van de boom", met wat ze echt betekenen.
+- **Drie soorten vragen**: wat een spreekwoord betekent, het ontbrekende woord invullen, en welk spreekwoord bij een betekenis past. Met de luidspreker hoor je het spreekwoord.
+- **Na elk antwoord** de betekenis, wat het letterlijk zegt en een voorbeeldzin. In de Gids staan alle spreekwoorden met hun betekenis.
+
 ## 0.25.3 – 23 december 2026
 
 - **De Nieuwe Waterweg** bij Rotterdam is nu zo breed als hij echt is. De dikke rivierlijn erlangs is weg, en smalle rivieren, kanalen en havens hebben een dun blauw randje, zodat je ze goed ziet.

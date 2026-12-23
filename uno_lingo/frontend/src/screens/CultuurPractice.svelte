@@ -3,14 +3,16 @@
    * Practising Cultuur: questions from all topics or one, without end; every five minutes it asks
    * whether to go on, as in Nederlands. A question about a
    * picture ("Wat is dit?") or about the item ("Wanneer is Koningsdag?"); after the answer a short
-   * explanation whose words link to the dictionary. The server keeps the repetition schedule.
+   * explanation whose words link to the dictionary. Sayings are asked from a card: what one means,
+   * the missing word, or which one fits a meaning. The server keeps the repetition schedule.
    */
   import FeedbackFlag from '../components/FeedbackFlag.svelte'
   import CheckIn from '../components/CheckIn.svelte'
   import { practiceClock } from '../lib/checkIn.svelte'
   import Throbber from '../components/Throbber.svelte'
   import { go, links } from '../lib/router.svelte'
-  import { cultuurApi, linkWords, loadItems, makeQuestion, nextItem, topicOf, type CultureItem, type CultureQuestion } from '../lib/cultuur'
+  import { cultuurApi, GAP, linkWords, loadItems, makeQuestion, nextItem, topicOf, type CultureItem, type CultureQuestion } from '../lib/cultuur'
+  import { speak } from '../lib/speak'
   import type { PlaceProgress } from '../lib/topo'
 
   let { topic }: { topic: string } = $props()
@@ -120,14 +122,27 @@
     {#key q.item.id + done}
       <main class="ask">
         <span class="chip" style:background={t.tint} style:color={t.color}>{t.name}</span>
-        {#if q.item.img}
+        {#if q.card}
+          <h1>{q.prompt}</h1>
+          <div class="card" style:background={t.tint} style:color={t.color}>
+            <p class={{ meaning: !q.card.speak && !q.card.gap }}>
+              {#if q.card.gap}{q.card.text.split(GAP)[0]}<span class="gap">{result ? q.answer : ''}</span>{q.card.text.split(GAP)[1]}{:else}{q.card.text}{/if}
+            </p>
+            {#if q.card.speak}
+              <button class="speak" aria-label="Uitspreken" onclick={() => speak(q!.card!.text, null)}>
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h4l5 4V6L8 10H4z" /><path d="M16.5 8.5a5 5 0 010 7" /></svg>
+              </button>
+            {/if}
+          </div>
+          {#if q.card.hint}<p class="hint">Betekenis: {q.card.hint}</p>{/if}
+        {:else if q.item.img}
           <img class={['pic', { big: q.picture }]} src={q.item.img} alt={q.picture ? 'Wat staat er op deze foto?' : q.item.name} />
         {:else}
           <div class="banner" style:background={t.tint} aria-hidden="true">
             <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke={t.color} stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d={t.icon} /></svg>
           </div>
         {/if}
-        <h1>{q.prompt}</h1>
+        {#if !q.card}<h1>{q.prompt}</h1>{/if}
         <div class={['options', { wide }]} role="radiogroup" aria-label="Antwoorden">
           {#each q.options as o (o)}
             <button role="radio" aria-checked={picked === o} class="option {optionState(o)}" disabled={!!result} onclick={() => pick(o)}>{o}</button>
@@ -139,9 +154,19 @@
       <div class="feedback {result}" role="status">
         <h2>{result === 'right' ? 'Goed' : 'Niet goed'}</h2>
         {#if result === 'wrong'}<p>Het goede antwoord is <strong>{q.answer}</strong>.</p>{/if}
+        {#if q.item.saying}
+          <p class="said">{q.item.name}</p>
+          <h3 class="label-caps">Betekenis</h3>
+        {/if}
         <p class="text">
           {#each linkWords(q.item.text, q.item.words) as part, i (i)}{#if part.lemma}<a href={links.woord(part.lemma)}>{part.s}</a>{:else}{part.s}{/if}{/each}
         </p>
+        {#if q.item.saying}
+          <h3 class="label-caps">Letterlijk</h3>
+          <p>{q.item.saying.literal}</p>
+          <h3 class="label-caps">Zo zeg je het</h3>
+          <p class="example">"{q.item.saying.example}"</p>
+        {/if}
         {#if q.item.credit}<p class="credit">Foto: <a href={q.item.credit.source} target="_blank" rel="noopener">{q.item.credit.by}</a> · {q.item.credit.licence}</p>{/if}
         <div class="buttons">
           <a class="btn-secondary" href={links.gids(q.item.id)}>In de Gids</a>
@@ -231,6 +256,60 @@
     display: flex;
     align-items: center;
     justify-content: center;
+  }
+  .card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 16px 18px 20px;
+    border-radius: 18px;
+  }
+  .card p {
+    flex: 1;
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.45;
+    font-weight: 700;
+  }
+  .card p.meaning {
+    font-weight: 600;
+  }
+  .gap {
+    display: inline-block;
+    min-width: 84px;
+    border-bottom: 3px solid currentColor;
+    color: var(--ink);
+  }
+  .speak {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 22px;
+    border: none;
+    background: #fff;
+    color: inherit;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .hint {
+    margin: 0;
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+  .said {
+    font-weight: 700;
+    color: var(--ink) !important;
+  }
+  .feedback h3 {
+    margin: 6px 0 0;
+  }
+  .example {
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: #f6f6f6;
+    font-style: italic;
   }
   .pic.big {
     max-height: 300px;

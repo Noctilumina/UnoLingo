@@ -1,5 +1,5 @@
 <script lang="ts">
-  /** Home of the Cultuur course: what you know, a button to practise, and the eight topics. */
+  /** Home of the Cultuur course: what you know, a button to practise, and the topics. */
   import AppHeader from '../components/AppHeader.svelte'
   import BottomNav from '../components/BottomNav.svelte'
   import CourseSwitcher from '../components/CourseSwitcher.svelte'

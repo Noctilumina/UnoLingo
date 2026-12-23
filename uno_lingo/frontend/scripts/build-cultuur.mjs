@@ -1,4 +1,4 @@
-// Builds the Cultuur course: public/cultuur/items.json from the topic files in scripts/cultuur/.
+// Builds the Cultuur course (with the sayings, scripts/cultuur/spreekwoord.mjs): public/cultuur/items.json from the topic files in scripts/cultuur/.
 //
 //   node scripts/build-cultuur.mjs            the items, using pictures already fetched
 //   node scripts/build-cultuur.mjs --images   also fetch missing pictures from Wikimedia Commons
@@ -15,9 +15,9 @@ const pub = path.join(here, '..', 'public', 'cultuur')
 const imgDir = path.join(pub, 'img')
 const creditsFile = path.join(here, 'cultuur', 'credits.json')
 
-const topics = ['feest', 'eten', 'kunst', 'gebouw', 'koning', 'politiek', 'gewoonte', 'sport', 'boek']
+const topics = ['feest', 'eten', 'kunst', 'gebouw', 'koning', 'politiek', 'gewoonte', 'spreekwoord', 'sport', 'boek']
 // Which picture question a topic's items get by default (an item can set its own `pk`).
-const defaultPk = { feest: 'none', eten: 'eten', kunst: 'none', gebouw: 'plek', koning: 'none', politiek: 'none', gewoonte: 'none', sport: 'none', boek: 'none' }
+const defaultPk = { feest: 'none', eten: 'eten', kunst: 'none', gebouw: 'plek', koning: 'none', politiek: 'none', gewoonte: 'none', spreekwoord: 'none', sport: 'none', boek: 'none' }
 
 const slug = (s) => s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
@@ -25,7 +25,8 @@ const items = []
 for (const topic of topics) {
   const { default: list } = await import(`./cultuur/${topic}.mjs`)
   for (const it of list) {
-    if (it.q.some((q) => q.length !== 5 || new Set(q.slice(1)).size !== 4)) throw new Error(`vraag klopt niet bij ${it.n}`)
+    // Sayings have no questions of their own: theirs are made from the meaning and the left-out word.
+    if ((it.q ?? []).some((q) => q.length !== 5 || new Set(q.slice(1)).size !== 4)) throw new Error(`vraag klopt niet bij ${it.n}`)
     items.push({ id: `cu-${topic}-${slug(it.n)}`, topic, ...it })
   }
 }
@@ -50,7 +51,8 @@ const out = items.map((it) => {
     ...(it.m ? { month: it.m } : {}),
     text: it.t,
     words: it.w,
-    qs: it.q,
+    qs: it.q ?? [],
+    ...(it.b ? { saying: { ...(it.g ? { group: it.g } : {}), wrong: it.mw, blank: it.b, blankWrong: it.bw, literal: it.l, example: it.v } } : {}),
     pk: it.pk ?? defaultPk[it.topic],
     ...(pic ? { img: `cultuur/img/${pic.file}`, credit: { by: pic.by, licence: pic.licence, source: pic.source } } : {}),
   }

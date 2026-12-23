@@ -1,12 +1,12 @@
 /**
- * Cultuur: Dutch holidays, food, art, buildings, the royal family, politics, customs, sport, books
- * and music.
+ * Cultuur: Dutch holidays, food, art, buildings, the royal family, politics, customs, sayings,
+ * sport, books and music.
  * The items come from public/cultuur/items.json (made by scripts/build-cultuur.mjs); progress is
  * kept by the server like topography progress, under item ids that start with "cu-".
  */
 import { topoApi, type PlaceProgress } from './topo'
 
-export type TopicId = 'feest' | 'eten' | 'kunst' | 'gebouw' | 'koning' | 'politiek' | 'gewoonte' | 'sport' | 'boek'
+export type TopicId = 'feest' | 'eten' | 'kunst' | 'gebouw' | 'koning' | 'politiek' | 'gewoonte' | 'spreekwoord' | 'sport' | 'boek'
 
 export interface CultureItem {
   id: string
@@ -25,6 +25,21 @@ export interface CultureItem {
   pk: string
   img?: string
   credit?: { by: string; licence: string; source: string }
+  /** For a saying (name is the saying, sub what it means). */
+  saying?: Saying
+}
+
+export interface Saying {
+  /** Sayings in the same group mean nearly the same; they are not wrong options for each other. */
+  group?: string
+  /** Three wrong meanings. */
+  wrong: string[]
+  /** The word left out in "Maak het af", and three wrong words for it. */
+  blank: string
+  blankWrong: string[]
+  /** What it says word for word, and a sentence that uses it. */
+  literal: string
+  example: string
 }
 
 export const topics: { id: TopicId; name: string; color: string; tint: string; icon: string }[] = [
@@ -35,6 +50,7 @@ export const topics: { id: TopicId; name: string; color: string; tint: string; i
   { id: 'koning', name: 'Koningshuis', color: '#B5530C', tint: '#FFEBD6', icon: 'M3 19h18M4 16L3 7l5 4 4-6 4 6 5-4-1 9z' },
   { id: 'politiek', name: 'Politiek', color: '#3E4C63', tint: '#E7EBF1', icon: 'M3 21h18M5 21V10M9.5 21V10M14.5 21V10M19 21V10M2 10l10-6 10 6z' },
   { id: 'gewoonte', name: 'Gewoontes', color: '#2D5299', tint: '#E3EBF8', icon: 'M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM20 9a2 2 0 0 1 2 2v9l-3-2h-6' },
+  { id: 'spreekwoord', name: 'Spreekwoorden', color: '#0E7490', tint: '#E0F2F7', icon: 'M5 7h5v5c0 3-2 5-5 6M14 7h5v5c0 3-2 5-5 6' },
   { id: 'sport', name: 'Sport', color: '#17804C', tint: '#E1F5EA', icon: 'M12 10a5 5 0 1 0 0.01 0M8 3l4 7 4-7' },
   { id: 'boek', name: 'Boeken en muziek', color: '#9B3566', tint: '#F8E3EE', icon: 'M4 19a2 2 0 0 1 2-2h13V3H6a2 2 0 0 0-2 2zM4 19a2 2 0 0 0 2 2h13v-4' },
 ]
@@ -89,6 +105,12 @@ export interface CultureQuestion {
   answer: string
   /** A picture question: the picture is what is asked about. */
   picture: boolean
+  /**
+   * For a saying, what stands in the card above the question: the saying ("Wat betekent dit?"),
+   * the saying with a gap ("Maak het af", with the meaning as hint) or the meaning ("Welk
+   * spreekwoord past hierbij?").
+   */
+  card?: { text: string; gap?: boolean; hint?: string; speak?: boolean }
 }
 
 const shuffle = <T,>(xs: T[]) => {
@@ -109,6 +131,7 @@ const picturePrompt: Record<string, string> = {
 
 /** All questions an item has: first "what is this?" on its picture, then its own questions. */
 export function questionsOf(items: CultureItem[], item: CultureItem): CultureQuestion[] {
+  if (item.saying) return sayingQuestions(items, item, item.saying)
   const out: CultureQuestion[] = []
   const peers = items.filter((i) => i.pk === item.pk && i.id !== item.id && i.img)
   if (item.img && picturePrompt[item.pk] && peers.length >= 3) {
@@ -120,6 +143,22 @@ export function questionsOf(items: CultureItem[], item: CultureItem): CultureQue
   }
   for (const [prompt, answer, ...wrong] of item.qs) out.push({ item, prompt, options: shuffle([answer, ...wrong]), answer, picture: false })
   return out
+}
+
+/** The gap in a saying: the left-out word as a line of underscores, as long as the word. */
+export const GAP = '＿＿＿'
+const gapped = (n: string, word: string) => n.replace(new RegExp(`(^|[^\\p{L}])${word}(?![\\p{L}])`, 'u'), `$1${GAP}`)
+
+/** A saying's questions, in turn: what it means, filling in the gap, which saying fits a meaning. */
+function sayingQuestions(items: CultureItem[], item: CultureItem, s: Saying): CultureQuestion[] {
+  const others = shuffle(items.filter((i) => i.saying && i.id !== item.id && i.sub !== item.sub && (!s.group || i.saying.group !== s.group)))
+    .slice(0, 3)
+    .map((i) => i.name)
+  return [
+    { item, prompt: 'Wat betekent dit?', options: shuffle([item.sub, ...s.wrong]), answer: item.sub, picture: false, card: { text: item.name, speak: true } },
+    { item, prompt: 'Maak het spreekwoord af', options: shuffle([s.blank, ...s.blankWrong]), answer: s.blank, picture: false, card: { text: gapped(item.name, s.blank), gap: true, hint: item.sub } },
+    { item, prompt: 'Welk spreekwoord past hierbij?', options: shuffle([item.name, ...others]), answer: item.name, picture: false, card: { text: item.sub } },
+  ]
 }
 
 /** The question for this time: the questions of an item take turns. */

@@ -73,6 +73,12 @@
     <p class="text">
       {#each linkWords(item.text, item.words) as part, i (i)}{#if part.lemma}<a href={links.woord(part.lemma)}>{part.s}</a>{:else}{part.s}{/if}{/each}
     </p>
+    {#if item.saying}
+      <h2 class="label-caps">Letterlijk</h2>
+      <p class="text">{item.saying.literal}</p>
+      <h2 class="label-caps">Zo zeg je het</h2>
+      <p class="text example">"{item.saying.example}"</p>
+    {/if}
     <h2 class="label-caps">Woorden</h2>
     <div class="words">
       {#each item.words as w (w)}<a href={links.woord(lemmaOf(w))}>{w}</a>{/each}
@@ -117,7 +123,7 @@
             </ul>
           {/each}
         {:else}
-          <ul class="list">
+          <ul class={['list', { two: topic === 'spreekwoord' }]}>
             {#each shown as i (i.id)}
               <li><a href={links.gids(i.id)}><i style:background={dot(i)}></i><span class="n">{i.name}</span><span class="s">{i.sub}</span></a></li>
             {/each}
@@ -297,6 +303,27 @@
     font-size: 13px;
     color: var(--ink-3);
     text-align: right;
+  }
+  /* Sayings: the saying with what it means under it. */
+  .list.two a {
+    display: grid;
+    grid-template-columns: 10px 1fr;
+    column-gap: 12px;
+    padding: 12px 0;
+  }
+  .list.two i {
+    grid-row: span 2;
+    align-self: start;
+    margin-top: 6px;
+  }
+  .list.two .s {
+    text-align: left;
+  }
+  .example {
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: #f6f6f6;
+    font-style: italic;
   }
   .none {
     padding: 16px 0;
