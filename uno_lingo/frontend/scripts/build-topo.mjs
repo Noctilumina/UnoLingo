@@ -261,8 +261,15 @@ const capitalOf = (a3) =>
   // Seas, sea arms and lakes. Seas are drawn under the land, so the coast of the land shows.
   const westerschelde = poly([[3.38, 51.36], [3.5, 51.46], [3.62, 51.47], [3.75, 51.43], [3.95, 51.43], [4.08, 51.41], [4.22, 51.4], [4.33, 51.37], [4.3, 51.32], [4.1, 51.33], [3.9, 51.35], [3.7, 51.36], [3.5, 51.35]])
   const dollard = poly([[7.0, 53.24], [7.07, 53.34], [7.2, 53.35], [7.27, 53.28], [7.2, 53.21], [7.08, 53.2]])
+  // Natural Earth's North Sea runs on into the Westerschelde and the mouths of the Delta. When it
+  // is asked about, it is drawn only on the sea side of this line along the coast and the dams.
+  const northSeaSide = poly([
+    [-3, 49], [3.3, 49], [3.37, 51.38], [3.44, 51.54], [3.6, 51.58], [3.69, 51.6], [3.71, 51.66],
+    [3.84, 51.75], [3.89, 51.81], [4.03, 51.83], [4.12, 51.99], [4.5, 52.4], [4.73, 52.97], [4.9, 53.3], [6, 53.6], [7.2, 53.8],
+    [9, 54.5], [10, 58], [-3, 58],
+  ])
   const waters = [
-    ['Noordzee', 'Zee', marineNamed('North Sea'), true], ['Waddenzee', 'Zee', marineNamed('Waddenzee'), true],
+    ['Noordzee', 'Zee', marineNamed('North Sea'), true, northSeaSide], ['Waddenzee', 'Zee', marineNamed('Waddenzee'), true],
     ['Westerschelde', 'Zeearm', [westerschelde], true], ['Dollard', 'Zeearm', [dollard], true],
     ['Oosterschelde', 'Zeearm', ['Oosterschelde']], ['Haringvliet', 'Zeearm', ['Haringvliet']], ['Hollands Diep', 'Zeearm', ['Hollandsch Diep']],
     ['IJsselmeer', 'Meer', ['IJsselmeer']], ['Markermeer', 'Meer', ['Markermeer', 'IJmeer']], ['Lauwersmeer', 'Meer', ['Lauwersmeer']],
@@ -272,9 +279,9 @@ const capitalOf = (a3) =>
     ['Tjeukemeer', 'Meer', ['Tjeukemeer']], ['Zuidlaardermeer', 'Meer', ['Zuidlaardermeer']], ['Loosdrechtse Plassen', 'Meer', ['Loosdrechtse Plassen']],
     ['Kagerplassen', 'Meer', ['Kagerplassen']], ['Westeinderplassen', 'Meer', ['Westeinderplassen']], ['Alkmaardermeer', 'Meer', ['Alkmaardermeer']],
   ]
-  for (const [name, sub, src, under] of waters) {
+  for (const [name, sub, src, under, cut] of waters) {
     const areas = typeof src[0] === 'string' ? pdokNamed(pdokWater, src) : src
-    extras.push({ kind: 'water', name, sub, areas, under: !!under })
+    extras.push({ kind: 'water', name, sub, areas, under: !!under, ...(cut ? { cut } : {}) })
   }
   // Landscapes: islands and regions made of their municipalities; woods drawn from TOP250NL's
   // woods and drifting sand within their municipalities.
@@ -330,6 +337,7 @@ const capitalOf = (a3) =>
       if (f) it.f = f
     } else it.d = e.areas.map((g) => pv.area(g, e.under ? 1 : 0.5)).join('')
     if (e.under) it.under = true
+    if (e.cut) it.cut = pv.area(e.cut, 1)
     if (e.soft) it.soft = true
     ringSmall(it)
     return it.d || it.f ? it : null

@@ -1,5 +1,9 @@
 # Wat is er nieuw
 
+## 0.26.1 – 23 december 2026
+
+- **De Noordzee** kleurt bij een vraag niet meer de Westerschelde en de monden van de Oosterschelde en het Haringvliet mee in. Hij stopt nu bij de kust en de dammen.
+
 ## 0.26.0 – 23 december 2026
 
 - **Nieuw onderwerp bij Cultuur: Spreekwoorden.** 64 spreekwoorden en uitdrukkingen die Nederlanders elke dag gebruiken, zoals "met de deur in huis vallen" en "de appel valt niet ver van de boom", met wat ze echt betekenen.

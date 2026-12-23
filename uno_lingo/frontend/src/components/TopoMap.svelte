@@ -70,7 +70,10 @@
 <svg viewBox={box.join(' ')} role="img" aria-label={label} class={{ tappable: !!onTap }}>
   <rect x={box[0]} y={box[1]} width={box[2]} height={box[3]} fill={WATER} />
   <!-- A sea that is asked about lies under the land, so the land gives it its coast. -->
-  {#if sea?.d}<path d={sea.d} fill={WATER_HI} />{/if}
+  {#if sea?.d}
+    {#if sea.cut}<defs><clipPath id="{id}-sea"><path d={sea.cut} /></clipPath></defs>{/if}
+    <path d={sea.d} fill={WATER_HI} clip-path={sea.cut ? `url(#${id}-sea)` : undefined} />
+  {/if}
   {#each area.base as d, i (i)}
     <path {d} fill="#F3F4F6" stroke="#E4E7EB" stroke-width={unit} />
   {/each}

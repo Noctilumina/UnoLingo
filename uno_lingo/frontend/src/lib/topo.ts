@@ -28,6 +28,8 @@ export interface Place {
   under?: boolean
   /** Regions made of several parts (municipalities, woods): drawn without outlines. */
   soft?: boolean
+  /** For a sea drawn under the land: the part of the map it may light up in, when it reaches inland. */
+  cut?: string
 }
 
 export interface Area {
