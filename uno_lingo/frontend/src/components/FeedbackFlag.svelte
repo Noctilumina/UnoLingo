@@ -84,18 +84,27 @@
 {/if}
 
 <style>
+  /* As the other buttons in the practice bar. */
   .tool {
+    min-width: 0;
+    min-height: 56px;
+    padding: 0 2px;
+    border: 0;
+    border-radius: 14px;
+    background: transparent;
+    color: var(--ink-2);
     display: inline-flex;
     flex-direction: column;
     align-items: center;
-    gap: 3px;
-    padding: 4px 8px;
-    border: 0;
-    background: none;
-    font: inherit;
-    font-size: 11px;
-    color: var(--ink-2);
+    justify-content: center;
+    gap: 4px;
+    font: 500 11.5px Sora, sans-serif;
+    white-space: nowrap;
     cursor: pointer;
+  }
+  .tool:hover {
+    background: #f4f4f4;
+    color: var(--ink);
   }
   .tool.flagged {
     color: var(--bad);

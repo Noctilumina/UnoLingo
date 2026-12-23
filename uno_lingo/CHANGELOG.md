@@ -1,5 +1,11 @@
 # Wat is er nieuw
 
+## 0.27.0 – 23 december 2026
+
+- **Dezelfde knoppen bij elke oefening.** Ook bij Topografie, Cultuur en Geschiedenis staan nu boven elke vraag **Al bekend**, **Weet ik niet**, **Later** en **Feedback**, net als bij Nederlands.
+- **Al bekend** vraagt eerst of je het zeker weet; daarna telt het als geleerd. **Weet ik niet** laat het antwoord zien zonder dat het fout telt. **Later** bewaart de vraag voor over tien minuten.
+- Het spreekwoord "Al draagt een aap een gouden ring" kon niet worden opgeslagen. Dat werkt nu.
+
 ## 0.26.1 – 23 december 2026
 
 - **De Noordzee** kleurt bij een vraag niet meer de Westerschelde en de monden van de Oosterschelde en het Haringvliet mee in. Hij stopt nu bij de kust en de dammen.

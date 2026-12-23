@@ -127,6 +127,14 @@ let wrong (needed: int) (now: int64) (p: Progress) =
 /// "Later": come back after a while, no judgement.
 let later (now: int64) (p: Progress) = { p with Due = now + 10L * minute }
 
+/// "Al bekend": counts as learned straight away and rests like a learned item.
+let known (needed: int) (now: int64) (p: Progress) =
+    { p with
+        Reps = max p.Reps needed
+        Mastered = true
+        Due = now + reviewAfter
+        Seen = p.Seen + 1 }
+
 /// "Toon antwoord": not wrong, but the item returns soon.
 let shown (now: int64) (p: Progress) =
     { p with

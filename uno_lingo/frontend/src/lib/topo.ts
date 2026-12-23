@@ -104,9 +104,12 @@ export function loadArea(id: string): Promise<Area> {
   return cache.get(id)!
 }
 
+/** How a question ended: right, wrong, answer shown, marked as known, or put off for later. */
+export type Outcome = 'correct' | 'wrong' | 'shown' | 'known' | 'later'
+
 export const topoApi = {
   progress: (area: string) => get<PlaceProgress[]>(`api/topo/progress/${encodeURIComponent(area)}`),
-  answer: (itemId: string, outcome: 'correct' | 'wrong' | 'shown') => post<PlaceProgress>('api/topo/answer', { itemId, outcome }),
+  answer: (itemId: string, outcome: Outcome) => post<PlaceProgress>('api/topo/answer', { itemId, outcome }),
 }
 
 /** The kind whose places colour the map: provinces in the Netherlands, countries elsewhere. */

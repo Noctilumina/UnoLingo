@@ -6,12 +6,12 @@
    * mountain range. The server keeps the repetition schedule; the questions are made here.
    */
   import TopoMap from '../components/TopoMap.svelte'
-  import FeedbackFlag from '../components/FeedbackFlag.svelte'
+  import PracticeTools from '../components/PracticeTools.svelte'
   import CheckIn from '../components/CheckIn.svelte'
   import { practiceClock } from '../lib/checkIn.svelte'
   import Throbber from '../components/Throbber.svelte'
   import { go, links } from '../lib/router.svelte'
-  import { byId, kindInfo, loadArea, makeQuestion, nextPlace, topoApi, type Area, type Kind, type Place, type PlaceProgress, type Question } from '../lib/topo'
+  import { byId, kindInfo, loadArea, makeQuestion, nextPlace, topoApi, type Area, type Kind, type Outcome, type Place, type PlaceProgress, type Question } from '../lib/topo'
 
   let { areaId, kind }: { areaId: string; kind: string } = $props()
 
@@ -68,13 +68,25 @@
     result = null
   }
 
-  async function answer(outcome: 'correct' | 'wrong' | 'shown') {
+  async function send(outcome: Outcome) {
     if (!q) return
-    result = outcome === 'correct' ? 'right' : outcome
-    done++
-    pc.count(outcome === 'correct')
     const p = await topoApi.answer(q.place.id, outcome)
     progress = new Map(progress).set(p.itemId, p)
+  }
+
+  function answer(outcome: 'correct' | 'wrong' | 'shown') {
+    if (!q || result) return
+    result = outcome === 'correct' ? 'right' : outcome
+    done++
+    if (outcome !== 'shown') pc.count(outcome === 'correct')
+    send(outcome)
+  }
+
+  // "Al bekend" or "Later" in the bar above the question: on to the next one.
+  async function skip(outcome: 'known' | 'later') {
+    await send(outcome)
+    done++
+    proceed()
   }
 
   function pick(option: string) {
@@ -141,8 +153,8 @@
     {/if}
   </header>
   {#if q && !finished && !checkIn}
-    <!-- Feedback on this question, as in every course. -->
-    <div class="tools">{#key q.place.id + done}<FeedbackFlag {sessionId} itemId={q.place.id} {snapshot} fromTop={!!result} />{/key}</div>
+    <!-- The same bar as in every course: known, show the answer, later, feedback. -->
+    {#key q.place.id + done}<PracticeTools name={q.place.name} answered={!!result} onKnown={() => skip('known')} onShow={() => answer('shown')} onLater={() => skip('later')} {sessionId} itemId={q.place.id} {snapshot} />{/key}
   {/if}
 
   {#if finished}
@@ -176,14 +188,12 @@
               <button role="radio" aria-checked={picked === o} class="option {optionState(o)}" disabled={!!result} onclick={() => pick(o)}>{o}</button>
             {/each}
           </div>
-        {:else if !result}
-          <button class="text-link show" onclick={() => answer('shown')}>Weet ik niet</button>
         {/if}
       </main>
     {/key}
     {#if result}
       <div class="feedback {result}" role="status">
-        <h2>{result === 'right' ? 'Goed' : result === 'shown' ? 'Hier ligt het' : 'Niet goed'}</h2>
+        <h2>{result === 'right' ? 'Goed' : result === 'shown' ? (q.type === 'locate' ? 'Hier ligt het' : 'Het antwoord') : 'Niet goed'}</h2>
         <p>
           {#if q.type === 'capital'}<strong>{q.answer}</strong> is de hoofdstad van {q.show.name}.
           {:else if q.type === 'locate'}Dit is <strong>{q.place.name}</strong>{#if tapped && result === 'wrong'}; je tikte {tapped.name}{/if}.
@@ -236,12 +246,6 @@
   .count {
     font-size: 12px;
     color: var(--ink-3);
-  }
-  .tools {
-    display: flex;
-    justify-content: flex-end;
-    padding: 0 16px;
-    margin-bottom: -6px;
   }
   .ask {
     flex: 1;
@@ -311,9 +315,6 @@
   }
   .option.dim:disabled {
     opacity: 0.45;
-  }
-  .show {
-    align-self: center;
   }
   .feedback {
     position: sticky;

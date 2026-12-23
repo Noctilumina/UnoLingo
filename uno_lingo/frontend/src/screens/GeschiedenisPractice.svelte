@@ -5,7 +5,7 @@
    * "Wie is dit?" or about the event) or "put these four in order". After the answer a short
    * explanation whose words link to the dictionary, and the event on the timeline.
    */
-  import FeedbackFlag from '../components/FeedbackFlag.svelte'
+  import PracticeTools from '../components/PracticeTools.svelte'
   import CheckIn from '../components/CheckIn.svelte'
   import Throbber from '../components/Throbber.svelte'
   import Tijdbalk from '../components/Tijdbalk.svelte'
@@ -13,7 +13,7 @@
   import { go, links } from '../lib/router.svelte'
   import { linkWords } from '../lib/cultuur'
   import { geschiedenisApi, loadItems, makeQuestion, nextItem, tijdvak, yearText, type HistItem, type HistQuestion } from '../lib/geschiedenis'
-  import type { PlaceProgress } from '../lib/topo'
+  import type { Outcome, PlaceProgress } from '../lib/topo'
 
   let { tv }: { tv: number | null } = $props()
 
@@ -27,7 +27,7 @@
   let picked = $state<string | null>(null)
   // For an order question: the cards as the user put them.
   let cards = $state<HistItem[]>([])
-  let result = $state<'right' | 'wrong' | null>(null)
+  let result = $state<'right' | 'wrong' | 'shown' | null>(null)
   let done = $state(0)
   let finished = $state(false)
   let last: string | null = null
@@ -69,13 +69,32 @@
     result = null
   }
 
-  async function answer(ok: boolean) {
+  async function send(outcome: Outcome) {
+    if (!q) return
+    const p = await geschiedenisApi.answer(q.item.id, outcome)
+    progress = new Map(progress).set(p.itemId, p)
+  }
+
+  function answer(ok: boolean) {
     if (!q) return
     result = ok ? 'right' : 'wrong'
     done++
     pc.count(ok)
-    const p = await geschiedenisApi.answer(q.item.id, ok ? 'correct' : 'wrong')
-    progress = new Map(progress).set(p.itemId, p)
+    send(ok ? 'correct' : 'wrong')
+  }
+
+  // The bar above the question: show the answer (the cards fall into place), or skip it.
+  function showAnswer() {
+    if (result || !q) return
+    if (q.kind === 'order') cards = sorted(cards)
+    result = 'shown'
+    done++
+    send('shown')
+  }
+  async function skip(outcome: 'known' | 'later') {
+    await send(outcome)
+    done++
+    proceed()
   }
 
   function pick(option: string) {
@@ -159,7 +178,7 @@
     {/if}
   </header>
   {#if q && !finished && !checkIn}
-    <div class="tools">{#key q.item.id + done}<FeedbackFlag {sessionId} itemId={q.item.id} {snapshot} fromTop={!!result} />{/key}</div>
+    {#key q.item.id + done}<PracticeTools name={q.item.name} answered={!!result} onKnown={() => skip('known')} onShow={showAnswer} onLater={() => skip('later')} {sessionId} itemId={q.item.id} {snapshot} />{/key}
   {/if}
 
   {#if finished}
@@ -218,8 +237,8 @@
     {/key}
     {#if result}
       <div class="feedback {result}" role="status">
-        <h2>{result === 'right' ? 'Goed' : 'Niet goed'}</h2>
-        {#if q.kind === 'choice' && result === 'wrong'}<p>Het goede antwoord is <strong>{q.answer}</strong>.</p>{/if}
+        <h2>{result === 'right' ? 'Goed' : result === 'shown' ? 'Het antwoord' : 'Niet goed'}</h2>
+        {#if q.kind === 'choice' && result !== 'right'}<p>Het goede antwoord is <strong>{q.answer}</strong>.</p>{/if}
         {#if q.kind === 'order' && result === 'wrong'}<p>Zo is de goede volgorde: {rightOrder.map((c) => yearText(c.year)).join(', ')}.</p>{/if}
         <p class="sub"><strong>{q.item.name}</strong> · {q.item.sub}</p>
         <p class="text">
@@ -277,12 +296,6 @@
   .count {
     font-size: 12px;
     color: var(--ink-3);
-  }
-  .tools {
-    display: flex;
-    justify-content: flex-end;
-    padding: 0 16px;
-    margin-bottom: -6px;
   }
   .ask {
     flex: 1;

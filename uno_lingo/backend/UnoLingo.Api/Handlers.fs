@@ -633,14 +633,14 @@ let topoProgress (user: User) (area: string) : HttpHandler =
 [<CLIMutable>]
 type TopoAnswer = { ItemId: string; Outcome: string }
 
-/// One answer on a topography question: right, wrong or shown. The questions themselves are
+/// One answer on a topography, Cultuur or Geschiedenis question: right, wrong, shown, known or later. The questions themselves are
 /// made in the app from the map files; the server keeps the repetition schedule.
 let topoAnswer (user: User) : HttpHandler =
     fun next ctx ->
         task {
             let! req = ctx.BindJsonAsync<TopoAnswer>()
 
-            if String.IsNullOrWhiteSpace req.ItemId || req.ItemId.Length > 80 then
+            if String.IsNullOrWhiteSpace req.ItemId || req.ItemId.Length > 160 then
                 return! badRequest "unknown place" next ctx
             else
                 let t = now ()
@@ -649,6 +649,8 @@ let topoAnswer (user: User) : HttpHandler =
                     match req.Outcome with
                     | "correct" -> Learning.correct topoNeeded t p
                     | "shown" -> Learning.shown t p
+                    | "known" -> Learning.known topoNeeded t p
+                    | "later" -> Learning.later t p
                     | _ -> Learning.wrong topoNeeded t p
                 Db.saveTopo user.Id p'
                 return! json (topoJson p') next ctx

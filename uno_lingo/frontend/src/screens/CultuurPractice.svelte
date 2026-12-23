@@ -6,14 +6,14 @@
    * explanation whose words link to the dictionary. Sayings are asked from a card: what one means,
    * the missing word, or which one fits a meaning. The server keeps the repetition schedule.
    */
-  import FeedbackFlag from '../components/FeedbackFlag.svelte'
+  import PracticeTools from '../components/PracticeTools.svelte'
   import CheckIn from '../components/CheckIn.svelte'
   import { practiceClock } from '../lib/checkIn.svelte'
   import Throbber from '../components/Throbber.svelte'
   import { go, links } from '../lib/router.svelte'
   import { cultuurApi, GAP, linkWords, loadItems, makeQuestion, nextItem, topicOf, type CultureItem, type CultureQuestion } from '../lib/cultuur'
   import { speak } from '../lib/speak'
-  import type { PlaceProgress } from '../lib/topo'
+  import type { Outcome, PlaceProgress } from '../lib/topo'
 
   let { topic }: { topic: string } = $props()
 
@@ -25,7 +25,7 @@
   let progress = $state(new Map<string, PlaceProgress>())
   let q = $state<CultureQuestion | null>(null)
   let picked = $state<string | null>(null)
-  let result = $state<'right' | 'wrong' | null>(null)
+  let result = $state<'right' | 'wrong' | 'shown' | null>(null)
   let done = $state(0)
   let finished = $state(false)
   let last: string | null = null
@@ -64,15 +64,33 @@
     result = null
   }
 
-  async function pick(option: string) {
+  async function send(outcome: Outcome) {
+    if (!q) return
+    const p = await cultuurApi.answer(q.item.id, outcome)
+    progress = new Map(progress).set(p.itemId, p)
+  }
+
+  function pick(option: string) {
     if (result || !q) return
     picked = option
     const ok = option === q.answer
     result = ok ? 'right' : 'wrong'
     done++
     pc.count(ok)
-    const p = await cultuurApi.answer(q.item.id, ok ? 'correct' : 'wrong')
-    progress = new Map(progress).set(p.itemId, p)
+    send(ok ? 'correct' : 'wrong')
+  }
+
+  // The bar above the question: show the answer, or skip it as known or for later.
+  function showAnswer() {
+    if (result || !q) return
+    result = 'shown'
+    done++
+    send('shown')
+  }
+  async function skip(outcome: 'known' | 'later') {
+    await send(outcome)
+    done++
+    proceed()
   }
 
   function proceed() {
@@ -108,7 +126,7 @@
     {/if}
   </header>
   {#if q && !finished && !checkIn}
-    <div class="tools">{#key q.item.id + done}<FeedbackFlag {sessionId} itemId={q.item.id} {snapshot} fromTop={!!result} />{/key}</div>
+    {#key q.item.id + done}<PracticeTools name={q.item.name} answered={!!result} onKnown={() => skip('known')} onShow={showAnswer} onLater={() => skip('later')} {sessionId} itemId={q.item.id} {snapshot} />{/key}
   {/if}
 
   {#if finished}
@@ -152,8 +170,8 @@
     {/key}
     {#if result}
       <div class="feedback {result}" role="status">
-        <h2>{result === 'right' ? 'Goed' : 'Niet goed'}</h2>
-        {#if result === 'wrong'}<p>Het goede antwoord is <strong>{q.answer}</strong>.</p>{/if}
+        <h2>{result === 'right' ? 'Goed' : result === 'shown' ? 'Het antwoord' : 'Niet goed'}</h2>
+        {#if result !== 'right'}<p>Het goede antwoord is <strong>{q.answer}</strong>.</p>{/if}
         {#if q.item.saying}
           <p class="said">{q.item.name}</p>
           <h3 class="label-caps">Betekenis</h3>
@@ -218,12 +236,6 @@
   .count {
     font-size: 12px;
     color: var(--ink-3);
-  }
-  .tools {
-    display: flex;
-    justify-content: flex-end;
-    padding: 0 16px;
-    margin-bottom: -6px;
   }
   .ask {
     flex: 1;
