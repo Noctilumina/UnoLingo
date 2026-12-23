@@ -1,5 +1,9 @@
 # Wat is er nieuw
 
+## 0.28.2 – 23 december 2026
+
+- **Spreken stopt als jij op stop drukt.** Het luisteren stopt niet meer vanzelf als je even pauzeert, en een tik op stop maakt het meteen af.
+
 ## 0.28.1 – 23 december 2026
 
 - **De stopknop bij spreken werkt altijd.** Hij bleef soms hangen, zodat je de oefening niet af kon maken.

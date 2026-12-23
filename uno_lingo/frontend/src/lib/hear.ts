@@ -36,8 +36,9 @@ export type Phase = 'quiet' | 'speech' | 'processing'
  * Listens once, in Dutch. `onText` gets what is heard so far, `onPhase` what is going on; the
  * promise ends with all it heard, or fails with a reason ('not-allowed', 'no-speech',
  * 'audio-capture', 'deaf' when the browser never starts listening...).
- * Some browsers never end after stop() (or never start at all), so we do not wait for them:
- * a stop ends it soon with what was heard, and a browser that hears nothing in time gives up.
+ * It listens until stop(): when the browser ends by itself after a pause, it starts again and
+ * keeps what was heard. Some browsers never end after stop() (or never start at all), so we do not
+ * wait for them: a stop ends it at once with what was heard, and one that never starts gives up.
  */
 export function listen(onText: (s: string) => void, onPhase: (p: Phase) => void): { done: Promise<Heard>; stop: () => void } {
   const R = recognitionClass()!
@@ -52,6 +53,11 @@ export function listen(onText: (s: string) => void, onPhase: (p: Phase) => void)
   let failed: string | null = null
   let started = false
   let over = false
+  let stopping = false
+  // What earlier rounds heard, when the browser ended by itself and was started again.
+  const kept: string[] = []
+  const keptAlternatives: string[] = []
+  const all = () => [...kept, ...finals, interim].join(' ').replace(/\s+/g, ' ').trim()
   let finish: () => void = () => {}
   const timers: ReturnType<typeof setTimeout>[] = []
   const done = new Promise<Heard>((resolve, reject) => {
@@ -64,8 +70,8 @@ export function listen(onText: (s: string) => void, onPhase: (p: Phase) => void)
       } catch {
         // Already ended.
       }
-      const text = [...finals, interim].join(' ').trim()
-      if (text) resolve({ text, alternatives })
+      const text = all()
+      if (text) resolve({ text, alternatives: kept.length ? keptAlternatives : alternatives })
       else reject(new Error(failed ?? (started ? 'no-speech' : 'deaf')))
     }
     r.onresult = (e) => {
@@ -79,32 +85,53 @@ export function listen(onText: (s: string) => void, onPhase: (p: Phase) => void)
           for (let j = 1; j < res.length; j++) alternatives.push(res[j].transcript)
         } else interim += res[0].transcript
       }
-      onText([...finals, interim].join(' ').trim())
+      onText(all())
     }
     r.onaudiostart = () => (started = true)
     r.onspeechstart = () => {
       started = true
       if (!over) onPhase('speech')
     }
-    r.onspeechend = () => !over && onPhase('processing')
+    r.onspeechend = () => !over && !stopping && onPhase('quiet')
     r.onerror = (e) => (failed = e.error)
-    r.onend = () => finish()
+    r.onend = () => {
+      const fatal = failed && failed !== 'no-speech' && failed !== 'aborted'
+      if (stopping || over || fatal || !started) return finish()
+      // Ended by itself after a pause: keep what was heard and listen on.
+      const round = [...finals, interim].join(' ').trim()
+      if (round) kept.push(round)
+      keptAlternatives.push(...alternatives)
+      finals = []
+      alternatives = []
+      interim = ''
+      failed = null
+      try {
+        r.start()
+        onPhase('quiet')
+      } catch {
+        finish()
+      }
+    }
   })
   onPhase('quiet')
   r.start()
   // A browser that has the button but never listens: give up after a few seconds.
   timers.push(setTimeout(() => !started && finish(), 5000))
+  // Nobody needs more than a minute for one sentence.
+  timers.push(setTimeout(() => finish(), 60_000))
   return {
     done,
     stop: () => {
-      if (over) return
+      if (over || stopping) return
+      stopping = true
       onPhase('processing')
       try {
         r.stop()
       } catch {
         // Not running.
       }
-      timers.push(setTimeout(finish, 1500))
+      // A moment for the last words to come in, then done, whatever the browser does.
+      timers.push(setTimeout(finish, 700))
     },
   }
 }
