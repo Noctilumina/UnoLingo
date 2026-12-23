@@ -36,8 +36,8 @@ export type Phase = 'quiet' | 'speech' | 'processing'
  * Listens once, in Dutch. `onText` gets what is heard so far, `onPhase` what is going on; the
  * promise ends with all it heard, or fails with a reason ('not-allowed', 'no-speech',
  * 'audio-capture', 'deaf' when the browser never starts listening...).
- * It listens until stop(): when the browser ends by itself after a pause, it starts again and
- * keeps what was heard. Some browsers never end after stop() (or never start at all), so we do not
+ * It listens until stop(), or until two seconds pass without new words once something was said:
+ * when the browser ends by itself after a pause, it starts again and keeps what was heard. Some browsers never end after stop() (or never start at all), so we do not
  * wait for them: a stop ends it at once with what was heard, and one that never starts gives up.
  */
 export function listen(onText: (s: string) => void, onPhase: (p: Phase) => void): { done: Promise<Heard>; stop: () => void } {
@@ -54,6 +54,13 @@ export function listen(onText: (s: string) => void, onPhase: (p: Phase) => void)
   let started = false
   let over = false
   let stopping = false
+  let silence: ReturnType<typeof setTimeout> | undefined
+  // Two seconds without new words after the learner began: done.
+  const quietFor = 2000
+  const waitForSilence = () => {
+    clearTimeout(silence)
+    if (all()) silence = setTimeout(() => stop(), quietFor)
+  }
   // What earlier rounds heard, when the browser ended by itself and was started again.
   const kept: string[] = []
   const keptAlternatives: string[] = []
@@ -65,6 +72,7 @@ export function listen(onText: (s: string) => void, onPhase: (p: Phase) => void)
       if (over) return
       over = true
       timers.forEach(clearTimeout)
+      clearTimeout(silence)
       try {
         r.abort()
       } catch {
@@ -86,6 +94,7 @@ export function listen(onText: (s: string) => void, onPhase: (p: Phase) => void)
         } else interim += res[0].transcript
       }
       onText(all())
+      waitForSilence()
     }
     r.onaudiostart = () => (started = true)
     r.onspeechstart = () => {
@@ -119,21 +128,20 @@ export function listen(onText: (s: string) => void, onPhase: (p: Phase) => void)
   timers.push(setTimeout(() => !started && finish(), 5000))
   // Nobody needs more than a minute for one sentence.
   timers.push(setTimeout(() => finish(), 60_000))
-  return {
-    done,
-    stop: () => {
-      if (over || stopping) return
-      stopping = true
-      onPhase('processing')
-      try {
-        r.stop()
-      } catch {
-        // Not running.
-      }
-      // A moment for the last words to come in, then done, whatever the browser does.
-      timers.push(setTimeout(finish, 700))
-    },
+  function stop() {
+    if (over || stopping) return
+    stopping = true
+    clearTimeout(silence)
+    onPhase('processing')
+    try {
+      r.stop()
+    } catch {
+      // Not running.
+    }
+    // A moment for the last words to come in, then done, whatever the browser does.
+    timers.push(setTimeout(finish, 700))
   }
+  return { done, stop }
 }
 
 /** Records the microphone until stopped; ends with a playable URL of the recording. */

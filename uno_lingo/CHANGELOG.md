@@ -1,5 +1,9 @@
 # Wat is er nieuw
 
+## 0.28.3 – 23 december 2026
+
+- **Spreken stopt ook vanzelf** als je twee seconden niets meer zegt. Op stop drukken kan nog steeds.
+
 ## 0.28.2 – 23 december 2026
 
 - **Spreken stopt als jij op stop drukt.** Het luisteren stopt niet meer vanzelf als je even pauzeert, en een tik op stop maakt het meteen af.
