@@ -94,7 +94,7 @@
     <path d={c.d} fill={c.id === show?.id ? HI : GREY} fill-opacity={c.id === show?.id ? 1 : 0.45} stroke={c.id === show?.id ? HI : GREY} stroke-opacity={c.id === show?.id ? 1 : 0.45} stroke-width={unit * 2.4} stroke-linejoin="round" />
   {/each}
   <!-- Rivers, canals and harbours inside the land, which the province shapes cover. -->
-  {#if area.wet}<path d={area.wet} fill={WATER} />{/if}
+  {#if area.wet}<path d={area.wet} fill={WATER} stroke="#A9CBEC" stroke-width={unit * 0.7} stroke-linejoin="round" />{/if}
   {#each lakes as w (w.id)}
     <path d={w.d} fill={w.id === show?.id ? WATER_HI : WATER} stroke={w.id === show?.id ? RIVER_HI : 'none'} stroke-width={unit * 0.8} />
   {/each}

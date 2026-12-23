@@ -187,6 +187,23 @@ const capitalOf = (a3) =>
       for (const [name, ls] of Object.entries(parts)) if (ls.length) dutchRivers.push({ name, geometry: { type: 'MultiLineString', coordinates: ls } })
     } else if (riverNames[n]) dutchRivers.push({ name: riverNames[n], geometry: f.geometry })
   }
+  // From Rotterdam to the sea the Natural Earth line runs beside the real Nieuwe Maas and Nieuwe
+  // Waterweg and is drawn far wider than they are; there the water layer from TOP250NL shows them.
+  const seaward = ([x, y]) => x < 4.47 && y > 51.85 && y < 52.05
+  for (const r of dutchRivers) {
+    const cut = []
+    for (const l of lines(r.geometry)) {
+      let run = []
+      for (const pt of l) {
+        if (seaward(pt)) {
+          if (run.length > 1) cut.push(run)
+          run = []
+        } else run.push(pt)
+      }
+      if (run.length > 1) cut.push(run)
+    }
+    r.geometry = { type: 'MultiLineString', coordinates: cut }
+  }
   // ---------------------------------------------------------------- water, smaller rivers, landscapes
   // Each is kept in longitude and latitude here and drawn into every map it belongs to.
   const gemeenten = load('gemeente.geojson')

@@ -1,5 +1,9 @@
 # Wat is er nieuw
 
+## 0.25.3 – 23 december 2026
+
+- **De Nieuwe Waterweg** bij Rotterdam is nu zo breed als hij echt is. De dikke rivierlijn erlangs is weg, en smalle rivieren, kanalen en havens hebben een dun blauw randje, zodat je ze goed ziet.
+
 ## 0.25.2 – 22 december 2026
 
 - **Bij "Welke stad is dit?"** staan de andere steden van de provincie nu in grijs op de kaart, zodat je weet waar je bent.
