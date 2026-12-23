@@ -15,6 +15,9 @@ type Recognition = {
   onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }> & { isFinal: boolean }> }) => void) | null
   onerror: ((e: { error: string }) => void) | null
   onend: (() => void) | null
+  onaudiostart: (() => void) | null
+  onspeechstart: (() => void) | null
+  onspeechend: (() => void) | null
 }
 
 function recognitionClass(): (new () => Recognition) | null {
@@ -26,12 +29,17 @@ export const canRecognise = () => !!recognitionClass()
 export const canRecord = () => typeof MediaRecorder !== 'undefined' && !!navigator.mediaDevices?.getUserMedia
 
 export type Heard = { text: string; alternatives: string[] }
+/** What the listening is doing: waiting for a voice, hearing one, or working out what was said. */
+export type Phase = 'quiet' | 'speech' | 'processing'
 
 /**
- * Listens once, in Dutch. `onText` gets what is heard so far; the promise ends with all it heard,
- * or fails with the browser's reason ('not-allowed', 'no-speech', 'audio-capture', 'network'...).
+ * Listens once, in Dutch. `onText` gets what is heard so far, `onPhase` what is going on; the
+ * promise ends with all it heard, or fails with a reason ('not-allowed', 'no-speech',
+ * 'audio-capture', 'deaf' when the browser never starts listening...).
+ * Some browsers never end after stop() (or never start at all), so we do not wait for them:
+ * a stop ends it soon with what was heard, and a browser that hears nothing in time gives up.
  */
-export function listen(onText: (s: string) => void): { done: Promise<Heard>; stop: () => void } {
+export function listen(onText: (s: string) => void, onPhase: (p: Phase) => void): { done: Promise<Heard>; stop: () => void } {
   const R = recognitionClass()!
   const r = new R()
   r.lang = 'nl-NL'
@@ -42,7 +50,24 @@ export function listen(onText: (s: string) => void): { done: Promise<Heard>; sto
   let alternatives: string[] = []
   let interim = ''
   let failed: string | null = null
+  let started = false
+  let over = false
+  let finish: () => void = () => {}
+  const timers: ReturnType<typeof setTimeout>[] = []
   const done = new Promise<Heard>((resolve, reject) => {
+    finish = () => {
+      if (over) return
+      over = true
+      timers.forEach(clearTimeout)
+      try {
+        r.abort()
+      } catch {
+        // Already ended.
+      }
+      const text = [...finals, interim].join(' ').trim()
+      if (text) resolve({ text, alternatives })
+      else reject(new Error(failed ?? (started ? 'no-speech' : 'deaf')))
+    }
     r.onresult = (e) => {
       finals = []
       alternatives = []
@@ -56,15 +81,32 @@ export function listen(onText: (s: string) => void): { done: Promise<Heard>; sto
       }
       onText([...finals, interim].join(' ').trim())
     }
-    r.onerror = (e) => (failed = e.error)
-    r.onend = () => {
-      const text = [...finals, interim].join(' ').trim()
-      if (text) resolve({ text, alternatives })
-      else reject(new Error(failed ?? 'no-speech'))
+    r.onaudiostart = () => (started = true)
+    r.onspeechstart = () => {
+      started = true
+      if (!over) onPhase('speech')
     }
+    r.onspeechend = () => !over && onPhase('processing')
+    r.onerror = (e) => (failed = e.error)
+    r.onend = () => finish()
   })
+  onPhase('quiet')
   r.start()
-  return { done, stop: () => r.stop() }
+  // A browser that has the button but never listens: give up after a few seconds.
+  timers.push(setTimeout(() => !started && finish(), 5000))
+  return {
+    done,
+    stop: () => {
+      if (over) return
+      onPhase('processing')
+      try {
+        r.stop()
+      } catch {
+        // Not running.
+      }
+      timers.push(setTimeout(finish, 1500))
+    },
+  }
 }
 
 /** Records the microphone until stopped; ends with a playable URL of the recording. */

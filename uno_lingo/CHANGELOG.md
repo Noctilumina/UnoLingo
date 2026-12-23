@@ -1,5 +1,11 @@
 # Wat is er nieuw
 
+## 0.28.1 – 23 december 2026
+
+- **De stopknop bij spreken werkt altijd.** Hij bleef soms hangen, zodat je de oefening niet af kon maken.
+- **Lijntjes die meebewegen** terwijl je praat, en een rustige golf terwijl wordt uitgezocht wat je zei. De uitlegtekst is weg.
+- Luistert je browser niet mee, dan neemt de volgende tik je op, zodat je jezelf terug kunt luisteren.
+
 ## 0.28.0 – 23 december 2026
 
 - **Spreekoefeningen luisteren nu echt.** Tik op de microfoon, zeg de zin en tik nog eens (of stop gewoon met praten). Je ziet wat er gehoord is, en woorden die niet goed doorkwamen zijn rood onderstreept. Klopt het oordeel niet, dan kies je zelf.

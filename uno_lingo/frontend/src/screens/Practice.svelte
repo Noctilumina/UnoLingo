@@ -18,7 +18,7 @@
   import { go, links } from '../lib/router.svelte'
   import { currentSession, endSession } from '../lib/session.svelte'
   import { wordTypes } from '../lib/wordTypes'
-  import { canRecognise, canRecord, compare, goodEnough, listen, record } from '../lib/hear'
+  import { canRecognise, canRecord, compare, goodEnough, listen, record, type Phase } from '../lib/hear'
 
   let { focus }: { focus: string } = $props()
   // A requested word or form is practised once; after that the normal stream continues.
@@ -45,6 +45,9 @@
   let marks = $state<{ word: string; heard: boolean }[] | null>(null)
   let myRecording = $state<string | null>(null)
   let micNote = $state('')
+  let phase = $state<Phase>('quiet')
+  // A browser that offers recognition but never listens: record instead for the rest of the visit.
+  let recogniserDeaf = false
   let stopHearing: (() => void) | null = null
   const heardWell = $derived(marks ? goodEnough(marks) : null)
   let result = $state<Result | null>(null)
@@ -273,11 +276,14 @@
     const id = exercise.itemId
     const answer = exercise.answer
     micNote = ''
-    if (canRecognise()) {
+    if (canRecognise() && !recogniserDeaf) {
       hearing = 'listening'
       heardText = ''
       try {
-        const l = listen((t) => exercise?.itemId === id && (heardText = t))
+        const l = listen(
+          (t) => exercise?.itemId === id && (heardText = t),
+          (p) => exercise?.itemId === id && (phase = p),
+        )
         stopHearing = l.stop
         const h = await l.done
         if (exercise?.itemId !== id) return
@@ -295,6 +301,8 @@
               ? 'Ik hoorde niets. Tik op de microfoon en zeg het nog eens.'
               : why === 'audio-capture'
                 ? 'Er is geen microfoon gevonden.'
+                : why === 'deaf' && canRecord()
+                  ? ((recogniserDeaf = true), 'Je browser kan hier niet meeluisteren. Tik op de microfoon om jezelf op te nemen.')
                 : 'Luisteren lukte niet. Probeer het nog eens, of beoordeel jezelf.'
       } finally {
         stopHearing = null
@@ -303,8 +311,10 @@
       try {
         const r = await record()
         hearing = 'recording'
+        phase = 'speech'
         stopHearing = async () => {
           stopHearing = null
+          phase = 'processing'
           const url = await r.stop()
           if (exercise?.itemId !== id) return URL.revokeObjectURL(url)
           myRecording = url
@@ -670,20 +680,21 @@
         {:else if exercise.kind === 'speaking'}
           <section class="speak">
             {#if hearing !== 'done'}
-              <button class={['mic', { live: hearing !== 'idle' }]} onclick={mic} aria-label={hearing === 'idle' ? 'Inspreken' : 'Stoppen'}>
+              <button class={['mic', { live: hearing !== 'idle' && phase !== 'processing' }]} onclick={mic} aria-label={hearing === 'idle' ? 'Inspreken' : 'Stoppen'}>
                 {#if hearing === 'idle'}
                   <svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>
                 {:else}
                   <svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2" /></svg>
                 {/if}
               </button>
-              {#if hearing === 'listening'}
-                <span class="muted">Ik luister… Zeg het en tik als je klaar bent.</span>
-                {#if heardText}<p class="heard">{heardText}</p>{/if}
-              {:else if hearing === 'recording'}
-                <span class="muted">Opnemen… Tik als je klaar bent.</span>
-              {:else}
+              {#if hearing === 'idle'}
                 <span class="muted">Tik op de microfoon en zeg het hardop</span>
+              {:else}
+                <!-- Lines that move with the voice; a slow wave while what was said is worked out. -->
+                <span class={['wave', phase]} role="status" aria-label={phase === 'processing' ? 'Bezig met verwerken' : 'Luistert'}>
+                  {#each Array(7) as _, i (i)}<i style:animation-delay="{i * 0.11}s"></i>{/each}
+                </span>
+                {#if heardText}<p class="heard">{heardText}</p>{/if}
               {/if}
               {#if micNote}
                 <p class="mic-note">{micNote}</p>
@@ -1347,6 +1358,40 @@
     50% {
       box-shadow: 0 0 0 20px #f7dede;
     }
+  }
+  .wave {
+    height: 36px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .wave i {
+    width: 5px;
+    height: 8px;
+    border-radius: 3px;
+    background: var(--ink);
+    animation: wave 0.9s ease-in-out infinite;
+  }
+  .wave.quiet i {
+    animation-name: wave-quiet;
+    animation-duration: 1.6s;
+  }
+  .wave.processing i {
+    background: var(--ink-3);
+    animation-name: wave-busy;
+    animation-duration: 1s;
+  }
+  @keyframes wave {
+    0%, 100% { height: 8px; }
+    50% { height: 34px; }
+  }
+  @keyframes wave-quiet {
+    0%, 100% { height: 6px; }
+    50% { height: 12px; }
+  }
+  @keyframes wave-busy {
+    0%, 100% { height: 6px; opacity: 0.4; }
+    50% { height: 18px; opacity: 1; }
   }
   .heard {
     margin: 0;
