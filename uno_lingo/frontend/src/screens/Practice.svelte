@@ -530,6 +530,7 @@
         role="switch"
         aria-checked={!quiet.on}
         aria-label="Spreekoefeningen"
+        title={quiet.on ? 'Spreekoefeningen staan uit' : 'Spreekoefeningen staan aan'}
         onclick={toggleQuiet}
       >
         {#if quiet.on}
@@ -537,7 +538,6 @@
         {:else}
           <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>
         {/if}
-        <span class="speak-label">Spreekoefeningen</span>
         <span class="mini" aria-hidden="true"><span></span></span>
       </button>
     {/if}
@@ -1069,10 +1069,10 @@
     flex-shrink: 0;
     height: 36px;
     margin-left: -6px;
-    padding: 0 6px 0 9px;
+    padding: 0 5px 0 8px;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
     border: 1px solid var(--line-strong);
     border-radius: 18px;
     background: none;
@@ -1109,12 +1109,7 @@
   .speak-switch.on .mini span {
     transform: translateX(10px);
   }
-  @media (max-width: 360px) {
-    .speak-label {
-      display: none;
-    }
-  }
-  .quiet-note {
+.quiet-note {
     position: absolute;
     top: 66px;
     left: 50%;

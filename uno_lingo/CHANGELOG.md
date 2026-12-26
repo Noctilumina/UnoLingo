@@ -1,5 +1,9 @@
 # Wat is er nieuw
 
+## 0.29.3 – 26 december 2026
+
+- **De schakelaar voor spreekoefeningen is nu klein:** alleen een microfoon met een schakelaartje, zodat je voortgang weer de ruimte heeft. Is de microfoon doorgestreept, dan staan de spreekoefeningen uit.
+
 ## 0.29.2 – 26 december 2026
 
 - **Duidelijker: de knop linksboven heet nu Spreekoefeningen**, met een schakelaar zoals bij Profiel. Zet je hem uit, dan slaan we de spreekoefeningen over tot je hem weer aanzet. Staan ze bij Profiel helemaal uit, dan zie je de knop niet.
