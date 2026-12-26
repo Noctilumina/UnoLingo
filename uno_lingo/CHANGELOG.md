@@ -1,5 +1,9 @@
 # Wat is er nieuw
 
+## 0.29.2 – 26 december 2026
+
+- **Duidelijker: de knop linksboven heet nu Spreekoefeningen**, met een schakelaar zoals bij Profiel. Zet je hem uit, dan slaan we de spreekoefeningen over tot je hem weer aanzet. Staan ze bij Profiel helemaal uit, dan zie je de knop niet.
+
 ## 0.29.1 – 26 december 2026
 
 - Het testpaneel voor ontwikkelaars werkt nu ook op het eigen adres van Uno Lingo, niet alleen in de zijbalk van Home Assistant.

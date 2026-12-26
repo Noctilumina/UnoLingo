@@ -340,11 +340,14 @@
 
   // "Ik kan nu niet praten": a switch at the top. On, the speaking exercises are skipped until it is off.
   let quietNote = $state('')
+  // Speaking off in Profiel: then there is nothing to switch here.
+  let speakingSetting = $state(true)
+  api.settings().then((st) => (speakingSetting = st.speaking))
   let quietTimer: ReturnType<typeof setTimeout> | undefined
   async function toggleQuiet() {
     quiet.on = !quiet.on
     saveQuiet()
-    quietNote = quiet.on ? 'Geen spreekoefeningen tot je dit weer uitzet' : 'Spreekoefeningen komen weer langs'
+    quietNote = quiet.on ? 'Spreekoefeningen staan uit tot je ze weer aanzet' : 'Spreekoefeningen staan weer aan'
     clearTimeout(quietTimer)
     quietTimer = setTimeout(() => (quietNote = ''), 3000)
     // Standing on a speaking exercise: on to the next one, without it counting.
@@ -520,21 +523,24 @@
     <a class="close" href={exitHref} aria-label="Stoppen met oefenen">
       <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
     </a>
-    <button
-      class={['quiet', { on: quiet.on }]}
-      role="switch"
-      aria-checked={quiet.on}
-      aria-label="Ik kan nu niet praten"
-      title="Ik kan nu niet praten"
-      onclick={toggleQuiet}
-    >
-      {#if quiet.on}
-        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M9 9v3a3 3 0 0 0 5.1 2.1M15 9.3V6a3 3 0 0 0-5.9-.7M19 11a7 7 0 0 1-1.2 3.9M5 11a7 7 0 0 0 11 5.7M12 18v3" /></svg>
-        <span>Niet praten</span>
-      {:else}
-        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>
-      {/if}
-    </button>
+    <!-- Spreekoefeningen for now: a switch, on unless the learner cannot talk right now. Hidden when they are off in Profiel. -->
+    {#if speakingSetting}
+      <button
+        class={['speak-switch', { on: !quiet.on }]}
+        role="switch"
+        aria-checked={!quiet.on}
+        aria-label="Spreekoefeningen"
+        onclick={toggleQuiet}
+      >
+        {#if quiet.on}
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M9 9v3a3 3 0 0 0 5.1 2.1M15 9.3V6a3 3 0 0 0-5.9-.7M19 11a7 7 0 0 1-1.2 3.9M5 11a7 7 0 0 0 11 5.7M12 18v3" /></svg>
+        {:else}
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>
+        {/if}
+        <span class="speak-label">Spreekoefeningen</span>
+        <span class="mini" aria-hidden="true"><span></span></span>
+      </button>
+    {/if}
     {#if exercise && info && !checkIn}
       <!-- One bar per item: a new question shows its own progress at once, only an answer animates. -->
       {#key exercise.itemId}
@@ -1059,30 +1065,54 @@
     background: rgba(255, 255, 255, 0.95);
     border-bottom: 1px solid var(--line);
   }
-  .quiet {
+  .speak-switch {
     flex-shrink: 0;
     height: 36px;
-    min-width: 36px;
     margin-left: -6px;
-    padding: 0 9px;
+    padding: 0 6px 0 9px;
     display: inline-flex;
     align-items: center;
-    justify-content: center;
     gap: 6px;
     border: 1px solid var(--line-strong);
     border-radius: 18px;
     background: none;
     color: var(--ink-2);
     font: inherit;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 600;
     white-space: nowrap;
     cursor: pointer;
   }
-  .quiet.on {
+  .speak-switch.on {
+    color: var(--ink);
+  }
+  .mini {
+    width: 28px;
+    height: 18px;
+    flex-shrink: 0;
+    padding: 2px;
+    display: flex;
+    border-radius: 9px;
+    background: var(--line-strong);
+    transition: background 150ms;
+  }
+  .mini span {
+    width: 14px;
+    height: 14px;
+    border-radius: 7px;
+    background: #fff;
+    transition: transform 150ms;
+  }
+  .speak-switch.on .mini {
     background: var(--ink);
-    border-color: var(--ink);
-    color: #fff;
+  }
+  .speak-switch.on .mini span {
+    transform: translateX(10px);
+  }
+  @media (max-width: 360px) {
+    .speak-label {
+      display: none;
+    }
   }
   .quiet-note {
     position: absolute;
