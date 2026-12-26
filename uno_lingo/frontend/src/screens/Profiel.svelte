@@ -22,6 +22,26 @@
     save()
   }
   import Confetti from '../components/Confetti.svelte'
+  import SpeechLab from '../components/SpeechLab.svelte'
+  import { askMic, checkMic, mic } from '../lib/mic.svelte'
+
+  checkMic()
+  let asking = $state(false)
+  async function giveMic() {
+    asking = true
+    await askMic()
+    asking = false
+  }
+  const micText = $derived(
+    {
+      granted: 'Toegestaan. Bij spreekoefeningen kan Uno Lingo meeluisteren.',
+      prompt: 'Nog niet gevraagd. Tik op Toestaan, je browser vraagt het dan.',
+      unknown: 'Tik op Toestaan, je browser vraagt het dan.',
+      denied: 'Geweigerd. Zet hem weer aan bij de site-instellingen van je browser (het slotje naast het adres).',
+      blocked: 'In de zijbalk van Home Assistant mag Uno Lingo de microfoon niet gebruiken. Open Uno Lingo op zijn eigen adres om te spreken.',
+      unsupported: 'Deze browser of dit adres kan de microfoon niet gebruiken.',
+    }[mic.state],
+  )
   import Milestone from '../components/Milestone.svelte'
 
   // Try the celebration without learning a word first.
@@ -121,6 +141,15 @@
           >
         </div>
       {/each}
+      <div class="row">
+        <span class="row-main">
+          <span class="row-title toggle-title">Microfoon</span>
+          <span class="row-sub">{micText}</span>
+        </span>
+        {#if mic.state !== 'granted' && mic.state !== 'blocked' && mic.state !== 'unsupported'}
+          <button class="btn-secondary mic-button" disabled={asking} onclick={giveMic}>{mic.state === 'denied' ? 'Opnieuw' : 'Toestaan'}</button>
+        {/if}
+      </div>
     </section>
 
     <section>
@@ -293,6 +322,13 @@
     {/if}
   </section>
 
+  {#if app.user?.developer}
+    <section>
+      <h2 class="label-caps">Ontwikkelaar: spraak testen</h2>
+      <SpeechLab />
+    </section>
+  {/if}
+
   <section>
     <h2 class="label-caps">Over Uno Lingo</h2>
     <a class="row about" href={links.nieuw()}>
@@ -380,6 +416,12 @@
     flex-direction: column;
     gap: 8px;
     padding: 12px 0 4px;
+  }
+  .mic-button {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 0;
+    padding: 0 18px;
   }
   .try-buttons {
     display: flex;

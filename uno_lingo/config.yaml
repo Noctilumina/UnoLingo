@@ -1,5 +1,5 @@
 name: Uno Lingo
-version: "0.28.3"
+version: "0.29.1"
 slug: uno_lingo
 description: Nederlands leren, woord voor woord.
 url: https://github.com/Noctilumina/UnoLingo
@@ -16,6 +16,8 @@ panel_title: Uno Lingo
 options:
   public_url: ""
   ha_url: ""
+  developers: ""
 schema:
   public_url: str?
   ha_url: str?
+  developers: str?

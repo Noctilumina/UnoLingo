@@ -376,7 +376,11 @@ let putSettings (user: User) : HttpHandler =
 // ---------------------------------------------------------------- practice
 
 [<CLIMutable>]
-type NextRequest = { Focus: string; LastItem: string }
+type NextRequest =
+    { Focus: string
+      LastItem: string
+      /// "Ik kan nu niet praten": no speaking exercises for now.
+      Quiet: bool }
 
 [<CLIMutable>]
 type AnswerRequest =
@@ -455,11 +459,13 @@ let nextExercise (dict: Dictionary) (user: User) : HttpHandler =
             let t = now ()
             let last = if String.IsNullOrEmpty req.LastItem then None else Some req.LastItem
 
-            match Learning.next dict st.Settings st.Progress st.Known st.Queued (parseFocus req.Focus) last t with
+            let settings = { st.Settings with Speaking = st.Settings.Speaking && not req.Quiet }
+
+            match Learning.next dict settings st.Progress st.Known st.Queued (parseFocus req.Focus) last t with
             | None -> return! json {| ``done`` = true |} next ctx
             | Some item ->
                 let reps = Map.tryFind item.Id st.Progress |> Option.map _.Reps |> Option.defaultValue 0
-                let ex = Exercises.create dict st.Settings reps t item
+                let ex = Exercises.create dict settings reps t item
                 // A flag the learner set earlier shows again, so it can be taken back.
                 let flag =
                     Db.flagOfItem user.Id item.Id

@@ -5,6 +5,8 @@ export interface User {
   id: string
   name: string
   displayName: string
+  /** Sees the developer tools: running locally, or named in the add-on's developers option. */
+  developer?: boolean
 }
 
 export type Status = 'new' | 'busy' | 'learned'
@@ -216,8 +218,8 @@ export const api = {
   recent: () => get<LemmaRow[]>('api/recent'),
   settings: () => get<Settings>('api/settings'),
   saveSettings: (s: Settings) => call<Settings>('PUT', 'api/settings', s),
-  next: (focus: string, lastItem: string) =>
-    post<{ done: boolean; exercise?: Exercise; flag?: { id: string; reason: string } | null }>('api/practice/next', { focus, lastItem }),
+  next: (focus: string, lastItem: string, quiet = false) =>
+    post<{ done: boolean; exercise?: Exercise; flag?: { id: string; reason: string } | null }>('api/practice/next', { focus, lastItem, quiet }),
   answer: (sessionId: string, ex: Exercise, answer: string) =>
     post<Feedback>('api/practice/answer', {
       sessionId,

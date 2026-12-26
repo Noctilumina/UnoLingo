@@ -19,6 +19,8 @@
   import { currentSession, endSession } from '../lib/session.svelte'
   import { wordTypes } from '../lib/wordTypes'
   import { canRecognise, canRecord, compare, goodEnough, listen, record, type Phase } from '../lib/hear'
+  import { quiet, saveQuiet } from '../lib/quiet.svelte'
+  import { askMic, checkMic, frameBlocksMic, mic as micPermission } from '../lib/mic.svelte'
 
   let { focus }: { focus: string } = $props()
   // A requested word or form is practised once; after that the normal stream continues.
@@ -131,7 +133,7 @@
     busy = true
     if (!firstLoad) pending = 'next'
     const started = Date.now()
-    const res = await api.next(currentFocus, lastItem)
+    const res = await api.next(currentFocus, lastItem, quiet.on)
     if (firstLoad) await new Promise((r) => setTimeout(r, Math.max(0, minimumLoadingMs - (Date.now() - started))))
     if (currentFocus.startsWith('item:')) currentFocus = ''
     selected = null
@@ -276,6 +278,12 @@
     const id = exercise.itemId
     const answer = exercise.answer
     micNote = ''
+    // Ask for the microphone first, so the browser's question does not run into the listening.
+    if (micPermission.state !== 'granted') {
+      const state = await checkMic()
+      if (state === 'prompt' || state === 'unknown') await askMic()
+      if (exercise?.itemId !== id) return
+    }
     if (canRecognise() && !recogniserDeaf) {
       hearing = 'listening'
       heardText = ''
@@ -295,8 +303,10 @@
         const why = e instanceof Error ? e.message : String(e)
         hearing = 'idle'
         micNote =
-          why === 'not-allowed' || why === 'service-not-allowed'
-            ? 'Uno Lingo mag de microfoon niet gebruiken. Sta het toe in je browser, of beoordeel jezelf.'
+          (why === 'not-allowed' || why === 'service-not-allowed') && frameBlocksMic()
+            ? 'In de zijbalk van Home Assistant mag Uno Lingo de microfoon niet gebruiken. Open Uno Lingo op zijn eigen adres, of beoordeel jezelf.'
+            : why === 'not-allowed' || why === 'service-not-allowed'
+            ? 'Uno Lingo mag de microfoon niet gebruiken. Geef toestemming bij Profiel, of beoordeel jezelf.'
             : why === 'no-speech' || why === 'aborted'
               ? 'Ik hoorde niets. Tik op de microfoon en zeg het nog eens.'
               : why === 'audio-capture'
@@ -321,9 +331,24 @@
           hearing = 'done'
         }
       } catch {
-        micNote = 'Uno Lingo mag de microfoon niet gebruiken. Sta het toe in je browser, of beoordeel jezelf.'
+        micNote = frameBlocksMic()
+          ? 'In de zijbalk van Home Assistant mag Uno Lingo de microfoon niet gebruiken. Open Uno Lingo op zijn eigen adres, of beoordeel jezelf.'
+          : 'Uno Lingo mag de microfoon niet gebruiken. Geef toestemming bij Profiel, of beoordeel jezelf.'
       }
     } else hearing = 'done'
+  }
+
+  // "Ik kan nu niet praten": a switch at the top. On, the speaking exercises are skipped until it is off.
+  let quietNote = $state('')
+  let quietTimer: ReturnType<typeof setTimeout> | undefined
+  async function toggleQuiet() {
+    quiet.on = !quiet.on
+    saveQuiet()
+    quietNote = quiet.on ? 'Geen spreekoefeningen tot je dit weer uitzet' : 'Spreekoefeningen komen weer langs'
+    clearTimeout(quietTimer)
+    quietTimer = setTimeout(() => (quietNote = ''), 3000)
+    // Standing on a speaking exercise: on to the next one, without it counting.
+    if (quiet.on && exercise?.kind === 'speaking' && !result && !busy) await load()
   }
 
   async function speakVerdict(good: boolean) {
@@ -495,6 +520,21 @@
     <a class="close" href={exitHref} aria-label="Stoppen met oefenen">
       <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
     </a>
+    <button
+      class={['quiet', { on: quiet.on }]}
+      role="switch"
+      aria-checked={quiet.on}
+      aria-label="Ik kan nu niet praten"
+      title="Ik kan nu niet praten"
+      onclick={toggleQuiet}
+    >
+      {#if quiet.on}
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M9 9v3a3 3 0 0 0 5.1 2.1M15 9.3V6a3 3 0 0 0-5.9-.7M19 11a7 7 0 0 1-1.2 3.9M5 11a7 7 0 0 0 11 5.7M12 18v3" /></svg>
+        <span>Niet praten</span>
+      {:else}
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>
+      {/if}
+    </button>
     {#if exercise && info && !checkIn}
       <!-- One bar per item: a new question shows its own progress at once, only an answer animates. -->
       {#key exercise.itemId}
@@ -511,6 +551,8 @@
       </span>
     {/if}
   </header>
+
+  {#if quietNote}<p class="quiet-note" role="status">{quietNote}</p>{/if}
 
   {#if finished}
     <main class="page done">
@@ -549,12 +591,6 @@
   {:else if exercise && info}
     <!-- Rarely used choices at the top, the answers below by the thumb. -->
     <nav class="toolbar" aria-label="Andere keuzes">
-      {#if exercise.kind === 'speaking'}
-        <button class="tool" disabled={busy || !!result} onclick={later}>
-          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M9 9v3a3 3 0 0 0 5.1 2.1M15 9.3V6a3 3 0 0 0-5.9-.7M19 11a7 7 0 0 1-1.2 3.9M5 11a7 7 0 0 0 11 5.7M12 18v3" /></svg>
-          Kan nu niet praten
-        </button>
-      {:else}
         <button class={['tool', { on: confirmKnown }]} disabled={busy || !!result} aria-expanded={confirmKnown} onclick={() => (confirmKnown = !confirmKnown)}>
           <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10" /></svg>
           Al bekend
@@ -564,7 +600,6 @@
           {#if pending === 'show'}<Throbber label="Antwoord ophalen…" />{:else}<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.4M12 17h.01" /></svg>{/if}
           Weet ik niet
         </button>
-      {/if}
       <button class="tool" disabled={busy || !!result} onclick={later}>
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
         Later
@@ -1023,6 +1058,48 @@
     padding: 0 20px 0 8px;
     background: rgba(255, 255, 255, 0.95);
     border-bottom: 1px solid var(--line);
+  }
+  .quiet {
+    flex-shrink: 0;
+    height: 36px;
+    min-width: 36px;
+    margin-left: -6px;
+    padding: 0 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 1px solid var(--line-strong);
+    border-radius: 18px;
+    background: none;
+    color: var(--ink-2);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .quiet.on {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+  }
+  .quiet-note {
+    position: absolute;
+    top: 66px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 4;
+    margin: 0;
+    padding: 8px 14px;
+    border-radius: 18px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+    animation: pop 200ms ease;
   }
   .close {
     width: var(--tap);

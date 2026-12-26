@@ -39,14 +39,26 @@ let withUser (source: IdentitySource) (handler: User -> HttpHandler) : HttpHandl
         | Some user -> handler user next ctx
         | None -> (setStatusCode 401 >=> json {| error = "not signed in" |}) next ctx
 
-let api (source: IdentitySource) (dict: Dictionary.Dictionary) : HttpHandler =
+let api (source: IdentitySource) (options: Auth.Options) (dict: Dictionary.Dictionary) : HttpHandler =
     let u = withUser source
+
+    // Developer tools: always when running locally, otherwise for the accounts in the developers option
+    // (user name, display name or Home Assistant user id; the own address only knows the last two).
+    let developer (user: User) =
+        (match source with
+         | DevUser _ -> true
+         | Ingress -> false)
+        || options.Developers
+           |> List.exists (fun d ->
+               String.Equals(d, user.Id, StringComparison.OrdinalIgnoreCase)
+               || String.Equals(d, user.Name, StringComparison.OrdinalIgnoreCase)
+               || String.Equals(d, user.DisplayName, StringComparison.OrdinalIgnoreCase))
 
     subRoute
         "/api"
         (choose
             [ GET >=> route "/health" >=> json {| status = "ok" |}
-              GET >=> route "/me" >=> u json
+              GET >=> route "/me" >=> u (fun user -> json {| id = user.Id; name = user.Name; displayName = user.DisplayName; developer = developer user |})
               GET >=> route "/overview" >=> u (Handlers.overview dict)
               GET >=> route "/settings" >=> u Handlers.getSettings
               PUT >=> route "/settings" >=> u Handlers.putSettings
@@ -150,7 +162,7 @@ let main args =
             ctx.Context.Response.Headers.CacheControl <- "no-cache"
 
     app.UseDefaultFiles().UseStaticFiles(StaticFileOptions(OnPrepareResponse = noCacheForIndex)) |> ignore
-    app.UseGiraffe(choose [ authRoutes auth; api source dict ])
+    app.UseGiraffe(choose [ authRoutes auth; api source options dict ])
     app.MapFallbackToFile("index.html", StaticFileOptions(OnPrepareResponse = noCacheForIndex)) |> ignore
 
     app.Run()

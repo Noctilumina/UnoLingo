@@ -1,5 +1,17 @@
 # Wat is er nieuw
 
+## 0.29.1 – 26 december 2026
+
+- Het testpaneel voor ontwikkelaars werkt nu ook op het eigen adres van Uno Lingo, niet alleen in de zijbalk van Home Assistant.
+
+## 0.29.0 – 26 december 2026
+
+- **Ik kan nu niet praten:** een knop met een microfoon linksboven bij het oefenen. Zet je hem aan, dan slaan we alle spreekoefeningen over tot je hem weer uitzet.
+- **Microfoon toestaan bij Profiel.** Daar zie je of Uno Lingo de microfoon mag gebruiken, en met Toestaan vraagt je browser het meteen. Bij een spreekoefening vragen we het nu ook eerst, voordat het luisteren begint.
+- In de zijbalk van Home Assistant mag de microfoon soms niet. Dan zeggen we dat nu, met de tip om Uno Lingo op zijn eigen adres te openen.
+- Bij spreekoefeningen staan nu ook Al bekend, Weet ik niet, Later en Feedback bovenaan.
+- Voor ontwikkelaars: bij Profiel een testpaneel voor de microfoon en spraakherkenning.
+
 ## 0.28.3 – 23 december 2026
 
 - **Spreken stopt ook vanzelf** als je twee seconden niets meer zegt. Op stop drukken kan nog steeds.

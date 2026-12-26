@@ -24,7 +24,9 @@ open UnoLingo.Core.Users
 /// The add-on's options (set in Home Assistant, written to /data/options.json by the Supervisor).
 type Options =
     { PublicUrl: string option
-      HaUrl: string option }
+      HaUrl: string option
+      /// Accounts (user name or display name) that see the developer tools, comma separated in the option.
+      Developers: string list }
 
 let loadOptions (dataDir: string) =
     let path = Path.Combine(dataDir, "options.json")
@@ -39,9 +41,13 @@ let loadOptions (dataDir: string) =
         use doc = JsonDocument.Parse(File.ReadAllText path)
 
         { PublicUrl = read doc "public_url"
-          HaUrl = read doc "ha_url" }
+          HaUrl = read doc "ha_url"
+          Developers =
+            read doc "developers"
+            |> Option.map (fun s -> s.Split(',', StringSplitOptions.RemoveEmptyEntries ||| StringSplitOptions.TrimEntries) |> List.ofArray)
+            |> Option.defaultValue [] }
     else
-        { PublicUrl = None; HaUrl = None }
+        { PublicUrl = None; HaUrl = None; Developers = [] }
 
 let cookieName = "unolingo_session"
 let private stateCookie = "unolingo_auth_state"
