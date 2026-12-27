@@ -1,5 +1,10 @@
 # Wat is er nieuw
 
+## 0.32.0 – 27 december 2026
+
+- **Nu 10.000 Duitse woorden nagekeken** in plaats van 3.000: onzin, namen en Engelse woorden eruit, scheldwoorden en grove betekenissen weg, lidwoorden verbeterd, duidelijkere betekenissen op volgorde van hoe vaak ze voorkomen. Bijna elke betekenis heeft nu een voorbeeldzin en een tweede zin na je antwoord.
+- Een paar voorbeeldzinnen stonden met Duits en Engels omgedraaid; dat is verbeterd.
+
 ## 0.31.0 – 27 december 2026
 
 - **Duits is nu even uitgebreid als Nederlands.** De 3.000 meest gebruikte Duitse woorden zijn nagekeken: onzin en scheldwoorden eruit, lidwoorden verbeterd, duidelijkere betekenissen, betekenissen op volgorde van hoe vaak ze voorkomen, en bij elke betekenis een voorbeeldzin en een tweede zin na je antwoord.
