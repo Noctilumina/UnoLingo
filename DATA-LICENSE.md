@@ -80,7 +80,7 @@ by the same importer from:
   how often a word is written with a capital (die Zeit, zeit). Licensed under
   [CC BY 2.0 FR](https://creativecommons.org/licenses/by/2.0/fr/).
 * **Pronunciation recordings** on Wikimedia Commons, as for Dutch.
-* **Review by Claude** (Anthropic) of the 3,000 most common German words, in
+* **Review by Claude** (Anthropic) of the 10,000 most common German words, in
   `uno_lingo/backend/UnoLingo.Import/de/`: corrections, meaning order, and example sentences.
   The German grammar guide (`uno_lingo/frontend/src/lib/rules-de.ts`) was also written by Claude.
 
