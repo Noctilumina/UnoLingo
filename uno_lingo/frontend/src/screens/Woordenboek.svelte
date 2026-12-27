@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { langName } from '../lib/course.svelte'
   import AppHeader from '../components/AppHeader.svelte'
   import BottomNav from '../components/BottomNav.svelte'
   import SkeletonRows from '../components/SkeletonRows.svelte'
@@ -54,8 +55,8 @@
     <input
       type="search"
       bind:value={query}
-      placeholder="Zoek een Nederlands of Engels woord"
-      aria-label="Zoek een Nederlands of Engels woord"
+      placeholder="Zoek een {langName()} of Engels woord"
+      aria-label="Zoek een {langName()} of Engels woord"
       autocomplete="off"
       autocapitalize="off"
       spellcheck="false"

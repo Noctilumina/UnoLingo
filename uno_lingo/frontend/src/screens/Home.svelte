@@ -10,6 +10,7 @@
   import { api, type Overview } from '../lib/api'
   import { links } from '../lib/router.svelte'
   import { wordTypes } from '../lib/wordTypes'
+  import { lang, langName } from '../lib/course.svelte'
 
   let overview = $state<Overview | null>(null)
 
@@ -27,9 +28,9 @@
   {#if overview}
     <div class="home-grid">
     <section class="hero">
-      <FlagCube width={overview.started ? 150 : 110} />
+      <FlagCube width={overview.started ? 150 : 110} flag={lang()} />
       {#if overview.started}
-        <h1>Nederlands</h1>
+        <h1>{langName()}</h1>
         <span class="sub">{overview.learnedWords.toLocaleString('nl-NL')} woorden geleerd · {overview.learningWords.toLocaleString('nl-NL')} aan het leren</span>
         <Segments
           done={overview.learnedWords}

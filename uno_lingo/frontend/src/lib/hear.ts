@@ -1,3 +1,4 @@
+import { speechLang } from './course.svelte'
 /**
  * Listening to the learner for the speaking exercise. Where the browser can recognise Dutch
  * speech (Chrome, Edge, Safari), we hear what was said and compare it with the sentence. Where it
@@ -43,7 +44,7 @@ export type Phase = 'quiet' | 'speech' | 'processing'
 export function listen(onText: (s: string) => void, onPhase: (p: Phase) => void): { done: Promise<Heard>; stop: () => void } {
   const R = recognitionClass()!
   const r = new R()
-  r.lang = 'nl-NL'
+  r.lang = speechLang()
   r.interimResults = true
   r.maxAlternatives = 3
   r.continuous = false

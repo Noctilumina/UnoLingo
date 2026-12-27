@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { lang, langAdjective } from '../lib/course.svelte'
   import Skeleton from '../components/Skeleton.svelte'
   import SkeletonRows from '../components/SkeletonRows.svelte'
   import AppHeader from '../components/AppHeader.svelte'
@@ -35,6 +36,24 @@
     if (!verb) return null
     const form = (group: string, person: string) => verb.items.find((i) => i.kind === 'form' && i.group === group && i.person === person)?.value ?? ''
     const now = (p: string) => form('Tegenwoordige tijd', p)
+    if (lang() === 'de') {
+      const sg = form('Verleden tijd', 'ich')
+      const pl = form('Verleden tijd', 'wir')
+      // The participle with its auxiliary: "ist gegangen", "hat gemacht".
+      const part = verb.items.find((i) => i.kind === 'form' && i.group === 'Overig' && i.person?.startsWith('er '))
+      return {
+        rows: [
+          ['ich', now('ich'), sg],
+          ['du', now('du'), form('Verleden tijd', 'du') || (sg ? sg + 'st' : '')],
+          ['er/sie/es', now('er/sie/es'), sg],
+          ['wir', now('wir'), pl],
+          ['ihr', now('ihr'), ''],
+          ['sie/Sie', now('sie'), pl],
+        ],
+        participle: part ? `${part.person!.slice(3)} ${part.value}` : '',
+        imperative: form('Overig', 'gebiedend'),
+      }
+    }
     const pastSg = form('Verleden tijd', 'ik')
     const pastPl = form('Verleden tijd', 'wij')
     return {
@@ -103,7 +122,7 @@
               {#if m.exampleNl}<span class="ex"><em><LookupText text={m.exampleNl} /></em></span>{/if}
               {#if entry.row.forms}<span class="muted forms">{entry.row.forms}</span>{/if}
               {#if entry.row.type === 'fw' && i === 0}
-                {@const rule = ruleForWord(page.lemma, entry.wordClass)}
+                {@const rule = lang() === 'nl' ? ruleForWord(page.lemma, entry.wordClass) : null}
                 {#if rule}<a class="how" href={links.regel(rule.id)}>Zo gebruik je het: {rule.title} →</a>{/if}
               {/if}
               <span class="status status-{entry.known ? 'learned' : entry.row.status}">{entry.known ? 'Geleerd' : statusText[entry.row.status]}</span>
@@ -115,9 +134,9 @@
 
     {#if conj}
       <section class="conj" aria-labelledby="conj-title">
-        <h2 id="conj-title" class="label-caps"><a class="rule-link" href={links.regel('tegenwoordige-tijd')}>Vervoeging</a></h2>
+        <h2 id="conj-title" class="label-caps"><a class="rule-link" href={lang() === 'nl' ? links.regel('tegenwoordige-tijd') : undefined}>Vervoeging</a></h2>
         <table>
-          <thead><tr><th scope="col"><span class="sr-only">Persoon</span></th><th scope="col"><a class="rule-link" href={links.regel('tegenwoordige-tijd')}>Nu</a></th><th scope="col"><a class="rule-link" href={links.regel('verleden-tijd')}>Verleden tijd</a></th></tr></thead>
+          <thead><tr><th scope="col"><span class="sr-only">Persoon</span></th><th scope="col"><a class="rule-link" href={lang() === 'nl' ? links.regel('tegenwoordige-tijd') : undefined}>Nu</a></th><th scope="col"><a class="rule-link" href={lang() === 'nl' ? links.regel('verleden-tijd') : undefined}>Verleden tijd</a></th></tr></thead>
           <tbody>
             {#each conj.rows as [person, now, past] (person)}
               <tr><th scope="row">{person}</th><td>{@render say(now)}</td><td>{@render say(past)}</td></tr>
@@ -125,8 +144,8 @@
           </tbody>
         </table>
         <dl class="conj-extra">
-          {#if conj.participle}<div><dt><a class="rule-link" href={links.regel('voltooide-tijd')}>Voltooid deelwoord</a></dt><dd>{@render say(conj.participle)}</dd></div>{/if}
-          {#if conj.imperative}<div><dt><a class="rule-link" href={links.regel('gebiedende-wijs')}>Gebiedende wijs</a></dt><dd>{conj.imperative}!</dd></div>{/if}
+          {#if conj.participle}<div><dt><a class="rule-link" href={lang() === 'nl' ? links.regel('voltooide-tijd') : undefined}>Voltooid deelwoord</a></dt><dd>{@render say(conj.participle)}</dd></div>{/if}
+          {#if conj.imperative}<div><dt><a class="rule-link" href={lang() === 'nl' ? links.regel('gebiedende-wijs') : undefined}>Gebiedende wijs</a></dt><dd>{conj.imperative}!</dd></div>{/if}
         </dl>
       </section>
     {/if}
@@ -146,7 +165,7 @@
       <p class="etym muted">Herkomst: {page.etymology}.</p>
     {/if}
     {#if sound(page.lemma)}
-      <p class="etym muted">Uitspraak: <a href={recordingPage(sound(page.lemma)!)} target="_blank" rel="noopener noreferrer">opname van een Nederlandse spreker</a>, Wikimedia Commons (CC BY-SA).</p>
+      <p class="etym muted">Uitspraak: <a href={recordingPage(sound(page.lemma)!)} target="_blank" rel="noopener noreferrer">opname van een {langAdjective()} spreker</a>, Wikimedia Commons (CC BY-SA).</p>
     {/if}
 
     <div class="actions">

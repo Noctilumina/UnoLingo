@@ -9,6 +9,7 @@
   import WordTypeTile from '../components/WordTypeTile.svelte'
   import Listen from '../components/Listen.svelte'
   import { ruleForWord } from '../lib/rules'
+  import { lang } from '../lib/course.svelte'
   import LookupText from '../components/LookupText.svelte'
   import GrammarText from '../components/GrammarText.svelte'
   import { cheer } from '../lib/celebrate.svelte'
@@ -507,6 +508,11 @@
   }
 
 
+  // German articles: a colour per gender once answered (der blue, die red, das green).
+  const genders = ['der', 'die', 'das']
+  const genderNames: Record<string, string> = { der: 'mannelijk', die: 'vrouwelijk', das: 'onzijdig' }
+  const germanArticle = $derived(exercise?.direction === 'article' && exercise.options.length === 3 && exercise.options.every((o) => genders.includes(o)))
+
   const letterBoxes = $derived(
     exercise?.letterCount ? Array.from({ length: exercise.letterCount }, (_, i) => typed[i] ?? '') : [],
   )
@@ -658,13 +664,13 @@
 
       <div class="answer-zone">
         {#if exercise.kind === 'choice' || exercise.kind === 'sentence' || exercise.kind === 'gap'}
-          <div role="radiogroup" aria-label="Antwoorden" class={['options', { grid: exercise.options.every((o) => o.length <= 14) }]}>
+          <div role="radiogroup" aria-label="Antwoorden" class={['options', { grid: exercise.options.every((o) => o.length <= 14), three: germanArticle }]}>
             {#each exercise.options as option, i (option)}
               <span class="opt-wrap">
                 <button
                   role="radio"
                   aria-checked={selected === option}
-                  class={['option', optionState(option), { 'has-listen': result && exercise.optionAudio.length > 0 }]}
+                  class={['option', optionState(option), { 'has-listen': result && exercise.optionAudio.length > 0, [`g-${option}`]: germanArticle && optionState(option) === 'right' }]}
                   disabled={!!result || busy}
                   onclick={() => pick(option)}>{option}</button
                 >
@@ -675,6 +681,11 @@
               </span>
             {/each}
           </div>
+          {#if germanArticle && result}
+            <p class="gender-key">
+              {#each genders as g (g)}<span><i class="dot g-{g}"></i>{g} = {genderNames[g]}</span>{/each}
+            </p>
+          {/if}
         {:else if exercise.kind === 'letters'}
           <div class="entry-row">
             <label class="letters">
@@ -846,7 +857,7 @@
         {/if}
         <span class="note">{f.note}</span>
         {#if exercise?.type === 'fw'}
-          {@const rule = ruleForWord(exercise.lemma, exercise.chip.split(' · ')[1] ?? null)}
+          {@const rule = lang() === 'nl' ? ruleForWord(exercise.lemma, exercise.chip.split(' · ')[1] ?? null) : null}
           {#if rule}<a class="how" href={links.regel(rule.id)}>Meer uitleg: {rule.title} →</a>{/if}
         {/if}
         {#if f.example}<span class="panel-example"><em><LookupText text={f.example.nl} /></em><span>{f.example.en}</span></span>{/if}
@@ -1286,6 +1297,49 @@
   }
   .options.grid .option {
     text-align: center;
+  }
+  .options.three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  /* German genders, also used for the dots of the key below the options. */
+  .g-der {
+    --g: #2f6fe0;
+    --g-bg: #e6eefc;
+  }
+  .g-die {
+    --g: #d6455d;
+    --g-bg: #fce8ec;
+  }
+  .g-das {
+    --g: #1f9d6b;
+    --g-bg: #e3f5ec;
+  }
+  .option.right.g-der,
+  .option.right.g-die,
+  .option.right.g-das {
+    border-color: var(--g);
+    background: var(--g-bg);
+    color: var(--g);
+  }
+  .gender-key {
+    margin: 2px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 14px;
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+  .gender-key span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 5px;
+    background: var(--g);
   }
   .opt-wrap {
     position: relative;

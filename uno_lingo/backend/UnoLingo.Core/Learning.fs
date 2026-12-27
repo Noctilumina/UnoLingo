@@ -206,7 +206,7 @@ let rec next
                                                 | OfEntry _
                                                 | OfItem _ -> true
                                                 | _ -> false))
-        && not (settings.SkipArticles && i.Entry.Lemma |> fun l -> l = "de" || l = "het" || l = "een")
+        && not (settings.SkipArticles && i.Entry.Lemma |> fun l -> l = "de" || l = "het" || l = "een" || l = "der" || l = "die" || l = "das" || l = "ein" || l = "eine")
         // Belgian or Surinamese meanings only when asked for, or when this very word is practised.
         && (settings.Regional
             || (match focus with

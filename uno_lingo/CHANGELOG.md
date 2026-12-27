@@ -1,5 +1,13 @@
 # Wat is er nieuw
 
+## 0.30.0 – 27 december 2026
+
+- **Nieuw: Duits.** Kies Duits bovenaan het beginscherm. Ruim 76.000 Duitse woorden met Engelse betekenis, de meest gebruikte eerst, met voorbeeldzinnen, meervouden, vervoegingen en opnames van Duitse sprekers.
+- **der, die of das:** bij het lidwoord kies je uit drie. Na je antwoord krijgt het juiste lidwoord de kleur van zijn geslacht: blauw voor der, rood voor die, groen voor das.
+- Bij werkwoorden vraagt Uno Lingo het voltooid deelwoord met het goede hulpwerkwoord: er **ist** gegangen, er **hat** gemacht.
+- Uitspreken en spreekoefeningen gaan in het Duits. Je voortgang in het Duits staat los van die in het Nederlands.
+- De ß zit onder de s van het eigen toetsenbord (lang indrukken).
+
 ## 0.29.3 – 26 december 2026
 
 - **De schakelaar voor spreekoefeningen is nu klein:** alleen een microfoon met een schakelaartje, zodat je voortgang weer de ruimte heeft. Is de microfoon doorgestreept, dan staan de spreekoefeningen uit.

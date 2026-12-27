@@ -5,4 +5,6 @@ export const regions: Record<string, { flag: string; name: string }> = {
   ID: { flag: '🇮🇩', name: 'Indonesië' },
   CW: { flag: '🇨🇼', name: 'Antillen' },
   ZA: { flag: '🇿🇦', name: 'Zuid-Afrika' },
+  AT: { flag: '🇦🇹', name: 'Oostenrijk' },
+  CH: { flag: '🇨🇭', name: 'Zwitserland' },
 }

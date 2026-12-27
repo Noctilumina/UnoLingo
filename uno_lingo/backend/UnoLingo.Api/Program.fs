@@ -39,7 +39,13 @@ let withUser (source: IdentitySource) (handler: User -> HttpHandler) : HttpHandl
         | Some user -> handler user next ctx
         | None -> (setStatusCode 401 >=> json {| error = "not signed in" |}) next ctx
 
-let api (source: IdentitySource) (options: Auth.Options) (dict: Dictionary.Dictionary) : HttpHandler =
+/// The course a request is for: the X-Course header the app sends ("nl" or "de"), Dutch by default.
+let courseOf (ctx: HttpContext) =
+    match ctx.Request.Headers.TryGetValue "X-Course" with
+    | true, v when v.Count > 0 -> v.[0]
+    | _ -> ctx.TryGetQueryStringValue "course" |> Option.defaultValue "nl"
+
+let api (source: IdentitySource) (options: Auth.Options) (dicts: Map<string, Dictionary.Dictionary>) : HttpHandler =
     let u = withUser source
 
     // Developer tools: always when running locally, otherwise for the accounts in the developers option
@@ -54,7 +60,8 @@ let api (source: IdentitySource) (options: Auth.Options) (dict: Dictionary.Dicti
                || String.Equals(d, user.Name, StringComparison.OrdinalIgnoreCase)
                || String.Equals(d, user.DisplayName, StringComparison.OrdinalIgnoreCase))
 
-    subRoute
+    let routes (dict: Dictionary.Dictionary) =
+      subRoute
         "/api"
         (choose
             [ GET >=> route "/health" >=> json {| status = "ok" |}
@@ -80,6 +87,10 @@ let api (source: IdentitySource) (options: Auth.Options) (dict: Dictionary.Dicti
               GET >=> route "/flags" >=> Handlers.listFlags
               GET >=> routef "/sessions/%s" (fun id -> u (fun user -> Handlers.sessionSummary dict user id))
               setStatusCode 404 >=> json {| error = "not found" |} ])
+
+    fun next ctx ->
+        let dict = dicts.TryFind(courseOf ctx) |> Option.defaultValue dicts.["nl"]
+        routes dict next ctx
 
 /// In add-on mode: the ingress panel (and the container itself) pass; the own address needs a
 /// sign-in session (when public_url and ha_url are set); everything else is refused.
@@ -148,6 +159,17 @@ let main args =
     // The first search should be as quick as the rest.
     Handlers.warmSearch dict
     printfn "Uno Lingo: %d words from %s" dict.Entries.Length (IO.Path.GetFileName dictPath)
+    // German, when its dictionary is there.
+    let dePath = IO.Path.Combine(seedDir, "dictionary-de.json.gz")
+
+    let dicts =
+        if IO.File.Exists dePath then
+            let de = Dictionary.load dePath
+            Handlers.warmSearch de
+            printfn "Uno Lingo: %d German words" de.Entries.Length
+            Map.ofList [ "nl", dict; "de", de ]
+        else
+            Map.ofList [ "nl", dict ]
     builder.Services.AddGiraffe() |> ignore
     let app = builder.Build()
 
@@ -162,7 +184,7 @@ let main args =
             ctx.Context.Response.Headers.CacheControl <- "no-cache"
 
     app.UseDefaultFiles().UseStaticFiles(StaticFileOptions(OnPrepareResponse = noCacheForIndex)) |> ignore
-    app.UseGiraffe(choose [ authRoutes auth; api source options dict ])
+    app.UseGiraffe(choose [ authRoutes auth; api source options dicts ])
     app.MapFallbackToFile("index.html", StaticFileOptions(OnPrepareResponse = noCacheForIndex)) |> ignore
 
     app.Run()

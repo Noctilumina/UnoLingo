@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { langAdjective } from '../lib/course.svelte'
   import Skeleton from '../components/Skeleton.svelte'
   import SkeletonRows from '../components/SkeletonRows.svelte'
   import AppHeader from '../components/AppHeader.svelte'
@@ -24,7 +25,7 @@
   {#if overview}
     <section class="total">
       <span class="big">{nl(overview.learnedWords)}</span>
-      <span class="sub">woorden geleerd, van alle Nederlandse woorden in het woordenboek</span>
+      <span class="sub">woorden geleerd, van alle {langAdjective()} woorden in het woordenboek</span>
       <span class="sub learning">En {nl(overview.learningWords)} {overview.learningWords === 1 ? 'woord' : 'woorden'} aan het leren.</span>
       <Segments
         done={overview.learnedWords}

@@ -4,8 +4,9 @@
   import { go, links } from '../lib/router.svelte'
 
   let open = $state(false)
-  const courses: { id: CourseId; name: string; sub: string; soon?: boolean }[] = [
+  const courses: { id: CourseId; name: string; sub: string; soon?: boolean; fresh?: boolean }[] = [
     { id: 'nl', name: 'Nederlands', sub: 'Woorden en grammatica' },
+    { id: 'de', name: 'Duits', sub: 'Woorden en grammatica, met Engelse betekenis', fresh: true },
     { id: 'topo', name: 'Topografie', sub: 'Nederland, Europa en de rest van de wereld' },
     { id: 'cultuur', name: 'Cultuur', sub: 'Feestdagen, eten, kunst en gewoontes' },
     { id: 'geschiedenis', name: 'Geschiedenis', sub: 'Tijdvakken, jaartallen en personen' },
@@ -41,8 +42,8 @@
     {#each courses as c (c.id)}
       <button role="menuitemradio" aria-checked={c.id === course.id} class={['item', { on: c.id === course.id }]} disabled={c.soon} onclick={() => pick(c.id as CourseId)}>
         <span class="icon {c.id}" aria-hidden="true">
-          {#if c.id === 'nl'}
-            <span class="flag"><span></span><span></span><span></span></span>
+          {#if c.id === 'nl' || c.id === 'de'}
+            <span class="flag {c.id}"><span></span><span></span><span></span></span>
           {:else if c.id === 'topo'}
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z" /><path d="M9 4v14M15 6v14" /></svg>
           {:else if c.id === 'cultuur'}
@@ -52,6 +53,7 @@
           {/if}
         </span>
         <span class="text"><span class="name">{c.name}</span><span class="sub">{c.sub}</span></span>
+        {#if c.fresh && c.id !== course.id}<span class="fresh">Nieuw</span>{/if}
         {#if c.soon}<span class="soon">Binnenkort</span>{:else if c.id === course.id}<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--ww)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10" /></svg>{/if}
       </button>
     {/each}
@@ -178,6 +180,24 @@
   .sub {
     font-size: 12px;
     color: var(--ink-3);
+  }
+  .flag.de span:nth-child(1) {
+    background: #000;
+  }
+  .flag.de span:nth-child(2) {
+    background: #dd0000;
+    box-shadow: none;
+  }
+  .flag.de span:nth-child(3) {
+    background: #ffce00;
+  }
+  .fresh {
+    padding: 3px 8px;
+    border-radius: 10px;
+    background: #ddf3ee;
+    color: #126b5e;
+    font-size: 11px;
+    font-weight: 700;
   }
   .soon {
     font-size: 11px;

@@ -1,5 +1,6 @@
 /** Client for the F# API. URLs stay relative so the app works under HA Ingress. */
 import type { WordType } from './wordTypes'
+import { lang } from './course.svelte'
 
 export interface User {
   id: string
@@ -185,7 +186,8 @@ export class ApiError extends Error {
 async function call<T>(method: string, path: string, body?: unknown): Promise<T> {
   const response = await fetch(new URL(path, document.baseURI), {
     method,
-    headers: { Accept: 'application/json', ...(body ? { 'Content-Type': 'application/json' } : {}) },
+    // Which dictionary: Nederlands or Duits.
+    headers: { Accept: 'application/json', 'X-Course': lang(), ...(body ? { 'Content-Type': 'application/json' } : {}) },
     body: body ? JSON.stringify(body) : undefined,
   })
   // On the own address an expired sign-in goes back to Home Assistant's login (like Life).

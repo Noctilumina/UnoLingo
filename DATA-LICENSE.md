@@ -64,3 +64,25 @@ The celebration sounds (bonus points, victory fanfare) are from [Pixabay](https:
 under the Pixabay Content License. They are not in this repository: put `woord.mp3` and
 `mijlpaal.mp3` in `uno_lingo/frontend/public/sounds/` before building the add-on. Without
 them the app plays a generated sound.
+
+## German
+
+The German dictionary in `uno_lingo/backend/UnoLingo.Api/seed/dictionary-de.json.gz` is generated
+by the same importer from:
+
+* **Wiktionary** (English Wiktionary, German entries), extracted by
+  [kaikki.org](https://kaikki.org/dictionary/German/) using Wiktextract, licensed under
+  [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The generated dictionary is a
+  derivative work and is shared under the same licence.
+* **FrequencyWords** by Hermit Dave, `content/2018/de/de_50k.txt` (OpenSubtitles 2018), used only
+  to order the words. Licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+* **Tatoeba**, German sentences with their English translations, as example sentences, and to tell
+  how often a word is written with a capital (die Zeit, zeit). Licensed under
+  [CC BY 2.0 FR](https://creativecommons.org/licenses/by/2.0/fr/).
+* **Pronunciation recordings** on Wikimedia Commons, as for Dutch.
+
+Download `kaikki.org-dictionary-German.jsonl.gz` as `data/raw/de/kaikki-de.jsonl.gz`,
+`de_50k.txt` into `data/raw/de/`, and Tatoeba's `deu_sentences.tsv` and `deu-eng_links.tsv` into
+`data/raw/tatoeba/`, then run:
+
+    dotnet run --project uno_lingo/backend/UnoLingo.Import -c Release -- de data/raw/de/kaikki-de.jsonl.gz data/raw/de/de_50k.txt uno_lingo/backend/UnoLingo.Api/seed/dictionary-de.json.gz - data/raw/tatoeba

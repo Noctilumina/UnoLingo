@@ -171,22 +171,44 @@ let private alike (seed: int) (correct: string) (candidates: string list) =
 let private nearestMeaning (target: string) (e: Entry) =
     e.Meanings |> List.map _.English |> List.minBy (fun g -> abs (g.Length - target.Length))
 
-let private pluralGuesses (lemma: string) =
-    [ lemma + "en"; lemma + "s"; lemma + "'s"; lemma + "e"; lemma + "eren" ]
+/// German: das Haus, the article and the plural article "die".
+let private german (e: Entry) = e.Id.StartsWith "de:"
+
+/// "die" for German plurals, "de" for Dutch ones.
+let private pluralArticle (e: Entry) = if german e then "die" else "de"
+
+/// Haus -> Häuser: a, o, u and au get their umlaut.
+let private umlaut (w: string) =
+    let i = w.LastIndexOfAny [| 'a'; 'o'; 'u' |]
+    if i < 0 then w
+    elif i > 0 && w.[i] = 'u' && w.[i - 1] = 'a' then w.Substring(0, i - 1) + "äu" + w.Substring(i + 1)
+    else w.Substring(0, i) + string (match w.[i] with 'a' -> 'ä' | 'o' -> 'ö' | _ -> 'ü') + w.Substring(i + 1)
+
+let private pluralGuesses (e: Entry) =
+    let lemma = e.Lemma
+    if german e then
+        [ lemma + "e"; lemma + "en"; lemma + "n"; lemma + "s"; lemma + "er"; umlaut lemma + "e"; umlaut lemma + "er" ]
+    else
+        [ lemma + "en"; lemma + "s"; lemma + "'s"; lemma + "e"; lemma + "eren" ]
 
 /// What a form question asks, in words: the word itself is the big question below it.
 /// **…** is shown bold.
 let formInstruction (form: Form) =
     match form.Key with
-    | "ik" | "jij" | "hij" | "wij" | "jullie" | "zij" | "ik-vt" | "wij-vt" ->
+    | "ik" | "jij" | "hij" | "wij" | "jullie" | "zij" | "ik-vt" | "wij-vt"
+    | "ich" | "du" | "er" | "wir" | "ihr" | "sie-mv" | "ich-vt" | "wir-vt" ->
         let person =
             match form.Key with
             | "hij" -> "hij/zij-vorm"
             | "zij" -> "zij-vorm (meervoud)"
+            | "er" -> "er/sie/es-vorm"
+            | "sie-mv" -> "sie-vorm (meervoud)"
             | k -> k.Replace("-vt", "") + "-vorm"
 
         let tense = if form.Key.EndsWith "-vt" then "verleden tijd" else "tegenwoordige tijd"
         "Vervoeg dit woord in de **" + person + "** in de **" + tense + "**."
+    // German: with its auxiliary, "er ist ___" (gehen) or "er hat ___" (machen).
+    | "vd" when form.Prompt.Contains "___" -> "Geef het **voltooid deelwoord**: **" + form.Prompt.Replace("voltooid deelwoord: ", "") + "**."
     | "vd" -> "Geef het **voltooid deelwoord** van dit woord."
     | "gb" -> "Geef de **gebiedende wijs** van dit woord."
     | "verbogen" -> "Welke vorm van dit woord past in **het ___ huis**?"
@@ -210,6 +232,7 @@ let expected (item: Item) (direction: Direction) =
 /// Builds the exercise for an item at the user's current repetition count.
 let create (dict: Dictionary) (settings: Settings) (reps: int) (now: int64) (item: Item) : Exercise =
     let e = item.Entry
+    let langWord = if german e then "Duitse" else "Nederlandse"
     let m = meaningOf item
     let seed = seedOf item reps now
     let total = Settings.repsFor settings e.Type
@@ -246,7 +269,7 @@ let create (dict: Dictionary) (settings: Settings) (reps: int) (now: int64) (ite
                 Chip = typeLabel + " · lidwoord"
                 Instruction = "Kies het juiste lidwoord."
                 Question = "___ " + e.Lemma
-                Options = [ "de"; "het" ] }
+                Options = (if german e then [ "der"; "die"; "das" ] else [ "de"; "het" ]) }
 
     | PluralItem ->
         let pl = e.Plural |> Option.defaultValue ""
@@ -258,7 +281,7 @@ let create (dict: Dictionary) (settings: Settings) (reps: int) (now: int64) (ite
                     Chip = typeLabel + " · meervoud"
                     Instruction = "Wat is het meervoud?"
                     Question = Entry.display e
-                    Options = choices seed pl (pluralGuesses e.Lemma |> shuffle seed) }
+                    Options = choices seed pl (pluralGuesses e |> shuffle seed) }
         else
             withAnswer
                 { blank with
@@ -267,7 +290,7 @@ let create (dict: Dictionary) (settings: Settings) (reps: int) (now: int64) (ite
                     Chip = typeLabel + " · meervoud"
                     Instruction = "Wat is het meervoud?"
                     Question = Entry.display e
-                    Sentence = Some "twee ___"
+                    Sentence = Some(if german e then "zwei ___" else "twee ___")
                     Translation = Some m.English }
 
     | FormItem _ ->
@@ -324,7 +347,7 @@ let create (dict: Dictionary) (settings: Settings) (reps: int) (now: int64) (ite
             withAnswer
                 { blank with
                     Direction = EnToNl
-                    Instruction = "Wat is het Nederlandse woord voor"
+                    Instruction = "Wat is het " + langWord + " woord voor"
                     // Only the first, most common translation; the sentence shows which meaning.
                     Question = shortGloss m.English
                     Sentence = markEnglish m.ExampleEn (shortGloss m.English)
@@ -343,7 +366,7 @@ let create (dict: Dictionary) (settings: Settings) (reps: int) (now: int64) (ite
                 { blank with
                     Kind = Letters
                     Direction = EnToNl
-                    Instruction = "Vul het Nederlandse woord in."
+                    Instruction = "Vul het " + langWord + " woord in."
                     Question = m.English
                     Sentence = blankOut m.ExampleNl e.Lemma
                     LetterCount = Some e.Lemma.Length }
@@ -354,7 +377,7 @@ let create (dict: Dictionary) (settings: Settings) (reps: int) (now: int64) (ite
                 { blank with
                     Kind = Typing
                     Direction = EnToNl
-                    Instruction = "Typ het Nederlandse woord."
+                    Instruction = "Typ het " + langWord + " woord."
                     Question = m.English
                     Sentence = blankOut m.ExampleNl e.Lemma }
 
@@ -391,7 +414,7 @@ let create (dict: Dictionary) (settings: Settings) (reps: int) (now: int64) (ite
                     Kind = Speaking
                     Direction = SpeakSentence
                     Chip = typeLabel + " · spreken"
-                    Instruction = "Zeg dit in het Nederlands."
+                    Instruction = (if german e then "Zeg dit in het Duits." else "Zeg dit in het Nederlands.")
                     Question = (if m.ExampleEn <> "" then m.ExampleEn else m.English) }
 
         // Functiewoorden live in sentences: which one fits the gap? The other options are
@@ -470,7 +493,9 @@ let accepted (item: Item) (direction: Direction) : string list =
     | NlToEn -> exp :: alternatives exp
     | AskArticle -> exp :: (e.AltArticle |> Option.toList)
     // Both plurals of a word on -e are right: ordes and orden.
-    | AskPlural -> [ exp; "de " + exp ] @ (alt "pl" |> List.collect (fun p -> [ p; "de " + p ]))
+    | AskPlural ->
+        let a = pluralArticle e
+        [ exp; a + " " + exp ] @ (alt "pl" |> List.collect (fun p -> [ p; a + " " + p ]))
     | AskForm ->
         let key = match item.Kind with | FormItem k -> k | _ -> ""
         // A second correct form (vraagde next to vroeg) counts too.
@@ -480,7 +505,7 @@ let accepted (item: Item) (direction: Direction) : string list =
         | FormItem "vd" ->
             // A participle may come with its auxiliary: "gelopen", "heb gelopen", "ik ben gegaan".
             values
-            |> List.collect (fun value -> value :: ([ "heb"; "ben"; "ik heb"; "ik ben"; "hebben"; "zijn" ] |> List.map (fun aux -> aux + " " + value)))
+            |> List.collect (fun value -> value :: ([ "heb"; "ben"; "ik heb"; "ik ben"; "hebben"; "zijn"; "hat"; "ist"; "er hat"; "er ist"; "habe"; "bin"; "ich habe"; "ich bin" ] |> List.map (fun aux -> aux + " " + value)))
         | _ -> values
     | SpeakSentence -> [ exp ]
     |> List.map normalize
@@ -498,7 +523,7 @@ let note (item: Item) =
     match e.Type with
     | Zn ->
         [ Some(Entry.displayBoth e)
-          e.Plural |> Option.map (fun p -> "de " + p)
+          e.Plural |> Option.map (fun p -> pluralArticle e + " " + p)
           Some english ]
         |> List.choose id
         |> String.concat " · "
@@ -507,9 +532,13 @@ let note (item: Item) =
             e.Forms |> List.tryFind (fun x -> x.Key = key) |> Option.map _.Value
 
         let summary =
-            [ f "ik-vt" |> Option.map (fun v -> "ik " + v)
-              f "wij-vt" |> Option.map (fun v -> "wij " + v)
-              f "vd" ]
+            if german e then
+                [ f "ich-vt" |> Option.map (fun v -> "ich " + v)
+                  f "vd" |> Option.map (fun v -> (match e.Forms |> List.tryFind (fun x -> x.Key = "vd") with Some x -> x.Person + " " | None -> "") + v) ]
+            else
+                [ f "ik-vt" |> Option.map (fun v -> "ik " + v)
+                  f "wij-vt" |> Option.map (fun v -> "wij " + v)
+                  f "vd" ]
             |> List.choose id
             |> String.concat ", "
 

@@ -178,7 +178,9 @@ let itemsOf (e: Entry) : Item list =
     |> fun core -> core @ extras
 
 type Dictionary =
-    { Entries: Entry list
+    { /// The language taught: "nl" or "de".
+      Lang: string
+      Entries: Entry list
       ById: Map<string, Entry>
       Items: Item list
       ItemById: Map<string, Item>
@@ -214,6 +216,46 @@ let private verbForms (f: string array) =
     // Wiktionary does not list every form for every verb.
     |> List.filter (fun form -> not (String.IsNullOrWhiteSpace form.Value))
 
+/// German: ich, du, er/sie/es, wir, ihr, sie (plural), Präteritum ich and wir, Partizip II
+/// (with its auxiliary, sein or haben), imperative.
+let private germanVerbForms (f: string array) =
+    let present = "Tegenwoordige tijd"
+    let past = "Verleden tijd"
+    let other = "Overig"
+    let aux = if f.Length > 9 && f.[9] = "sein" then "ist" else "hat"
+
+    let mk key group person value prompt =
+        { Key = key
+          Group = group
+          Person = person
+          Value = value
+          Prompt = prompt }
+
+    [ mk "ich" present "ich" f.[0] "ich · tegenwoordige tijd"
+      mk "du" present "du" f.[1] "du · tegenwoordige tijd"
+      mk "er" present "er/sie/es" f.[2] "er/sie/es · tegenwoordige tijd"
+      mk "wir" present "wir" f.[3] "wir · tegenwoordige tijd"
+      mk "ihr" present "ihr" f.[4] "ihr · tegenwoordige tijd"
+      mk "sie-mv" present "sie" f.[3] "sie (meervoud) · tegenwoordige tijd"
+      mk "ich-vt" past "ich" f.[5] "ich · verleden tijd"
+      mk "wir-vt" past "wir" f.[6] "wir · verleden tijd"
+      mk "vd" other ("er " + aux) f.[7] ("voltooid deelwoord: er " + aux + " ___")
+      mk "gb" other "gebiedend" f.[8] "gebiedende wijs" ]
+    |> List.filter (fun form -> not (String.IsNullOrWhiteSpace form.Value) && not (form.Value.Contains ' ' && form.Key <> "gb"))
+
+let private germanAdjectiveForms (lemma: string) (f: string array) =
+    [ { Key = "vergrotend"
+        Group = "Vormen"
+        Person = "vergrotend"
+        Value = f.[0]
+        Prompt = "vergrotende trap van " + lemma }
+      { Key = "overtreffend"
+        Group = "Vormen"
+        Person = "overtreffend"
+        Value = f.[1]
+        Prompt = "overtreffende trap van " + lemma } ]
+    |> List.filter (fun form -> not (String.IsNullOrWhiteSpace form.Value) && form.Value <> lemma)
+
 let private adjectiveForms (lemma: string) (f: string array) =
     [ { Key = "verbogen"
         Group = "Vormen"
@@ -245,6 +287,9 @@ let private strings (el: JsonElement) (name: string) =
 /// Builds the dictionary from the seed JSON (see seed/words.json for the format).
 let parseSeed (json: string) : Dictionary =
     use doc = JsonDocument.Parse json
+    let lang = str doc.RootElement "lang" |> Option.defaultValue "nl"
+    // German ids carry the language, so its progress never mixes with Dutch (das Hand, de hand).
+    let prefix = if lang = "nl" then "" else lang + ":"
 
     let entries =
         [ for rank, el in doc.RootElement.GetProperty("words").EnumerateArray() |> Seq.indexed do
@@ -275,11 +320,14 @@ let parseSeed (json: string) : Dictionary =
 
               let forms =
                   match t with
+                  | Ww when lang = "de" && f.Length = 10 -> germanVerbForms f
+                  | Bn when lang = "de" && f.Length = 2 -> germanAdjectiveForms lemma f
+                  | _ when lang = "de" -> []
                   | Ww when f.Length = 8 -> verbForms f
                   | Bn when f.Length = 3 -> adjectiveForms lemma f
                   | _ -> []
 
-              { Id = lemma + "-" + WordType.code t
+              { Id = prefix + lemma + "-" + WordType.code t
                 Lemma = lemma
                 Type = t
                 Article = str el "a"
@@ -303,7 +351,8 @@ let parseSeed (json: string) : Dictionary =
     let entries = entries |> List.distinctBy _.Id
     let items = entries |> List.collect itemsOf |> List.sortBy _.Order
 
-    { Entries = entries
+    { Lang = lang
+      Entries = entries
       ById = entries |> List.map (fun e -> e.Id, e) |> Map.ofList
       Items = items
       ItemById = items |> List.map (fun i -> i.Id, i) |> Map.ofList

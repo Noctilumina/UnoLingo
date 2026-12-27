@@ -4,7 +4,7 @@
  * the header of the home screen; each course has its own home, practice and reference tab.
  * For Topografie also the area (Nederland, Europa, …). Remembered on this device.
  */
-export type CourseId = 'nl' | 'topo' | 'cultuur' | 'geschiedenis'
+export type CourseId = 'nl' | 'de' | 'topo' | 'cultuur' | 'geschiedenis'
 
 const read = (key: string, fallback: string) => {
   try {
@@ -15,9 +15,17 @@ const read = (key: string, fallback: string) => {
 }
 
 export const course = $state({
-  id: (['topo', 'cultuur', 'geschiedenis'].includes(read('unolingo.course', 'nl')) ? read('unolingo.course', 'nl') : 'nl') as CourseId,
+  id: (['de', 'topo', 'cultuur', 'geschiedenis'].includes(read('unolingo.course', 'nl')) ? read('unolingo.course', 'nl') : 'nl') as CourseId,
   area: read('unolingo.area', 'nl'),
 })
+
+/** The language course in use: Duits when chosen, otherwise Nederlands (also for the other courses). */
+export const lang = () => (course.id === 'de' ? 'de' : 'nl')
+export const langName = () => (lang() === 'de' ? 'Duits' : 'Nederlands')
+/** "Duitse", "Nederlandse": as in "het Duitse woord". */
+export const langAdjective = () => (lang() === 'de' ? 'Duitse' : 'Nederlandse')
+/** For speech synthesis and recognition. */
+export const speechLang = () => (lang() === 'de' ? 'de-DE' : 'nl-NL')
 
 export function setCourse(id: CourseId) {
   course.id = id

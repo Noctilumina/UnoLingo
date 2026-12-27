@@ -14,6 +14,9 @@ open System.Text.RegularExpressions
 
 // ------------------------------------------------------------------ helpers
 
+/// Building the German dictionary (first argument "de") instead of the Dutch one.
+let mutable german = false
+
 let tagsOf (el: JsonElement) =
     match el.TryGetProperty "tags" with
     | true, t when t.ValueKind = JsonValueKind.Array -> [ for x in t.EnumerateArray() -> x.GetString() ] |> Set.ofList
@@ -41,6 +44,8 @@ let regionOf (tags: Set<string>) =
     elif tags.Contains "Indonesia" then "ID"
     elif tags.Contains "Antilles" then "CW"
     elif tags.Contains "South-Africa" then "ZA"
+    elif tags.Contains "Austria" then "AT"
+    elif tags.Contains "Switzerland" || tags.Contains "Swiss-German" then "CH"
     else ""
 
 /// Forms we never ask for.
@@ -53,20 +58,35 @@ let posCode =
     | "noun" -> Some "zn"
     | "adj" -> Some "bn"
     | "adv" -> Some "bw"
+    // The Dutch functiewoorden were written by Claude; the German ones come from Wiktionary.
+    | "pron" | "prep" | "conj" | "det" | "article" | "num" | "intj" when german -> Some "fw"
     | _ -> None
+
+/// The Dutch name of a functiewoord's class, as the app shows it.
+let wordClassOf =
+    function
+    | "pron" | "det" -> "voornaamwoord"
+    | "prep" -> "voorzetsel"
+    | "conj" -> "voegwoord"
+    | "article" -> "lidwoord"
+    | "num" -> "telwoord"
+    | "intj" -> "tussenwerpsel"
+    | _ -> ""
 
 let validLemma (w: string) =
     w.Length >= 1
     && w.Length <= 30
     && not (w.Contains ' ')
-    && Char.IsLower w.[0]
+    && (Char.IsLower w.[0] || german)
     && w |> Seq.forall (fun c -> Char.IsLetter c || c = '-' || c = '\'')
 
-let parens = Regex(@"\s*\([^)]*\)")
+let parens = Regex(@"\s*\([^()]*\)")
 
 /// "to run, go fast on one's own legs" -> "to run"; "a house, home; residence" -> "house, home".
 let cleanGloss (g: string) =
-    let g = parens.Replace(g, "").Trim().TrimEnd('.', ':')
+    // Inner brackets first: "I (first person (singular) pronoun)".
+    let rec strip (g: string) = let r = parens.Replace(g, "") in if r = g then g else strip r
+    let g = (strip g).Trim().TrimEnd('.', ':')
     let g = g.Split(';').[0].Trim()
 
     let g =
@@ -76,7 +96,7 @@ let cleanGloss (g: string) =
             g
 
     let g =
-        [ "a "; "an "; "the " ]
+        [ "a "; "an "; "the "; "A "; "An "; "The " ]
         |> List.fold (fun (s: string) p -> if s.StartsWith p then s.Substring p.Length else s) g
 
     g.Trim()
@@ -133,7 +153,7 @@ let firstForm (forms: (string * Set<string>) list) (need: string list) (avoid: s
 
 let parseEntry (el: JsonElement) : Out option =
     match str el "word", str el "pos" |> Option.bind posCode with
-    | Some word, Some t when validLemma word ->
+    | Some word, Some t when validLemma word && (not german || (word.Length >= 2 && Char.IsUpper word.[0] = (t = "zn"))) ->
         let senses =
             arr el "senses"
             |> List.filter (fun s ->
@@ -199,7 +219,37 @@ let parseEntry (el: JsonElement) : Out option =
                     | _ -> None)
 
             let article, altArticle, plural =
-                if t = "zn" then
+                if t = "zn" && german then
+                    // de-noun: the first argument starts with the gender ("n,,^er" for Haus).
+                    let gender =
+                        (headArgs "1" |> Option.defaultValue "").Split([| ','; ' ' |], StringSplitOptions.RemoveEmptyEntries)
+                        |> Array.tryHead
+
+                    let senseTags = senses |> List.collect (fun s -> tagsOf s |> List.ofSeq) |> Set.ofList
+
+                    let only a b c = senseTags.Contains a && not (senseTags.Contains b || senseTags.Contains c)
+
+                    let article =
+                        match gender with
+                        | Some "m" -> Some "der"
+                        | Some "f" | Some "p" -> Some "die"
+                        | Some "n" -> Some "das"
+                        | _ when only "masculine" "feminine" "neuter" -> Some "der"
+                        | _ when only "feminine" "masculine" "neuter" -> Some "die"
+                        | _ when only "neuter" "masculine" "feminine" -> Some "das"
+                        | _ -> None
+
+                    let plural =
+                        if gender = Some "p" then None
+                        else
+                            forms
+                            |> List.tryFind (fun (_, tags) -> tags.Contains "plural" && not (tags.Contains "diminutive"))
+                            |> Option.map fst
+
+                    article, None, plural
+                elif t = "fw" then
+                    Some(wordClassOf (str el "pos" |> Option.defaultValue "")), None, None
+                elif t = "zn" then
                     let headName = head |> Option.bind (fun h -> str h "name") |> Option.defaultValue ""
 
                     // Wiktionary lists the standard (Netherlands) gender first: "raam n or f or m"
@@ -247,6 +297,22 @@ let parseEntry (el: JsonElement) : Out option =
 
             let f =
                 match t with
+                | "ww" when german ->
+                    let main = forms |> List.filter (fun (_, tags) -> not (tags.Contains "multiword-construction"))
+                    let aux = forms |> List.tryFind (fun (_, tags) -> tags.Contains "auxiliary") |> Option.map fst |> Option.defaultValue ""
+
+                    [ firstForm main [ "first-person"; "present"; "singular" ] [ "imperative" ]
+                      firstForm main [ "second-person"; "present"; "singular" ] [ "imperative" ]
+                      firstForm main [ "third-person"; "present"; "singular" ] []
+                      firstForm main [ "first-person"; "present"; "plural" ] [ "imperative" ]
+                      firstForm main [ "second-person"; "present"; "plural" ] [ "imperative" ]
+                      firstForm main [ "first-person"; "preterite"; "singular" ] []
+                      firstForm main [ "first-person"; "preterite"; "plural" ] []
+                      firstForm main [ "participle"; "past" ] []
+                      firstForm main [ "imperative"; "second-person"; "singular" ] []
+                      aux ]
+                | "bn" when german ->
+                    [ firstForm forms [ "comparative" ] []; firstForm forms [ "superlative" ] [] ]
                 | "ww" ->
                     let main = forms |> List.filter (fun (_, tags) -> not (tags.Contains "gerund"))
 
@@ -410,6 +476,7 @@ let parseNlEntry (el: JsonElement) : Out option =
 /// Dutch sentences with their shortest English translation, from the Tatoeba
 /// per-language exports (nld_sentences.tsv, eng_sentences.tsv, nld-eng_links.tsv).
 let loadTatoeba (dir: string) =
+    let code = if german then "deu" else "nld"
     let read file =
         File.ReadLines(Path.Combine(dir, file))
         |> Seq.choose (fun l ->
@@ -418,7 +485,7 @@ let loadTatoeba (dir: string) =
             | _ -> None)
 
     let links =
-        File.ReadLines(Path.Combine(dir, "nld-eng_links.tsv"))
+        File.ReadLines(Path.Combine(dir, code + "-eng_links.tsv"))
         |> Seq.choose (fun l ->
             match l.Split '\t' with
             | [| a; b |] -> Some(int a, int b)
@@ -427,7 +494,7 @@ let loadTatoeba (dir: string) =
 
     let wanted = HashSet<int>(links |> List.map snd)
     let nl = Dictionary<int, string>()
-    for id, t in read "nld_sentences.tsv" do nl.[id] <- t
+    for id, t in read (code + "_sentences.tsv") do nl.[id] <- t
     let en = Dictionary<int, string>()
     for id, t in read "eng_sentences.tsv" do if wanted.Contains id then en.[id] <- t
 
@@ -469,8 +536,8 @@ let ambiguousSubject (sentence: string) (word: string) =
     |> Array.indexed
     |> Array.exists (fun (i, t) ->
         t = word
-        && ((i > 0 && (toks.[i - 1] = "ze" || toks.[i - 1] = "zij"))
-            || (i + 1 < toks.Length && (toks.[i + 1] = "ze" || toks.[i + 1] = "zij"))))
+        && ((i > 0 && (toks.[i - 1] = "ze" || toks.[i - 1] = "zij" || toks.[i - 1] = "sie"))
+            || (i + 1 < toks.Length && (toks.[i + 1] = "ze" || toks.[i + 1] = "zij" || toks.[i + 1] = "sie"))))
 
 /// Fills meanings that have no example with a Tatoeba sentence containing the word
 /// itself. With several meanings, the translation must show which one is meant.
@@ -489,7 +556,7 @@ let addSentences (sentences: (string * string)[]) (entries: Out list) =
     let result =
         entries
         |> List.map (fun e ->
-            match index.TryGetValue e.W with
+            match index.TryGetValue(e.W.ToLowerInvariant()) with
             | true, ids ->
                 let taken = HashSet<string>(e.M |> List.map (fun m -> m.[1]))
                 let multi = e.M.Length > 1
@@ -669,6 +736,9 @@ let addGenerated (file: string) (entries: Out list) =
 
 [<EntryPoint>]
 let main argv =
+    // "de" first: the German dictionary, without the Dutch Wiktionary (pass "-" for it).
+    german <- argv.Length > 0 && argv.[0] = "de"
+    let argv = if german then argv.[1..] else argv
     if argv.Length < 3 || argv.Length > 6 then
         eprintfn "usage: UnoLingo.Import <kaikki-nl.jsonl.gz> <nl_50k.txt> <out.json.gz> [nlwiktionary.jsonl.gz] [tatoeba-dir] [claude-sentences.tsv]"
         2
@@ -700,7 +770,10 @@ let main argv =
                 match str snd "mp3_url" with
                 | Some url when url.StartsWith commons ->
                     let tags = tagsOf snd
-                    let rank = if tags.Contains "Netherlands" then 0 elif tags.Contains "Belgium" then 2 else 1
+                    let rank =
+                        if tags.Contains "Netherlands" then 0
+                        elif tags.Contains "Belgium" || tags.Contains "Austria" || tags.Contains "Switzerland" then 2
+                        else 1
                     let key = w.ToLowerInvariant()
 
                     match audioOf.TryGetValue key with
@@ -708,7 +781,7 @@ let main argv =
                     | _ -> audioOf.[key] <- (rank, url.Substring commons.Length)
                 | _ -> ()
 
-        let functionPos = set [ "pron"; "article"; "prep"; "conj"; "det"; "num"; "particle"; "postp"; "circumpos"; "contraction"; "prep_phrase" ]
+        let functionPos = set [ "pron"; "article"; "prep"; "conj"; "det"; "num"; "particle"; "postp"; "circumpos"; "contraction"; "prep_phrase" ] |> fun s -> if german then s.Add "intj" else s
 
         while not (isNull line) do
             read <- read + 1
@@ -753,7 +826,7 @@ let main argv =
         let nlLinks = Dictionary<string, string list * string list * string list>()
         let knownForms = HashSet<string>(byKey.Values |> Seq.collect _.AllForms)
 
-        if argv.Length >= 4 then
+        if argv.Length >= 4 && argv.[3] <> "-" then
             use nlInput = new GZipStream(File.OpenRead argv.[3], CompressionMode.Decompress)
             use nlReader = new StreamReader(nlInput)
             let mutable nlLine = nlReader.ReadLine()
@@ -833,9 +906,50 @@ let main argv =
 
         let entries = List.ofSeq byKey.Values
         let lemmaPos = entries |> List.countBy _.W |> Map.ofList
+        let germanArticleForms = set [ "einen"; "seinen"; "deinen"; "keinen"; "einem"; "einer"; "eines" ]
 
-        let lemmaFreq (w: string) = match freq.TryGetValue w with | true, n -> n | _ -> 0L
-        let formsMass (e: Out) (skip: string -> bool) =
+        // German nouns are capitalised, but the subtitle list is in lower case: Zeit and zeit,
+        // Leben and leben share one count. Tatoeba's sentences say how it splits (the first
+        // word of a sentence does not count, it is always capitalised).
+        let caseCount = Dictionary<string, int>()
+        let lowCount = Dictionary<string, int>()
+
+        if german && argv.Length >= 5 then
+            let wordRe = Regex(@"\p{L}+")
+
+            for l in File.ReadLines(Path.Combine(argv.[4], "deu_sentences.tsv")) do
+                match l.Split '\t' with
+                | [| _; _; text |] ->
+                    // Only words right after a lower-case word: after a quote or a colon a
+                    // capital says nothing („Ja“, sagte er).
+                    let ms = wordRe.Matches text |> Array.ofSeq
+
+                    for i in 1 .. ms.Length - 1 do
+                      let prev = ms.[i - 1]
+                      let between = text.Substring(prev.Index + prev.Length, ms.[i].Index - prev.Index - prev.Length)
+
+                      if Char.IsLower prev.Value.[0] && between = " " then
+                        let w = ms.[i].Value
+                        caseCount.[w] <- (match caseCount.TryGetValue w with | true, n -> n | _ -> 0) + 1
+                        let k = w.ToLowerInvariant()
+                        lowCount.[k] <- (match lowCount.TryGetValue k with | true, n -> n | _ -> 0) + 1
+                      else ()
+                | _ -> ()
+
+        let caseShare (w: string) =
+            if not german then 1.0
+            else
+                match lowCount.TryGetValue(w.ToLowerInvariant()) with
+                | true, total ->
+                    let n = match caseCount.TryGetValue w with | true, n -> n | _ -> 0
+                    (float n + 0.5) / (float total + 1.0)
+                | _ -> if Char.IsUpper w.[0] then 0.5 else 1.0
+
+        let lemmaFreq (w: string) =
+            match freq.TryGetValue(w.ToLowerInvariant()) with
+            | true, n -> int64 (float n * caseShare w)
+            | _ -> 0L
+        let formsMassRaw (e: Out) (skip: string -> bool) =
             e.AllForms |> List.distinct |> List.filter (not << skip) |> List.sumBy lemmaFreq
 
         // For each string that is a conjugated form of a verb: how much the rest of that
@@ -856,7 +970,7 @@ let main argv =
 
         for v in entries |> List.filter (fun e -> e.T = "ww") do
             // An infinitive that is also a plural (dingen, fietsen) says nothing about the verb.
-            let total = formsMass v (fun f -> f = v.W && formOfOther.ContainsKey v.W)
+            let total = formsMassRaw v (fun f -> f = v.W && formOfOther.ContainsKey v.W)
 
             for f in v.AllForms |> List.distinct do
                 if f <> v.W then
@@ -864,6 +978,14 @@ let main argv =
                     match verbMass.TryGetValue f with
                     | true, n when n >= rest -> ()
                     | _ -> verbMass.[f] <- rest
+
+        // German: a form that belongs to a more common word does not count for this one
+        // (hat is haben, not haten; einen is ein, not the verb einen).
+        let formsMass (e: Out) (skip: string -> bool) =
+            if not german then formsMassRaw e skip
+            else
+                let own = lemmaFreq e.W
+                formsMassRaw e (fun f -> skip f || (f <> e.W && (match formOfOther.TryGetValue f with | true, owner -> owner > own | _ -> false)))
 
         // Within one spelling, the entry with the most examples is the main one.
         let examplesOf (e: Out) = e.M |> List.filter (fun m -> m.[1] <> "") |> List.length
@@ -881,7 +1003,13 @@ let main argv =
             let own = lemmaFreq e.W
             let rest = formsMass e (fun f -> f = e.W || ownForms f)
 
-            if e.FromNl && nameLemmas.Contains e.W then
+            if german && e.T = "zn" && functionLemmas.Contains(e.W.ToLowerInvariant()) && caseShare e.W < 0.8 then
+                // das Nein, das Ich: mostly the function word, written with a capital.
+                (own + rest) / 200L
+            elif german && e.T = "ww" && germanArticleForms.Contains e.W then
+                // einen, seinen: nearly always the article or pronoun, rarely the verb.
+                (own + rest) / 50L
+            elif e.FromNl && nameLemmas.Contains e.W then
                 (own + rest) / 20L
             elif e.T <> "ww" && e.T <> "fw" && functionLemmas.Contains e.W then
                 // Mainly a function word (een, in, van): its rare noun/adverb use comes much later.
@@ -1024,7 +1152,15 @@ let main argv =
 
         let root = JsonObject()
         root.["audio"] <- audio
-        root.["_source"] <- JsonValue.Create "Wiktionary (CC BY-SA 4.0) via kaikki.org; recordings from Wikimedia Commons (CC BY-SA, see each file page); order from FrequencyWords nl_50k (OpenSubtitles 2018)"
+        if german then root.["lang"] <- JsonValue.Create "de"
+
+        root.["_source"] <-
+            JsonValue.Create(
+                if german then
+                    "Wiktionary (CC BY-SA 4.0) via kaikki.org; sentences from Tatoeba (CC BY 2.0 FR); recordings from Wikimedia Commons (CC BY-SA, see each file page); order from FrequencyWords de_50k (OpenSubtitles 2018)"
+                else
+                    "Wiktionary (CC BY-SA 4.0) via kaikki.org; recordings from Wikimedia Commons (CC BY-SA, see each file page); order from FrequencyWords nl_50k (OpenSubtitles 2018)"
+            )
         root.["words"] <- json
 
         Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath argv.[2])) |> ignore

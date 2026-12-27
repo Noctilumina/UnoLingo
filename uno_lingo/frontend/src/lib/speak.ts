@@ -1,3 +1,4 @@
+import { lang, speechLang } from './course.svelte'
 /**
  * Hearing a Dutch word: a recording from Wikimedia Commons when there is one, made by a
  * volunteer speaker, otherwise the Dutch voice of the device.
@@ -34,8 +35,8 @@ function voice(word: string): Promise<void> {
   return new Promise((done) => {
     if (typeof speechSynthesis === 'undefined') return done()
     const u = new SpeechSynthesisUtterance(word)
-    u.lang = 'nl-NL'
-    const nl = speechSynthesis.getVoices().find((v) => v.lang.toLowerCase().startsWith('nl'))
+    u.lang = speechLang()
+    const nl = speechSynthesis.getVoices().find((v) => v.lang.toLowerCase().startsWith(lang()))
     if (nl) u.voice = nl
     u.onend = () => done()
     u.onerror = () => done()

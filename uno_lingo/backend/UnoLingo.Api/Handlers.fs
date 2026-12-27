@@ -181,7 +181,8 @@ let overview (dict: Dictionary) (user: User) : HttpHandler =
                total = entries.Length |})
 
     json
-        {| started = not st.Progress.IsEmpty || not st.Known.IsEmpty
+        // Only this course counts: having learned Dutch words is no start in German.
+        {| started = (st.Progress.Keys |> Seq.exists dict.ItemById.ContainsKey) || (st.Known |> Seq.exists dict.ById.ContainsKey)
            learnedWords = byType |> List.sumBy _.learned
            learningWords = byType |> List.sumBy _.learning
            totalWords = dict.Entries.Length
@@ -243,7 +244,9 @@ let lemma (dict: Dictionary) (user: User) (word: string) : HttpHandler =
             {| lemma = entries.Head.Lemma
                pronunciation = entries |> List.tryPick _.Pronunciation |> Option.toObj
                etymology = entries |> List.tryPick _.Etymology |> Option.toObj
-               officialUrl = "https://woordenlijst.org/zoeken/?q=" + Uri.EscapeDataString entries.Head.Lemma
+               officialUrl =
+                 if dict.Lang = "de" then "https://www.duden.de/suchen/dudenonline/" + Uri.EscapeDataString entries.Head.Lemma
+                 else "https://woordenlijst.org/zoeken/?q=" + Uri.EscapeDataString entries.Head.Lemma
                // Recordings of the word and every form on this page, by lowercase word.
                audio =
                 entries
@@ -290,17 +293,17 @@ let private distance (a: string) (b: string) (limit: int) =
 
 /// Every entry with its lemma lowercased and without accents, and its English in lowercase:
 /// made once, so a search only compares strings.
-let mutable private folded: (Entry * string * string * string) array option = None
+let private folded = Collections.Concurrent.ConcurrentDictionary<string, (Entry * string * string * string) array>()
 
 let private foldedEntries (dict: Dictionary) =
-    match folded with
-    | Some xs -> xs
-    | None ->
+    match folded.TryGetValue dict.Lang with
+    | true, xs -> xs
+    | _ ->
         let xs =
             dict.Entries
             |> List.map (fun e -> let l = e.Lemma.ToLowerInvariant() in e, l, fold l, (Entry.english e).ToLowerInvariant())
             |> Array.ofList
-        folded <- Some xs
+        folded.[dict.Lang] <- xs
         xs
 
 let warmSearch (dict: Dictionary) = foldedEntries dict |> ignore
