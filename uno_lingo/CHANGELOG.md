@@ -1,5 +1,13 @@
 # Wat is er nieuw
 
+## 0.31.0 – 27 december 2026
+
+- **Duits is nu even uitgebreid als Nederlands.** De 3.000 meest gebruikte Duitse woorden zijn nagekeken: onzin en scheldwoorden eruit, lidwoorden verbeterd, duidelijkere betekenissen, betekenissen op volgorde van hoe vaak ze voorkomen, en bij elke betekenis een voorbeeldzin en een tweede zin na je antwoord.
+- **Grammatica voor Duits:** 28 korte uitlegpagina's, onder andere over der, die of das, de vier naamvallen, haben of sein, woordvolgorde, voorzetsels met naamval en valse vrienden. Tik op een grammaticawoord in een vraag (ich-vorm, meervoud) voor uitleg.
+- Woorden die ontbraken zijn erbij: die, den, dem, mir, dir, mich, uns, ihm, im, zum, vom, Lehrer, Freundin en meer. De volgorde van de eerste woorden klopt nu ook (ich, das, sein, haben, du, die …).
+- Het eigen toetsenbord heeft bij Duits een QWERTZ-indeling en een rij met ä, ö, ü en ß.
+- In de vervoeging staan nu ook de verleden tijd van du en ihr (du gingst, ihr gingt).
+
 ## 0.30.0 – 27 december 2026
 
 - **Nieuw: Duits.** Kies Duits bovenaan het beginscherm. Ruim 76.000 Duitse woorden met Engelse betekenis, de meest gebruikte eerst, met voorbeeldzinnen, meervouden, vervoegingen en opnames van Duitse sprekers.

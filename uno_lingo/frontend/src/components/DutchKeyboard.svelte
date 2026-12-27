@@ -3,8 +3,9 @@
    * The app's own keyboard for typing Dutch, laid out like the Dutch keyboard of
    * iOS and Android: lower-case letters, accents under a long press (e → é è ê ë …),
    * apostrophe and hyphen, a space bar, backspace and check. The same on every
-   * phone, whatever its own keyboard can type.
+   * phone, whatever its own keyboard can type. In the German course: QWERTZ with ä ö ü ß.
    */
+  import { lang } from '../lib/course.svelte'
   let {
     onkey,
     onback,
@@ -12,7 +13,8 @@
     canEnter = true,
   }: { onkey: (ch: string) => void; onback: () => void; onenter: () => void; canEnter?: boolean } = $props()
 
-  const rows = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm']
+  // German: the German layout (z and y swapped) with ä ö ü ß on a row of their own.
+  const rows = $derived(lang() === 'de' ? ['äöüß', 'qwertzuiop', 'asdfghjkl', 'yxcvbnm'] : ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'])
   /** Long-press variants, as on the Dutch layout of iOS and Android. */
   const variants: Record<string, string[]> = {
     e: ['é', 'è', 'ê', 'ë', 'ē', 'ė', 'ę'],
@@ -112,7 +114,7 @@
     <div class="kb-row">
       {#each [...row] as ch (ch)}
         <button
-          class={['key', { held: held === ch }]}
+          class={['key', { held: held === ch, umlaut: row === 'äöüß' }]}
           aria-label={variants[ch] ? `${ch}, lang drukken voor accenten` : ch}
           onpointerdown={(e) => down(e, ch)}
           onpointermove={move}
@@ -124,7 +126,7 @@
           {#if variants[ch]}<span class="dot" aria-hidden="true"></span>{/if}
         </button>
       {/each}
-      {#if r === 2}
+      {#if r === rows.length - 1}
         <button class="key wide" aria-label="Wissen" onpointerdown={backDown} onpointerup={backUp} onpointercancel={backUp} oncontextmenu={(e) => e.preventDefault()}>
           <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5H9l-6 7 6 7h12z" /><path d="M17 9l-5 6M12 9l5 6" /></svg>
         </button>
@@ -177,6 +179,9 @@
     align-items: center;
     justify-content: center;
     cursor: pointer;
+  }
+  .key.umlaut {
+    background: #e8f6f2;
   }
   .key.held,
   .key:active {

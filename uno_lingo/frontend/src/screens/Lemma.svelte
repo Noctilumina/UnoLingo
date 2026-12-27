@@ -13,7 +13,7 @@
   import { api, ApiError, type LemmaPage, type Status } from '../lib/api'
   import { back, links } from '../lib/router.svelte'
   import { wordTypes } from '../lib/wordTypes'
-  import { ruleForWord } from '../lib/rules'
+  import { guideRuleForTerm, guideRuleForWord } from '../lib/guide'
 
   let { lemma }: { lemma: string } = $props()
 
@@ -27,6 +27,11 @@
       .catch((e) => (missing = e instanceof ApiError && e.status === 404))
   })
 
+  /** The guide page about a grammar term, in the language being learned. */
+  const termHref = (term: string) => {
+    const id = guideRuleForTerm(term)
+    return id ? links.regel(id) : undefined
+  }
   const meaningCount = $derived(page ? page.entries.reduce((n, e) => n + e.meanings.length, 0) : 0)
   const statusText: Record<Status, string> = { learned: 'Geleerd', busy: 'Aan het leren', new: 'Nog niet geoefend' }
   // Practise the first entry that is not learned yet.
@@ -44,11 +49,11 @@
       return {
         rows: [
           ['ich', now('ich'), sg],
-          ['du', now('du'), form('Verleden tijd', 'du') || (sg ? sg + 'st' : '')],
+          ['du', now('du'), form('Verleden tijd', 'du')],
           ['er/sie/es', now('er/sie/es'), sg],
           ['wir', now('wir'), pl],
-          ['ihr', now('ihr'), ''],
-          ['sie/Sie', now('sie'), pl],
+          ['ihr', now('ihr'), form('Verleden tijd', 'ihr')],
+          ['sie/Sie', now('wir'), pl],
         ],
         participle: part ? `${part.person!.slice(3)} ${part.value}` : '',
         imperative: form('Overig', 'gebiedend'),
@@ -122,7 +127,7 @@
               {#if m.exampleNl}<span class="ex"><em><LookupText text={m.exampleNl} /></em></span>{/if}
               {#if entry.row.forms}<span class="muted forms">{entry.row.forms}</span>{/if}
               {#if entry.row.type === 'fw' && i === 0}
-                {@const rule = lang() === 'nl' ? ruleForWord(page.lemma, entry.wordClass) : null}
+                {@const rule = guideRuleForWord(page.lemma, entry.wordClass)}
                 {#if rule}<a class="how" href={links.regel(rule.id)}>Zo gebruik je het: {rule.title} →</a>{/if}
               {/if}
               <span class="status status-{entry.known ? 'learned' : entry.row.status}">{entry.known ? 'Geleerd' : statusText[entry.row.status]}</span>
@@ -134,9 +139,9 @@
 
     {#if conj}
       <section class="conj" aria-labelledby="conj-title">
-        <h2 id="conj-title" class="label-caps"><a class="rule-link" href={lang() === 'nl' ? links.regel('tegenwoordige-tijd') : undefined}>Vervoeging</a></h2>
+        <h2 id="conj-title" class="label-caps"><a class="rule-link" href={termHref('tegenwoordige tijd')}>Vervoeging</a></h2>
         <table>
-          <thead><tr><th scope="col"><span class="sr-only">Persoon</span></th><th scope="col"><a class="rule-link" href={lang() === 'nl' ? links.regel('tegenwoordige-tijd') : undefined}>Nu</a></th><th scope="col"><a class="rule-link" href={lang() === 'nl' ? links.regel('verleden-tijd') : undefined}>Verleden tijd</a></th></tr></thead>
+          <thead><tr><th scope="col"><span class="sr-only">Persoon</span></th><th scope="col"><a class="rule-link" href={termHref('tegenwoordige tijd')}>Nu</a></th><th scope="col"><a class="rule-link" href={termHref('verleden tijd')}>Verleden tijd</a></th></tr></thead>
           <tbody>
             {#each conj.rows as [person, now, past] (person)}
               <tr><th scope="row">{person}</th><td>{@render say(now)}</td><td>{@render say(past)}</td></tr>
@@ -144,8 +149,8 @@
           </tbody>
         </table>
         <dl class="conj-extra">
-          {#if conj.participle}<div><dt><a class="rule-link" href={lang() === 'nl' ? links.regel('voltooide-tijd') : undefined}>Voltooid deelwoord</a></dt><dd>{@render say(conj.participle)}</dd></div>{/if}
-          {#if conj.imperative}<div><dt><a class="rule-link" href={lang() === 'nl' ? links.regel('gebiedende-wijs') : undefined}>Gebiedende wijs</a></dt><dd>{conj.imperative}!</dd></div>{/if}
+          {#if conj.participle}<div><dt><a class="rule-link" href={termHref('voltooid deelwoord')}>Voltooid deelwoord</a></dt><dd>{@render say(conj.participle)}</dd></div>{/if}
+          {#if conj.imperative}<div><dt><a class="rule-link" href={termHref('gebiedende wijs')}>Gebiedende wijs</a></dt><dd>{conj.imperative}!</dd></div>{/if}
         </dl>
       </section>
     {/if}

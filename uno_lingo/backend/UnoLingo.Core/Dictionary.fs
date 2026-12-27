@@ -216,13 +216,13 @@ let private verbForms (f: string array) =
     // Wiktionary does not list every form for every verb.
     |> List.filter (fun form -> not (String.IsNullOrWhiteSpace form.Value))
 
-/// German: ich, du, er/sie/es, wir, ihr, sie (plural), Präteritum ich and wir, Partizip II
-/// (with its auxiliary, sein or haben), imperative.
+/// German: ich, du, er/sie/es, wir, ihr; Präteritum ich, du, wir, ihr; Partizip II (with its
+/// auxiliary, sein or haben); imperative. sie (plural) is the wir form and is not asked apart.
 let private germanVerbForms (f: string array) =
     let present = "Tegenwoordige tijd"
     let past = "Verleden tijd"
     let other = "Overig"
-    let aux = if f.Length > 9 && f.[9] = "sein" then "ist" else "hat"
+    let aux = if f.[11] = "sein" then "ist" else "hat"
 
     let mk key group person value prompt =
         { Key = key
@@ -236,11 +236,12 @@ let private germanVerbForms (f: string array) =
       mk "er" present "er/sie/es" f.[2] "er/sie/es · tegenwoordige tijd"
       mk "wir" present "wir" f.[3] "wir · tegenwoordige tijd"
       mk "ihr" present "ihr" f.[4] "ihr · tegenwoordige tijd"
-      mk "sie-mv" present "sie" f.[3] "sie (meervoud) · tegenwoordige tijd"
       mk "ich-vt" past "ich" f.[5] "ich · verleden tijd"
-      mk "wir-vt" past "wir" f.[6] "wir · verleden tijd"
-      mk "vd" other ("er " + aux) f.[7] ("voltooid deelwoord: er " + aux + " ___")
-      mk "gb" other "gebiedend" f.[8] "gebiedende wijs" ]
+      mk "du-vt" past "du" f.[6] "du · verleden tijd"
+      mk "wir-vt" past "wir" f.[7] "wir · verleden tijd"
+      mk "ihr-vt" past "ihr" f.[8] "ihr · verleden tijd"
+      mk "vd" other ("er " + aux) f.[9] ("voltooid deelwoord: er " + aux + " ___")
+      mk "gb" other "gebiedend" f.[10] "gebiedende wijs" ]
     |> List.filter (fun form -> not (String.IsNullOrWhiteSpace form.Value) && not (form.Value.Contains ' ' && form.Key <> "gb"))
 
 let private germanAdjectiveForms (lemma: string) (f: string array) =
@@ -320,7 +321,7 @@ let parseSeed (json: string) : Dictionary =
 
               let forms =
                   match t with
-                  | Ww when lang = "de" && f.Length = 10 -> germanVerbForms f
+                  | Ww when lang = "de" && f.Length = 12 -> germanVerbForms f
                   | Bn when lang = "de" && f.Length = 2 -> germanAdjectiveForms lemma f
                   | _ when lang = "de" -> []
                   | Ww when f.Length = 8 -> verbForms f

@@ -196,7 +196,7 @@ let private pluralGuesses (e: Entry) =
 let formInstruction (form: Form) =
     match form.Key with
     | "ik" | "jij" | "hij" | "wij" | "jullie" | "zij" | "ik-vt" | "wij-vt"
-    | "ich" | "du" | "er" | "wir" | "ihr" | "sie-mv" | "ich-vt" | "wir-vt" ->
+    | "ich" | "du" | "er" | "wir" | "ihr" | "sie-mv" | "ich-vt" | "du-vt" | "wir-vt" | "ihr-vt" ->
         let person =
             match form.Key with
             | "hij" -> "hij/zij-vorm"

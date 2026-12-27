@@ -1,0 +1,5588 @@
+word	type	gloss	rank	region
+ich	fw	I	1	
+sein	ww	to be	1	
+sein	ww	Used to indicate dates	2	
+sein	ww	Used to indicate temperatures in degrees	3	
+das	fw	who, that, which	2	
+das	fw	this, that, it	1	
+das	fw	it	3	
+haben	ww	forms the perfect aspect	2	
+haben	ww	to have	1	
+haben	ww	to have, get	3	
+nicht	bw	not, non-	1	
+und	fw	and	1	
+und	fw	links two nouns	2	
+was	fw	what	1	
+was	fw	which	3	
+was	fw	that, which	2	
+zu	fw	to, towards	1	
+zu	fw	with respect to	3	
+zu	fw	along with	2	
+in	fw	[with dative] in	1	
+in	fw	[with dative] in, at, by	3	
+in	fw	[with accusative] into, to	2	
+werden	ww	will	1	
+werden	ww	would	2	
+werden	ww	to be done	3	
+können	ww	to be able	1	
+können	ww	to be able to do something implied	3	
+können	ww	to know how to do	2	
+wie	fw	like	1	
+wie	fw	as	2	
+wie	fw	when	3	
+auf	fw	[with dative] on, upon	1	
+auf	fw	[with accusative] on, onto, up	2	
+auf	fw	[with accusative] on	3	
+dass	fw	that	1	
+dass	fw	so that	2	
+wollen	ww	to want	1	
+wollen	ww	to claim something	3	
+wollen	ww	to intend, to mean	2	
+sagen	ww	to say	1	
+sagen	ww	to tell	2	
+sagen	ww	to mean, to ring a bell	3	
+für	fw	for	1	
+für	fw	for, because of	3	
+für	fw	in favor of, in support of	2	
+gehen	ww	to go, to walk	1	
+gehen	ww	to leave	2	
+gehen	ww	to leave, to take off	3	
+von	fw	from	1	
+von	fw	of, belonging to	2	
+von	fw	by	3	
+wenn	fw	when, whenever	1	
+wenn	fw	if	2	
+kommen	ww	to come	1	
+kommen	ww	to come to	2	
+kommen	ww	to get	3	
+machen	ww	to make, to produce, to create	2	
+machen	ww	to make, prepare	3	
+machen	ww	to do, perform, carry out	1	
+müssen	ww	to have to	1	
+müssen	ww	to have to do something implied	2	
+müssen	ww	to need to go to the bathroom	3	
+kein	fw	no	1	
+an	fw	on, upon, at, in, against	1	
+an	fw	by, near, close to, next to	2	
+an	fw	on	3	
+sehen	ww	to see	1	
+sehen	ww	to realize	3	
+sehen	ww	to meet	2	
+dieser	fw	this one, this	1	
+dieser	fw	that one, that	2	
+tun	ww	to do	1	
+tun	ww	to pretend, to play-act	3	
+tun	ww	to put, to place, to add	2	
+sich	fw	Reciprocal pronoun of the third person plural: each other	1	
+sollen	ww	should	1	
+sollen	ww	to be recommended	2	
+sollen	ww	to be intended	3	
+nein	fw	no	1	
+einer	fw	one	1	
+einer	fw	someone, somebody	2	
+einer	fw	Used as a dummy object in some set phrases	3	
+als	fw	at the same moment	1	
+als	fw	than	2	
+als	fw	as	3	
+jetzt	bw	now	1	
+jetzt	bw	now, then	2	
+dann	bw	then, after that	1	
+dann	bw	then, in that case	2	
+um	fw	about	3	
+um	fw	around	1	
+um	fw	at, by	2	
+wissen	ww	to know	1	
+wissen	ww	to remember	2	
+geben	ww	to give	1	
+geben	ww	to hand	2	
+geben	ww	to communicate, to signal	3	
+alles	fw	everything	1	
+alles	fw	all	2	
+oder	fw	or	1	
+hören	ww	to hear	1	
+hören	ww	to listen to, pay attention to	2	
+hören	ww	to attend	3	
+nach	fw	after, past	2	
+nach	fw	after, behind	3	
+nach	fw	to, towards	1	
+denken	ww	not to forget	2	
+denken	ww	to imagine	3	
+denken	ww	to think	1	
+nichts	fw	nothing	1	
+oh	fw	oh	1	
+Mann	zn	man, male human being	1	
+Mann	zn	husband	2	
+bei	fw	by, near	2	
+bei	fw	at	1	
+bei	fw	for, at, in	3	
+immer	bw	at all times without exception	1	
+immer	bw	very often	2	
+immer	bw	every time	3	
+ganz	bn	entire, whole, complete	1	
+ganz	bn	all	3	
+ganz	bn	whole, intact	2	
+wer	fw	who	1	
+wer	fw	what, which	3	
+wer	fw	whoever	2	
+vor	fw	in front of, ahead of	1	
+vor	fw	before, prior to, ahead of	3	
+vor	fw	ago	2	
+wieder	bw	again	1	
+wieder	bw	back	2	
+lassen	ww	to allow	1	
+lassen	ww	to have someone	2	
+lassen	ww	to allow, to permit	3	
+warum	bw	why	1	
+sehr	bw	very	1	
+sehr	bw	lot, much	2	
+glauben	ww	to believe something	1	
+glauben	ww	to believe in	3	
+glauben	ww	to believe	2	
+alle	bn	finished	1	
+vielleicht	bw	perhaps, maybe	1	
+vielleicht	bw	frequently replaces bitte in polite questions	2	
+vielleicht	bw	expresses amazement or excitement	3	
+über	fw	[with accusative or dative] above	2	
+über	fw	[with accusative] about	1	
+über	fw	[with accusative] via	3	
+meinen	ww	to opine, to think	2	
+meinen	ww	to say	3	
+meinen	ww	to mean	1	
+nehmen	ww	to take	1	
+nehmen	ww	to take from	3	
+nehmen	ww	to hold, to grasp	2	
+brauchen	ww	to need	1	
+brauchen	ww	to need to, to have to	2	
+nie	bw	never, never at all	1	
+nie	bw	never, not once	2	
+wirklich	bw	really, actually	1	
+finden	ww	to find	1	
+finden	ww	to think, to consider, to find	2	
+finden	ww	to find one's way	3	
+Frau	zn	woman	1	
+Frau	zn	wife	2	
+Frau	zn	title of courtesy	3	
+einfach	bn	easy	1	
+einfach	bn	simple, plain, straightforward	2	
+einfach	bn	single	3	
+Zeit	zn	time	1	
+Zeit	zn	time of day	2	
+Zeit	zn	period, era	3	
+warten	ww	to wait	1	
+warten	ww	to maintain	2	
+verstehen	ww	to hear and interpret	2	
+verstehen	ww	to comprehend, to make sense of	1	
+verstehen	ww	to take, to interpret, to gather	3	
+bleiben	ww	to remain	2	
+bleiben	ww	to keep	3	
+bleiben	ww	to stay	1	
+Haus	zn	house, building	1	
+Haus	zn	home	2	
+Haus	zn	theatre	3	
+Leben	zn	state in which organic entities such as animals	1	
+Leben	zn	entirety of those who are in this state	3	
+Leben	zn	time period in which one is in this state	2	
+jemand	fw	someone, somebody	1	
+kennen	ww	to know	1	
+du	fw	you, thou	1	
+Jahr	zn	year	1	
+bringen	ww	to bring	1	
+bringen	ww	to cause to have	3	
+bringen	ww	to get, to cause	2	
+Gott	zn	god	1	
+bis	fw	until	1	
+bis	fw	to	2	
+reden	ww	to talk, to speak, to orate	1	
+reden	ww	to talk, to reveal	3	
+reden	ww	to say, to speak	2	
+helfen	ww	to help	1	
+Mal	zn	time	1	
+Mal	zn	occasion, case, occurrence	2	
+na	fw	well!, so!	1	
+na	fw	oh, hm, huh, och, nu	2	
+na	fw	huh?	3	
+stehen	ww	to stand	1	
+stehen	ww	to be, to stand	2	
+stehen	ww	to be written, it says	3	
+klein	bn	small, little, wee	1	
+klein	bn	small, little, young	2	
+klein	bn	insignificant	3	
+groß	bn	big, large, large-scale	1	
+groß	bn	great, grand	3	
+groß	bn	tall	2	
+Kind	zn	kid	2	
+Kind	zn	child	1	
+Leute	zn	people, folk, peeps, guys	1	
+zwei	fw	two	1	
+Vater	zn	father	1	
+sie	fw	she	1	
+sie	fw	it	2	
+sie	fw	he	3	
+genau	bw	just, exactly	1	
+halten	ww	to hold	1	
+halten	ww	to stop, to halt, to hold back	3	
+halten	ww	to support, to hold up	2	
+es	fw	it, they	1	
+es	fw	he	2	
+es	fw	she	3	
+Weg	zn	path, trail, track	1	
+Weg	zn	route, way	2	
+Weg	zn	method, way	3	
+klar	fw	okay!	1	
+klar	fw	sure!, of course!	2	
+klar	fw	yeah, right!	3	
+sprechen	ww	to speak	1	
+sprechen	ww	to say, to speak	2	
+sprechen	ww	to have a pronunciation	3	
+Freund	zn	friend	1	
+Freund	zn	boyfriend	2	
+dürfen	ww	to be allowed	1	
+dürfen	ww	expresses a prediction with mild doubt	3	
+dürfen	ww	must, to have [got] to, gotta	2	
+richtig	bn	correct, accurate, right	1	
+richtig	bn	right, correct, good	2	
+richtig	bn	right, fit, appropriate	3	
+gerade	bw	now	1	
+gerade	bw	just	2	
+gerade	bw	just, only, barely	3	
+neu	bn	new	1	
+neu	bn	modern, recent, latest	2	
+gern	bw	willingly	1	
+gern	bw	much	2	
+gern	bw	easily	3	
+Geld	zn	money	1	
+Junge	zn	boy	1	
+Junge	zn	jack	2	
+wohl	bw	possibly, probably	1	
+wohl	bw	of course, indeed	3	
+wohl	bw	actually, somehow, quite	2	
+Mutter	zn	mother	1	
+ob	fw	Introduces an indirect question	1	
+letzte	bn	last	1	
+der	fw	nominative masculine singular definite article	1	
+alt	bn	old	1	
+alt	bn	ancient	3	
+alt	bn	elderly	2	
+Dank	zn	thanks, gratitude, appreciation	1	
+versuchen	ww	to try, to attempt	1	
+versuchen	ww	to try, to taste	2	
+versuchen	ww	to tempt	3	
+töten	ww	to kill	1	
+heißen	ww	to have a name	1	
+heißen	ww	to mean, to signify	2	
+heißen	ww	to say, to be said	3	
+fahren	ww	to go at speed	3	
+fahren	ww	to go	1	
+fahren	ww	to leave	2	
+erzählen	ww	to tell, to narrate, to recount	1	
+erzählen	ww	to tell, to say	2	
+erzählen	ww	to talk	3	
+bekommen	ww	to receive	1	
+bekommen	ww	to catch	2	
+bekommen	ww	to agree with	3	
+hallo	fw	general greeting used when meeting someone	1	
+hallo	fw	initial response when picking up a phone call	2	
+hallo	fw	call for response to try and catch someone's attention	3	
+her	bw	hither	1	
+her	bw	along, on this way	3	
+her	bw	ago	2	
+Nacht	zn	night	1	
+Nacht	zn	darkness	2	
+wir	fw	we	1	
+wieso	bw	why	1	
+arbeiten	ww	to work	1	
+arbeiten	ww	to work, function, run, operate	2	
+arbeiten	ww	to ferment	3	
+holen	ww	to get, to fetch	1	
+holen	ww	to get, to cop	2	
+holen	ww	to catch, to get	3	
+Herr	zn	man, gentleman	2	
+Herr	zn	Mr.	1	
+Herr	zn	master, lord	3	
+natürlich	bw	naturally	2	
+natürlich	bw	of course, obviously	1	
+mögen	ww	to like	1	
+mögen	ww	would like	2	
+mögen	ww	to want to	3	
+Frage	zn	question	1	
+Frage	zn	question, issue, matter	2	
+Frage	zn	question, doubt	3	
+Sache	zn	matter	2	
+Sache	zn	thing, object	1	
+Sache	zn	thing, piece of property	3	
+dort	bw	there, yonder	1	
+Liebe	zn	love	1	
+Liebe	zn	feeling of love for someone or something particular	2	
+Liebe	zn	love relationship	3	
+morgen	bw	tomorrow	1	
+seit	fw	since	1	
+niemand	fw	nobody, no one	1	
+leben	ww	to live, to be alive	1	
+leben	ww	to dwell, to reside	2	
+leben	ww	to live	3	
+Problem	zn	problem	1	
+Ordnung	zn	arrangement, regulation	3	
+Ordnung	zn	classification, order, array	2	
+Ordnung	zn	tidiness, orderliness	1	
+vergessen	ww	to forget	1	
+vergessen	ww	to leave	2	
+vergessen	ww	to overlook, to miss	3	
+lieben	ww	to love	1	
+lieben	ww	to love one another	2	
+lieben	ww	to make love, to have sex	3	
+tot	bn	dead, deceased	1	
+tot	bn	dead	2	
+tot	bn	Describes a thing or situation that is bad	3	
+suchen	ww	to search, to look for	1	
+suchen	ww	to seek	2	
+Mädchen	zn	girl	1	
+Mädchen	zn	maiden	2	OLD
+Fall	zn	fall, drop	2	
+Fall	zn	fall, capture	3	
+Fall	zn	fall	1	
+zeigen	ww	to point	2	
+zeigen	ww	to exhibit, allow to see	1	
+zeigen	ww	to face reveal	3	
+erste	bn	first	1	
+laufen	ww	to walk	1	
+laufen	ww	to flow	3	
+laufen	ww	to be in progress	2	
+Ding	zn	thing	1	
+wegen	fw	for, because of	1	
+wegen	fw	concerning, regarding	2	
+sterben	ww	to die	1	
+drei	fw	three	1	
+essen	ww	to eat	1	
+spielen	ww	to play	1	
+spielen	ww	to play, to engage in	2	
+spielen	ww	to play, to perform	3	
+Welt	zn	world	1	
+Angst	zn	fear	1	
+weg	bw	away	1	
+weg	bw	gone, not there	2	
+weg	bw	from	3	
+er	fw	he	1	
+er	fw	it	2	
+er	fw	she	3	
+zusammen	bw	together, jointly	1	
+unter	fw	under	1	
+unter	fw	below	2	
+unter	fw	among, between	3	
+Hand	zn	hand	1	
+Hand	zn	handwriting	2	
+fühlen	ww	to feel	1	
+fühlen	ww	to touch so as to perceive something	2	
+fühlen	ww	to feel for	3	
+erst	bw	first, at first	2	
+erst	bw	only	1	
+erst	bw	not until, not for, not before	3	
+rein	bw	purely	1	
+Arbeit	zn	toil	1	
+Arbeit	zn	job, task, assignment	2	
+Arbeit	zn	effort, work, human expenditure	3	
+liegen	ww	to lie	1	
+liegen	ww	to lie down	3	
+liegen	ww	to be, to lie somewhere	2	
+Moment	zn	moment	1	
+Abend	zn	evening	1	
+ziehen	ww	to pull	1	
+ziehen	ww	to draw	3	
+ziehen	ww	to be drafty	2	
+Familie	zn	family	1	
+gegen	fw	against	1	
+gegen	fw	toward	3	
+gegen	fw	approximately, around	2	
+Sohn	zn	son	1	
+sonst	bw	otherwise	1	
+sonst	bw	normally, usually	3	
+sonst	bw	else	2	
+setzen	ww	to sit down	1	
+setzen	ww	to settle	2	
+setzen	ww	to bet, wager [with auf ‘on’]	3	
+Musik	zn	music	1	
+Musik	zn	music as a school subject	3	
+Musik	zn	musical piece	2	
+gefallen	ww	to please	1	
+Sorge	zn	concern	1	
+erinnern	ww	to remind	2	
+erinnern	ww	to remember, to be reminded of	1	
+erinnern	ww	to say, to interject	3	
+Stunde	zn	hour	1	
+Stunde	zn	lesson	2	
+sofort	bw	immediately, at once	1	
+rufen	ww	to call out, to shout, to cry	1	
+rufen	ww	to call for	3	
+rufen	ww	to call	2	
+einmal	bw	once, one time	1	
+einmal	bw	once	2	
+einmal	bw	sometime	3	
+bevor	fw	before	1	
+Woche	zn	week	1	
+entschuldigen	ww	to excuse	2	
+entschuldigen	ww	to offer excuse for someone’s absence	3	
+entschuldigen	ww	to apologize, make an apology	1	
+Auge	zn	eye	1	
+Auge	zn	germ, bud	3	
+Auge	zn	dot, pip, spot	2	
+Minute	zn	minute	1	
+fragen	ww	to ask	1	
+fragen	ww	to ask for, to ask after	2	
+fragen	ww	to wonder	3	
+schlafen	ww	to sleep	1	
+schlafen	ww	to sleep on something	3	
+schlafen	ww	to sleep with	2	
+treffen	ww	to meet	1	
+treffen	ww	to hit	2	
+treffen	ww	to affect	3	
+Bruder	zn	brother	1	
+Bruder	zn	Brother	2	
+wann	bw	when	1	
+wann	bw	sometime	2	
+beide	fw	both	1	
+beide	fw	two	2	
+Hilfe	zn	act of helping, assistance	1	
+Hilfe	zn	thing or person that helps	2	
+jeder	fw	each	1	
+all	fw	all	1	
+all	fw	every	2	
+stellen	ww	to pose, to lodge	1	
+stellen	ww	to provide	2	
+stellen	ww	to encounter and stop	3	
+kriegen	ww	to get	1	
+kriegen	ww	to catch, to come down with	2	
+daran	bw	on it, on that	1	
+daran	bw	at it, at that	2	
+daran	bw	thereto	3	
+Baby	zn	baby	1	
+nett	bn	nice	1	
+nett	bn	kind	2	
+hoffen	ww	to hope	1	
+Kopf	zn	head	1	
+Kopf	zn	crown, top	2	
+Kopf	zn	heading, title	3	
+Stadt	zn	city	1	
+Stadt	zn	town	2	
+Stadt	zn	city center	3	
+nennen	ww	to name	1	
+nennen	ww	to call, to describe	2	
+nennen	ww	to mention	3	
+wichtig	bn	important	1	
+Auto	zn	car	1	
+Schatz	zn	treasure	2	
+Schatz	zn	darling, sweetheart, honey	1	
+schaffen	ww	to create, to call into being	2	
+schaffen	ww	to create, make, form, shape	3	
+schaffen	ww	to create	1	
+Uhr	zn	hours, o'clock	2	
+Uhr	zn	clock, watch	1	
+Uhr	zn	meter	3	
+schauen	ww	to watch, to view	2	
+schauen	ww	to look	1	
+schauen	ww	to watch out, to take care	3	
+schreiben	ww	to write, to write out	1	
+schreiben	ww	to spell	3	
+schreiben	ww	to write	2	
+Wort	zn	word as an isolated unit	1	
+Wort	zn	utterance, word with context	2	
+Wort	zn	speech, speaking, floor	3	
+eigentlich	bw	really, actually, in truth	1	
+eigentlich	bw	technically	2	
+trinken	ww	to drink	1	
+trinken	ww	to drink, to imbibe	2	
+trinken	ww	to drink one's fill	3	
+Typ	zn	type	1	
+den	fw	that	1	
+schlecht	bn	bad, evil, wicked	2	
+schlecht	bn	bad	1	
+schlecht	bn	bad, off	3	
+Grund	zn	ground, land	3	
+Grund	zn	bottom	2	
+Grund	zn	reason	1	
+Tür	zn	door	1	
+Name	zn	name	1	
+Name	zn	noun	2	
+Glück	zn	happiness, joy, bliss	2	
+Glück	zn	luck, success	1	
+Glück	zn	good luck, chance	3	
+Ende	zn	end, finish	1	
+Ende	zn	conclusion	2	
+später	bw	later	1	
+verlassen	ww	to leave, to abandon	1	
+verlassen	ww	to leave, to desert, to dump	2	
+verlassen	ww	to pass away	3	
+Spiel	zn	game	1	
+Spiel	zn	gameplay	2	
+Spiel	zn	backlash, lash, play, slack	3	
+retten	ww	to save, to rescue	1	
+retten	ww	to escape	2	
+falsch	bn	false, unfactual, untrue	2	
+falsch	bn	wrong	1	
+falsch	bn	fake, forged	3	
+Krieg	zn	war, warfare	1	
+bald	bw	soon	1	
+bald	bw	almost	2	
+bald	bw	indicates a rapid alternation of states	3	
+bedeuten	ww	to imply	2	
+bedeuten	ww	to have meaning	3	
+bedeuten	ww	to signify	1	
+jung	bn	young	1	
+Schwester	zn	sister	1	
+Schwester	zn	nurse	2	
+Idee	zn	idea	1	
+schwer	bn	heavy, weighty	1	
+schwer	bn	indigestible	3	
+schwer	bn	grave	2	
+Tod	zn	death	1	
+Waffe	zn	weapon, arm	1	
+Monat	zn	month	1	
+Kerl	zn	fellow, guy, chap, bloke	1	
+Ahnung	zn	anticipation, inkling	2	
+Ahnung	zn	clue, idea, notion	1	
+kümmern	ww	to take care, to look after	1	
+kümmern	ww	to grieve	2	
+bisschen	bw	bit	1	
+ruhig	bn	quiet	1	
+ruhig	bn	calm	2	
+Polizei	zn	police	1	
+legen	ww	to lie down	1	
+legen	ww	to castrate	3	
+legen	ww	to slay, to defeat	2	
+draußen	bw	outside	1	
+draußen	bw	out there	2	
+Tochter	zn	daughter	1	
+Tochter	zn	subsidiary	2	
+tragen	ww	to carry, to bear	2	
+tragen	ww	to bear, to carry	1	
+tragen	ww	to bear, to pay	3	
+kaufen	ww	to buy, to purchase	1	
+kaufen	ww	to buy, to purchase for someone	2	
+sitzen	ww	to sit	1	
+sitzen	ww	to stay	3	
+sitzen	ww	to fit	2	
+eigen	bn	own	1	
+Land	zn	country	1	
+Land	zn	state, province	3	
+Land	zn	land	2	
+verschwinden	ww	to disappear	1	
+verschwinden	ww	to leave, to go away	2	
+runter	bw	down, down here, downstairs	1	
+runter	bw	down, down there, downstairs	2	
+Geschichte	zn	history	2	
+Geschichte	zn	story	1	
+Macht	zn	power, authority	1	
+Macht	zn	might, strength	2	
+vorbei	bw	past	1	
+scheinen	ww	to shine	2	
+scheinen	ww	to seem	1	
+Job	zn	job, position, employment	1	
+Job	zn	job, work, profession	2	
+Job	zn	job, task, assignment	3	
+fallen	ww	to fall, to drop	1	
+fallen	ww	to die, to fall	2	
+fallen	ww	to fall	3	
+dran	bw	to be in a particular situation	3	
+dran	bw	to be true	2	
+dran	bw	to be someone's turn	1	
+spät	bn	late	1	
+lesen	ww	to read	1	
+lesen	ww	to select and gather or harvest	2	
+drin	bw	inside	1	
+führen	ww	to lead	1	
+führen	ww	to carry, to sell	3	
+führen	ww	to conduct some activity or process	2	
+ziemlich	bw	pretty	1	
+ziemlich	bw	pretty much, quite a bit	2	
+sogar	bw	even, actually, in fact	1	
+kurz	bw	briefly	1	
+kurz	bw	just, shortly	2	
+kurz	bw	in short	3	
+Teufel	zn	Devil, Satan	1	
+Teufel	zn	devil, satan	2	
+je	bw	ever	1	
+je	bw	per	3	
+je	bw	the	2	
+anrufen	ww	to call, to ring	1	
+anrufen	ww	to call on	2	
+Art	zn	kind, sort, type	1	
+Art	zn	species	3	
+Art	zn	nature, character	2	
+ach	fw	oh, alas	1	
+ach	fw	oh	2	
+Mama	zn	mum, mummy, mom, mommy	1	
+überhaupt	bw	overall, in general	3	
+überhaupt	bw	even, anyway	2	
+überhaupt	bw	at all	1	
+hoch	bw	up, upwards	1	
+hoch	bw	northwards	2	
+hoch	bw	to the power of	3	
+Seite	zn	side	1	
+Seite	zn	face	3	
+Seite	zn	page	2	
+Ort	zn	place, location, point, position	1	
+Ort	zn	place of abode	2	
+Ort	zn	collective of inhabitants of such a settlement	3	
+Teil	zn	part, piece	1	
+Teil	zn	fraction of a whole	2	
+Morgen	zn	morning	1	
+Ruhe	zn	calm, relative quietness	1	
+Ruhe	zn	calmness, serenity	2	
+Ruhe	zn	rest, repose	3	
+freuen	ww	to gladden	3	
+freuen	ww	to be glad	1	
+freuen	ww	to look forward to	2	
+verlieren	ww	to lose	1	
+verlieren	ww	to shed	2	
+verlieren	ww	to trail away, to fade away	3	
+schlagen	ww	to beat	1	
+schlagen	ww	to chime	3	
+schlagen	ww	to fight	2	
+umbringen	ww	to kill	1	
+oben	bw	above	2	
+oben	bw	north	3	
+oben	bw	upstairs	1	
+he	fw	exclamation to get attention	1	
+he	fw	Expresses protest or reprimand	2	
+he	fw	Reinforces a question	3	
+endlich	bw	eventually, at last, finally	1	
+gestern	bw	yesterday	1	
+etwa	bw	approximately	1	
+etwa	bw	for instance	3	
+etwa	bw	by any chance, possibly	2	
+Wasser	zn	water	1	
+Wasser	zn	water, waters	2	
+Wasser	zn	alcoholic beverage	3	
+anders	bw	different, differently	1	
+anders	bw	else	2	
+anders	bw	otherwise	3	
+Chance	zn	chance	1	
+fangen	ww	to catch	1	
+fangen	ww	to improve in health	2	
+fangen	ww	to calm down	3	
+wenig	bn	little, few	1	
+einigen	ww	to unite or unify	2	
+einigen	ww	to agree, to reach an agreement	1	
+Wahrheit	zn	truth	1	
+bezahlen	ww	to pay, to balance a bill	1	
+bezahlen	ww	to pay a sum of money	2	
+bezahlen	ww	to pay for an item	3	
+versprechen	ww	to promise	1	
+versprechen	ww	to expect	2	
+versprechen	ww	to promise oneself	3	OLD
+fünf	fw	five	1	
+glücklich	bn	happy	1	
+glücklich	bn	lucky	2	
+bitten	ww	to ask	1	
+bitten	ww	to ask, to invite	2	
+sein	fw	his	1	
+sein	fw	its	2	
+sein	fw	Used to express an approximate number	3	
+Zimmer	zn	room	1	
+deshalb	bw	therefore	1	
+welche	fw	some	1	
+passen	ww	to fit	1	
+passen	ww	to suit	2	
+passen	ww	to be alright, to be fine	3	
+schicken	ww	to send, to dispatch	1	
+schicken	ww	to be befitting	2	OLD
+schicken	ww	to hurry	3	OLD
+heiraten	ww	to marry	1	
+heiraten	ww	to marry someone	2	
+Spaß	zn	fun	1	
+Spaß	zn	joke	2	
+Bett	zn	bed	1	
+reichen	ww	to suffice, to be enough, to do	1	
+reichen	ww	to pass	2	
+reichen	ww	to reach	3	
+woher	bw	where from, whence	1	
+woher	bw	how	2	
+niemals	bw	never	1	
+ihr	fw	you, ye	1	
+stecken	ww	to stick	1	
+stecken	ww	to be hiding	2	
+stecken	ww	to inform privily, to intimate	3	OLD
+Gesicht	zn	face	1	
+Gesicht	zn	facial expression, a look	2	
+Gesicht	zn	that which is outward or in front	3	OLD
+vier	fw	four	1	
+manchmal	bw	sometimes	1	
+lachen	ww	to laugh	1	
+lachen	ww	to smile	2	OLD
+zwischen	fw	between	1	
+zwischen	fw	among, amongst	2	
+stark	bn	strong	1	
+stark	bn	good, great, skilled	2	
+stark	bn	brilliant, awesome	3	
+lernen	ww	to learn, to acquire knowledge	1	
+lernen	ww	to study	2	
+lernen	ww	to train to become something	3	
+Schule	zn	school	1	
+Schule	zn	school, shoal	2	
+Schule	zn	pod	3	
+benutzen	ww	to make use	1	
+klingen	ww	to sound	1	
+klingen	ww	to ring	2	
+Gefühl	zn	feeling	1	
+Gefühl	zn	sense of something, instinct	2	
+Film	zn	film	1	
+Film	zn	motion picture	2	
+Film	zn	photographic film	3	
+möglich	bn	possible	1	
+möglich	bn	potential	2	
+möglich	bn	whole bunch of	3	
+solch	fw	such	1	
+hassen	ww	to hate	1	
+hassen	ww	to mob	2	OLD
+ehrlich	bn	honest, truthful, true	1	
+Hund	zn	dog, hound	1	
+Hund	zn	scoundrel	2	
+Hund	zn	board with casters used to transport heavy objects	3	
+ernst	bn	serious, severe, grave	1	
+Buch	zn	book	1	
+Buch	zn	books	2	
+äh	fw	exclamation of disgust	1	
+Recht	zn	right, privilege	1	
+Recht	zn	law	2	
+Recht	zn	title, claim	3	
+funktionieren	ww	to work, function	1	
+funktionieren	ww	to work, work out	2	
+Wagen	zn	car, an automobile, a vehicle	1	
+Wagen	zn	railroad car	2	
+Wagen	zn	wagon, a cart	3	
+bloß	bw	merely, only	1	
+bloß	bw	Used to add emphasis or to respond to a request	2	
+Blut	zn	blood	1	
+geschehen	ww	to happen	1	
+geschehen	ww	to occur	2	
+geschehen	ww	to serve right	3	
+unten	bw	below	1	
+unten	bw	at a later point in a text	2	
+unten	bw	south	3	
+Schiff	zn	ship	1	
+Schiff	zn	nave	2	
+Schiff	zn	large, unwieldy car	3	
+beginnen	ww	to begin	1	
+beginnen	ww	to start, to begin	2	
+oft	bw	often	1	
+leicht	bn	easy	1	
+leicht	bn	light	2	
+leicht	bn	light, lite, diet	3	
+wünschen	ww	to wish	1	
+wünschen	ww	to wish for	2	
+wünschen	ww	to demand, to order	3	
+schießen	ww	to shoot	1	
+schießen	ww	to kick	2	
+schießen	ww	to shoot up	3	
+ein	fw	one	1	
+ein	fw	same	2	
+Eltern	zn	parents	1	
+kämpfen	ww	to fight, to struggle	1	
+wohnen	ww	to live, reside, dwell	1	
+wohnen	ww	to stay	2	
+Nummer	zn	number	1	
+Nummer	zn	size	2	
+Nummer	zn	issue	3	
+ja	fw	yes	1	
+drauf	bw	high	1	
+mit	fw	with	1	
+mit	fw	with, by	2	
+mit	fw	including, with ... included	3	
+Papa	zn	dad, daddy	1	
+irgendwie	bw	somehow	1	
+irgendwie	bw	for some reason	2	
+erklären	ww	to explain, to make clear	1	
+erklären	ww	to declare, assert	2	
+König	zn	king	1	
+kaum	bw	barely, hardly	1	
+kaum	bw	barely any, almost no	2	
+kaum	bw	difficult, nearly impossible	3	
+Plan	zn	plan	1	
+Plan	zn	technical drawing or diagram	2	
+Plan	zn	project	3	
+Essen	zn	meal	1	
+Essen	zn	food	2	
+Essen	zn	groceries	3	
+aufhören	ww	to stop	1	
+aufhören	ww	to stop talking about something	2	
+Telefon	zn	telephone	1	
+Arzt	zn	doctor, physician	1	
+früher	bw	formerly, in the past	1	
+Ruf	zn	call, shout, cry	1	
+Ruf	zn	reputation	2	
+außer	fw	except	1	
+außer	fw	out of	2	
+außer	fw	beside oneself	3	
+anfangen	ww	to begin	1	
+anfangen	ww	to start	2	
+anfangen	ww	to begin, to start	3	
+ändern	ww	to change, to alter	1	
+ändern	ww	to change, to vary	2	
+hübsch	bn	pretty, handsome	1	
+hübsch	bn	lovely, nice	2	
+wahrscheinlich	bw	probably, likely	1	
+Schuld	zn	fault	1	
+Schuld	zn	guilt	2	
+Schuld	zn	debt	3	
+zuerst	bw	first, firstly	1	
+zuerst	bw	at first	2	
+ah	fw	expressing understanding	1	
+ah	fw	expressing contentment	2	
+Stelle	zn	location, spot	1	
+Stelle	zn	spot, part, bit	2	
+Stelle	zn	spot	3	
+erfahren	ww	to find out	1	
+erfahren	ww	to experience	2	
+früh	bw	early	1	
+früh	bw	in the morning	2	
+schlimm	bn	bad	1	
+schlimm	bn	hurting, ill, infected	2	OLD
+Fehler	zn	fault, error, mistake	1	
+dauern	ww	to take time, to take a while	1	
+dauern	ww	to last, to continue, to persist	2	
+dauern	ww	to last, to be permanent	3	
+froh	bn	glad	1	
+froh	bn	merry	2	
+singen	ww	to sing	1	
+Straße	zn	street	1	
+Straße	zn	carriageway	2	
+Straße	zn	public	3	
+schreien	ww	to shout	1	
+Dollar	zn	dollar	1	
+Versuch	zn	attempt	1	
+Versuch	zn	experiment	2	
+Versuch	zn	try	3	
+Dame	zn	lady	1	
+Dame	zn	queen	2	
+Dame	zn	king	3	
+hierher	bw	to here, here, hither	1	
+Büro	zn	office	1	
+Büro	zn	office, bureau, agency	2	
+Büro	zn	staff of such places	3	
+wiedersehen	ww	to see again, to meet again	1	
+direkt	bn	direct	1	
+direkt	bn	direct, candid, forthright	2	
+zehn	fw	ten	1	
+wohin	bw	where to, whither	1	
+Menge	zn	quantity	1	
+Menge	zn	crowd, gathering of people	2	
+Menge	zn	multitude	3	
+langsam	bw	slowly, gradually, carefully	1	
+langsam	bw	it's getting to the point where	2	
+Bild	zn	digital photograph	1	
+Bild	zn	digital drawing	2	
+Bild	zn	screenshot	3	
+bereits	bw	already	1	
+Stück	zn	piece	1	
+Stück	zn	one, item, piece, unit	2	
+Stück	zn	head	3	
+perfekt	bn	perfect	1	
+sechs	fw	six	1	
+Sekunde	zn	unit of time	1	
+Sekunde	zn	second	2	
+Sekunde	zn	unit of angular measurement	3	
+gewinnen	ww	to win	1	
+gewinnen	ww	to win something	2	
+gewinnen	ww	to win over	3	
+Geschäft	zn	shop, store	1	
+Geschäft	zn	business	2	
+Geschäft	zn	business activity	3	
+fliegen	ww	to fly	1	
+fliegen	ww	to transport by air	2	
+fliegen	ww	to rush	3	
+folgen	ww	to follow	1	
+folgen	ww	to follow, to result	2	
+folgen	ww	to understand	3	
+erkennen	ww	to recognize, perceive	1	
+erkennen	ww	to realize	2	
+ihn	fw	dative of sie	1	
+Foto	zn	photograph	1	
+dumm	bn	dumb, stupid	1	
+Hölle	zn	hell	1	
+Million	zn	million	1	
+Pass	zn	pass, mountain pass	1	
+Pass	zn	pace	2	OLD
+Zeug	zn	stuff, gear, equipment	1	
+Zeug	zn	fabric, clothing, clothes	2	
+Zeug	zn	material	3	OLD
+Doktor	zn	doctor	1	
+Doktor	zn	doctor, physician	2	
+Mord	zn	murder	1	
+behalten	ww	to keep, to retain	1	
+behalten	ww	to keep [with accusative ‘information	2	
+behalten	ww	to remember	3	
+tja	fw	well, hmm	1	
+tja	fw	Used to express acceptance of one's misfortune	2	
+voll	bw	fully	1	
+voll	bw	very	2	
+aber	fw	but	1	
+überall	bw	everywhere	1	
+überall	bw	anywhere	2	
+überall	bw	forms prepositional adverbs of alles	3	
+Himmel	zn	sky	1	
+Himmel	zn	heaven	2	
+Himmel	zn	canopy	3	
+cool	bn	cool	1	
+cool	bn	cool, calm, easy-going	2	
+Kumpel	zn	buddy	1	
+Kumpel	zn	miner	2	
+Feuer	zn	fire	1	
+Feuer	zn	means for lighting a fire	2	
+Licht	zn	light	1	
+Licht	zn	candle	2	OLD
+Licht	zn	eye of game	3	OLD
+Opfer	zn	victim	1	
+Opfer	zn	sacrifice	2	
+fehlen	ww	to be absent	1	
+fehlen	ww	to be missed [with dative ‘by someone’]	2	
+fehlen	ww	to be felt	3	
+hm	fw	hm	1	
+deswegen	bw	therefore, because of that	1	
+so	fw	thus	1	
+völlig	bw	completely	1	
+Party	zn	party	1	
+zerstören	ww	to destroy	1	
+zerstören	ww	to dispel	2	
+Luft	zn	air, atmosphere	1	
+Luft	zn	breeze, zephyr, breath	2	
+Kaffee	zn	coffee	1	
+Kaffee	zn	afternoon coffee	2	
+werfen	ww	to throw	1	
+werfen	ww	to cast	2	
+werfen	ww	to give birth	3	
+böse	bn	bad	1	
+böse	bn	evil	2	
+böse	bn	mean, dark	3	
+Person	zn	person, individual	1	
+Stimme	zn	voice, call of an animal	1	
+Stimme	zn	vote	2	
+hängen	ww	to hang, to be suspended	1	
+hängen	ww	to depend	2	
+hängen	ww	to be attached to	3	
+drehen	ww	to turn	1	
+drehen	ww	to turn, turn around	2	
+drehen	ww	to roll	3	
+Erde	zn	earth	1	
+Erde	zn	soil	2	
+Erde	zn	ground	3	
+vertrauen	ww	to trust, to place confidence in	1	
+Sinn	zn	meaning, sense	1	
+Sinn	zn	sense	2	
+Sinn	zn	point, idea, tenor	3	
+zwar	bw	Signals a following contrary clause	1	
+zwar	bw	namely	2	
+zwar	bw	Intensifies a request or command	3	
+steigen	ww	to ascend, to climb, to rise	1	
+steigen	ww	to rise	2	
+steigen	ww	to enter, to step	3	
+Fuß	zn	foot	1	
+Fuß	zn	pedestal	2	
+Fuß	zn	footing	3	
+Onkel	zn	uncle	1	
+Witz	zn	joke	1	
+Witz	zn	wit, humour	2	
+Witz	zn	point, purpose	3	
+Tat	zn	deed	1	
+Tat	zn	act, action	2	
+Tat	zn	crime, offense	3	
+Beweis	zn	proof	1	
+Beweis	zn	evidence, proof	2	
+Wissen	zn	knowledge	1	
+öffnen	ww	to open	1	
+öffnen	ww	to open, get, or answer the door	2	
+öffnen	ww	to open up, confide	3	
+hier	fw	listen, hey	1	
+gefährlich	bn	dangerous, hazardous	1	
+lustig	bn	funny, humorous	1	
+lustig	bn	enjoyable, amusing, fun	2	
+lustig	bn	enjoying, pleasing	3	OLD
+erschießen	ww	to shoot dead	1	
+total	bw	totally	1	
+total	bw	synonym of insgesamt	2	
+Leiche	zn	dead body	1	
+gehören	ww	to belong to, be the property of	1	
+gehören	ww	to belong to, be a part of	2	
+gehören	ww	to be a prerequisite for	3	
+Wahl	zn	choice, selection	1	
+Wahl	zn	election	2	
+Wahl	zn	quality level	3	
+Körper	zn	body	1	
+Körper	zn	body, solid	2	
+Körper	zn	field	3	
+komisch	bn	weird, strange, peculiar, funny	1	
+komisch	bn	funny, comical	2	
+komisch	bn	comedic	3	
+damals	bw	at that time	1	
+verkaufen	ww	to sell	1	
+Haar	zn	hair	1	
+erreichen	ww	to reach	1	
+erreichen	ww	to accomplish	2	
+schwarz	bn	black	1	
+schwarz	bn	illegal	2	
+schwarz	bn	of the CDU or CSU	3	
+tief	bn	deep	1	
+tief	bn	low	2	
+tief	bn	deep, profound	3	
+geschafft	bn	exhausted	1	
+vorstellen	ww	to imagine, to envision	1	
+vorstellen	ww	to introduce, to present	2	
+vorstellen	ww	to introduce oneself	3	
+Rest	zn	rest, remainder, remnant	1	
+Rest	zn	radical	2	
+Glaube	zn	belief, faith	1	
+Glaube	zn	faith, creed	2	
+Pferd	zn	horse	1	
+Pferd	zn	knight	2	
+Pferd	zn	pommel horse	3	
+irgendwo	bw	somewhere	1	
+irgendwo	bw	anywhere	2	
+stehlen	ww	to steal	1	
+stehlen	ww	to skulk, to move secretly	2	OLD
+genauso	bw	just as, just the same	1	
+nachdem	fw	after	1	
+nachdem	fw	given that, being that	2	
+Antwort	zn	answer	1	
+Zukunft	zn	future	1	
+Zukunft	zn	future tense	2	
+wunderbar	bn	wonderful	1	
+Krankenhaus	zn	hospital	1	
+Gefängnis	zn	prison, jail	1	
+Gefängnis	zn	prison sentence	2	
+Nachricht	zn	news	1	
+Nachricht	zn	message	2	
+drüben	bw	over	2	
+drüben	bw	over there	1	
+drüben	bw	beyond, on the other side	3	
+Schlüssel	zn	key	1	
+Kraft	zn	power, force, strength	1	
+Kraft	zn	force	2	
+Kraft	zn	worker, employee	3	
+Wohnung	zn	flat	1	
+Wohnung	zn	domicile	2	
+übernehmen	ww	to take over	1	
+übernehmen	ww	to assume, to accept	2	
+übernehmen	ww	to take on more than one can handle/master	3	
+herausfinden	ww	to find out	1	
+herausfinden	ww	to figure out	2	
+Bein	zn	leg of a person	1	
+blöd	bn	stupid, dim-witted	1	
+blöd	bn	unfortunate, annoying	2	
+blöd	bn	stupid, damn	3	
+Kampf	zn	struggle	1	
+passieren	ww	to happen	1	
+passieren	ww	to move beyond	2	
+passieren	ww	to pass through a sieve	3	
+Anwalt	zn	attorney, lawyer	1	
+Entscheidung	zn	decision	1	
+merken	ww	to notice	1	
+merken	ww	to memorize, remember, learn	2	
+merken	ww	to realize	3	
+Team	zn	team	1	
+Team	zn	group of people working together for a particular project	2	
+Team	zn	staff, personnel	3	
+vorsichtig	bn	deliberate	1	
+erwarten	ww	to expect, to consider likely	1	
+erwarten	ww	to await, to expect	2	
+Befehl	zn	command, order	1	
+Befehl	zn	command	2	
+schwören	ww	to swear	1	
+schwören	ww	to swear by	2	
+fürchten	ww	to fear	1	
+fürchten	ww	to be afraid	2	
+nochmal	bw	once again	1	
+nochmal	bw	again, one more time	2	
+Ehre	zn	honour	1	
+Ehre	zn	credit	2	
+Ehre	zn	kudos	3	
+beruhigen	ww	to calm down, to quiet	1	
+beruhigen	ww	to become calm	2	
+hart	bw	hard	1	
+hart	bw	sharply, roughly, severely	2	
+hart	bw	close	3	
+Ziel	zn	goal	1	
+Ziel	zn	target	2	
+Ziel	zn	aim	3	
+Agent	zn	agent	1	
+Agent	zn	agent, spy	2	
+Regel	zn	rule	1	
+Regel	zn	usual, the default, the norm	2	
+schließen	ww	to shut	1	
+schließen	ww	to lock	2	
+schließen	ww	to conclude	3	
+Arm	zn	arm	1	
+Arm	zn	long protusion on a device or machine	2	
+Arm	zn	sleeve	3	
+Gedanke	zn	thought [with an ‘[of/about]’]	1	
+Gedanke	zn	idea, plan	2	
+Gedanke	zn	concept	3	
+wenigstens	bw	at least	1	
+außerdem	bw	in addition	1	
+Klasse	zn	class	1	
+Klasse	zn	form	2	
+Tier	zn	animal	1	
+Tier	zn	person who has a quality thought of as animalistic	2	
+Tier	zn	hind	3	
+sobald	fw	as soon as, by the time	1	
+arm	bn	poor	1	
+arm	bn	low	2	
+Handy	zn	mobile phone	1	
+Gefahr	zn	danger, hazard, peril, risk	1	
+Gefahr	zn	threat	2	
+Laden	zn	shop, store	1	
+Laden	zn	any establishment entertaining guests	2	
+Laden	zn	group of people and its affairs: a company	3	
+Boden	zn	ground, soil	1	
+Boden	zn	any defined type of soil	2	
+Boden	zn	sea bottom	3	
+Mund	zn	mouth of a person	1	
+tanzen	ww	to dance	1	
+Mörder	zn	murderer	1	
+Brief	zn	letter	1	
+besuchen	ww	to visit, to see	1	
+besuchen	ww	to attend	2	
+besonders	bw	especially, particularly	1	
+besonders	bw	very, especially	2	
+besonders	bw	exceptionally, separately	3	
+irgendein	fw	some	1	
+Sicherheit	zn	safety	1	
+Sicherheit	zn	security	2	
+Sicherheit	zn	certainty	3	
+melden	ww	to report, to inform	1	
+melden	ww	to report	2	
+melden	ww	to announce	3	
+Meinung	zn	opinion	1	
+solange	fw	while, since	1	
+solange	fw	provided that, assuming	2	
+stören	ww	to disturb	1	
+General	zn	general	1	
+verbringen	ww	to spend, to pass	1	
+verbringen	ww	to move, to take, to transport	2	OLD
+lügen	ww	to tell a lie	1	
+lügen	ww	to give false information	2	
+beeilen	ww	to hurry, to hasten, to rush	1	
+entscheiden	ww	to decide, to make a decision	1	
+entscheiden	ww	to opt, to decide	2	
+entscheiden	ww	to decide	3	
+Geheimnis	zn	secret	1	
+Geheimnis	zn	mystery	2	
+Schluss	zn	end, ending, conclusion, finish	1	
+Schluss	zn	logical conclusion	2	
+beschützen	ww	to protect, to guard, to defend	1	
+Boss	zn	boss	1	
+Schau	zn	show	1	
+treten	ww	to step, to walk	1	
+treten	ww	to appear	2	
+treten	ww	to come into a state implied by a phrase	3	
+unglaublich	bw	unbelievably, incredibly	1	
+erwischen	ww	to catch	1	
+erwischen	ww	to board, to catch	2	
+Traum	zn	dream	1	
+Hotel	zn	hotel	1	
+stolz	bn	proud	1	
+stolz	bn	haughty	2	OLD
+ähm	fw	Um	1	
+Tisch	zn	dining table, dinner table	1	
+Tisch	zn	desk	2	
+Tisch	zn	bench, workbench	3	
+gucken	ww	to look	1	
+gucken	ww	to watch	2	
+Raum	zn	room, chamber	1	
+Raum	zn	space	2	
+Raum	zn	capacity, volume, room	3	
+rot	bn	red	1	
+rot	bn	red-haired	2	
+hauen	ww	to hit, beat, bang, whack	1	
+hauen	ww	to cut, hew	2	
+hauen	ww	to thrust, slash	3	OLD
+Punkt	zn	point	1	
+Punkt	zn	full stop, period	2	
+Punkt	zn	dot	3	
+vorher	bw	beforehand, previously, before	1	
+weinen	ww	to weep, cry	1	
+wunderschön	bn	gorgeous, very beautiful	1	
+Geschenk	zn	present, gift	1	
+hinten	bw	behind	1	
+hinten	bw	over	2	
+unmöglich	bn	impossible	1	
+unmöglich	bn	ridiculous, improper	2	
+zahlen	ww	to pay	1	
+zahlen	ww	to pay, to atone	2	
+zahlen	ww	to pay out	3	
+Schmerz	zn	physical pain, ache	1	
+Schmerz	zn	physical pain	2	
+Schmerz	zn	emotional pain	3	
+Soldat	zn	soldier	1	
+verzeihen	ww	to forgive	1	
+heraus	bw	out of	1	
+super	bn	super, great, awesome	1	
+Beziehung	zn	interpersonal relationship	1	
+Beziehung	zn	romantic relationship	2	
+Beziehung	zn	relation	3	
+Meister	zn	master	1	
+Meister	zn	champion	2	
+Reise	zn	journey, travel	1	
+Reise	zn	trip	2	
+zählen	ww	to count	1	
+zählen	ww	to reckon, to consider, to deem	2	
+zählen	ww	to have, comprise, span	3	
+Suche	zn	search	1	
+kosten	ww	to cost	1	
+Seele	zn	soul	1	
+Seele	zn	mind, spirit	2	
+Seele	zn	human being, soul	3	
+Nähe	zn	vicinity	1	
+Nähe	zn	nearness, closeness	2	
+verraten	ww	to betray, to be disloyal to	1	
+verraten	ww	to reveal	2	
+noch	fw	nor	1	
+Liebling	zn	darling, dear	1	
+Liebling	zn	favorite	2	
+Präsident	zn	president	1	
+plötzlich	bw	suddenly, abruptly	1	
+ständig	bn	permanent, constant	1	
+ständig	bn	persistent, incessant, constant	2	
+Partner	zn	partner, associate	1	
+Chef	zn	boss, chief	1	
+jemals	bw	ever	1	
+nur	fw	but	1	
+aufhalten	ww	to halt, to stop	1	
+aufhalten	ww	to hold something open	2	
+aufhalten	ww	to stay	3	
+dein	fw	thy, your	1	
+da	fw	since	1	
+erhalten	ww	to receive	1	
+erhalten	ww	to receive, to win	2	
+erhalten	ww	to maintain, to keep	3	
+Feind	zn	enemy, fiend, foe	1	
+sieben	ww	to sift	1	
+riechen	ww	to smell	1	
+riechen	ww	to smell something	2	
+riechen	ww	to use the sense of smell	3	
+spüren	ww	to sense, to detect, to perceive	1	
+beenden	ww	to finish, to complete, to end	1	
+beenden	ww	to terminate	2	
+beenden	ww	to exit	3	
+küssen	ww	to kiss	1	
+küssen	ww	to make out	2	
+bewegen	ww	to motivate	1	
+nachdenken	ww	to think, to reflect, to ponder	1	
+Finger	zn	finger	1	
+schnappen	ww	to catch	1	
+schnappen	ww	to breathe, gasp	2	
+schnappen	ww	to snap	3	
+Fenster	zn	window	1	
+Fenster	zn	time frame	2	
+Zug	zn	train	1	
+Zug	zn	pull	2	
+Zug	zn	platoon	3	
+Kleid	zn	dress, gown	1	
+Kleid	zn	clothes	2	OLD
+Kleid	zn	pelt, plumage	3	OLD
+unterwegs	bw	on one’s way	1	
+unterwegs	bw	out, not there	2	
+unterwegs	bw	Used with some adverb	3	
+überprüfen	ww	to check, to verify	1	
+brechen	ww	to break	1	
+brechen	ww	to vomit	2	
+brechen	ww	to refract	3	
+Tasche	zn	bag	1	
+Tasche	zn	pocket	2	
+Leid	zn	woe	1	
+Leid	zn	wrong, harm, injury	2	
+Spur	zn	trace	1	
+Spur	zn	trail, track, spoor	2	
+Spur	zn	lead, clue	3	
+verhaften	ww	to imprison	1	
+verhaften	ww	to stop moving and instead stick	2	OLD
+verpassen	ww	to miss	1	
+verpassen	ww	to provide	2	
+kennenlernen	ww	to get to know	1	
+kennenlernen	ww	to meet	2	
+sorgen	ww	to take care of	1	
+sorgen	ww	to bring about	2	
+sorgen	ww	to worry, to be worried	3	
+Lauf	zn	run, race	1	
+Lauf	zn	barrel	2	
+Lauf	zn	leg of certain animals	3	OLD
+Möglichkeit	zn	possibility, likelihood	1	
+Möglichkeit	zn	option, choice	2	
+obwohl	fw	although, though, while	1	
+Anruf	zn	call	1	
+springen	ww	to spring	1	
+springen	ww	to dive	2	
+springen	ww	to break	3	
+Ärger	zn	annoyance, anger	1	
+Ärger	zn	trouble	2	
+beweisen	ww	to prove	1	
+beweisen	ww	to display	2	
+beweisen	ww	to make hay	3	
+Geist	zn	spirit	1	
+Geist	zn	Holy Spirit	2	
+Geist	zn	essence	3	
+Polizist	zn	police officer	1	
+absolut	bw	absolutely	1	
+Hochzeit	zn	wedding, marriage	1	
+Hochzeit	zn	state of having been dealt both queens of clubs	2	
+Anfang	zn	start, beginning, origin	1	
+Bescheid	zn	notification, information	1	
+fort	bw	away	1	
+fort	bw	gone	2	
+fort	bw	going on, continuing	3	
+Vogel	zn	bird	1	
+Vogel	zn	idiot, a clown	2	
+Vogel	zn	kite	3	
+Bier	zn	beer	1	
+Bier	zn	business, beeswax	2	
+manch	fw	many a	1	
+Verbindung	zn	connection	1	
+Verbindung	zn	compound	2	
+Verbindung	zn	accession	3	
+Wein	zn	wine	1	
+Schritt	zn	step, footstep	1	
+Schritt	zn	walk	2	
+Schritt	zn	crotch	3	
+Ware	zn	goods	1	
+antworten	ww	to answer, to reply	1	
+Unfall	zn	accident	1	
+welcher	fw	which	1	
+Preis	zn	price	1	
+Preis	zn	prize, award	2	
+Wunsch	zn	wish	1	
+wirken	ww	to have an effect	1	
+wirken	ww	to appear, to seem	2	
+wirken	ww	to function	3	
+offen	bw	openly	1	
+bestehen	ww	to succeed, to pass	1	
+bestehen	ww	to consist	2	
+bestehen	ww	to exist	3	
+verlangen	ww	to ask for, demand	1	
+Ei	zn	egg	1	
+Ei	zn	something egg-shaped	2	
+Klappe	zn	gob, mouth	1	
+Gesetz	zn	any formally published legal norm	1	
+schwierig	bn	difficult	1	
+schwierig	bn	difficult, prickly	2	
+herum	bw	about, around	1	
+Ehe	zn	marriage	1	
+Weile	zn	while	1	
+Rolle	zn	roll, reel, spool	2	
+Rolle	zn	roll, tube	1	
+Rolle	zn	relatively small wheel on which something is rolled	3	
+besorgen	ww	to take care of	3	OLD
+besorgen	ww	to find and obtain	2	
+besorgen	ww	to get, fetch	1	
+Schlag	zn	blow, hit	1	
+Schlag	zn	beat	2	
+Schlag	zn	type, sort, kind	3	
+bauen	ww	to build, to construct	1	
+bauen	ww	to rely	2	
+bauen	ww	to roll	3	
+Boot	zn	boat	1	
+Schwein	zn	swine, pig	1	
+Schwein	zn	luck, good fortune	2	
+Schuh	zn	shoe	1	
+Firma	zn	company, a business	1	
+Firma	zn	firm	2	
+ansehen	ww	to look at, to have a look at	1	
+ansehen	ww	to look at	2	
+ansehen	ww	to regard	3	
+hoffentlich	bw	hopefully	1	
+irgendwann	bw	sometime, somewhen, anytime	1	
+irgendwann	bw	at some point, someday	2	
+müde	bn	tired	1	
+müde	bn	tired of it, tired of	2	
+müde	bn	[with genitive] tired or sick of	3	OLD
+bieten	ww	to offer	1	
+bieten	ww	to bid	2	
+bieten	ww	to arise	3	
+erledigen	ww	to finish	1	
+erledigen	ww	to cut off the influence of	2	
+kalt	bw	as base rent	1	
+Gast	zn	guest	1	
+jedenfalls	bw	in any case	1	
+jedenfalls	bw	definitely	2	
+irgendetwas	fw	anything	1	
+irgendetwas	fw	something	2	
+bisher	bw	so far, until now, as yet	1	
+sauber	bn	clean	1	
+sauber	bn	neat, tidy	2	
+sauber	bn	good, all right	3	
+Lage	zn	location, position	1	
+Lage	zn	situation, condition	2	
+Lage	zn	thickness	3	
+unbedingt	bw	absolutely, definitely	1	
+unbedingt	bw	unconditionally	2	
+Ohr	zn	ear	1	
+Ohr	zn	overhanging part on the frame of a window or door	2	
+Ohr	zn	highway interchange which is ear-shaped or ribbon-shaped	3	
+Wille	zn	will	1	
+rüber	bw	over here	1	
+rüber	bw	over there	2	
+Kontrolle	zn	control	1	
+Kontrolle	zn	inspection	2	
+Beispiel	zn	example	1	
+Kamera	zn	camera	1	
+schätzen	ww	to estimate	1	
+schätzen	ww	to evaluate	3	
+schätzen	ww	to esteem	2	
+Wert	zn	value	1	
+Wert	zn	worth, value	2	
+handeln	ww	to act	1	
+handeln	ww	to negotiate	3	
+handeln	ww	to trade in	2	
+Kontakt	zn	contact	1	
+Kontakt	zn	junction	2	
+treiben	ww	to drive	1	
+treiben	ww	to put forth	3	
+treiben	ww	to urge	2	
+Überraschung	zn	surprise	1	
+Volk	zn	people	1	
+Volk	zn	people, population, citizens	2	
+Volk	zn	folk, crowd	3	
+leisten	ww	to perform	2	
+leisten	ww	to provide	3	
+leisten	ww	to afford, to pay for	1	
+Flugzeug	zn	aeroplane	1	
+Liste	zn	list	1	
+einladen	ww	to invite	1	
+einladen	ww	to treat	2	
+dahin	bw	there	1	
+dahin	bw	over, gone	2	
+verdienen	ww	to make money, to earn	1	
+verdienen	ww	to deserve	2	
+Schuss	zn	shot	1	
+Schuss	zn	ammunition	3	
+Schuss	zn	craziness	2	
+Folge	zn	sequence	3	
+Folge	zn	consequence	1	
+Folge	zn	episode	2	
+Tante	zn	aunt	1	
+annehmen	ww	to take on, to assume	1	
+annehmen	ww	to assume, to suppose	2	
+annehmen	ww	to take care of, to take on	3	
+beobachten	ww	to watch, to observe	1	
+auch	fw	in answering a yes-no question	1	
+Planet	zn	planet	1	
+Bericht	zn	report, account, news story	1	
+zumindest	bw	at least	1	
+gut	fw	okay, all right, now then	1	
+sowieso	fw	something	1	
+sowieso	fw	of course	2	
+gebären	ww	to give birth	2	
+gebären	ww	to give birth to	1	
+sauer	bn	sour	1	
+sauer	bn	upset	2	
+sauer	bn	unpleasant	3	OLD
+leiden	ww	to suffer	1	
+leiden	ww	to like, tolerate, stand	2	
+zwingen	ww	to force	1	
+zwingen	ww	to necessitate, to force	2	
+Gericht	zn	court	2	
+Gericht	zn	judgement / judgment	1	
+Hunger	zn	hunger	1	
+Blick	zn	glance, look	1	
+Blick	zn	view	2	
+Baum	zn	tree	1	
+Baum	zn	boom	2	
+Erinnerung	zn	memory	1	
+Erinnerung	zn	reminder, something that reminds	2	
+Erinnerung	zn	memento	3	
+jagen	ww	to hunt	1	
+jagen	ww	to chase, chase after	2	
+jagen	ww	to thrust, pierce	3	
+Hoffnung	zn	hope	1	
+feuern	ww	to fire	1	
+Held	zn	hero	1	
+Held	zn	protagonist	2	
+kaputt	bn	destroyed, broken, out of order	1	
+kaputt	bn	tired, exhausted	2	
+Wald	zn	forest	1	
+Kirche	zn	church	1	
+Frieden	zn	peace	1	
+Zahl	zn	number, numeral, figure	1	
+Zahl	zn	tails	2	
+Geburtstag	zn	birthday	1	
+neben	fw	next to	1	
+neben	fw	in addition to	2	
+neben	fw	compared with	3	
+gesund	bn	healthy	1	
+Wunder	zn	miracle	1	
+Wunder	zn	wonder	2	
+schrecklich	bw	awfully, terribly	1	
+rennen	ww	to run	1	
+rennen	ww	to run over	2	
+seltsam	bw	strangely	1	
+enden	ww	to end	1	
+Glas	zn	glass	1	
+Glas	zn	jar	2	
+genießen	ww	to enjoy	1	
+genießen	ww	to have, to eat, to drink	2	
+genießen	ww	to receive	3	
+Bulle	zn	bull	1	
+vermutlich	bw	presumably	1	
+vermissen	ww	to miss	1	
+vermissen	ww	to have something missing	2	
+Computer	zn	computer	1	
+warnen	ww	to warn, to caution, to admonish	1	
+aus	fw	out of	1	
+aus	fw	from	2	
+aus	fw	of	3	
+Rücken	zn	back	1	
+stöhnen	ww	to moan, to groan, to grunt	1	
+stöhnen	ww	to moan, to groan	2	
+derjenige	fw	he	1	
+derjenige	fw	one	2	
+derjenige	fw	this one, that one	3	
+träumen	ww	to dream	1	
+Treffen	zn	meeting	1	
+witzig	bn	funny, humorous, witty	1	
+Patient	zn	patient	1	
+Professor	zn	professor	1	
+schützen	ww	to defend	1	
+schützen	ww	to protect oneself	2	
+schützen	ww	to cover	3	
+klappen	ww	to clap	3	
+klappen	ww	to fold	2	
+klappen	ww	to work out	1	
+Weise	zn	way, manner	1	
+Weise	zn	tune	2	OLD
+Weise	zn	mode/mood	3	
+Nase	zn	nose	1	
+Nase	zn	snout	2	
+Nase	zn	dummy	3	
+ha	fw	Expresses laughter	1	
+ha	fw	Expresses triumph or discovery	2	
+ha	fw	Expresses surprise or a sudden sensation	3	
+selber	fw	self	1	
+selber	fw	by oneself, on one's own, alone	2	
+Haut	zn	skin	1	
+Haut	zn	creature, especially a person	2	OLD
+Sonne	zn	sun	1	
+Sonne	zn	sunshine, sunlight	2	
+Wette	zn	bet	1	
+Regierung	zn	government/administration	1	
+Regierung	zn	act of governing	2	
+Aufgabe	zn	duty	3	
+Aufgabe	zn	chore, assignment, to-do	1	
+Aufgabe	zn	assignment, exercise, problem	2	
+Besuch	zn	visit, call	1	
+Besuch	zn	visitor or visitors	2	
+menschlich	bn	human, manlike	1	
+menschlich	bn	humane, kind	2	
+traurig	bw	sadly	1	
+fassen	ww	to gird	3	OLD
+fassen	ww	to grasp, to catch	1	
+fassen	ww	to seize, to capture	2	
+Karte	zn	card	2	
+Karte	zn	coordinate chart	1	
+ergeben	ww	to yield, produce	1	
+ergeben	ww	to make sense	2	
+ergeben	ww	to surrender	3	
+persönlich	bw	personally, in person	1	
+Güte	zn	kindness, clemency	1	
+Güte	zn	quality	2	OLD
+diesmal	bw	this time	1	
+atmen	ww	to breathe	1	
+Bank	zn	bank	1	
+Bank	zn	bench	2	
+Bank	zn	workbench	3	
+nämlich	bw	namely, specifically	2	
+nämlich	bw	because, after all	1	
+drücken	ww	to press, to push	1	
+drücken	ww	to push	2	
+drücken	ww	to squeeze	3	
+Gebäude	zn	building, edifice, structure	1	
+falls	fw	if, in the event that	1	
+falls	fw	in case	2	
+aufpassen	ww	to watch out, to be alert	1	
+aufpassen	ww	to look after, to take care of	2	
+aufpassen	ww	to be attentive	3	
+erleben	ww	to experience	1	
+erleben	ww	to see, live to see, witness	2	
+erleben	ww	to undergo	3	
+Weihnachten	zn	Christmas	1	
+überlegen	ww	to think about, to think over	1	
+Situation	zn	situation, circumstances	1	
+Situation	zn	setting	2	
+ewig	bw	eternally, for ever	1	
+ewig	bw	always	2	
+naja	fw	well	1	
+naja	fw	uh-huh, if you say so	2	
+offensichtlich	bw	obviously	1	
+wild	bn	wild	1	
+wild	bn	wild, unrestrained, raucous	2	
+wild	bn	crazy, hard to believe	3	
+Zeitung	zn	newspaper	1	
+landen	ww	to land	1	
+landen	ww	to end up	2	
+Majestät	zn	majesty	1	
+Gold	zn	gold	1	
+Armee	zn	army	1	
+Armee	zn	military	2	
+links	bw	on the left	1	
+links	bw	to the left	2	
+links	bw	inside out	3	
+Wand	zn	wall, partition	1	
+Wand	zn	vertical face of a precipice	2	
+Schlaf	zn	sleep	1	
+Weiß	zn	white, whiteness	1	
+Weiß	zn	powder, face powder	2	
+packen	ww	to pack	1	
+packen	ww	to grab, to grip, to take	2	
+packen	ww	to manage, to stand, to cope	3	
+Maschine	zn	machine	1	
+Maschine	zn	engine	2	
+Maschine	zn	airplane	3	
+mein	fw	my	1	
+Lust	zn	desire	1	
+Lust	zn	satisfaction of desire	2	
+Schicksal	zn	destiny, fate	1	
+Schicksal	zn	someone's destiny, fate	2	
+Schicksal	zn	life story	3	
+Drink	zn	alcoholic drink	1	
+vorbereiten	ww	to prepare	1	
+vorbereiten	ww	to prepare, to get ready	2	
+Flasche	zn	bottle	1	
+Akte	zn	file	1	
+Sprache	zn	language	1	
+Sprache	zn	speech	2	
+übrigens	bw	by the way	1	
+ran	bw	near, close to, over to	1	
+nervös	bn	nervous	1	
+nervös	bn	jumpy	2	
+mitbringen	ww	to bring, to accompany	1	
+mitbringen	ww	to bring	2	
+mitbringen	ww	to continue to have	3	
+trauen	ww	to trust	1	
+trauen	ww	to dare, to be brave enough	2	
+trauen	ww	to marry	3	
+Band	zn	tape, ribbon	1	
+Band	zn	ligament	2	
+Band	zn	band or tie holding items together	3	
+Lied	zn	song	1	
+Show	zn	show, spectacle	1	
+Gespräch	zn	conversation, chat, talk	1	
+Hose	zn	trousers	1	
+fantastisch	bn	fantastic	1	
+doch	fw	though	1	
+schmecken	ww	to taste	1	
+schmecken	ww	to taste good	2	
+schmecken	ww	to enjoy	3	
+interessant	bw	interestingly	1	
+klingeln	ww	to ring	1	
+hinterlassen	ww	to leave, to leave behind	1	
+hinterlassen	ww	to leave	2	
+hinterlassen	ww	to bequeath, to devise	3	
+probieren	ww	to try	1	
+probieren	ww	to taste	2	
+probieren	ww	to sample	3	
+weder	fw	neither	1	
+übrig	bn	rest of, remaining	1	
+übrig	bn	left, left over	2	
+Gesellschaft	zn	society, the public	1	
+Gesellschaft	zn	company	2	
+Gesellschaft	zn	society	3	
+Vergangenheit	zn	past	1	
+Vergangenheit	zn	past tense	2	
+verstecken	ww	to conceal	2	
+verstecken	ww	to hide	1	
+schuldig	bn	[with genitive] guilty, culpable	1	
+schuldig	bn	[with accusative] owing	2	
+Tee	zn	tea	1	
+dritte	bn	third	1	
+miteinander	bw	together	1	
+miteinander	bw	with each other	2	
+Freude	zn	joy, delight, glee	1	
+bestellen	ww	to order	1	
+bestellen	ww	to reserve	2	
+bestellen	ww	to order to come, to summon	3	
+Ehemann	zn	married man, husband	1	
+Richter	zn	judge	1	
+danken	ww	to thank	1	
+Gruppe	zn	group	1	
+Blume	zn	flower	1	
+Blume	zn	flower, blossom	2	
+Blume	zn	houseplant, indoor plant	3	
+Hals	zn	neck	1	
+Hals	zn	throat	2	
+geheim	bn	secret, clandestine	1	
+Kollege	zn	colleague	1	
+Kollege	zn	buddy, mate, homie	2	
+Stein	zn	stone, rock	1	
+Stein	zn	any stone-like material such as brick or concrete	2	
+Stein	zn	pit	3	
+Loch	zn	hole	1	
+Loch	zn	hole in the ground	2	
+Loch	zn	gap	3	
+Rat	zn	advice, counsel	1	
+Rat	zn	council	2	
+Rat	zn	councilor, councillor	3	
+Königin	zn	queen	1	
+Ball	zn	ball	1	
+Ball	zn	pass, play	2	
+Küche	zn	kitchen	1	
+Küche	zn	cuisine	2	
+Kunde	zn	customer, patron, client	1	
+Kunde	zn	guy	2	
+vergeben	ww	to forgive	1	
+vergeben	ww	to assign	2	
+Fliege	zn	fly	1	
+Fliege	zn	bowtie	2	
+Mark	zn	mark	1	OLD
+Test	zn	test	1	
+indem	fw	by	1	
+Angriff	zn	attack	1	
+klug	bn	intelligent	1	
+Mädel	zn	girl	1	
+entweder	fw	either	1	
+Zeichen	zn	sign, token	1	
+Zeichen	zn	signal	2	
+Zeichen	zn	sign, indication	3	
+wählen	ww	to choose, to select	1	
+wählen	ww	to dial	3	
+wählen	ww	to vote	2	
+schneiden	ww	to cut	1	
+schneiden	ww	to pare	3	
+schneiden	ww	to cut off	2	
+Kugel	zn	ball, usually solid	1	
+Kugel	zn	bullet, projectile	2	
+Kugel	zn	round, cartridge, bullet	3	
+Gegend	zn	area, region	1	
+Fest	zn	feast	1	
+Bord	zn	shelf	1	
+Bord	zn	bordure	2	OLD
+Bord	zn	embankment	3	OLD
+Adresse	zn	address	1	
+Erfolg	zn	success	1	
+unterschreiben	ww	to sign	1	
+Major	zn	major	1	
+Ring	zn	ring	1	
+Ring	zn	annulet	2	
+tschüss	fw	bye, cheers, ciao	1	
+stoppen	ww	to stop	1	
+stoppen	ww	to measure time with a stopwatch	2	
+rechts	bw	on the right	1	
+rechts	bw	to the right	2	
+rechts	bw	right-hand side	3	
+verantwortlich	bn	responsible	1	
+verantwortlich	bn	answerable	2	
+lösen	ww	to loose	2	
+lösen	ww	to separate	1	
+lösen	ww	to cast off	3	
+soweit	fw	as far as	1	
+soweit	fw	if	2	
+Grenze	zn	border	1	
+Grenze	zn	limit	2	
+Grenze	zn	frontier	3	
+Bombe	zn	bomb	1	
+Bombe	zn	bombe, a bomb-shaped dessert	2	
+Bombe	zn	bombe of molded ice cream	3	
+allerdings	bw	but, however	1	
+allerdings	bw	indeed!	2	
+Untertitel	zn	subtitle	1	
+Untertitel	zn	subheading	2	
+Untertitel	zn	caption	3	
+befinden	ww	to occupy a place	1	
+befinden	ww	to find, to consider, to deem	2	
+Dienst	zn	work, duty	1	
+Dienst	zn	service	2	
+Bob	zn	bobsleigh, bob	1	
+Bob	zn	bob haircut, bob	2	
+schon	bw	already	1	
+schon	bw	previously, before	2	
+schon	bw	expresses that an action has been completed	3	
+Dorf	zn	village	1	
+Dorf	zn	backwater	2	
+Monster	zn	monster	1	
+kapieren	ww	to understand intellectually	1	
+unterhalten	ww	to converse	1	
+unterhalten	ww	to entertain	2	
+unterhalten	ww	to maintain	3	
+schwanger	bn	pregnant	1	
+schwanger	bn	pregnant, gravid	2	
+schwanger	bn	full of, laden with	3	OLD
+Interesse	zn	interest	1	
+verbrennen	ww	to burn	1	
+verbrennen	ww	to burn oneself	2	
+verbrennen	ww	to scorch	3	
+überleben	ww	to survive	1	
+überleben	ww	to outlive	2	
+überleben	ww	to be outdated	3	OLD
+Glückwunsch	zn	congratulation	1	
+Vergnügen	zn	joy, pleasure	1	
+abholen	ww	to collect, to pick up	1	
+abholen	ww	to engage with, to relate to	2	
+abholen	ww	to resonate, to connect well	3	
+Verbrechen	zn	crime	1	
+Verbrechen	zn	felony, indictable offence	2	
+Messer	zn	knife	1	
+Mission	zn	mission	1	
+herein	bw	in	1	
+jawohl	fw	yes	1	
+jawohl	fw	yessir	2	
+Position	zn	position, location	1	
+herkommen	ww	to come over, come here	1	
+herkommen	ww	to come from	2	
+Rose	zn	rose	1	
+Rose	zn	rose as used in heraldry	2	
+Rose	zn	erysipelas	3	OLD
+bemerken	ww	to notice, to perceive	1	
+bemerken	ww	to remark, to mention, to note	2	
+irren	ww	to wander	1	
+Angebot	zn	offer, proposition	1	
+Angebot	zn	sale, bargain, offer	2	
+Angebot	zn	quote, estimate, offer	3	
+Katze	zn	cat	1	
+Katze	zn	house cat	2	
+Katze	zn	female house cat	3	
+Heiliger	zn	saint	1	
+Heiliger	zn	virtuous, honest person	2	
+gemeinsam	bw	together, jointly	1	
+System	zn	system	1	
+System	zn	period	2	
+Abendessen	zn	dinner, supper	1	
+teilen	ww	to split, to share	1	
+teilen	ww	to divide	2	
+Wochenende	zn	weekend	1	
+ungefähr	bw	approximately	1	
+ungefähr	bw	about	2	
+untersuchen	ww	to examine, investigate	1	
+streiten	ww	to argue	1	
+warm	bn	warm	1	
+warm	bn	including heating costs	2	
+zuvor	bw	before, previously	1	
+drinnen	bw	inside	1	
+furchtbar	bw	terribly, awfully	1	
+entkommen	ww	to escape	1	
+Hälfte	zn	half	1	
+Hälfte	zn	half, share	2	
+Hälfte	zn	middle	3	
+Insel	zn	island, an isle	1	
+neun	fw	nine	1	
+statt	fw	instead of	1	
+Park	zn	park	1	
+Park	zn	park, grounds	2	
+Schwierigkeit	zn	difficulty, problem	1	
+Schwierigkeit	zn	trouble	2	
+dick	bn	thick	1	
+dick	bn	fat	2	
+dick	bn	swollen	3	
+wagen	ww	to dare	1	
+wagen	ww	to dare to go, to venture	2	
+teuer	bn	expensive, dear	1	
+teuer	bn	dear	2	OLD
+lächerlich	bn	ridiculous, risible, laughable	1	
+vorne	bw	in front	1	
+vorne	bw	at the front	2	
+vorne	bw	ahead	3	
+begleiten	ww	to accompany	1	
+begleiten	ww	to conduct, escort	2	
+Unsinn	zn	nonsense	1	
+abhauen	ww	to cut off	1	
+abhauen	ww	to leave abruptly	2	
+abhauen	ww	to crack up	3	
+bestätigen	ww	to confirm, to corroborate	1	
+entführen	ww	to abduct, kidnap, seize	1	
+entführen	ww	to hijack	2	
+entführen	ww	to seize	3	
+schwach	bn	weak	1	
+schwach	bn	weak, lacking in strength	2	
+richten	ww	to direct, to point	1	
+richten	ww	to direct, to address	2	
+richten	ww	to fix, to rectify, to put right	3	
+zurückkommen	ww	to return	1	
+zufrieden	bn	satisfied, content, happy	1	
+Prinzessin	zn	princess	1	
+unschuldig	bn	innocent	1	
+unschuldig	bn	blameless	2	
+fressen	ww	to eat	1	
+fressen	ww	to stuff oneself	2	
+fressen	ww	to eat away	3	
+Verstand	zn	intellect	1	
+ähnlich	bn	similar, alike, resembling	1	
+Lee	zn	leeward side of a ship	1	OLD
+Wache	zn	watch, sentry, guard duty	1	
+Wache	zn	watch, guard	2	
+Wache	zn	wake, vigil	3	
+irgendwelche	fw	any	1	
+Hut	zn	hat	1	
+Hut	zn	head, top	2	
+reparieren	ww	to repair	1	
+fliehen	ww	to flee	1	
+fliehen	ww	to flee from	2	
+fliehen	ww	to diverge	3	
+Meer	zn	sea	1	
+See	zn	lake	1	
+pro	fw	per, each	1	
+Farbe	zn	colour	1	
+Farbe	zn	paint	2	
+Farbe	zn	dye, colourant for hair	3	
+Tor	zn	gate, archway	1	
+Tor	zn	gate, door	2	
+Tor	zn	gateway	3	
+Neuigkeit	zn	news	1	
+Eis	zn	ice	1	
+Eis	zn	ice cream	2	
+besprechen	ww	to discuss	1	
+Erfahrung	zn	experience	1	
+entspannen	ww	to relax	1	
+schulden	ww	to owe	1	
+schulden	ww	to be due to	2	
+gelten	ww	to be valid	1	
+gelten	ww	to be effective	2	
+gelten	ww	to be worth	3	
+Gehirn	zn	brain	1	
+reißen	ww	to tear	1	
+reißen	ww	to break	2	
+reißen	ww	to snatch	3	
+schließlich	bw	in the end, finally, eventually	1	
+schließlich	bw	after all	2	
+Zahn	zn	tooth	1	
+Zahn	zn	fang	2	
+Zahn	zn	tusk	3	
+herzlich	bn	warm	1	
+herzlich	bn	hearty	2	
+brennen	ww	to burn	1	
+brennen	ww	to be lit, to be on	2	
+brennen	ww	to have a strong affection for	3	
+Brauch	zn	custom	1	
+Kuss	zn	kiss	1	
+mitkommen	ww	to come with	1	
+mitkommen	ww	to understand	2	
+riesig	bn	gigantic, huge	1	
+Lache	zn	puddle	1	
+Lache	zn	pool	2	
+Risiko	zn	risk	1	
+betrügen	ww	to deceive	1	
+betrügen	ww	to defraud	2	
+betrügen	ww	to betray	3	
+dienen	ww	to serve	1	
+dienen	ww	to assist, to be of assistance	2	
+dienen	ww	to serve, to be a servant	3	OLD
+Freiheit	zn	freedom	1	
+Freiheit	zn	liberty	2	
+Freiheit	zn	clearance	3	
+Stern	zn	star	1	
+Stern	zn	asterisk	2	
+Stern	zn	term of endearment	3	
+Unterschied	zn	difference	1	
+deutsch	bn	German	1	
+mitnehmen	ww	to take with	1	
+mitnehmen	ww	to pick up	2	
+mitnehmen	ww	to take away	3	
+daher	bw	therefore	1	
+daher	bw	from there, thence	2	
+daher	bw	along	3	
+beten	ww	to pray	1	
+aussehen	ww	to look, seem	1	
+aussehen	ww	[with nach ‘like someone/something’]	2	
+aussehen	ww	to look good or bad	3	
+ausgehen	ww	to go out	1	
+ausgehen	ww	to run out	2	
+ausgehen	ww	to fall out	3	
+Ecke	zn	corner, edge	1	
+Ecke	zn	corner of a house / of two streets	2	
+Ecke	zn	roughly triangular or quadrangular piece of something	3	
+zufällig	bw	by chance	1	
+zufällig	bw	accidentally	2	
+Taxi	zn	taxi, cab	1	
+mitten	bw	In the middle	1	
+Auftrag	zn	assignment, job, mission	1	
+Auftrag	zn	order, instructions	2	
+einverstanden	bn	in agreement, agreeing	1	
+einverstanden	bn	okay, agreed	2	
+unser	fw	our	1	
+wundervoll	bn	wonderful	1	
+existieren	ww	to exist	1	
+erfüllen	ww	to fulfill / fulfil	1	
+erfüllen	ww	to come true	2	
+erfüllen	ww	to fill	3	
+Berg	zn	mountain, hill	1	
+erscheinen	ww	to appear	1	
+erscheinen	ww	to appear, to seem	2	
+erscheinen	ww	to come out, be released	3	
+Operation	zn	operation	1	
+klopfen	ww	to knock, to rap	1	
+klopfen	ww	to throb	2	
+Wind	zn	wind	1	
+halb	bw	half-hour before	1	
+leise	bw	quietly, softly, low	1	
+leise	bw	slightly, faintly, lightly	2	
+Engel	zn	angel	1	
+Energie	zn	energy	1	
+feiern	ww	to celebrate	1	
+feiern	ww	to love	2	
+ruinieren	ww	to ruin	1	
+Fleisch	zn	meat	1	
+Fleisch	zn	flesh	2	
+Fleisch	zn	pulp	3	
+klauen	ww	to steal	1	
+Brücke	zn	bridge	1	
+Brücke	zn	bridge pattern	2	
+Brücke	zn	pons	3	
+greifen	ww	to grab	1	
+greifen	ww	to reach	2	
+greifen	ww	to come into effect	3	
+Deal	zn	deal	1	
+damit	fw	so that, in order that	1	
+man	fw	one, you, they	1	
+kochen	ww	to cook, to prepare food	1	
+kochen	ww	to cook something liquid	2	
+kochen	ww	to be stirred up or agitated	3	
+Gelegenheit	zn	opportunity	1	
+Gelegenheit	zn	facility, accommodation	2	OLD
+aha	fw	aha	1	
+lauten	ww	to be, to read	1	
+entlang	fw	[with dative]	1	
+entlang	fw	[with genitive]	2	
+gesamt	bn	total	1	
+besitzen	ww	to own, to possess	1	
+besitzen	ww	to have	2	
+Scherz	zn	joke	1	
+Scherz	zn	frolic	2	OLD
+Scherz	zn	bread end	3	AT
+hi	fw	hi	1	
+Club	zn	club	1	
+starten	ww	to start	1	
+starten	ww	to start something	2	
+scharf	bn	sharp	1	
+scharf	bn	hot	2	
+scharf	bn	in focus	3	
+Dämon	zn	demon	1	
+leiten	ww	to lead	1	
+leiten	ww	to manage	2	
+leiten	ww	to conduct	3	
+Schwanz	zn	tail	1	
+Lösung	zn	solution	1	
+Lösung	zn	cancellation	2	
+Lösung	zn	breaking away	3	
+Bus	zn	bus	1	
+berühren	ww	to touch	1	
+berühren	ww	to border on	2	
+berühren	ww	to be tangent to	3	
+Schätzchen	zn	darling, honey	1	
+Thema	zn	topic, subject, issue	1	
+Thema	zn	theme	2	
+Frühstück	zn	breakfast	1	
+Oma	zn	grandma, granny, nan	1	
+Oma	zn	any elderly woman	2	
+klären	ww	to clarify	1	
+klären	ww	to clear	2	
+klären	ww	to clarify, to remove	3	
+Aussage	zn	statement, claim	1	
+Aussage	zn	proposition	2	
+amerikanisch	bn	American	1	
+übel	bn	unwell, sick, queasy, nauseous	1	
+übel	bn	bad, evil, terrible	2	
+sowas	fw	that sort of thing	1	
+vernichten	ww	to destroy	1	
+vernichten	ww	to annihilate	2	
+reiten	ww	to ride	1	
+reiten	ww	to ride, to ride on the back of	2	
+unterstützen	ww	to support	1	
+unterstützen	ww	to sustain, to support	2	
+unterstützen	ww	to endorse	3	
+konzentrieren	ww	to concentrate, to focus	1	
+konzentrieren	ww	to concentrate	2	
+Pause	zn	break	1	
+Pause	zn	pause	2	
+Restaurant	zn	restaurant	1	
+komplett	bn	complete, entire	1	
+wo	fw	when	1	
+wachsen	ww	to grow	1	
+wachsen	ww	to grow, to increase	2	
+anziehen	ww	to put on	1	
+anziehen	ww	to get dressed	2	
+anziehen	ww	to dress	3	
+etwas	fw	something	1	
+Druck	zn	pressure	1	
+Druck	zn	fix	2	
+Schwert	zn	sword	1	
+Schwert	zn	blade	2	
+Schwert	zn	dorsal fin	3	
+langweilig	bn	boring, dull, tedious	1	
+langweilig	bn	bored	2	
+weiß	bn	white	1	
+wehtun	ww	to hurt	1	
+wehtun	ww	[with dative] to hurt	2	
+zu	bw	too	1	
+zu	bw	towards	2	
+zu	bw	intensifier	3	
+zu	bn	shut, closed	1	
+zu	bn	closed	2	
+zu	bn	done up	3	
+fair	bn	fair	1	
+Gang	zn	motion	1	
+Gang	zn	gait	2	
+Gang	zn	course	3	
+heben	ww	to lift	1	
+heben	ww	to heave	2	
+heben	ww	to rise	3	
+einsam	bn	lonely, lone	1	
+Haufen	zn	heap, hive, pile	1	
+Haufen	zn	crowd, lot, group	2	
+überlassen	ww	to leave up to	1	
+überlassen	ww	to relinquish something and leave it to someone else	2	
+Trick	zn	trick	1	
+Trick	zn	ruse	2	
+Trick	zn	gimmick	3	
+Stand	zn	standing	1	
+Stand	zn	class, stratum	2	
+Stand	zn	estate	3	OLD
+Schloss	zn	castle	1	
+Schloss	zn	lock	2	
+Schloss	zn	lock, padlock	3	
+Dach	zn	roof	1	
+Dach	zn	head, especially the scalp	2	
+Dach	zn	circumflex	3	
+irgendjemand	fw	someone, somebody	1	
+irgendjemand	fw	anyone	2	
+Date	zn	date	1	
+Keller	zn	cellar	1	
+Keller	zn	basement	2	
+Zeitpunkt	zn	moment	1	
+Nachbar	zn	neighbour	1	
+fein	bn	fine	1	
+fein	bn	refined	2	
+fein	bn	too good	3	
+Maul	zn	mouth of an animal	1	
+Maul	zn	part of a tool that holds or carries something	2	
+riskieren	ww	to risk	1	
+schlau	bn	bright, intelligent, clever	1	
+schlau	bn	clever in a way that enables one to achieve one's goals	2	
+freundlich	bn	friendly, benign	1	
+freundlich	bn	nice, pleasant	2	
+gewöhnen	ww	to get used	1	
+gewöhnen	ww	to accustom	2	
+aufgeben	ww	to give up	1	
+aufgeben	ww	to give up on	2	
+aufgeben	ww	to abandon	3	
+waschen	ww	to wash	1	
+Verantwortung	zn	responsibility	1	
+Großvater	zn	grandfather	1	
+also	fw	so, therefore	1	
+Termin	zn	date	1	
+Termin	zn	deadline	2	
+Termin	zn	delivery date	3	
+Fernsehen	zn	television	1	
+Flug	zn	flight	1	
+Flug	zn	airfare	2	
+merkwürdig	bn	strange, odd	1	
+Grad	zn	degree	1	
+Pflicht	zn	duty	1	
+hinaus	bw	out	1	
+wiederholen	ww	to repeat	1	
+wiederholen	ww	to revise, review, study	2	
+wiederholen	ww	to recapitulate	3	
+Brust	zn	chest	1	
+Brust	zn	breast	2	
+Brust	zn	bosom	3	OLD
+ernsthaft	bw	seriously	1	
+Mut	zn	courage	1	
+Mut	zn	mood	2	OLD
+Fisch	zn	fish	1	
+vorhin	bw	earlier	1	
+Vertrag	zn	contract, agreement	1	
+Vertrag	zn	treaty	2	
+dankbar	bn	grateful, thankful	1	
+Streit	zn	quarrel	1	
+Streit	zn	fight, battle	2	
+zuhören	ww	to listen	1	
+beibringen	ww	to teach	1	
+beibringen	ww	to break carefully to	2	
+beibringen	ww	to inflict on, inflict with	3	
+Schaden	zn	damage	1	
+Schaden	zn	mental problem	2	
+Fluss	zn	river	1	
+Fluss	zn	flow	2	
+Sommer	zn	summer	1	
+schenken	ww	to give as a present, to gift	1	
+schenken	ww	to pour from a vessel, to serve	2	
+schenken	ww	to spare one	3	
+brav	bn	good	1	
+brav	bn	conventional	2	
+Sitz	zn	seat	1	
+Sitz	zn	domicile	2	
+reinkommen	ww	to come in	1	
+Video	zn	video	1	
+studieren	ww	to study at university or college level	1	
+studieren	ww	to study scientifically	2	
+studieren	ww	to look at minutely	3	
+informieren	ww	to inform, to update	1	
+informieren	ww	to read up on	2	
+Knie	zn	knee	1	
+Fass	zn	barrel, keg, cask	1	
+Urlaub	zn	holiday, vacation	1	
+verfolgen	ww	to pursue, to follow, to hunt	1	
+verfolgen	ww	to chase	2	
+verfolgen	ww	to persecute	3	
+Szene	zn	scene	1	
+Szene	zn	row	2	
+Szene	zn	milieu	3	
+Kurs	zn	course, class	1	
+Kurs	zn	course	2	
+Kurs	zn	exchange rate, market price	3	
+reisen	ww	to travel	1	
+heilen	ww	to heal	1	
+heilen	ww	to become healed	2	
+Reihe	zn	row	1	
+Reihe	zn	rank	2	
+Reihe	zn	series	3	
+rauchen	ww	to smoke	1	
+rauchen	ww	to smoke, give off smoke	2	
+Hintern	zn	backside	1	
+hingehen	ww	to go	1	
+hingehen	ww	to pass	2	
+dorthin	bw	there, thither	1	
+Direktor	zn	director	1	
+Direktor	zn	principal	2	
+verwandeln	ww	to turn, to change, to transform	1	
+verwandeln	ww	to convert	2	
+begegnen	ww	meet	1	
+begegnen	ww	to face, to confront	2	
+begegnen	ww	to counter, to respond to	3	
+fremd	bn	strange	1	
+fremd	bn	foreign	2	
+fremd	bn	external	3	
+Garten	zn	garden, yard	1	
+Garten	zn	garden	2	
+Garten	zn	orchard	3	
+vorwärts	bw	forwards, forward	1	
+Runde	zn	round	1	
+Runde	zn	circle, group	2	
+Runde	zn	lap	3	
+reagieren	ww	to react	1	
+Bad	zn	bath	1	
+Bad	zn	bathroom	2	
+Bad	zn	pool, baths	3	
+wechseln	ww	to change, to exchange	1	
+wechseln	ww	to switch	2	
+wechseln	ww	to swap	3	
+offiziell	bn	official	1	
+Schrei	zn	shout, cry, scream	1	
+Schrei	zn	cry	2	
+Schrei	zn	craze	3	
+beißen	ww	to bite	1	
+beißen	ww	to sting	2	
+beißen	ww	to clash	3	
+ankommen	ww	to arrive	1	
+ankommen	ww	to depend	2	
+ankommen	ww	to be important, to matter	3	
+zurückkehren	ww	to return	1	
+Einheit	zn	unit	1	
+Einheit	zn	unity	2	
+Einheit	zn	synonym of Maßeinheit: unit of measurement	3	
+Lüge	zn	lie	1	
+ertragen	ww	to bear	1	
+Rechnung	zn	bill, restaurant bill	1	
+Rechnung	zn	invoice	2	
+Rechnung	zn	reckoning, calculation	3	
+Ernst	zn	earnestness, seriousness	1	
+Ernst	zn	serious statement	2	
+Zufall	zn	chance, coincidence, randomness	1	
+Knast	zn	jail, the nick, the slammer	1	
+Knast	zn	hunger	2	
+erlauben	ww	to allow	1	
+behandeln	ww	to treat	1	
+behandeln	ww	to treat, to handle	2	
+behandeln	ww	to cover, to deal with	3	
+Krankheit	zn	sickness, illness	1	
+Krankheit	zn	disease	2	
+Amerikaner	zn	American	1	
+Amerikaner	zn	US-American	2	
+stimmen	ww	to be right	1	
+stimmen	ww	to vote	2	
+stimmen	ww	to tune	3	
+verteidigen	ww	to defend	1	
+verteidigen	ww	to justify	2	
+Gewalt	zn	violence	1	
+Gewalt	zn	strong or violent force	2	
+Gewalt	zn	physical control or power	3	
+Umstand	zn	circumstance	1	
+Umstand	zn	fuss, trouble, bother	2	
+prima	bn	great, super	1	
+Lager	zn	camp	1	
+Lager	zn	lair of an animal	2	
+Lager	zn	place where one sleeps	3	OLD
+Meile	zn	international mile	1	
+Meile	zn	vague term for a long distance	2	
+Meile	zn	promenade, boulevard	3	
+nachts	bw	at night, nights	1	
+akzeptieren	ww	to accept	1	
+Zustand	zn	condition	1	
+Zustand	zn	state pattern	2	
+nackt	bn	not properly clothed	1	
+nackt	bn	nude	2	
+nackt	bn	bare	3	
+mies	bn	appalling, poor	1	
+mies	bn	mean, wretched	2	
+raten	ww	to advise	1	
+raten	ww	to guess	2	
+nutzen	ww	to make use of	1	
+nutzen	ww	to be useful	2	
+nutzen	ww	to benefit	3	
+erschrecken	ww	to be frightened	1	
+kehren	ww	to sweep	1	
+Dieb	zn	thief	1	
+Vampir	zn	vampire	1	
+Stopp	zn	stop, stoppage	1	
+Absicht	zn	intention	1	
+Absicht	zn	intent	2	
+jener	fw	that, that one	1	
+schwimmen	ww	to swim	1	
+schwimmen	ww	to float, to be floating	2	
+schwimmen	ww	to transport by floating	3	
+begehen	ww	to commit, perpetrate	1	
+begehen	ww	to visit, to inspect	2	
+begehen	ww	to walk, to walk on, to use	3	
+Versprechen	zn	promise	1	
+Labor	zn	laboratory	1	
+aufstehen	ww	to get up	1	
+aufstehen	ww	to rest	2	
+aufstehen	ww	to be open	3	
+Mitglied	zn	member	1	
+bereiten	ww	to prepare, to make	1	
+bereiten	ww	to give, to cause	2	
+Natur	zn	nature	1	
+Natur	zn	wilderness	2	
+Natur	zn	disposition	3	
+Fahrt	zn	drive	2	
+Fahrt	zn	ride	3	
+Fahrt	zn	journey	1	
+Erklärung	zn	explanation	1	
+Erklärung	zn	declaration, statement	2	
+Kiste	zn	chest, box	1	
+Kiste	zn	crate, case	2	
+Kiste	zn	bed, sleeping furniture	3	
+Wolf	zn	wolf	1	
+Wolf	zn	constellation Lupus	2	
+Wolf	zn	shredder, mincer	3	
+mächtig	bn	powerful, mighty	1	
+mächtig	bn	intense	2	
+mächtig	bn	capable, having command	3	
+Form	zn	shape	1	
+Form	zn	form	2	
+Bürgermeister	zn	mayor	1	
+Star	zn	starling	1	
+schalten	ww	to switch	1	
+schalten	ww	to shift gears	2	
+schalten	ww	to connect	3	
+Kate	zn	hut, cot, cottage	1	
+normalerweise	bw	normally	1	
+Strand	zn	beach	1	
+Koffer	zn	case	1	
+Stuhl	zn	chair	1	
+Stuhl	zn	feces, stool	2	
+Stuhl	zn	see	3	
+Anzug	zn	suit, outfit	1	
+Anzug	zn	approach, gathering	2	
+Anzug	zn	approaching, advancing	3	
+mehrere	fw	multiple, several	1	
+einiges	fw	some things	1	
+vollkommen	bw	completely	1	
+kontrollieren	ww	to check	1	
+kontrollieren	ww	to control	2	
+City	zn	city center	1	
+mindestens	bw	at least	1	
+Mami	zn	mom, mum	1	
+Fähigkeit	zn	ability, capability	1	
+Kuchen	zn	pie	1	
+Einsatz	zn	use, usage, employment	1	
+Einsatz	zn	something inserted	2	
+Einsatz	zn	insertion	3	
+Mond	zn	moon	1	
+Schutz	zn	protection	1	
+Schutz	zn	protective installation	2	
+heim	bw	home, to the house	1	
+peinlich	bn	embarrassing	1	
+peinlich	bn	meticulous	2	
+peinlich	bn	woeful, hurtful	3	OLD
+entlassen	ww	to release	2	
+entlassen	ww	to dismiss	1	
+entlassen	ww	to fire, to sack	3	
+Wesen	zn	creature, being	1	
+Wesen	zn	essence, substance	3	
+Wesen	zn	character	2	
+College	zn	college	1	
+stammen	ww	to descend	1	
+mal	bw	Softening a sentence	1	
+mal	bw	times	2	
+mal	bw	well, by the way	3	
+Zweifel	zn	doubt	1	
+lebendig	bn	living, alive, animate	1	
+lebendig	bn	lively	2	
+Song	zn	song of modern popular music	1	
+schämen	ww	to be ashamed or embarrassed	1	
+wahnsinnig	bw	incredibly, awfully	1	
+Gerät	zn	device, tool, appliance, machine	1	
+Gerät	zn	equipment, tools	2	
+Radio	zn	radio	1	
+Programm	zn	program	1	
+Programm	zn	single item of this schedule	2	
+Sieg	zn	victory	1	
+Feier	zn	celebration	1	
+Feier	zn	party	2	
+Feier	zn	ceremony	3	
+fern	fw	far away from something	1	
+trennen	ww	to separate	1	
+trennen	ww	to sunder	2	
+trennen	ww	to unlink	3	
+Hinweis	zn	hint	1	
+Hinweis	zn	advice, instruction	2	
+Hinweis	zn	evidence, cue	3	
+Toilette	zn	toilet	1	
+planen	ww	to plan	1	
+Jahrhundert	zn	century	1	
+Projekt	zn	project	1	
+Luke	zn	hatch	1	
+Braut	zn	bride	1	
+Braut	zn	girlfriend	2	OLD
+Karriere	zn	career	1	
+Karriere	zn	quick or steep occupational advancement	2	
+erwachsen	bn	adult	1	
+loswerden	ww	to get rid of	1	
+loswerden	ww	to succeed in selling	2	
+loswerden	ww	to get off one's chest	3	
+tauchen	ww	to dive	1	
+tauchen	ww	to immerse	2	
+nachher	bw	in a short while	2	
+nachher	bw	afterwards, later	1	
+blind	bn	blind	1	
+blind	bn	cloudy	2	
+Zigarette	zn	cigarette	1	
+Zelle	zn	cell	1	
+Zelle	zn	in a prison	2	
+Zelle	zn	in a monastery or convent	3	
+Rache	zn	revenge	1	
+Gefallen	zn	favor, favour	1	
+Böse	zn	evil, malice, wickedness	1	
+Böse	zn	anger	2	
+Pistole	zn	pistol, gun	1	
+Pistole	zn	gun	2	
+empfangen	ww	to receive	1	
+empfangen	ww	to welcome	2	
+empfangen	ww	to conceive	3	
+Schild	zn	sign, plate	1	
+Schild	zn	label, tag	2	
+Großmutter	zn	grandmother	1	
+Großmutter	zn	old woman	2	
+hässlich	bn	ugly	1	
+Grab	zn	grave	1	
+Grab	zn	tomb	2	
+schieben	ww	to push	1	
+schieben	ww	to slide	2	
+schieben	ww	to traffic	3	
+Detail	zn	detail	1	
+stürzen	ww	to fall down, to drop, to tumble	1	
+stürzen	ww	to dash	2	
+stürzen	ww	to drop off steeply	3	
+weitermachen	ww	go on	1	
+sparen	ww	to save up	1	
+sparen	ww	to save, to conserve	2	
+sparen	ww	to save	3	
+leihen	ww	to borrow	1	
+leihen	ww	to lend, loan	2	
+Opa	zn	grandpa	1	
+Opa	zn	any elderly man	2	
+verhindern	ww	to prevent	1	
+privat	bn	private	1	
+gebrauchen	ww	to use	1	
+mehr	fw	something more	1	
+Kuh	zn	cow	1	
+denn	fw	for	1	
+Rauch	zn	smoke, fume	1	
+Verhalten	zn	behaviour	1	
+Stock	zn	floor, storey, level	1	
+Stock	zn	stick	2	
+Stock	zn	stick, staff	3	
+Gewehr	zn	rifle, long gun	1	
+Gewehr	zn	tusks	2	
+Untersuchung	zn	examination, investigation	1	
+stoßen	ww	to push	1	
+stoßen	ww	to bump	2	
+stoßen	ww	to take exception [with an ‘to something’]	3	
+sammeln	ww	to collect money	1	
+sammeln	ww	to gather	2	
+sammeln	ww	to congregate	3	
+schwul	bn	gay	1	
+prüfen	ww	to subject to an inspection or review	1	
+prüfen	ww	to subject to a formal test or trial	2	
+prüfen	ww	to try, to put through hardship	3	
+liefern	ww	to deliver	1	
+liefern	ww	to supply, provide	2	
+liefern	ww	to yield	3	
+Cousin	zn	male cousin	1	
+zweimal	bw	twice	1	
+Verrückter	zn	crazy person, lunatic, maniac	1	
+befreien	ww	to free, to liberate	1	
+befreien	ww	to escape	2	
+Nachmittag	zn	afternoon	1	
+Vorstellung	zn	idea, image, representation	1	
+Vorstellung	zn	presentation	2	
+Vorstellung	zn	introduction	3	
+bestrafen	ww	to punish	1	
+interessieren	ww	to interest	1	
+interessieren	ww	to be interested in	2	
+Decke	zn	any cloth or cushion used as a covering	2	
+Decke	zn	ceiling	1	
+Kunst	zn	art	1	
+Kunst	zn	artworks, works of art	3	
+Kunst	zn	craft	2	
+Geräusch	zn	noise, sound	1	
+Quelle	zn	spring	2	
+Quelle	zn	well	3	
+Quelle	zn	source	1	
+neulich	bw	recently	1	
+Signal	zn	signal	1	
+bewahren	ww	to keep, to preserve	1	
+befehlen	ww	to command	1	
+befehlen	ww	to give orders	2	
+Ergebnis	zn	result	1	
+Ergebnis	zn	earnings	3	
+Ergebnis	zn	score	2	
+grüßen	ww	to greet	1	
+Mühe	zn	effort, difficulty	1	
+Medikament	zn	drug, medicine	1	
+beantworten	ww	to answer	1	
+Schüler	zn	pupil, student, schoolboy	1	
+Schüler	zn	disciple	2	
+öffentlich	bn	public	1	
+woanders	bw	elsewhere, somewhere else	1	
+verursachen	ww	to cause, to induce	1	
+vernünftig	bn	reasonable, sensible	1	
+Nerv	zn	nerve	1	
+Gabe	zn	gift, present, donation, alms	1	
+Gabe	zn	administration, dose	2	
+Milch	zn	milk	1	
+Milch	zn	white liquid that is a mixture of other substances	2	
+Milch	zn	white semen of a male fish	3	
+empfinden	ww	to feel	1	
+selbstverständlich	bw	naturally	1	
+Kapitän	zn	captain	1	
+Wiedersehen	zn	reunion	1	
+seufzen	ww	to sigh	1	
+verurteilen	ww	to convict, condemn, sentence	1	
+verurteilen	ww	to condemn, strongly denounce	2	
+verurteilen	ww	to judge, pass a moral judgment	3	
+betreffen	ww	to concern	1	
+aufwachen	ww	to awake, to wake up	1	
+umgehen	ww	to avoid, bypass, to go around	1	
+umgehen	ww	to avoid	2	
+erfolgreich	bn	successful	1	
+üben	ww	to practice, to drill, to train	1	
+üben	ww	to exercise, to perform	3	
+üben	ww	to practice	2	
+anfassen	ww	to touch	1	
+übergeben	ww	to hand over	1	
+übergeben	ww	to vomit, to throw up	2	
+begreifen	ww	to understand intellectually	1	
+begreifen	ww	to grasp fully	2	
+begreifen	ww	to consider	3	
+hinein	bw	in	1	
+Code	zn	code	1	
+überzeugen	ww	to convince	1	
+überzeugen	ww	to convince oneself	2	
+überzeugen	ww	to be convincing	3	
+Gefangene	zn	prisoner, captive, detainee	1	
+aufmachen	ww	to open	1	
+aufmachen	ww	to open for business	2	
+aufmachen	ww	to get ready	3	
+Tanz	zn	dance	1	
+Botschaft	zn	message	1	
+Botschaft	zn	embassy	2	
+Botschaft	zn	news, tidings	3	
+eifersüchtig	bn	jealous	1	
+benehmen	ww	to behave	1	
+Flughafen	zn	airport	1	
+Pfund	zn	metric pound	1	
+Pfund	zn	hard shot at the goal	2	
+Aufmerksamkeit	zn	attention	1	
+Aufmerksamkeit	zn	gift, present	2	
+Aufmerksamkeit	zn	care	3	
+Motor	zn	engine	1	
+Griff	zn	handle	1	
+Griff	zn	grip	2	
+Griff	zn	grasp, reach	3	
+wenden	ww	to turn something	1	
+wenden	ww	to turn something so as to cook or roast it from both sides	2	
+wenden	ww	to make a u-turn	3	
+Vorschlag	zn	suggestion, proposal	1	
+Vorschlag	zn	wad in a muzzleloader	2	
+Übersetzung	zn	translation	1	
+Übersetzung	zn	gear ratio, mechanical advantage	2	
+bereuen	ww	to regret, to rue	1	
+schmeißen	ww	to throw	1	
+schmeißen	ww	to manage	2	
+schmeißen	ww	to drop accidentally	3	
+umsonst	bw	free of charge, gratis	1	
+umsonst	bw	in vain, without success	2	
+umsonst	bw	for nothing	3	
+Van	zn	van	1	
+Schatten	zn	shade, shadow	1	
+senden	ww	to send	1	
+senden	ww	to broadcast	2	
+Schande	zn	disgrace, infamy, dishonour	1	
+telefonieren	ww	to have a telephone call	1	
+Reich	zn	empire or significant State	1	
+Reich	zn	realm	2	
+Deutscher	zn	German	1	
+satt	bn	not hungry, satiated, full, done	1	
+satt	bn	fed up, sick of	2	
+satt	bn	full, ample	3	
+Blödsinn	zn	rubbish, nonsense	1	
+begraben	ww	to bury	1	
+Sturm	zn	strong, blustery wind	2	
+Sturm	zn	storm, tempest	1	
+Sturm	zn	storm, rush, attack	3	
+ignorieren	ww	to ignore	1	
+ja	bw	obviously	1	
+ja	bw	under any circumstances	2	
+ja	bw	had better	3	
+Bauer	zn	farmer	1	
+Bauer	zn	peasant	2	OLD
+Bauer	zn	boor, yokel, bumpkin	3	
+Freitag	zn	Friday	1	
+schweigen	ww	to be silent	1	
+schweigen	ww	to stop talking	2	
+Verdächtiger	zn	suspect	1	
+linken	ww	to deceive	1	
+Probe	zn	trial	3	
+Probe	zn	test	2	
+Probe	zn	rehearsal	1	
+Aussehen	zn	look, appearance	1	
+romantisch	bn	romantic	1	
+vermuten	ww	to assume	1	
+vermuten	ww	to suppose someone to be	2	
+laden	ww	to load	1	
+laden	ww	to load e.g. into a container or onto a vehicle	2	
+laden	ww	to load from a store	3	
+Unternehmen	zn	business, enterprise, company	1	
+Unternehmen	zn	undertaking	2	
+Unternehmen	zn	operation	3	
+identifizieren	ww	to identify	1	
+desto	fw	the	1	
+desto	fw	used instead of je in the je ... desto construction	2	
+Theater	zn	theater	1	
+Theater	zn	theatrical company	2	
+Theater	zn	audience	3	
+Lächeln	zn	smile	1	
+zulassen	ww	to allow	1	
+zulassen	ww	to license	2	
+zulassen	ww	to keep something shut or closed	3	
+aufnehmen	ww	to pick up, lift up	3	
+aufnehmen	ww	to receive	1	
+aufnehmen	ww	to accept	2	
+bewusst	bn	conscious, aware	1	
+bewusst	bn	intentional	2	
+antun	ww	to do something to someone	1	
+antun	ww	to take a shine to	2	
+antun	ww	to put on, to dress	3	OLD
+Schulter	zn	shoulder	1	
+Talent	zn	talent	1	
+Knochen	zn	bone	1	
+Knochen	zn	backbreaking, demanding	2	
+Dreck	zn	dirt	1	
+Dreck	zn	filth	2	
+Dreck	zn	excrement, faeces	3	
+geil	bn	great	1	
+geil	bn	keen	2	
+dennoch	bw	anyhow, however	1	
+schmutzig	bn	dirty, filthy, grimy	1	
+schmutzig	bn	shameless, obscene	2	
+deutlich	bn	articulate, clear	1	
+deutlich	bn	distinct	3	
+deutlich	bn	considerable	2	
+verändern	ww	to alter, to change	1	
+verändern	ww	to change	2	
+verändern	ww	to change job	3	
+Gebiet	zn	area, region	1	
+Gebiet	zn	territory	2	
+Gebiet	zn	open and connected set, domain	3	
+Affe	zn	monkey or ape	1	
+Affe	zn	drunkenness	2	
+festhalten	ww	to hold on	1	
+festhalten	ww	to hold on [with an ‘to something’]	2	
+festhalten	ww	to detain, to hold in custody	3	
+Stich	zn	sting, prick, stitch, stab	1	
+Stich	zn	trick	2	
+Stich	zn	engraving	3	
+bitte	fw	you're welcome	1	
+bitte	fw	excuse me, sorry	2	
+bitte	fw	here you are	3	
+Hexe	zn	witch, sorceress	1	
+beeindrucken	ww	to impress, to impose	1	
+woran	bw	on what, at what	1	
+Narr	zn	carnival enthusiast	1	
+Narr	zn	Used in compounds to indicate an obsession	2	
+Größe	zn	size, height	1	
+Größe	zn	greatness	2	
+Größe	zn	quantity	3	
+Regen	zn	rain	1	
+verletzen	ww	to hurt, to injure	1	
+verletzen	ww	to hurt	2	
+verletzen	ww	to hurt oneself	3	
+Selbstmord	zn	suicide	1	
+Jude	zn	Jew	1	
+Truppe	zn	troupe	3	
+Truppe	zn	force	2	
+Truppe	zn	forces	1	
+Offizier	zn	commissioned officer	1	
+Offizier	zn	any chess piece which is not a pawn: a knight	2	
+Theorie	zn	theory	1	
+Hof	zn	yard, court, courtyard	1	
+Hof	zn	court	3	
+Hof	zn	farmyard	2	
+Wunde	zn	sore, wound	1	
+durchsuchen	ww	to search	1	
+Kohle	zn	coal	1	
+Kohle	zn	money	2	
+Prozess	zn	lawsuit	2	
+Prozess	zn	process, procedure	1	
+lächeln	ww	to smile	1	
+auftauchen	ww	to come up	2	
+auftauchen	ww	to turn up	1	
+auftauchen	ww	to surface	3	
+nerven	ww	to annoy, to irritate	1	
+Panik	zn	panic	1	
+Sünde	zn	sin	1	
+einander	fw	Reciprocal pronoun of all three plural persons: each other	1	
+trainieren	ww	to work out	1	
+trainieren	ww	to train, to coach	2	
+Kino	zn	cinema	1	
+versagen	ww	to fail	1	
+versagen	ww	to refuse	2	
+morgens	bw	in the morning, a.m	1	
+geraten	ww	to come	1	
+geraten	ww	to turn out	2	
+geraten	ww	to take after	3	
+amüsieren	ww	to be amused	1	
+weiterhin	bw	still	1	
+weiterhin	bw	also, going further	3	
+weiterhin	bw	farther, further	2	
+Artikel	zn	article	1	
+Artikel	zn	article, item, ware	2	
+Artikel	zn	article, paragraph, clause	3	
+Feld	zn	field	1	
+Feld	zn	field, battlefield	3	
+Feld	zn	field, playing field	2	
+Riese	zn	giant	1	
+Alkohol	zn	alcohol, ethanol	2	
+Alkohol	zn	alcohol, liquor	1	
+testen	ww	to test	1	
+Post	zn	mail, post	1	
+Post	zn	mail, post, postal service	2	
+Post	zn	post office	3	
+Trottel	zn	idiot, fool, boob, etc	1	
+stinken	ww	to stink	1	
+Aufnahme	zn	reception	2	
+Aufnahme	zn	photo	3	
+Aufnahme	zn	recording	1	
+Klang	zn	sound, tone	1	
+Klang	zn	tune, melody	2	
+Klang	zn	reputation	3	
+Rum	zn	rum	1	
+Hemd	zn	shirt	1	
+Hemd	zn	dress shirt	2	
+rühren	ww	to stir, to mix	1	
+rühren	ww	to stir	2	
+rühren	ww	to stand at ease	3	
+zusehen	ww	to watch	1	
+zusehen	ww	to watch out, to take care	2	
+Verräter	zn	traitor	1	
+anderer	fw	another, others	1	
+Sonntag	zn	Sunday	1	
+Gegenteil	zn	opposite	1	
+wetten	ww	to bet	1	
+wetten	ww	to bet, guess	2	
+Flucht	zn	escape, flight	1	
+Angelegenheit	zn	matter, issue, affair	1	
+okay	fw	OK	1	
+dreckig	bn	dirty	1	
+fröhlich	bn	merry	1	
+Steuer	zn	tax	1	
+angenehm	bn	pleasant, pleasing	1	
+Magie	zn	magic	1	
+unternehmen	ww	to undertake	1	
+Presse	zn	press	1	
+anlügen	ww	to lie to	1	
+drohen	ww	to threaten	1	
+drohen	ww	to loom	3	
+drohen	ww	to be in danger of something	2	
+Beruf	zn	occupation	1	
+Beruf	zn	vocation	2	
+erfreuen	ww	to please	1	
+erfreuen	ww	to enjoy	2	
+benötigen	ww	to need, to require	1	
+zuletzt	bw	finally	1	
+zuletzt	bw	recently	2	
+immerhin	bw	after all	2	
+immerhin	bw	at least	1	
+immerhin	bw	at least, a minimum of	3	
+Verlust	zn	loss	1	
+nirgendwo	bw	nowhere	1	
+Priester	zn	priest, presbyter	1	
+Priester	zn	priest	2	
+Freundschaft	zn	friendship	1	
+Freundschaft	zn	relations, relatives	2	
+berichten	ww	to relate	2	
+berichten	ww	to report	1	
+lecker	bn	yummy, tasty	1	
+Rock	zn	skirt	1	
+Rock	zn	jacket	2	OLD
+Rock	zn	dress	3	OLD
+ruhen	ww	to rest	1	
+ruhen	ww	to be buried, to lie	3	
+ruhen	ww	to be positioned	2	
+Unterstützung	zn	support	1	
+Unterstützung	zn	person	2	
+Unterstützung	zn	contrivance, installation	3	
+Prozent	zn	percent	1	
+respektieren	ww	to respect	1	
+wecken	ww	to wake, to wake up	1	
+möglicherweise	bw	possibly, potentially	1	
+möglicherweise	bw	perhaps	2	
+möglicherweise	bw	conceivably	3	
+Gerücht	zn	rumor / rumour	1	
+Zugang	zn	access	1	
+Zugang	zn	entrance	2	
+Zugang	zn	admission, intake	3	
+Bastard	zn	crossbreed, hybrid, mongrel	1	
+wirklich	bn	real	1	
+Norden	zn	north	1	
+Killer	zn	killer, murderer	1	
+täuschen	ww	to deceive	1	
+täuschen	ww	to be wrong, to be mistaken	2	
+täuschen	ww	to err	3	
+ausziehen	ww	to take off	1	
+ausziehen	ww	to move out, to vacate	2	
+ausziehen	ww	to set off, to set out	3	OLD
+Cop	zn	cop	1	
+definitiv	bn	definite, certain, undoubtable	1	
+definitiv	bn	definitive, conclusive, decisive	2	
+Schönheit	zn	beauty, beautifulness	1	
+knapp	bw	narrowly, just, barely	1	
+knapp	bw	somewhat less than, almost	2	
+Treppe	zn	stairs	1	
+zwölf	fw	twelve	1	
+jederzeit	bw	anytime	1	
+wie	bw	how	1	
+ebenfalls	bw	also, likewise, as well	1	
+Sack	zn	sack	1	
+Sack	zn	pocket	2	CH
+Staat	zn	country, state	1	
+Staat	zn	state/government, authorities	2	
+Bauch	zn	abdomen, belly	1	
+Mittel	zn	means	1	
+Mittel	zn	medicament, remedy	2	
+Mittel	zn	agent, appliance	3	
+durchmachen	ww	to go through	1	
+durchmachen	ww	to undergo	2	
+durchmachen	ww	to finish, to complete	3	
+Notfall	zn	emergency, distress	1	
+Strafe	zn	punishment	1	
+Strafe	zn	penalty	2	
+Strafe	zn	fine	3	
+Gnade	zn	grace, mercy, graciousness	1	
+Gnade	zn	pardon, clemency	2	
+Gnade	zn	grace	3	
+sichern	ww	to secure	1	
+sichern	ww	to guarantee	2	
+sichern	ww	to assure	3	
+Eindruck	zn	impression	1	
+aussuchen	ww	to select, to choose, to pick	1	
+Erlaubnis	zn	permission	1	
+Bühne	zn	stage	1	
+Bühne	zn	theater	2	
+Bühne	zn	scaffolding	3	
+vorn	bw	in front	1	
+Lügner	zn	liar	1	
+Jacke	zn	jacket	1	
+Universum	zn	universe	1	
+weshalb	bw	why	1	
+weshalb	bw	which is why	2	
+sexy	bn	sexy	1	
+inzwischen	bw	since then, now	1	
+inzwischen	bw	in the meantime	2	
+rauskommen	ww	to come out	1	
+hä	fw	Expresses that one has not understood a statement	1	
+hä	fw	Used to belittle the issuer of a statement/question	2	
+spinnen	ww	to exaggerate, to fabricate	1	
+spinnen	ww	to spin	2	
+spinnen	ww	to develop, extend	3	
+Geduld	zn	patience	1	
+Beerdigung	zn	funeral	1	
+Beerdigung	zn	burial	2	
+verwenden	ww	to use, to employ, to apply	1	
+verwenden	ww	to make expenses applied on a material object	2	
+verwenden	ww	to intercede	3	OLD
+Strom	zn	electric current	1	
+Strom	zn	large river	2	
+Strom	zn	stream	3	
+selten	bw	seldom	1	
+selten	bw	unusually	2	
+garantieren	ww	to guarantee	1	
+Station	zn	station	1	
+Station	zn	stop, stopover, station	2	
+Station	zn	ward	3	
+anhalten	ww	to stop	1	
+anhalten	ww	to continue, to last	2	
+anhalten	ww	to urge, to encourage, to compel	3	
+los	fw	come on!, let's go!	1	
+los	fw	Go!	2	
+kündigen	ww	to cancel, to terminate	1	
+Gerechtigkeit	zn	justice	1	
+albern	bn	goofy, silly, childish	1	
+Samstag	zn	Saturday	1	
+Winter	zn	winter	1	
+Medizin	zn	medicine	1	
+anständig	bn	decent	1	
+anständig	bn	decent, proper, as it should be	2	
+medizinisch	bn	medical	1	
+medizinisch	bn	medicinal, medicated	2	
+Spiegel	zn	mirror	1	
+Spiegel	zn	level	2	
+Spiegel	zn	surface	3	
+beinahe	bw	almost	1	
+Versteck	zn	hiding place, stash	1	
+Chaos	zn	chaos	1	
+Gift	zn	poison	1	
+gratulieren	ww	to congratulate	1	
+nähern	ww	to approach	1	
+nähern	ww	to approximate	2	
+üblich	bn	usual	1	
+Ton	zn	clay	1	
+Kreis	zn	circle	1	
+Kreis	zn	range, scope	2	
+Kreis	zn	type of territorial administrative division	3	
+fordern	ww	to demand, ask	1	
+fordern	ww	to require	2	
+fordern	ww	to claim	3	
+viel	fw	much, a lot	1	
+Brot	zn	bread	1	
+Brot	zn	loaf of bread	2	
+Brot	zn	slice of bread	3	
+Gewissen	zn	conscience	1	
+Schauspieler	zn	actor	1	
+Fan	zn	fan, devotee	1	
+Weib	zn	woman, broad	1	OLD
+mutig	bn	courageous	1	
+auf	bn	open	1	
+auf	bw	up	1	
+auf	bw	finished	2	
+zugeben	ww	to admit, confess	1	
+zugeben	ww	to add	2	
+zugeben	ww	to play	3	
+Nutzen	zn	benefit	1	
+behaupten	ww	to claim, maintain, assert	1	
+behaupten	ww	to stand one's ground	2	
+Alarm	zn	alert, alarm	1	
+Bär	zn	bear	1	
+Montag	zn	Monday	1	
+Zunge	zn	tongue	1	
+Genie	zn	genius	1	
+malen	ww	to paint	1	
+malen	ww	to draw, depict	2	
+Anweisung	zn	directive, order	1	
+Anweisung	zn	instructions	2	
+Schlafzimmer	zn	bedroom, bedchamber	1	
+wachen	ww	to be awake	1	
+wachen	ww	to watch, to guard	2	
+erschaffen	ww	to create	1	
+Deckung	zn	cover	1	
+Deckung	zn	coverage	2	
+Geburt	zn	birth	1	
+Leitung	zn	management	1	
+Leitung	zn	cable, line, wire	2	
+Leitung	zn	conduit, pipe	3	
+unterbrechen	ww	to interrupt	1	
+Explosion	zn	explosion	1	
+Täter	zn	perpetrator, delinquent	1	
+Täter	zn	doer, one who does	2	
+Papiere	zn	official documents	1	
+Wetter	zn	weather	1	
+Wetter	zn	storm, rainstorm	2	OLD
+illegal	bn	illegal	1	
+Werk	zn	work, piece	1	
+Werk	zn	factory, plant, works	2	
+Werk	zn	work, achievement	3	
+rechnen	ww	to count	1	
+rechnen	ww	to count on, expect	2	
+rechnen	ww	to pay off, to be profitable	3	
+Super	zn	petrol with high octane number	1	
+hungrig	bn	hungry	1	
+Westen	zn	west	1	
+Westen	zn	area of Western Germany	2	
+extra	bw	specifically	1	
+extra	bw	aside, apart, separately	2	
+extra	bw	on purpose	3	
+Feigling	zn	coward, chicken	1	
+aber	bw	nonetheless, nevertheless	1	
+aber	bw	rather	2	
+abnehmen	ww	to shave off	1	
+abnehmen	ww	to take off	2	
+abnehmen	ww	to amputate	3	
+begrüßen	ww	to welcome	1	
+einfach	bw	just, simply	1	
+einfach	bw	easily	2	
+politisch	bn	political	1	
+Mitte	zn	middle	1	
+Mitte	zn	center	2	
+Papier	zn	paper	1	
+Papier	zn	sheet of paper	2	
+Papier	zn	wrapping made of paper or a similar material	3	
+spazieren	ww	to take a walk	1	
+Stärke	zn	strength	1	
+Stärke	zn	starch	2	
+Stärke	zn	thickness	3	
+Müll	zn	rubbish	1	
+Müll	zn	nonsense	2	
+verbinden	ww	to join	1	
+verbinden	ww	to put through	2	
+verbinden	ww	to bandage	3	
+auffallen	ww	to stand out, to be noticeable	1	
+auffallen	ww	to catch eye	2	
+Bedingung	zn	condition, term	1	
+Bedingung	zn	requirement, prerequisite	2	
+Scheck	zn	check, cheque	1	
+unheimlich	bn	uncanny, creepy, eerie	1	
+unheimlich	bn	incredible, massive	2	
+Einladung	zn	invitation	1	
+Anführer	zn	leader, head, chief, commander	1	
+Anführer	zn	instructor	2	
+Uniform	zn	uniform	1	
+Geliebter	zn	lover, romantic partner	1	
+Erwachsener	zn	adult, grown-up	1	
+Maske	zn	mask	1	
+Maske	zn	form	2	
+Maske	zn	workspace of a make-up artist	3	
+präsentieren	ww	to present, to showcase	1	
+präsentieren	ww	to introduce	2	
+präsentieren	ww	present arms	3	OLD
+Krebs	zn	cancer	1	
+Krebs	zn	crustacean, crab, crayfish	2	
+Krebs	zn	Cancer	3	
+Vorteil	zn	advantage, plus, benefit, perk	1	
+Vorteil	zn	profit, gain	2	
+Vorteil	zn	advantage	3	
+Mittagessen	zn	lunch	1	
+Pille	zn	pill, tablet	1	
+Pille	zn	ball	2	OLD
+Minister	zn	minister	1	
+Hütte	zn	hut, cabin, shack, cottage	1	
+Hütte	zn	metalworks, ironworks	2	
+Kleidung	zn	clothing	1	
+Kleidung	zn	clothes	2	
+Dreh	zn	knack, trick	1	
+Dreh	zn	shooting, filming	2	
+Dreh	zn	nomen vicis of drehen: a turn	3	
+Gras	zn	grass	1	
+Bedeutung	zn	meaning, sense	1	
+Bedeutung	zn	meaning	2	
+real	bn	real, realistic	1	
+real	bn	real	2	
+real	bn	real-world	3	
+Mantel	zn	coat, overcoat	1	
+Mantel	zn	coating	2	
+Mantel	zn	lateral surface	3	
+Abteilung	zn	department	1	
+Abteilung	zn	division	2	
+Abteilung	zn	battalion	3	
+Schrank	zn	cupboard	1	
+Schrank	zn	wardrobe, closet	2	
+Schrank	zn	bookcase	3	
+Champagner	zn	champagne	1	
+Krieger	zn	warrior	1	
+Pizza	zn	pizza	1	
+erstaunlich	bn	amazing, impressive, surprising	1	
+Tatort	zn	crime scene	1	
+ersetzen	ww	to replace	1	
+Stoff	zn	stuff, matter, substance	1	
+Stoff	zn	contents of a learning programme	2	
+Stoff	zn	substance	3	
+betrachten	ww	to look at	1	
+betrachten	ww	to regard	2	
+Rennen	zn	race	1	
+Rennen	zn	act of running	2	
+praktisch	bw	virtually	1	
+hinterher	bw	afterwards	1	
+hinterher	bw	behind	2	
+Ermittlung	zn	investigation, inquiry	1	
+Ermittlung	zn	determination, ascertaining	2	
+regen	ww	to move	1	
+regen	ww	to move, to stir	2	
+regen	ww	to be active doing something	3	
+so	bw	so, such, that	1	
+so	bw	so	2	
+so	bw	as	3	
+Sendung	zn	programme	1	
+Sendung	zn	delivery	2	
+Sendung	zn	transmission, broadcasting	3	
+heulen	ww	to howl, to whine	1	
+heulen	ww	to weep, to cry	2	
+tauschen	ww	to trade	1	
+tauschen	ww	to do something mutually	2	
+Publikum	zn	audience	1	
+Publikum	zn	members of the public who frequent some place	2	
+gering	bn	little, low	1	
+schief	bw	crookedly, at an angle	1	
+schief	bw	lopsidedly	2	
+schief	bw	askance	3	
+Gas	zn	gas	1	
+negativ	bn	negative	1	
+negativ	bn	negative, negatory	2	
+Geschmack	zn	taste	1	
+Geschmack	zn	flavour	2	
+Geschmack	zn	smell, odor	3	OLD
+tödlich	bn	deadly, mortal, lethal, fatal	1	
+Student	zn	student	1	
+Schlacht	zn	battle	1	
+Schlacht	zn	sort, breed	2	OLD
+Schlacht	zn	groyne, breakwater	3	
+Süden	zn	south	1	
+Geisel	zn	hostage	1	
+gemein	bw	wicked, beastly, awfully, awful	1	
+gemein	bw	very	2	
+Ross	zn	horse	1	OLD
+anbieten	ww	to offer, to provide	1	
+anbieten	ww	to offer for sale or rent	2	
+anbieten	ww	to lend oneself to	3	
+verschwenden	ww	to waste, to squander	1	
+Kosten	zn	costs	1	
+Fernseher	zn	television set, a TV	1	
+Fernseher	zn	television viewer	2	OLD
+anstatt	fw	instead of	1	
+ächzen	ww	to groan	1	
+ächzen	ww	to creak	2	
+clever	bn	clever	1	
+bestens	bw	very well, perfectly	1	
+bestens	bw	cordially	2	
+verbergen	ww	to hide	1	
+Bürger	zn	citizen, inhabitant, resident	1	
+Bürger	zn	bourgeois	2	OLD
+Besitz	zn	possession, property	1	
+Besitz	zn	ownership	2	
+Virus	zn	virus	1	
+Virus	zn	computer virus	2	
+Leck	zn	leak	1	
+Spion	zn	spy	1	
+Tasse	zn	cup, mug	1	
+Zuhause	zn	one’s living premises, home	1	
+gegenseitig	bw	Used to emphasize reciprocity with plural reflexive pronouns	1	
+gegenseitig	bw	mutually	2	
+anschauen	ww	to look at	1	
+typisch	bn	typical	1	
+Matt	zn	mate, checkmate	1	
+wertvoll	bn	valuable	1	
+gut	bn	good	1	
+gut	bn	all right, fair, proper	2	
+eröffnen	ww	to open	1	
+eröffnen	ww	to open thus far as to become accessible or available	2	
+eröffnen	ww	to inform about something	3	
+Figur	zn	figure, figurine	1	
+Figur	zn	character	2	
+Figur	zn	piece	3	
+positiv	bn	positive	1	
+heutig	bn	today's	1	
+heutig	bn	contemporary	2	
+Pech	zn	bad luck, misfortune	1	
+Pech	zn	pitch	2	
+verabschieden	ww	to say goodbye	1	
+verabschieden	ww	to say goodbye to	2	
+verabschieden	ww	to stop participating in	3	
+golden	bn	golden	1	
+weggehen	ww	to go away, leave, scram	1	
+herrschen	ww	to rule	1	
+herrschen	ww	to exist, to be going on	2	
+schaden	ww	to hurt, to be harmful	1	
+schaden	ww	to damage, to harm, to hurt	2	
+Pilot	zn	pilot	1	
+Pilot	zn	pilot of a bobsled	2	
+Pilot	zn	driver	3	
+Fang	zn	catch, capture	1	
+Fang	zn	haul, draught	2	
+Fang	zn	booty, prey	3	
+anhören	ww	to listen to something	1	
+anhören	ww	to listen to the end	2	
+anhören	ww	to notice, to be able to tell	3	
+angreifen	ww	to attack	1	
+angreifen	ww	to touch, to handle	2	AT
+Träne	zn	tear	1	
+Unterhaltung	zn	conversation	1	
+Unterhaltung	zn	entertainment	2	
+Oberst	zn	colonel	1	
+Unterricht	zn	lesson	1	
+gleichzeitig	bw	at the same time, simultaneously	1	
+durcheinander	bn	disordered, confused	1	
+unbekannt	bn	unknown, unbeknownst	1	
+unbekannt	bn	unfamiliar	2	
+Menschheit	zn	humanity, mankind	1	
+Menschheit	zn	humanity	2	
+sanft	bn	gentle	1	
+Ereignis	zn	event	1	
+Roman	zn	novel	1	
+rechtzeitig	bw	on time	1	
+rechtzeitig	bw	in time	2	
+organisieren	ww	to organize	1	
+Hoheit	zn	Highness	1	
+Hoheit	zn	sovereignty, supremacy	2	
+streng	bw	strictly, very much	1	
+Russe	zn	Russian	1	
+wegnehmen	ww	to take away from	1	
+erheben	ww	to raise, lift	1	
+erheben	ww	to levy, charge	2	
+erheben	ww	to gather, collect	3	
+Fremde	zn	foreign land	1	
+Wut	zn	anger	1	
+Wut	zn	rage	2	
+Wut	zn	ecstasy	3	OLD
+Schlange	zn	snake	1	
+Schlange	zn	line, queue	2	
+sperren	ww	to block, lock	1	
+sperren	ww	to bar	2	
+sperren	ww	to space out the letters of a word or text	3	
+Jäger	zn	hunter	1	
+Jäger	zn	fighter	2	
+Jäger	zn	light infantry	3	
+Cent	zn	cent	1	
+Bereich	zn	area, realm, range, scope	1	
+Bereich	zn	course of study or domain of knowledge or practice	2	
+Bereich	zn	region	3	
+Lippe	zn	lip	1	
+aktivieren	ww	to activate, to enable	1	
+aktivieren	ww	to activate	2	
+treu	bn	loyal	1	
+Urteil	zn	judgment, verdict, sentence	1	
+Urteil	zn	judgement	2	
+davon	bw	from it	1	
+wollen	bn	wool	1	OLD
+Dunkelheit	zn	darkness	1	
+Trinken	zn	drinking	1	
+Trinken	zn	something to drink, a beverage	2	
+Affäre	zn	romantic affair, fling	1	
+Affäre	zn	scandal	2	
+Affäre	zn	delicate	3	
+Heim	zn	home	1	
+Heim	zn	home, asylum, hostel	2	
+Heim	zn	house	3	
+Mittag	zn	noon	1	
+Würde	zn	dignity	1	
+überwachen	ww	to keep under surveillance	1	
+überwachen	ww	to control	2	
+belügen	ww	to lie to	1	
+angeblich	bw	allegedly	1	
+hier	bw	here	1	
+hier	bw	there	2	
+explodieren	ww	to explode	1	
+dafür	bw	for that, for it	1	
+dafür	bw	instead	2	
+bedienen	ww	to serve	1	
+bedienen	ww	to operate	2	
+bedienen	ww	to help oneself	3	
+ärgern	ww	to annoy, to make angry	1	
+ärgern	ww	to be annoyed	2	
+eindeutig	bw	clearly, obviously	1	
+eindeutig	bw	unambiguously	2	
+Linie	zn	line	1	
+Linie	zn	file	2	
+Linie	zn	equator	3	
+neugierig	bw	inquisitively, full of curiosity	1	
+pfeifen	ww	to whistle	1	
+pfeifen	ww	to act as referee	2	
+pfeifen	ww	to be uninterested in	3	
+Gewinn	zn	profit, gain, yield	1	
+Gewinn	zn	winnings, prize	2	
+Kommando	zn	command	1	
+Kommando	zn	commando	2	
+Kommando	zn	command pattern	3	
+Anteil	zn	share, portion	1	
+ganz	bw	wholly, entirely, all	1	
+ganz	bw	quite, rather	2	
+ganz	bw	very	3	
+entfernen	ww	to remove	1	
+entfernen	ww	to gradually move away	2	
+entfernen	ww	to stray	3	
+tapfer	bn	brave, dauntless, hardy, tough	1	
+Experiment	zn	experiment	1	
+eilig	bn	urgent	1	
+eilig	bn	speedy, hasty	2	
+Künstler	zn	artist	1	
+Stil	zn	style	1	
+Klinik	zn	clinic	1	
+beschreiben	ww	to describe	1	
+beschreiben	ww	to write on	2	
+beschreiben	ww	to write to	3	
+Verbrecher	zn	criminal	1	
+Penny	zn	penny	1	
+Bursche	zn	boy, young man	1	OLD
+Bursche	zn	member of a student fraternity	2	OLD
+Bursche	zn	big catch	3	
+herrlich	bn	fantastic	1	
+Brille	zn	glasses, spectacles	1	
+Brille	zn	goggles	2	
+Brille	zn	nasal cannula for oxygen	3	
+ausschalten	ww	to turn off	1	
+ausschalten	ww	to kill	2	
+wundern	ww	to surprise, to astonish	1	
+wundern	ww	to be surprised	2	
+wundern	ww	to wonder	3	
+Angel	zn	tackle, fishing rod	1	
+Angel	zn	hinge	2	
+Angel	zn	tang	3	
+Verlobter	zn	fiancé	1	
+auseinander	bw	apart	1	
+Sklave	zn	slave	1	
+Text	zn	text	1	
+Text	zn	lyrics, lines	2	
+Dutzend	zn	dozen	1	
+Kopie	zn	copy	1	
+Ewigkeit	zn	eternity	1	
+Puppe	zn	doll	1	
+Puppe	zn	pupa	2	
+fähig	bn	capable	1	
+fähig	bn	able	2	
+fähig	bn	qualified	3	
+messen	ww	to measure	1	
+messen	ww	to measure, to scrutinize	2	
+messen	ww	to compete	3	
+Bart	zn	beard	1	
+Bart	zn	bit	2	
+per	fw	by, by means of, through, via	1	
+per	fw	by	2	
+bilden	ww	to form, to train	1	
+bilden	ww	to educate oneself	2	
+abends	bw	in the evening	1	
+abends	bw	p.m.	2	
+mitteilen	ww	to inform about	1	
+mitteilen	ww	to share with	2	
+nass	bn	wet	1	
+nass	bn	wet, moist	2	
+speziell	bn	special	1	
+speziell	bn	particular, specific	2	
+Knopf	zn	button	1	
+Knopf	zn	stud, knob, e.g. a doorknob	2	
+Knopf	zn	simple knot	3	
+Führer	zn	guide	1	
+Führer	zn	guidebook	3	
+Führer	zn	leader	2	
+checken	ww	to check, to inspect, examine	1	
+checken	ww	to grasp, to understand	2	
+checken	ww	to get	3	
+Information	zn	piece of information	1	
+Information	zn	information	2	
+Information	zn	information desk	3	
+vieles	fw	much, many things	1	
+bluten	ww	to bleed	1	
+Leiter	zn	ladder	1	
+ausdrücken	ww	to express	1	
+ausdrücken	ww	to squeeze, to squeeze out	2	
+ausdrücken	ww	to stub out	3	
+Störung	zn	disturbance	1	
+Störung	zn	dysfunction, disorder	2	
+befragen	ww	to question	1	
+nachsehen	ww	to check	1	
+nachsehen	ww	to look up	2	
+nachsehen	ww	to look at as it moves away	3	
+Fluch	zn	curse, malediction, bane	1	
+Hammer	zn	hammer, mallet	1	
+Hammer	zn	sensation	2	
+Hammer	zn	gavel	3	
+Zweck	zn	purpose	1	
+Zweck	zn	point	2	
+Mitternacht	zn	midnight	1	
+tausend	fw	thousand	1	
+genial	bn	excellent	1	
+genial	bn	genius, ingenious, genial	2	
+Fortschritt	zn	progress, advancement	1	
+Anklage	zn	charge	1	
+Anklage	zn	accusation	2	
+Scheidung	zn	divorce	1	
+Scheidung	zn	separation	2	
+Rad	zn	wheel	1	
+Rad	zn	cartwheel	2	
+ehren	ww	to honor	1	
+freiwillig	bn	voluntary	1	
+Story	zn	plot	1	
+Story	zn	sensational story, cover story	2	
+Abenteuer	zn	adventure	1	
+nun	fw	now, well, so	1	
+Klient	zn	client	1	
+korrekt	bn	correct	1	
+korrekt	bn	accurate	2	
+korrekt	bn	proper	3	
+Tunnel	zn	tunnel	1	
+Tunnel	zn	nutmeg	2	
+Internet	zn	internet	1	
+Politik	zn	politics	1	
+Politik	zn	policy	2	
+Politik	zn	politicians	3	
+loslassen	ww	to let loose, let go	1	
+Reaktion	zn	reaction	1	
+Reaktion	zn	reaction, reactionary forces	2	
+Vermögen	zn	fortune, wealth	1	
+Vermögen	zn	ability, capacity	2	
+ausgeben	ww	to spend, to expend	1	
+ausgeben	ww	to issue	2	
+ausgeben	ww	to dispense	3	
+Klo	zn	toilet, loo	1	
+Gruß	zn	greeting	1	
+Gruß	zn	salute	2	
+Gruß	zn	compliment	3	
+überfallen	ww	to attack, to assault	1	
+überfallen	ww	to raid	2	
+überfallen	ww	to invade	3	
+Fingerabdruck	zn	fingerprint	1	
+Schnee	zn	snow	1	
+eingehen	ww	to arrive	1	
+eingehen	ww	to die	2	
+eingehen	ww	to contract, to shrivel	3	
+Senator	zn	senator	1	
+opfern	ww	to sacrifice, to give up	1	
+opfern	ww	to sacrifice	2	
+Besitzerin	zn	feminine equivalent of Besitzer m	1	
+bedanken	ww	to thank, to express thanks	1	
+bedanken	ww	to thank for	2	
+danke	fw	thanks, thank you	1	
+dramatisch	bn	dramatic	1	
+Fakt	zn	fact	1	
+festnehmen	ww	to arrest	1	
+zurückbringen	ww	to bring back, recall, restore	1	
+Krankenwagen	zn	ambulance	1	
+Markt	zn	market	1	
+Markt	zn	market, large shop	2	
+Markt	zn	market town	3	
+Inspektor	zn	inspector	1	
+Inspektor	zn	title of a Beamter at the beginning of the upper service	2	
+putzen	ww	to clean	1	
+putzen	ww	to groom oneself	2	
+putzen	ww	to plaster	3	
+Ausweis	zn	identity document	1	
+füttern	ww	to feed	1	
+abhalten	ww	to keep off, away, or out	1	
+abhalten	ww	to hold	2	
+abhalten	ww	to stop	3	
+betreten	ww	to enter, to go or come into	1	
+betreten	ww	to step onto	2	
+dämlich	bn	very stupid	1	
+Heimat	zn	home	1	
+Schwäche	zn	weakness	1	
+ausruhen	ww	to rest, to recover	1	
+ausruhen	ww	to rest	2	
+Übel	zn	problem	1	
+Übel	zn	bad	2	
+besiegen	ww	to defeat	1	
+verschaffen	ww	to provide, supply, procure	1	
+heutzutage	bw	nowadays, these days	1	
+Stimmung	zn	mood	1	
+Stimmung	zn	general mood	2	
+Stimmung	zn	lively atmosphere	3	
+zustimmen	ww	to agree	1	
+zustimmen	ww	to agree with	2	
+Holz	zn	wood	1	
+Holz	zn	particular kind of wood	2	
+Holz	zn	piece of wood, usually small	3	
+Schluck	zn	sip, swallow, small drink	1	
+heftig	bn	fierce	1	
+Stress	zn	stress	1	
+Stress	zn	dispute, quarrel, beef	2	
+umziehen	ww	to move	1	
+umziehen	ww	to change clothes	2	
+umziehen	ww	to parade	3	
+Kaiser	zn	emperor	1	
+vertreten	ww	to represent	1	
+vertreten	ww	to fill in for, to substitute	2	
+vertreten	ww	to step in, fill	3	
+Antrag	zn	application, request	1	
+Antrag	zn	motion, proposition, petition	2	
+gestehen	ww	to confess, to admit	1	
+Terrorist	zn	terrorist	1	
+Veränderung	zn	change	1	
+ahnen	ww	to suspect, guess	1	
+kontaktieren	ww	to contact	1	
+bescheuert	bn	idiotic, crazy, foolish	1	
+Ursache	zn	cause	1	
+Höhle	zn	cave	1	
+Höhle	zn	cavity	2	
+Graf	zn	count	1	
+Graf	zn	earl	2	
+Methode	zn	approach	1	
+Methode	zn	technique	2	
+Methode	zn	manner	3	
+Satz	zn	sentence	1	
+Satz	zn	set	2	
+Satz	zn	proposition, theorem	3	
+ablenken	ww	to distract	1	
+ablenken	ww	to divert	2	
+aufgrund	fw	due to	1	
+Behandlung	zn	treatment	1	
+bedauern	ww	to regret	1	
+bedauern	ww	to pity	2	
+meistens	bw	most often, usually, normally	1	
+meistens	bw	mostly	2	
+Kommandant	zn	commander	1	
+Krone	zn	crown	1	
+Krone	zn	head	2	
+rächen	ww	to take revenge	1	
+rächen	ww	to revenge	2	
+momentan	bw	at the moment	1	
+momentan	bw	currently	2	
+momentan	bw	for the time being	3	
+welch	fw	what	1	
+Realität	zn	reality	1	
+Realität	zn	reality, fact	2	
+Realität	zn	dasein	3	
+genügen	ww	to suffice, to be enough	1	
+nützlich	bn	useful	1	
+aussteigen	ww	to exit, get off	1	
+aussteigen	ww	to drop out	2	
+aussteigen	ww	to phase out	3	
+vermasseln	ww	to blow, to screw up, to botch	1	
+Konto	zn	bank account	1	
+Konto	zn	account	2	
+regnen	ww	to rain	1	
+erwähnen	ww	to mention [with accusative or genitive ‘something’]	1	
+aufwachsen	ww	to grow up	1	
+Verdacht	zn	suspicion	1	
+Mitarbeiter	zn	employee	1	
+Mitarbeiter	zn	assistant	2	
+Mitarbeiter	zn	collaborator	3	
+Prüfung	zn	official test or examination on a subject	1	
+Prüfung	zn	check	2	
+Kauf	zn	purchase	1	
+flüstern	ww	to whisper	1	
+langen	ww	to reach, to grab	1	
+langen	ww	to take, to grab	2	
+langen	ww	to pass	3	
+stattdessen	bw	instead, in lieu	1	
+gelb	bn	yellow	1	
+gelb	bn	related to the FDP	2	
+Block	zn	block	1	
+Block	zn	pad	2	
+Block	zn	bloc	3	
+Verletzung	zn	injury	1	
+Verletzung	zn	violation	2	
+Generation	zn	generation	1	
+Vision	zn	vision	1	
+Käse	zn	cheese	1	
+Käse	zn	nonsense	2	
+Verfügung	zn	disposal, disposition	1	
+Verfügung	zn	injunction, decree	2	
+Tiger	zn	tiger	1	
+trocken	bn	dry	1	
+Schädel	zn	skull	1	
+Schädel	zn	head	2	
+Schädel	zn	headache	3	
+umdrehen	ww	to turn one's head and look back	1	
+umdrehen	ww	to turn inside out	2	
+umdrehen	ww	to twist	3	
+täglich	bw	every day, quotidianly	1	
+Rakete	zn	rocket, missile	1	
+Anzeige	zn	advertisement, announcement	1	
+Anzeige	zn	report, complaint, notification	2	
+Anzeige	zn	display	3	
+Gegner	zn	adversary, opponent, enemy	1	
+Miete	zn	rent	1	
+April	zn	April	1	
+Indianer	zn	Indian	1	
+Indianer	zn	constellation Indus	2	
+Serie	zn	series	1	
+Lese	zn	harvest, picking	1	
+Schreibtisch	zn	desk, cabinet	1	
+Kreuz	zn	cross	1	
+Kreuz	zn	clubs	2	
+Kreuz	zn	sharp sign, ♯	3	
+Magen	zn	stomach, maw	1	
+reingehen	ww	to go in	1	
+vorbeikommen	ww	to come over	1	
+vorbeikommen	ww	to get past, to go by	2	
+Hass	zn	hatred, hate	1	
+Verabredung	zn	appointment	1	
+Verabredung	zn	date	2	
+zurück	fw	stand back!	1	
+zurück	fw	get back!	2	
+Jungfrau	zn	virgin	1	
+Jungfrau	zn	Virgo	2	
+Wissenschaft	zn	science	1	
+Wissenschaft	zn	academia, scholarship	2	
+Wissenschaft	zn	academia, academic community	3	
+Osten	zn	East	1	
+Osten	zn	territory of the former GDR	2	
+Osten	zn	anything that is Eastern	3	
+Ritter	zn	knight	1	
+sicherlich	bw	certainly	1	
+Öffentlichkeit	zn	public	1	
+Öffentlichkeit	zn	publicity	2	
+ordentlich	bn	tidy, orderly	1	
+ordentlich	bn	good	2	
+ordentlich	bn	honest, decent	3	
+Seil	zn	rope, line, cord	1	
+Fabrik	zn	plant	1	
+Identität	zn	recurring characteristics that enable recognition	1	
+Identität	zn	sameness	2	
+Identität	zn	unity	3	
+mitmachen	ww	to take part	1	
+mitmachen	ww	to experience	2	
+mitmachen	ww	to function, to work	3	
+Verwandter	zn	relative	1	
+flehen	ww	to entreat, to beg	1	
+Jagd	zn	hunt, hunting	1	
+ciao	fw	ciao	1	
+Keks	zn	cookie, biscuit	1	
+männlich	bn	male	1	
+männlich	bn	masculine	2	
+männlich	bn	manly	3	
+attraktiv	bn	attractive, fetching	1	
+Albtraum	zn	nightmare	1	
+Franzose	zn	Frenchman	1	
+Franzose	zn	French car	2	
+Franzose	zn	monkey wrench	3	
+verhandeln	ww	to negotiate, to debate	1	
+verhandeln	ww	to bargain	2	
+verhandeln	ww	to try	3	
+einschlafen	ww	to fall asleep	1	
+einschlafen	ww	to pass away, die	3	
+einschlafen	ww	to die down	2	
+West	zn	west	1	
+West	zn	wind coming from the west	2	
+Farm	zn	farm	1	
+Farm	zn	farm that specialises in a particular agricultural product	2	
+Lektion	zn	lesson	1	
+Lektion	zn	synonym of Unterrichtsstunde or Schulstunde	2	CH
+Gouverneur	zn	governor	1	
+backen	ww	to bake	1	
+backen	ww	to fire	2	
+backen	ww	to fry	3	
+piepen	ww	to cheep	1	
+piepen	ww	to bleep	2	
+russisch	bn	Russian	1	
+Flügel	zn	wing	1	
+Flügel	zn	leaf	2	
+Flügel	zn	casement or sash	3	
+Tour	zn	trip	1	
+Tour	zn	series of artistic appearances in different places	2	
+Tour	zn	race with several stages	3	
+verlaufen	ww	to get lost, stray	1	
+verlaufen	ww	to run	2	
+verlaufen	ww	to disperse, scatter	3	
+Fantasie	zn	imagination	1	
+Fantasie	zn	fantasy	2	
+Fantasie	zn	fantasia	3	
+Schock	zn	shock	1	
+Zucker	zn	sugar	1	
+Zucker	zn	diabetes	2	
+Diamant	zn	diamond	1	
+Spitze	zn	point, tip, peak	1	
+Spitze	zn	top, front, lead	2	
+Spitze	zn	cusp	3	
+Dusche	zn	shower	1	
+Wissenschaftler	zn	scientist	1	
+Wissenschaftler	zn	scholar, researcher, academic	2	
+Einfluss	zn	influence	1	
+Einfluss	zn	inflow, influx	2	
+unterrichten	ww	to teach, to school	1	
+unterrichten	ww	to inform	2	
+überreden	ww	to talk over	1	
+Klamotte	zn	clothes, outfit, wardrobe, gear	1	
+Klamotte	zn	lowbrow film or play	2	
+Klamotte	zn	piece of junk, useless stuff	3	
+Bedrohung	zn	threat	1	
+hierbleiben	ww	to stay here	1	
+Kreatur	zn	creature	1	
+emotional	bn	emotional	1	
+Warte	zn	lookout, guarding post	1	
+Zauber	zn	magic	1	
+Zauber	zn	charm	2	
+Zauber	zn	charm, allure, enchantment	3	
+Empfang	zn	reception, front desk	1	
+Empfang	zn	reception	2	
+Empfang	zn	receipt, acceptance, welcome	3	
+weigern	ww	to refuse	1	
+verzichten	ww	to give up	1	
+verzichten	ww	to refrain from	2	
+Training	zn	training	1	
+operieren	ww	to operate	1	
+braun	bn	brown	1	
+braun	bn	tan	2	
+friedlich	bn	peaceful, placid, tranquil	1	
+Verteidigung	zn	defence	1	
+Revier	zn	territory	1	
+Revier	zn	grounds	2	
+Revier	zn	region where a certain resource is obtained	3	
+ergreifen	ww	to seize, capture	1	
+ergreifen	ww	to take up	2	
+Sport	zn	sport	1	
+Sport	zn	athletics, sports, exercise	2	
+Sport	zn	physical education, phys ed	3	
+Dummkopf	zn	airhead	1	
+bezweifeln	ww	to doubt, to question	1	
+intelligent	bn	intelligent	1	
+Applaus	zn	applause	1	
+zurücklassen	ww	to leave behind	1	
+zurücklassen	ww	to let return	2	
+weil	fw	because, given that	1	
+Basis	zn	basis	1	
+Basis	zn	base	2	
+Basis	zn	local organization of a party	3	
+vermeiden	ww	to avoid	1	
+Suppe	zn	soup	1	
+Tipp	zn	tip, hint	1	
+Leidenschaft	zn	passion	1	
+Leidenschaft	zn	object of such interest	2	
+gewiss	bw	certainly, indeed	1	
+Nation	zn	nation	1	
+bewachen	ww	to guard, to watch over	1	
+gestatten	ww	to allow	1	
+stets	bw	always	1	
+stets	bw	every time	2	
+Ticket	zn	ticket	1	
+an	bw	onward	1	
+an	bn	on	1	
+Dokument	zn	document	1	
+pünktlich	bn	punctual, on time	1	
+belästigen	ww	to molest, to harass	1	
+Wüste	zn	desert	1	
+Wüste	zn	wilderness, waste, wasteland	2	
+versorgen	ww	to look after	1	
+versorgen	ww	to supply	2	
+versorgen	ww	to treat	3	
+starren	ww	to stare, to gaze	1	
+starren	ww	to be full	2	
+dünn	bn	thin, slender, slim	1	
+dünn	bn	weak, watery	2	
+dünn	bn	flimsy, insufficient	3	
+heuen	ww	to make hay	1	
+einkaufen	ww	to shop	1	
+einkaufen	ww	to buy, to purchase	2	
+Titel	zn	title	1	
+Flamme	zn	flame	1	
+bekämpfen	ww	to fight, to combat	1	
+verprügeln	ww	to beat up	1	
+Verkauf	zn	sale	1	
+Dienstag	zn	Tuesday	1	
+Motiv	zn	motive	1	
+Motiv	zn	motif	2	
+sinnlos	bn	meaningless	1	
+sinnlos	bn	excessive, disproportionate	2	
+vertragen	ww	to tolerate, bear	1	
+vertragen	ww	to get along with	2	
+vertragen	ww	could do with	3	
+Hirn	zn	brain	1	
+aufheben	ww	to pick up	1	
+aufheben	ww	to keep something for the future	2	
+aufheben	ww	to abolish	3	
+Angestellter	zn	employee	1	
+vergehen	ww	to pass, to elapse	1	
+vergehen	ww	to die off, wither, etc	2	
+vergehen	ww	to commit a crime	3	
+befürchten	ww	to fear, be afraid of	1	
+Unglück	zn	bad luck	1	
+Unglück	zn	accident, calamity, catastrophe	2	
+Unglück	zn	unhappiness	3	
+heute	bw	today	1	
+Material	zn	material	1	
+meinetwegen	bw	as far as I'm concerned	1	
+meinetwegen	bw	because of me	2	
+meinetwegen	bw	say	3	
+Legende	zn	legend	1	
+Legende	zn	caption, legend	2	
+Blatt	zn	leaf	1	
+Blatt	zn	sheet, piece of paper	2	
+Blatt	zn	petal	3	
+arrangieren	ww	to arrange	1	
+arrangieren	ww	to come to an agreement	2	
+bewundern	ww	to admire, to highly respect	1	
+bewundern	ww	to admire oneself	2	
+bedenken	ww	to consider, bethink	1	
+bedenken	ww	to keep in mind	2	
+bedenken	ww	to remember in one's will	3	
+brüllen	ww	to shout, roar	1	
+knurren	ww	to growl, to grunt, to grumble	1	
+streichen	ww	to cancel	1	
+streichen	ww	to spread	2	
+streichen	ww	to stroke	3	
+sicher	bn	safe, secure	1	
+sicher	bn	sure, certain	2	
+notwendig	bn	necessary	1	
+zurückgeben	ww	to give back, return	1	
+genau	bn	exact	1	
+Milliarde	zn	billion	1	
+winzig	bn	minute, tiny	1	
+erweisen	ww	to prove, to show	1	
+erweisen	ww	to accord, to do	2	
+lohnen	ww	to be worthwhile	1	
+lohnen	ww	to pay off	2	
+löschen	ww	to delete, to erase	1	
+löschen	ww	to quench	2	
+elf	fw	eleven	1	
+wehren	ww	to defend oneself	1	
+Geruch	zn	smell, odour	1	
+Geruch	zn	sense of smell, olfaction	2	
+Geruch	zn	reputation	3	
+Gedächtnis	zn	memory	1	
+Gedächtnis	zn	remembrance	2	OLD
+Höhe	zn	height, altitude	1	
+Wirklichkeit	zn	reality	1	
+verabreden	ww	to make an appointment	1	
+verabreden	ww	to arrange	2	
+überraschen	ww	to surprise	1	
+Schwachsinn	zn	nonsense	1	
+Sand	zn	sand	1	
+erholen	ww	to relax	1	
+Start	zn	start	1	
+Start	zn	takeoff, liftoff	2	
+blond	bn	blond	1	
+blond	bn	bright	2	
+Verstärkung	zn	reinforcement	1	
+Verstärkung	zn	amplification	2	
+Verstärkung	zn	reinforcements	3	
+Manager	zn	manager	1	
+Manager	zn	agent of an artist or sportsperson	2	
+Chip	zn	chip	1	
+Chip	zn	crisp/chip	2	
+Chip	zn	chip shot	3	
+irgendwer	fw	someone	1	
+diskutieren	ww	to discuss	1	
+Spielerin	zn	player	1	
+ehemalig	bn	former, erstwhile	1	
+einstellen	ww	to hire	1	
+einstellen	ww	to adjust, to set	2	
+einstellen	ww	to prepare	3	
+Technik	zn	technology	1	
+Technik	zn	technique	2	
+köstlich	bn	delicious	1	
+köstlich	bn	exquisite	2	
+köstlich	bn	costly	3	OLD
+Pflanze	zn	plant	1	
+beschweren	ww	to weight, to weight down	2	
+beschweren	ww	to complain	1	
+magisch	bn	magical	1	
+gelangen	ww	to reach, get to, end up in	2	
+gelangen	ww	to reach, arrive at	1	
+Verhandlung	zn	negotiation	1	
+Verhandlung	zn	hearing, trial	2	
+Sicht	zn	view	1	
+Sicht	zn	visibility	2	
+Sicht	zn	sight	3	
+Bau	zn	building, construction	1	
+Bau	zn	building site, construction site	2	
+Bau	zn	building, construction, edifice	3	
+empfehlen	ww	to recommend	1	
+empfehlen	ww	to demonstrate one’s merits	2	
+empfehlen	ww	to demonstrate one’s merits to	3	
+Kilo	zn	kilo	1	
+Donnerstag	zn	Thursday	1	
+Fieber	zn	fever	1	
+Fieber	zn	vigour, confidence	3	OLD
+Fieber	zn	fever, bug	2	
+hundert	fw	one hundred	1	
+pinkeln	ww	to pee	1	
+brutal	bn	brutal	1	
+scheiden	ww	to divorce	1	
+scheiden	ww	to dissolve	2	
+scheiden	ww	to have dissolved	3	
+Kühlschrank	zn	refrigerator	1	
+Käfig	zn	cage	1	
+irgend	bw	any, some	1	
+irgend	bw	at all	2	
+umarmen	ww	to embrace, to hug	1	
+Schaf	zn	sheep	1	
+Sandwich	zn	sandwich	1	
+heimlich	bn	secret, clandestine	1	
+drängen	ww	to push, press	1	
+drängen	ww	to push, press, to throng, crowd	2	
+drängen	ww	to press	3	
+Stellung	zn	position, posture	1	
+Stellung	zn	position	2	
+Profi	zn	pro	1	
+nebenan	bw	next door	1	
+feststellen	ww	to notice	1	
+feststellen	ww	to determine	2	
+feststellen	ww	to declare, to state	3	
+achten	ww	to care about	1	
+achten	ww	to keep an eye on	2	
+achten	ww	to respect	3	
+Staub	zn	dust	1	
+Staatsanwalt	zn	public prosecutor	1	
+Behörde	zn	authority	1	
+Mitleid	zn	pity, compassion	1	
+Ratte	zn	rat	1	
+Kanone	zn	cannon	1	
+Kanone	zn	gun	2	
+Reifen	zn	tyre	1	
+Reifen	zn	hoop	2	
+bellen	ww	like a canine	1	
+bellen	ww	in a rude, loud human voice	2	
+Viertel	zn	quarter, fourth	1	
+Neffe	zn	nephew	1	
+Übung	zn	practice	1	
+Summe	zn	sum	1	
+Pfarrer	zn	pastor	1	
+voran	bw	forth, ahead, forwards	1	
+voran	bw	before	2	
+Fahrzeug	zn	vehicle	1	
+Fahrzeug	zn	motor vehicle, automobile, car	2	
+versichern	ww	to insure	1	
+versichern	ww	[with dative ‘someone’ and accusative ‘about something’]	2	
+versichern	ww	[with genitive ‘about something’ or dass ‘that ...’]	3	
+Korrektur	zn	correction	1	
+Verrat	zn	act of divulging, revealing	1	
+Verrat	zn	treason	2	
+Knarre	zn	gun, especially a pistol	1	
+Knarre	zn	ratchet, gragger, noisemaker	2	
+Knarre	zn	socket wrench	3	
+sicher	bw	surely, certainly	1	
+sicher	bw	safely	2	
+Gedicht	zn	poem	1	
+Organisation	zn	organisation, organization	1	
+Experte	zn	expert	1	
+international	bn	international	1	
+international	bn	foreign	2	
+dabei	bw	with one, on one	1	
+dabei	bw	in the process of	2	
+dabei	bw	indeed, actually	3	
+blasen	ww	to blow	1	
+blasen	ww	to play	2	
+unglücklich	bw	unfortunately	1	
+Meeting	zn	business meeting	1	
+übersehen	ww	to overlook, disregard, ignore	1	
+Kostüm	zn	costume	1	
+Kostüm	zn	costume, fancy dress	2	
+Kostüm	zn	skirt suit	3	
+Rätsel	zn	riddle, puzzle, mystery, enigma	1	
+umlegen	ww	to tilt, to lay flat	1	
+umlegen	ww	to flip	2	
+umlegen	ww	to apportion	3	
+Glocke	zn	bell	1	
+Glocke	zn	notification bell	2	
+übertreiben	ww	to exaggerate	1	
+übertreiben	ww	to overdo, to go overboard	2	
+Konzert	zn	concert	1	
+Konzert	zn	concerto	2	
+Französisch	zn	French, fellatio	1	
+Hafen	zn	harbour/harbor	1	
+Raumschiff	zn	spaceship, spacecraft	1	
+Rückkehr	zn	return	1	
+schön	bn	beautiful	1	
+schön	bn	nice, pleasant	2	
+schön	bn	good, great, splendid	3	
+Militär	zn	military	1	
+quälen	ww	to torture	1	
+quälen	ww	to harass, to bother	2	
+quälen	ww	to cause sorrow	3	
+noch	bw	still, yet	1	
+noch	bw	additionally	2	
+noch	bw	still, eventually, sometime	3	
+gnädig	bn	merciful	1	
+gnädig	bn	gracious	2	
+gnädig	bn	propitious	3	OLD
+Kindheit	zn	childhood	1	
+Technologie	zn	technology	1	
+Warnung	zn	warning	1	
+kürzlich	bn	recent	1	
+Abmachung	zn	deal	1	
+Gemeinde	zn	municipality	1	
+Gemeinde	zn	parish	2	
+Gemeinde	zn	church, congregation, assembly	3	
+ausschließen	ww	to rule out, to preclude	1	
+ausschließen	ww	to exclude, to debar	2	
+ausschließen	ww	to lock out oneself	3	
+Vorfall	zn	incident	1	
+Vorfall	zn	prolapse	2	
+verdanken	ww	to owe, to attribute to	1	
+Original	zn	original	1	
+Original	zn	character	2	
+Original	zn	eccentric	3	
+lehnen	ww	to lean	1	
+lehnen	ww	to lean something	2	
+duschen	ww	to shower	1	
+duschen	ww	to shower someone or something	2	
+Überfall	zn	robbery	1	
+Überfall	zn	unprovoked	2	
+manipulieren	ww	to manipulate	1	
+weitergehen	ww	to proceed, progress, continue	1	
+weitergehen	ww	to keep moving	2	
+Widerstand	zn	resistance	1	
+Widerstand	zn	resistor	2	
+daheim	bw	home, at home	1	
+Ausdruck	zn	expression, term	1	
+Ausdruck	zn	expression, manifestation	2	
+Ausdruck	zn	diction	3	
+Appetit	zn	appetite	1	
+Leib	zn	trunk, torso	1	
+Leib	zn	belly, abdomen, stomach	2	
+Leib	zn	womb	3	OLD
+Fahrrad	zn	bicycle	1	
+Hauptmann	zn	captain	1	
+extrem	bw	extremely	1	
+ungern	bw	unwillingly	1	
+französisch	bn	French	1	
+nur	bw	only, just, merely, simply	1	
+nur	bw	however, though	2	
+nur	bw	ever	3	
+da	bw	there	1	
+da	bw	then	2	
+da	bw	replaces any pronominal adverb when the context is clear	3	
+Laune	zn	mood, humor	1	
+Laune	zn	whim	2	
+Stufe	zn	step, tread	1	
+Stufe	zn	degree	2	
+Stufe	zn	aggregation of standalone and well-crystallized mineral	3	
+durchgehen	ww	to go through	1	
+durchgehen	ww	to go all the way	2	
+durchgehen	ww	to bolt	3	
+Belohnung	zn	reward, bounty	1	
+füllen	ww	to fill	1	
+füllen	ww	to stuff	2	
+Holm	zn	rail, bar	1	
+Holm	zn	spar	2	
+Palast	zn	palace	1	
+Versicherung	zn	insurance	1	
+Versicherung	zn	insurance company	2	
+Versicherung	zn	affirmation	3	
+Not	zn	need, imminence	1	
+Not	zn	emergency, crisis	2	
+Not	zn	necessity, poverty	3	
+Uni	zn	uni	1	
+blicken	ww	to look	1	
+blicken	ww	to get, to understand	2	
+Stift	zn	pencil, pen, stylus	1	
+Stift	zn	pin	2	
+stechen	ww	to sting	1	
+stechen	ww	to be sharp, to stick out	2	
+stechen	ww	to stick	3	
+Roboter	zn	robot	1	
+erhöhen	ww	to heighten, raise	1	
+erhöhen	ww	to increase	2	
+erhöhen	ww	to exalt	3	OLD
+Schokolade	zn	chocolate	1	
+Schokolade	zn	cocoa drink	2	
+Apfel	zn	apple	1	
+Apfel	zn	apple tree	2	
+Sarg	zn	coffin	1	
+Katastrophe	zn	catastrophe, disaster, calamity	1	
+Ausgang	zn	exit	1	
+Ausgang	zn	outcome	2	
+Ausgang	zn	output	3	
+vorschlagen	ww	to propose, to suggest	1	
+Abschluss	zn	graduation	1	
+Abschluss	zn	end	2	
+Abschluss	zn	exclusion	3	
+mischen	ww	to mix	1	
+mischen	ww	to shuffle	2	
+zusammenarbeiten	ww	to work together, to cooperate	1	
+einziehen	ww	to put in	1	
+einziehen	ww	to retract, pull in	2	
+einziehen	ww	to thread	3	
+taub	bn	deaf	1	
+taub	bn	numb	2	
+taub	bn	empty	3	
+Garage	zn	garage	1	
+Garage	zn	car park, parking garage	2	
+Gewicht	zn	weight	1	
+Gewicht	zn	importance	2	
+ersparen	ww	to spare, to save	1	
+ersparen	ww	to save, save up, put aside	2	
+Gepäck	zn	luggage, baggage	1	
+hinlegen	ww	to lie down	1	
+hinlegen	ww	to put down, lay down	2	
+hinlegen	ww	to pull, to pull off, to bust	3	
+Interview	zn	interview	1	
+abgeben	ww	to hand in	1	
+abgeben	ww	to give up	2	
+abgeben	ww	to give away, give out	3	
+Gebet	zn	prayer	1	
+lenken	ww	to steer, drive	1	
+lenken	ww	to navigate, guide	2	
+lenken	ww	to regulate	3	
+Chinese	zn	Chinese person	1	
+Chinese	zn	Chinese restaurant	2	
+Bestie	zn	wild and very dangerous animal	1	
+Bestie	zn	very cruel person	2	
+schleichen	ww	to move in a quiet and inconspicuous manner	1	
+schleichen	ww	to go somewhere in the above manner	2	
+schleichen	ww	to move slowly	3	
+Jugend	zn	youth	1	
+Museum	zn	museum	1	
+Koch	zn	cook	1	
+spucken	ww	to spit	1	
+spucken	ww	to vomit	2	
+aufbauen	ww	to build, to construct, to erect	1	
+aufbauen	ww	to rebuild, to reconstruct	3	
+aufbauen	ww	to set up, to put up, to pitch	2	
+Mauer	zn	wall	1	
+Mauer	zn	several players forming a blockade against the ball	2	
+erneut	bw	again, anew	1	
+Benzin	zn	gasoline	1	
+sprengen	ww	to blow up, to blast	1	
+sprengen	ww	to sprinkle	2	
+bemühen	ww	to make an effort	1	
+bemühen	ww	to trouble oneself	2	
+bemühen	ww	to employ, to cite, to trot out	3	
+enthalten	ww	to contain, comprise, include	1	
+enthalten	ww	to abstain from	2	
+enthalten	ww	to abstain	3	
+Junior	zn	junior	1	
+technisch	bn	technical	1	
+technisch	bn	technological	2	
+technisch	bn	engineering	3	
+Ex	zn	ex	1	
+scheinbar	bw	apparently	1	
+Teller	zn	plate, dish	1	
+Pack	zn	package, bundle, bunch, bag	1	OLD
+knallen	ww	to bang, to pop	1	
+knallen	ww	to shoot	3	
+knallen	ww	to crash into/onto something with force	2	
+Deck	zn	deck	1	
+befolgen	ww	to observe, follow, obey	1	
+ausdenken	ww	to come up with	1	
+enttäuschen	ww	to disappoint	1	
+Universität	zn	university	1	
+Einstellung	zn	attitude, mindset, disposition	1	
+Einstellung	zn	hiring	2	
+Einstellung	zn	cessation, discontinuation	3	
+gut	bw	well	1	
+gut	bw	little more than	2	
+gut	bw	easily, likely	3	
+Lieferung	zn	delivery, shipment	1	
+Strecke	zn	route	1	
+Strecke	zn	stretch	2	
+Strecke	zn	line segment	3	
+Kerze	zn	candle	1	
+Revolution	zn	revolution	1	
+Symbol	zn	symbol, icon	1	
+binden	ww	to tie, to fasten a string etc	1	
+binden	ww	to bind	2	
+binden	ww	to oblige, commit, bind	3	
+Truck	zn	truck	1	
+knacken	ww	to crack	1	
+knacken	ww	to make a cracking sound	2	
+knacken	ww	to pick	3	
+gewöhnlich	bw	usually	1	
+Besucher	zn	visitor	1	
+Besucher	zn	patron	2	
+Besucher	zn	visitor design pattern	3	
+Last	zn	load, burden	1	
+Euro	zn	euro	1	
+Nagel	zn	nail	1	
+Eile	zn	hurry	1	
+brillant	bn	brilliant	1	
+Tradition	zn	tradition	1	
+Beamter	zn	government employee	1	
+segnen	ww	to bless	1	
+Clown	zn	clown	1	
+hinsetzen	ww	to sit down	1	
+hinsetzen	ww	to put, place	2	
+keuchen	ww	to gasp	1	
+keuchen	ww	to pant	2	
+Hintergrund	zn	background	1	
+Hintergrund	zn	context, background information	2	
+Vergleich	zn	comparison	1	
+Vergleich	zn	settlement	2	
+euer	fw	your	1	
+chinesisch	bn	Chinese	1	
+lehren	ww	to teach	1	
+Paket	zn	packet, package, parcel	1	
+Paket	zn	package, bundle	2	
+Paket	zn	data packet	3	
+Pool	zn	pool	1	
+Autor	zn	author	1	
+einnehmen	ww	to take, to have	1	
+einnehmen	ww	to take, take up, assume, span	2	
+einnehmen	ww	to conquer	3	
+Bibel	zn	Bible, bible	1	
+einfallen	ww	to occur, to come	1	
+einfallen	ww	for there to be a memory [with dative ‘to someone’]	2	
+einfallen	ww	to invade	3	
+Reporter	zn	reporter	1	
+nix	fw	no way!	1	
+Welle	zn	wave	1	
+Welle	zn	craze, fad	2	
+Welle	zn	shaft	3	
+Zombie	zn	zombie	1	
+servieren	ww	to serve	1	
+Sitzung	zn	meeting	1	
+Sitzung	zn	session	2	
+Sitzung	zn	assembly	3	
+Lärm	zn	noise, din, racket	1	
+bestimmen	ww	to determine	1	
+Studio	zn	studio	1	
+Werkzeug	zn	tool	1	
+Werkzeug	zn	tools	2	
+Humor	zn	humor	1	
+gewaltig	bn	enormous, huge	1	
+gewaltig	bn	massive, mighty	2	
+Arbeiterin	zn	female laborer, worker	1	
+Arbeiterin	zn	worker bee	2	
+innen	bw	inside	1	
+innen	bw	within	2	
+überstehen	ww	to endure	1	
+Führung	zn	leadership	1	
+Führung	zn	lead	2	
+Führung	zn	command	3	
+Hausaufgaben	zn	homework	1	
+Kette	zn	chain	1	
+Kette	zn	necklace, bracelet, anklet	2	
+Kette	zn	chain, shackle, fetter	3	
+weglaufen	ww	to run away	1	
+Verlangen	zn	desire, yearning, longing	1	
+Verlangen	zn	request, wish, demand	2	
+parken	ww	to park	1	
+Unterlage	zn	underlay	1	
+Unterlage	zn	pad, mat, e.g. a blotter	2	
+Unterlage	zn	rootstock	3	
+Hubschrauber	zn	helicopter	1	
+außergewöhnlich	bn	exceptional, extraordinary	1	
+ab	fw	beginning at that time or location	1	
+Wäsche	zn	laundry	1	
+Wäsche	zn	wash, washing, laundry	2	
+Wäsche	zn	clothes, especially underwear	3	
+Phase	zn	phase, stage, period	1	
+Phase	zn	phase	2	
+fließen	ww	to flow	1	
+womöglich	bw	possibly	1	
+erstens	bw	first	1	
+Aussicht	zn	scenery, view, outlook	1	
+gerade	bn	even	1	
+Bibliothek	zn	library	1	
+Hast	zn	haste	1	OLD
+Kultur	zn	culture	1	
+entwickeln	ww	to develop, to gain	1	
+entwickeln	ww	to develop	2	
+entwickeln	ww	to shape up	3	
+gehorchen	ww	to obey	1	
+gehorchen	ww	to listen to reason, hearken	2	OLD
+sinken	ww	to sink	1	
+sinken	ww	to fall	2	
+rosa	bn	coloured in a pale shade of pink	1	
+ungewöhnlich	bw	unusually	1	
+Königreich	zn	kingdom	1	
+Modell	zn	model of an object	1	
+Modell	zn	theoretical model	2	
+Modell	zn	model	3	
+Blitz	zn	bolt of lightning	1	
+Blitz	zn	flash	2	
+Prinzip	zn	principle	1	
+Stiefel	zn	boot	1	
+ertönen	ww	to sound	1	
+unwichtig	bn	unimportant	1	
+Flur	zn	hall	1	
+Motorrad	zn	motorcycle	1	
+darüber	bw	about it/this/that	1	
+darüber	bw	above, above it/this/that	2	
+darüber	bw	over	3	
+Spielzeug	zn	toy	1	
+Spielzeug	zn	toys	2	
+Zauberin	zn	sorceress	1	
+höchstens	bw	at most	1	
+klettern	ww	to climb	1	
+verloben	ww	to betroth	1	
+anstellen	ww	to hire, to appoint	1	
+anstellen	ww	to queue, to line up	2	
+anstellen	ww	to switch on	3	
+Bahnhof	zn	railway depot	1	
+einzig	bw	only	1	
+Aktion	zn	operation	1	
+Aktion	zn	sales campaign	2	
+Aktion	zn	act	3	
+erteilen	ww	to issue to	1	
+erteilen	ww	to grant	2	
+ersticken	ww	to suffocate	1	
+ersticken	ww	to smother	2	
+Stahl	zn	steel	1	
+entstehen	ww	to come into being	1	
+entstehen	ww	to develop	2	
+leid	bn	distressing, uncomfortable	1	
+anklagen	ww	to indict	1	
+Furcht	zn	fear	1	
+Hügel	zn	hill	1	
+Spruch	zn	stock phrase	1	
+Spruch	zn	sharp remark or repartee	2	
+Spruch	zn	slogan	3	
+beunruhigen	ww	to worry, to trouble, to alarm	1	
+Auftritt	zn	gig, appearance, performance	1	
+Auftritt	zn	appearance	2	
+Auftritt	zn	entry, entrance	3	
+Haken	zn	hook	1	
+Haken	zn	hook punch	2	
+Haken	zn	sudden sharp turn, feint	3	
+keinerlei	bn	no … whatsoever, no … at all	1	
+Objekt	zn	object	1	
+Objekt	zn	asset, property	2	
+derselbe	fw	same	1	
+derselbe	fw	selfsame	2	
+derselbe	fw	idem	3	
+zunächst	bw	first	1	
+zunächst	bw	for now, for the time being	2	
+Anzeichen	zn	sign, indication	1	
+Sekretärin	zn	female secretary	1	
+erstmal	bw	first	1	
+erstmal	bw	for the time being, for now	2	
+wiederkommen	ww	to return	1	
+korrigieren	ww	to correct	1	
+auslösen	ww	to trigger	1	
+auslösen	ww	to ransom	2	
+unhöflich	bn	rude	1	
+unhöflich	bn	uncivil	2	
+Herausforderung	zn	challenge	1	
+deiner	fw	yours, thine	1	
+Mai	zn	May	1	
+Safe	zn	safe	1	
+Weihnachtsmann	zn	Santa Claus, Father Christmas	1	
+Weihnachtsmann	zn	fool	2	
+zurückziehen	ww	to pull back, to withdraw	1	
+zurückziehen	ww	to retreat	2	
+Amt	zn	office	1	
+Amt	zn	agency	2	
+Amt	zn	mass	3	OLD
+Stecken	zn	stick	1	
+außen	bw	outside	1	
+Rezept	zn	recipe	1	
+Rezept	zn	medical prescription	2	
+Rezept	zn	recipe, formula, guidance	3	
+Kram	zn	stuff	1	
+Blase	zn	bubble	1	
+Blase	zn	bladder	2	
+Blase	zn	blister	3	
+Lunge	zn	lung, lungs	1	
+Stamm	zn	tree trunk, main stem of a plant	1	
+Stamm	zn	tribe	2	
+Stamm	zn	stem	3	
+dazu	bw	for that purpose	1	
+dazu	bw	to it, to that	2	
+dazu	bw	in addition to it	3	
+körperlich	bn	bodily, physical	1	
+Ausnahme	zn	exception	1	
+zweifeln	ww	to doubt, to be doubtful	1	
+aktiv	bn	active	1	
+Huhn	zn	chicken	1	
+Huhn	zn	hen	2	
+umso	fw	the	1	
+umso	fw	all the more, so much	2	
+herbringen	ww	to bring	1	
+Tempel	zn	temple	1	
+Begriff	zn	term, word	1	
+Begriff	zn	concept	2	
+Begriff	zn	idea	3	
+Schreiben	zn	writing, letter	1	
+Kleinigkeit	zn	bagatelle	1	
+Schicht	zn	layer, stratum, seam	1	
+Schicht	zn	sheet, ply, coat	2	
+Schicht	zn	class	3	
+dreimal	bw	thrice, three times	1	
+Kompliment	zn	compliment	1	
+Alibi	zn	alibi	1	
+Badezimmer	zn	bathroom	1	
+Elefant	zn	elephant	1	
+Narbe	zn	scar	1	
+Narbe	zn	stigma	2	
+Narbe	zn	sod, turf, sward	3	OLD
+langweilen	ww	to be bored, to feel bored	1	
+langweilen	ww	to bore	2	
+Streich	zn	practical joke, prank	1	
+Streich	zn	stroke	2	OLD
+Streich	zn	feat, coup	3	OLD
+Munition	zn	ammunition, munition	1	
+Netz	zn	net	1	
+Netz	zn	network	2	
+Netz	zn	signal	3	
+Drachen	zn	kite	1	
+Drachen	zn	dragon	2	
+Sender	zn	broadcaster	1	
+Sender	zn	transmitter	2	
+Sender	zn	sender	3	
+britisch	bn	British	1	
+gewähren	ww	to grant, to allow	1	
+Schweigen	zn	silence	1	
+Öl	zn	oil	1	
+Protokoll	zn	minutes	1	
+Protokoll	zn	protocol	2	
+Vorschrift	zn	regulation, rule	1	
+Vorschrift	zn	prescription	2	
+Zelt	zn	tent, marquee	1	
+räumen	ww	to clear an area of debris	1	
+räumen	ww	to vacate	2	
+räumen	ww	to evacuate	3	
+Münze	zn	coin	1	
+Münze	zn	mint	2	
+Münze	zn	coinage, a system of currency	3	
+großzügig	bw	generously	1	
+Enkel	zn	ankle	1	
+abwarten	ww	to wait and see	1	
+abwarten	ww	to await	2	
+abwarten	ww	to wait through	3	
+Heirat	zn	marrying	1	
+Version	zn	version	1	
+Bewusstsein	zn	consciousness, awareness	1	
+Option	zn	option	1	
+einbrechen	ww	to break in	1	
+einbrechen	ww	to break down	2	
+nutzlos	bn	useless	1	
+Asche	zn	ash	1	
+Asche	zn	money	2	
+durch	fw	through	1	
+durch	fw	by means of	2	
+durch	fw	via	3	
+Missverständnis	zn	misunderstanding	1	
+Teppich	zn	rug, carpet	1	
+Teppich	zn	tapestry	2	
+Teppich	zn	slick	3	
+übernachten	ww	to stay overnight	1	
+Kehle	zn	throat	1	
+Kehle	zn	fillet	2	
+Liebhaber	zn	aficionado, enthusiast, lover	1	
+Liebhaber	zn	lover	2	
+Liebhaber	zn	lovemaker	3	
+entgehen	ww	to slip past	1	
+entgehen	ww	to escape notice	2	
+Notiz	zn	note	1	
+Notiz	zn	memo	2	
+Personal	zn	staff, personnel, employees	1	
+Abstand	zn	distance	1	
+Couch	zn	sofa, couch	1	
+Einbruch	zn	burglary, break-in	1	
+Einbruch	zn	slump	2	
+wegwerfen	ww	to throw away, to discard	1	
+decken	ww	to lay or set	1	
+decken	ww	to cover	2	
+decken	ww	to mark	3	
+Socke	zn	sock	1	
+Tagebuch	zn	diary, journal	1	
+charmant	bn	charming	1	
+krass	bn	stark, extreme	1	
+krass	bn	amazing, incredible, remarkable	2	
+krass	bn	awesome, phat, cool	3	
+Atem	zn	breath	1	
+Fleck	zn	stain, spot, blot, fleck, smear	1	
+Fleck	zn	corner, spot	2	
+Fleck	zn	tripe	3	
+erleichtern	ww	to facilitate, make easier	1	
+erleichtern	ww	to ease	2	
+erleichtern	ww	to simplify	3	
+Umgebung	zn	environment	1	
+beherrschen	ww	to master	1	
+beherrschen	ww	to restrain oneself	2	
+beherrschen	ww	to dominate	3	
+abziehen	ww	to subtract, to deduct	1	
+abziehen	ww	to pull out	2	
+abziehen	ww	to leave	3	
+anschießen	ww	to injure by shooting	1	
+Partei	zn	political party	1	
+Partei	zn	party participating in a legal action or contract	2	
+Tal	zn	valley	1	
+Ladung	zn	cargo, freight	1	
+Ladung	zn	load, batch	2	
+Ladung	zn	charge	3	
+verbieten	ww	to forbid, prohibit	1	
+verhören	ww	to interrogate	1	
+verhören	ww	to mishear	2	
+zweitens	bw	secondly	1	
+glatt	bn	without roughness or unevenness: smooth	1	
+glatt	bn	slippery	2	
+glatt	bn	smooth	3	
+Handtuch	zn	towel	1	
+Botschafter	zn	ambassador	1	
+Symptom	zn	symptom, sign	1	
+Aufzeichnung	zn	record, recording	1	
+Aufzeichnung	zn	outline, note	2	
+Küste	zn	coast	1	
+abschneiden	ww	to cut off	1	
+abschneiden	ww	to truncate	2	
+abschneiden	ww	to shorten	3	
+klassisch	bn	classical	1	
+verklagen	ww	to sue	1	
+professionell	bn	professional	1	
+Überlebender	zn	survivor	1	
+Konsequenz	zn	consequence	1	
+beleidigen	ww	to offend, to insult, to annoy	1	
+weisen	ww	to indicate	1	OLD
+übertragen	ww	to transfer, transmit	1	
+übertragen	ww	to broadcast, televise	2	
+übertragen	ww	to translate	3	
+Handschuh	zn	any handwear	1	
+Zaun	zn	fence	1	
+Parkplatz	zn	parking lot, outdoor car park	1	
+Parkplatz	zn	parking space, parking spot	2	
+Kanal	zn	canal	1	
+Kanal	zn	channel	2	
+Kanal	zn	something that resembles such a watercourse	3	
+Papst	zn	pope	1	
+Papst	zn	luminary, expert, pundit	2	
+zusätzlich	bn	additional, extra, supplementary	1	
+zusätzlich	bn	ancillary	2	
+Assistent	zn	assistant	1	
+Leistung	zn	performance	1	
+Leistung	zn	contractual performance	2	
+Leistung	zn	service	3	
+raus	fw	get out!	1	
+Kopfschmerzen	zn	headache	1	
+Therapie	zn	therapy	1	
+Mine	zn	mine	1	
+Mine	zn	pencil lead	2	
+schlucken	ww	to swallow	1	
+schlucken	ww	to gulp	2	
+schlucken	ww	to gobble up	3	
+hilfreich	bn	useful, helpful	1	
+Krankenschwester	zn	nurse	1	
+Verhältnis	zn	relationship	1	
+Verhältnis	zn	relation, ratio	2	
+Verhältnis	zn	affair	3	
+zurückgehen	ww	to go back, return	1	
+zurückgehen	ww	to decline, abate	2	
+Zone	zn	zone	1	
+endgültig	bn	final, ultimate	1	
+endgültig	bn	definitive	2	
+höflich	bn	polite	1	
+düster	bn	dark, dim, gloomy, obscure	1	
+düster	bn	cheerless, melancholy, somber	2	
+investieren	ww	to invest	1	
+Faust	zn	fist	1	
+Muss	zn	necessity, a must	1	
+Wirkung	zn	effect	1	
+Wirkung	zn	action	2	
+Wirkung	zn	appeal, impression	3	
+Schnitt	zn	cut, the result of cutting	1	
+Schnitt	zn	intersection	2	
+Schnitt	zn	section	3	
+ausmachen	ww	to turn off, switch off	1	
+ausmachen	ww	to agree, to settle on	2	
+ausmachen	ww	to put out, to extinguish	3	
+platzen	ww	to burst, to pop	1	
+platzen	ww	to fall through	2	
+platzen	ww	to burst, to explode	3	
+Sprung	zn	jump, leap	1	
+Sprung	zn	crack	2	
+Lampe	zn	lamp, light	1	
+ertrinken	ww	to drown	1	
+husten	ww	to cough	1	
+Ansicht	zn	view	1	
+losgehen	ww	to start	1	
+losgehen	ww	to leave	2	
+losgehen	ww	to go off	3	
+Handschelle	zn	handcuff, shackle	1	
+verdächtigen	ww	to suspect	1	
+durchführen	ww	to perform, to conduct	1	
+durchführen	ww	to implement	2	
+foltern	ww	to torture	1	
+Ankunft	zn	arrival	1	
+Charakter	zn	character	1	
+Charakter	zn	character, symbol, written glyph	2	
+Religion	zn	religion	1	
+Unterschrift	zn	signature	1	
+Unterschrift	zn	caption	2	
+Passagier	zn	passenger	1	
+Spinne	zn	spider	1	
+Spinne	zn	intersection of five or more roads or streets	2	
+Ruhm	zn	fame, glory	1	
+hupen	ww	to honk, to sound the horn	1	
+beseitigen	ww	to dispose of, remove, eliminate	1	
+beseitigen	ww	to eliminate	2	
+Studium	zn	studies	1	
+Studium	zn	study	2	
+Studium	zn	study, examination	3	
+Ebene	zn	plains, flatland	1	
+Ebene	zn	floor, storey	2	
+Ebene	zn	plane	3	
+Friedhof	zn	cemetery, graveyard	1	
+Spanisch	zn	Ruy Lopez	1	
+unrecht	bn	wrong, unethical	1	
+fabelhaft	bn	fabulous	1	
+August	zn	August	1	
+Außerirdischer	zn	alien	1	
+unangenehm	bw	unpleasantly	1	
+Witwe	zn	widow	1	
+Segen	zn	blessing	1	
+unsichtbar	bn	invisible	1	
+eklig	bn	disgusting, yucky, icky	1	
+erfinden	ww	to invent	1	
+erfinden	ww	to fabricate	2	
+erfinden	ww	to find out, to discover	3	OLD
+Handel	zn	trade, trading	1	
+Handel	zn	deal	2	
+Wohnzimmer	zn	living room	1	
+Dummheit	zn	stupidity	1	
+Funk	zn	radio	1	
+zittern	ww	to shiver	1	
+Durst	zn	thirst	1	
+Kapitel	zn	chapter	1	
+beschädigen	ww	to damage	1	
+nirgends	bw	nowhere	1	
+nirgends	bw	never	2	OLD
+harmlos	bn	harmless	1	
+harmlos	bn	innocuous	2	
+harmlos	bn	inoffensive	3	
+unverständlich	bn	incomprehensible	1	
+unverständlich	bn	ununderstandable	2	
+freilassen	ww	to release, to free	1	
+Irrtum	zn	error, mistake	1	
+allzu	bw	all too	1	
+Sage	zn	saga, legend, myth, story, tale	1	
+Beute	zn	booty	1	
+Beute	zn	prey	2	
+voraus	bw	in front, ahead	1	
+stabil	bn	stable	1	
+stabil	bn	dope, rad, fly	2	
+Ausrüstung	zn	equipment, gear	1	
+Laster	zn	vice	1	
+fotografieren	ww	to photograph	1	
+Hitze	zn	heat	1	
+Juli	zn	July	1	
+versammeln	ww	to gather, to assemble	1	
+versammeln	ww	to gather	2	
+befördern	ww	to promote	1	
+befördern	ww	to move	2	
+Tablett	zn	tray	1	
+Zuschauer	zn	spectator	1	
+Zuschauer	zn	viewer	2	
+Zuschauer	zn	audience	3	
+Ausrede	zn	excuse	1	
+Vorwurf	zn	reproach	1	
+Vorwurf	zn	accusation	2	
+verschieben	ww	to postpone, to adjourn	1	
+verschieben	ww	to move, to shift	2	
+abschalten	ww	to switch off	1	
+abschalten	ww	to unwind, relax	2	
+Kreditkarte	zn	credit card	1	
+wandern	ww	to hike, to go trekking	1	
+wandern	ww	to wander	2	
+Hase	zn	hare	1	
+Hase	zn	constellation Lepus	2	
+eigenartig	bn	strange, odd	1	
+eigenartig	bn	peculiar, characteristic	2	
+zurückrufen	ww	to call back, to ring back	1	
+Turm	zn	tower, spire	1	
+Turm	zn	steeple	2	
+Turm	zn	rook	3	
+Ferien	zn	holidays during which an institution or a business is closed	1	
+Ferien	zn	vacation, holiday	2	
+Ausweg	zn	way out, escape route	1	
+Ausweg	zn	solution	2	
+Mandant	zn	client	1	
+pleite	bn	broke	1	
+Spritze	zn	syringe	1	
+Spritze	zn	injection	2	
+verlieben	ww	to fall in love	1	
+rausgehen	ww	to go out	1	
+Klavier	zn	piano	1	
+Schmuck	zn	jewelry	1	
+Schmuck	zn	ornament, decoration	2	
+auch	bw	also, too, as well	1	
+auch	bw	To confirm a preceding statement by someone else: really	2	
+auch	bw	To ask for confirmation of something one considers necessary	3	
+zerbrechen	ww	to break into pieces	1	
+zerbrechen	ww	to break into pieces, to shatter	2	
+zerbrechen	ww	to fall apart, to break up	3	
+niedlich	bn	cute, pretty, charming, adorable	1	
+niedlich	bn	tiny, minute	2	OLD
+Mittwoch	zn	Wednesday	1	
+ekelhaft	bn	disgusting, gross	1	
+pervers	bn	perverse, morally perverted	1	
+Kamerad	zn	comrade	1	
+Kamerad	zn	guy, fellow	2	
+Kandidat	zn	candidate	1	
+königlich	bn	royal, regal, kingly	1	
+Fürst	zn	prince	1	
+Ausbildung	zn	training	1	
+deuten	ww	to interpret	1	
+deuten	ww	to point [with auf ‘at something’]	2	
+deuten	ww	to suggest, point towards	3	
+ablegen	ww	to take off	1	
+ablegen	ww	to stop wearing	2	
+ablegen	ww	to discard	3	
+Ausflug	zn	excursion, outing, short trip	1	
+Vorgesetzter	zn	boss, superior	1	
+Trage	zn	stretcher	1	
+Trage	zn	back carrier	2	
+jahrelang	bw	for years, in years	1	
+unterscheiden	ww	to distinguish, differentiate	1	
+unterscheiden	ww	to differ	2	
+Kommissar	zn	commissioner	1	
+Aufzug	zn	winding	1	
+Aufzug	zn	getup, outfit	2	
+Aufzug	zn	act	3	OLD
+ohne	fw	without	1	
+Graben	zn	ditch	1	
+Graben	zn	trench	2	
+Graben	zn	graben	3	
+ausprobieren	ww	to try out	1	
+kleben	ww	to stick	1	
+kleben	ww	to glue	2	
+kleben	ww	to be sticky	3	
+angehen	ww	to concern, regard	1	
+angehen	ww	to tackle	2	
+angehen	ww	to turn on, start, be started	3	
+apropos	bw	speaking of, apropos	1	
+Treffer	zn	hit	1	
+Treffer	zn	results	2	
+sozusagen	bw	so to speak	1	
+Muster	zn	pattern	1	
+Muster	zn	example	2	
+Muster	zn	template	3	
+Gegenwart	zn	present	1	
+Gegenwart	zn	presence	2	
+ausrichten	ww	to justify or orient	1	
+ausrichten	ww	to rectify	2	
+ausrichten	ww	to align	3	
+entdecken	ww	to discover	1	
+Nadel	zn	needle	1	
+Nadel	zn	pin	2	
+Tritt	zn	kick	1	
+Tritt	zn	step	2	
+sicherstellen	ww	to ensure	1	
+sicherstellen	ww	to seize	2	
+Puls	zn	pulse	1	
+durchaus	bw	absolutely	1	
+durchaus	bw	absolutely, fully, entirely	2	
+läuten	ww	to ring	1	
+läuten	ww	to ring, toll	2	
+Rettung	zn	rescue	1	
+Rettung	zn	ambulance	2	AT
+Rettung	zn	rescue service	3	AT
+grausam	bw	cruelly, brutally, ferociously	1	
+widerlich	bw	disgustingly	1	
+Zorn	zn	anger	1	
+Motel	zn	motel	1	
+Klage	zn	lawsuit, action, charge	1	
+Klage	zn	complaint	2	
+Eingang	zn	entrance	1	
+Eingang	zn	arrival, receipt	2	
+Eingang	zn	input	3	
+Forschung	zn	research	1	
+Paradies	zn	paradise	1	
+Paradies	zn	atrium	2	OLD
+Anspruch	zn	claim	1	
+Anspruch	zn	entitlement	2	
+Pfeil	zn	arrow	1	
+Pfeil	zn	mouse cursor	2	
+Bedürfnis	zn	need, necessity	1	
+Bedürfnis	zn	desire, urge	2	
+Führerschein	zn	driver's license	1	
+einschließen	ww	to lock up	1	
+einschließen	ww	to include	2	
+anrichten	ww	to serve, to dish up	1	
+anrichten	ww	to wreak, to cause, to do	2	
+anrichten	ww	to prepare	3	
+auflegen	ww	to hang up	1	
+auflegen	ww	to lay on	2	
+auflegen	ww	to publish	3	
+Stolz	zn	pride	1	
+aufmerksam	bn	attentive, alert, observant	1	
+aufmerksam	bn	thoughtful, considerate, mindful	2	
+Anblick	zn	view, sight, look	1	
+Werbung	zn	advertising	1	
+Werbung	zn	commercial advertisement	2	
+Werbung	zn	promotion	3	
+Geständnis	zn	confession	1	
+blockieren	ww	to block	1	
+blockieren	ww	to lock	2	
+erbärmlich	bn	pitiful	1	
+aufbrechen	ww	to break camp	1	
+aufbrechen	ww	to break open, through	2	
+aufbrechen	ww	to be broken through	3	
+Daumen	zn	thumb	1	
+Vorhang	zn	curtain	1	
+Vorhang	zn	drop	2	
+Vorhang	zn	draperies	3	
+unterzeichnen	ww	to sign	1	
+gruselig	bn	creepy, spooky	1	
+gruselig	bn	terrible, dreadful	2	
+Pfeife	zn	whistle	1	
+Pfeife	zn	pipe	2	
+zurückholen	ww	to retrieve, to get back	1	
+einsteigen	ww	to get in or on	1	
+einsteigen	ww	to join	2	
+einsteigen	ww	to go into	3	
+finanziell	bn	financial	1	
+zuständig	bn	responsible, in charge	1	
+zuständig	bn	in charge, entrusted, authorized	2	
+zuständig	bn	competent, cognizant	3	
+aufstellen	ww	to arrange, to set up, to erect	1	
+aufstellen	ww	to field	2	
+aufstellen	ww	to establish, to postulate	3	
+Ente	zn	duck	1	
+Ente	zn	mallard	2	
+Ente	zn	Citroën 2CV	3	OLD
+darauf	bw	on it	1	
+darauf	bw	after	2	
+darauf	bw	on top of that	3	
+Diskussion	zn	discussion, debate	1	
+Abschied	zn	parting, farewell	1	
+Bleibe	zn	abode, accommodation, residence	1	
+Rasse	zn	race, breed	1	
+Rasse	zn	quality	2	OLD
+Trainer	zn	trainer, coach	1	
+Trainer	zn	animal trainer	2	
+Trainer	zn	tracksuit	3	AT
+Entführung	zn	abduction, kidnapping	1	
+Vorsitzender	zn	chairman	1	
+Vorsitzender	zn	president	2	
+aushalten	ww	to stand, to take, to endure	1	
+aushalten	ww	to stand	2	
+aushalten	ww	to withstand, to endure	3	
+Betrug	zn	fraud	1	
+Betrug	zn	deception, deceit	2	
+Betrug	zn	cheating	3	
+Diebstahl	zn	theft	1	
+hinweg	bw	over, across	1	
+hinweg	bw	away	2	OLD
+einsetzen	ww	to use	1	
+einsetzen	ww	to put in	2	
+einsetzen	ww	to implant	3	
+Café	zn	café, a coffee shop	1	
+gelingen	ww	to turn out well	1	
+erobern	ww	to conquer, to capture	1	
+erobern	ww	to win	2	
+anonym	bn	anonymous	1	
+erziehen	ww	to educate	1	
+erziehen	ww	to nurture	2	
+regeln	ww	to regulate	1	
+regeln	ww	to take care of	2	
+regeln	ww	to control	3	
+verstoßen	ww	to infringe	1	
+verstoßen	ww	to cast out, to disown	2	
+Versehen	zn	mistake, oversight	1	
+aua	fw	ouch, ow	1	
+soeben	bw	just now, quite recently	1	
+Ansehen	zn	prestige, authoritativeness	1	
+Ansehen	zn	renown	2	
+Tragödie	zn	tragedy	1	
+Schein	zn	shine, gleam, flash	1	
+Schein	zn	semblance, appearance	2	
+Telefonnummer	zn	telephone number	1	
+schön	bw	nicely	1	
+schön	bw	really	2	
+schön	bw	well, beautifully	3	
+gemütlich	bw	unhurried, leisurely	1	
+Verständnis	zn	understanding, comprehension	1	
+Verständnis	zn	sympathy	2	
+Verständnis	zn	appreciation	3	
+erfassen	ww	to grasp, to grip, to seize	1	
+erfassen	ww	to catch, to hit	2	
+erfassen	ww	to collide with	3	
+Rand	zn	edge, brink, rim	1	
+Rand	zn	ledge, margin	2	
+Rand	zn	skin	3	
+Beginn	zn	start, beginning	1	
+schüchtern	bw	timidly, shyly	1	
+Apartment	zn	apartment	1	
+Produkt	zn	product	1	
+wiegen	ww	to weigh	1	
+fies	bn	disgusting, disagreeable	2	
+fies	bn	mean, uncomfortable, not nice	1	
+fies	bn	mean or otherwise dislikeable	3	
+Aktivität	zn	activity	1	
+natürlich	bn	natural, normal	1	
+aus	bw	out	1	
+aus	bw	ago	2	
+aus	bn	off	1	
+aus	bn	over	2	
+aus	bn	gone, sold out, out of	3	
+Flotte	zn	fleet	1	
+tragisch	bn	tragic	1	
+flüchten	ww	to flee [with vor ‘from a threat’]	1	
+flüchten	ww	to flee	2	
+flüchten	ww	to seek refuge in	3	
+Engländer	zn	English person, an Englander	1	
+Engländer	zn	British person	2	
+Engländer	zn	adjustable spanner	3	
+Drehbuch	zn	script, screenplay	1	
+Brand	zn	fire, blaze	1	
+Teenager	zn	teenager	1	
+Gesang	zn	singing, vocals	1	
+Gesang	zn	section of an epic poem	2	
+Frosch	zn	frog	1	
+Geschwindigkeit	zn	speed	1	
+Märchen	zn	fairy tale	1	
+zurzeit	bw	currently	1	
+Instinkt	zn	instinct	1	
+Leutnant	zn	lieutenant	1	
+Krise	zn	crisis	1	
+Mannschaft	zn	team	1	
+Mannschaft	zn	crew members of a ship	2	
+Wade	zn	calf	1	
+Zirkus	zn	circus	1	
+Zirkus	zn	exaggerated and annoying ado	2	
+Zirkus	zn	something complicated and annoying	3	
+mieten	ww	to hire, to rent	1	
+hindern	ww	to prevent	1	
+hindern	ww	to impede, hinder	2	
+Toast	zn	toast	1	
+anlegen	ww	to create	1	
+anlegen	ww	to put on, to strap on	2	
+anlegen	ww	to start a fight	3	
+erpressen	ww	to blackmail	1	
+erpressen	ww	to extort	2	
+prügeln	ww	to fight	1	
+prügeln	ww	to beat, to strike	2	
+um	bn	up, in the sense of finished	1	
+um	bw	around, about	1	
+um	bw	turned over	2	
+Betrüger	zn	con artist	1	
+Betrüger	zn	fraud	2	
+Betrüger	zn	crook	3	
+Kofferraum	zn	boot, trunk	1	
+Pirat	zn	pirate	1	
+Pirat	zn	member of a pirate party	2	
+Pirat	zn	synonym of Raubkopierer	3	
+überfahren	ww	to run over, to run down	1	
+überfahren	ww	to go through, to overshoot	2	
+Ziege	zn	goat	1	
+kriechen	ww	to creep	1	
+kriminell	bn	criminal	1	
+Feder	zn	feather	1	
+Feder	zn	spring	2	
+Feder	zn	nib	3	
+Anschlag	zn	attack	1	
+Anschlag	zn	notice, bulletin	2	OLD
+Apparat	zn	apparatus, device, machine	1	
+Apparat	zn	apparat, apparatus	2	
+Apparat	zn	entirety of an editor's critical notes to a text	3	
+Felsen	zn	rock	1	
+sozial	bn	social	1	
+kratzen	ww	to scratch	1	
+kratzen	ww	to remove by scratching	2	
+kratzen	ww	to produce a noise by scratching	3	
+unnötig	bn	unnecessary	1	
+schütteln	ww	to shake	1	
+Bekannter	zn	acquaintance, friend	1	
+Nichte	zn	niece	1	
+edel	bn	noble	1	
+edel	bn	elegant, classy, high-quality	2	
+edel	bn	precious	3	
+Aufregung	zn	excitement	1	
+Aufregung	zn	agitation	2	
+legal	bn	legal	1	
+Front	zn	front end or side of something	1	
+Kommentar	zn	comment	1	
+Kommentar	zn	commentary	2	
+Verlass	zn	reliance	1	
+einrichten	ww	to furnish	1	
+einrichten	ww	to establish	2	
+einrichten	ww	to arrange	3	
+Verdienst	zn	merit	1	
+widmen	ww	to dedicate, to devote	1	
+widmen	ww	to attend	2	
+schluchzen	ww	to sob	1	
+sehnen	ww	to yearn, to long	1	
+Grundstück	zn	land, parcel, real estate	1	
+umgeben	ww	to surround	1	
+bescheiden	bn	modest, humble	1	
+bescheiden	bn	limited, disappointing, little	2	
+Gemälde	zn	painting	1	
+Thron	zn	throne	1	
+Thron	zn	monarchy	2	
+verheimlichen	ww	to keep secret	1	
+verweigern	ww	to refuse	1	
+Tempo	zn	tempo, pace	1	
+verhungern	ww	to starve to death	1	
+Cowboy	zn	cowboy	1	
+plus	bw	plus, increased by	1	
+plus	bw	plus, positive	2	
+plus	bw	plus	3	
+Persönlichkeit	zn	personality	1	
+Persönlichkeit	zn	personage	2	
+geschäftlich	bn	business, commercial	1	
+Anwesenheit	zn	presence	1	
+Trauer	zn	grief, sorrow	1	
+Trauer	zn	mourning	2	
+Bahn	zn	railway/railroad or rail transport	1	
+Bahn	zn	route, trail	2	
+Bahn	zn	large	3	
+Maus	zn	mouse	1	
+Maus	zn	sweetheart, babe	2	
+ey	fw	Used to call someone's attention	1	
+ey	fw	Expresses indignation or disgust	2	
+jeglicher	fw	any, each, every	1	
+Gerede	zn	gossip, gossiping	1	
+Gerede	zn	chatter, babble	2	
+ansprechen	ww	to speak to	1	
+ansprechen	ww	to mention, to address	2	
+ansprechen	ww	to appeal to	3	
+frech	bn	cheeky, barefaced, rude, saucy	1	
+frech	bn	naughty	2	
+absichtlich	bw	intentionally	1	
+ausreden	ww	to finish speaking	1	
+ausreden	ww	to talk things out	2	
+ausreden	ww	to make excuses	3	
+durchziehen	ww	to pull	1	
+durchziehen	ww	to pass	2	
+durchziehen	ww	to soak	3	
+ausrauben	ww	to rob, to steal	1	
+Schachtel	zn	small	1	
+Wächter	zn	guard	1	
+teilnehmen	ww	to participate	1	
+aufrichtig	bn	candid	1	
+national	bn	national	1	
+national	bn	nationwide, national	2	
+national	bn	nationalist	3	
+gefälligst	bw	used to sharply reinforce a demand or order	1	
+weswegen	bw	why, for what reason	1	
+weswegen	bw	wherefore, for which	2	
+Baron	zn	baron	1	
+Batterie	zn	battery	1	
+Batterie	zn	row	2	
+Batterie	zn	set of small cages	3	
+Spaziergang	zn	walk	1	
+Spaziergang	zn	walk in the park	2	
+abschließen	ww	to end, to finish or complete	2	
+abschließen	ww	to shut off	3	
+abschließen	ww	to lock	1	
+Kartoffel	zn	potato	1	
+bewusstlos	bn	unconscious	1	
+riskant	bn	risky	1	
+Verspätung	zn	delay, lateness, late arrival	1	
+Existenz	zn	existence	1	
+Existenz	zn	subsistence	2	
+Wohl	zn	good	1	
+verschonen	ww	to spare	1	
+Koma	zn	coma	1	
+Magazin	zn	magazine	1	
+Magazin	zn	warehouse	3	
+Magazin	zn	storage	2	
+Regisseur	zn	director	1	
+hacken	ww	to chop, to hack	1	
+Etage	zn	floor	1	
+Anlass	zn	occasion, event, gathering	1	
+Anlass	zn	cause	2	
+Salz	zn	salt, table salt, sal	1	
+Salz	zn	salt	2	
+Steak	zn	steak	1	
+grob	bn	coarse, rough	1	
+grob	bn	uncouth	2	
+ohnmächtig	bn	unconscious	1	
+ohnmächtig	bn	powerless, helpless	2	
+überwinden	ww	to overcome, to get over	1	
+doof	bn	stupid, dumb	1	
+doof	bn	boring, annoying	2	
+Esel	zn	ass, donkey	1	
+Esel	zn	stupid person	2	
+Esel	zn	stubborn person	3	
+Politiker	zn	politician	1	
+Eimer	zn	bucket, pail	1	
+Eimer	zn	idiot, loser	2	
+Horn	zn	horn	1	
+Horn	zn	cornet	2	
+niedrig	bn	low	1	
+gleichen	ww	to be like	1	
+gleichen	ww	to be alike	2	
+Marke	zn	mark, brand	1	
+Marke	zn	stamp	2	
+live	bw	live	1	
+angeln	ww	to angle, to fish	1	
+angeln	ww	to fish	2	
+Stille	zn	stillness, silence	1	
+Entfernung	zn	distance	1	
+Entfernung	zn	removal	2	
+Akzent	zn	accent	1	
+Hai	zn	shark	1	
+Krawatte	zn	necktie	1	
+gütig	bn	kind	1	
+Coach	zn	coach	1	
+Drohung	zn	threat	1	
+Detektiv	zn	private investigator	1	
+weiter	fw	go on	1	
+weiter	fw	next	2	
+Einrichtung	zn	furnishing, furniture	1	
+Einrichtung	zn	facility, institution	2	
+Wurm	zn	worm	1	
+Wurm	zn	maggot, grub	2	
+Wurm	zn	dragon, lindworm, wyrm	3	
+regieren	ww	to govern	1	
+verwunden	ww	to wound	1	
+Unterwäsche	zn	underwear	1	
+Inneres	zn	inside, interior	1	
+Inneres	zn	bowels, innards	2	
+enorm	bn	enormous	1	
+enorm	bn	very, so	2	
+Ozean	zn	ocean	1	
+September	zn	September	1	
+egoistisch	bn	egoistic	1	
+Nebel	zn	fog, mist, haze	1	
+Nebel	zn	nebula	2	
+lediglich	bw	merely	1	
+verbessern	ww	to improve, to enhance	1	
+verbessern	ww	to improve	3	
+verbessern	ww	to correct	2	
+Unrecht	zn	injustice	1	
+Unrecht	zn	wrongdoing	2	
+exakt	bn	exact	1	
+sichergehen	ww	to make sure	1	
+Angeklagter	zn	defendant	1	
+Entwicklung	zn	development	1	
+Entwicklung	zn	evolution	2	
+unfair	bn	unfair	1	
+Heilmittel	zn	remedy	1	
+ausnutzen	ww	to exploit	1	
+Dosis	zn	dose	1	
+Dosis	zn	shot	2	
+Genosse	zn	comrade	1	
+Genosse	zn	partner in something, mate	2	
+Genosse	zn	member of the SPD	3	OLD
+elend	bn	miserable	1	
+elend	bn	wretched	2	
+elend	bn	sordid	3	
+graben	ww	to dig	1	
+graben	ww	to burrow	2	
+Herzinfarkt	zn	myocardial infarction	1	
+Tropfen	zn	drop	1	
+Brett	zn	board, plank	1	
+Journalist	zn	journalist	1	
+verderben	ww	to ruin	1	
+verderben	ww	to spoil	2	
+absurd	bn	absurd	1	
+Kutsche	zn	carriage, coach	1	
+Kutsche	zn	large automobile	2	
+verlegen	ww	to misplace, to mislay	1	
+verlegen	ww	to reschedule	2	
+verlegen	ww	to lay	3	
+Biene	zn	bee	1	
+Single	zn	single	1	
+zögern	ww	to hesitate	1	
+Hang	zn	slope, hill, hillside	1	
+Hang	zn	inclination	2	
+Testament	zn	will, testament	1	
+Testament	zn	testament	2	
+Wettbewerb	zn	competition	1	
+Knall	zn	bang	1	
+Knall	zn	crack	2	
+Knall	zn	snap, jounce	3	
+Zusammenhang	zn	context	1	
+Zusammenhang	zn	interrelation	2	
+Zusammenhang	zn	coherence, cohesion	3	
+Drama	zn	drama	1	
+Erbe	zn	inheritance	1	
+Erbe	zn	heritage	2	
+schleppen	ww	to carry	1	
+schleppen	ww	to tow	2	
+sämtlich	bn	all	1	
+sämtlich	bn	complete	2	
+begeben	ww	to go	1	
+begeben	ww	to issue	2	
+begeben	ww	to happen	3	OLD
+Datei	zn	file	1	
+Staffel	zn	season	1	
+Staffel	zn	detachment, squadron, echelon	2	
+Bandit	zn	bandit	1	
+sowie	fw	as well as	1	
+sowie	fw	as soon as	2	
+Pater	zn	father	1	
+Vorrat	zn	supply, stock, store, reserve	1	
+eins	fw	one	1	
+eins	fw	one, one o'clock	2	
+beruflich	bw	professionally	1	
+Biest	zn	animal	1	
+Biest	zn	someone who behaves in an antisocial manner	2	
+Zentrum	zn	central point	1	
+Zentrum	zn	focus, core, the main point	2	
+Zentrum	zn	place that dominates and influences its surroundings	3	
+Frucht	zn	fruit	1	
+Frucht	zn	result, effect, fruit	2	
+Frucht	zn	harvest	3	OLD
+Zivilisation	zn	civilisation	1	
+bevorzugen	ww	to favor, to prefer	1	
+letztendlich	bw	eventually	1	
+elektrisch	bn	electric	1	
+wissenschaftlich	bn	scientific	1	
+wissenschaftlich	bn	scholarly, academic	2	
+Gelächter	zn	laughter, laughing	1	
+Gelächter	zn	object of ridicule	2	
+Sorte	zn	sort	1	
+Sorte	zn	sort, kind, type of anything	2	
+Sorte	zn	foreign cash	3	
+Salat	zn	salad	1	
+Salat	zn	lettuce and related leaf vegetables	2	
+zünden	ww	to ignite a fire or any comparable combustion	1	
+zünden	ww	to kindle	2	
+Kredit	zn	credibility	1	
+keiner	fw	no one, nobody	1	
+keiner	fw	none	2	
+keiner	fw	neither	3	
+stattfinden	ww	to take place, to happen	1	
+Juni	zn	June	1	
+Whisky	zn	whisky	1	
+absetzen	ww	to drop off	1	
+absetzen	ww	to set down	2	
+absetzen	ww	to depose, dethrone	3	
+ursprünglich	bn	original, initial, first	1	
+ursprünglich	bn	original	2	
+Nahrung	zn	nourishment, food	1	
+richtig	bw	really	1	
+Tüte	zn	small to medium-sized bag	1	
+Gelände	zn	area, terrain	1	
+Gelände	zn	property, campus, grounds	2	
+Ofen	zn	stove	1	
+Ofen	zn	furnace	2	
+rauben	ww	to rob, to steal	1	
+rauben	ww	to rob, to deprive	2	
+rauben	ww	to take away	3	
+doch	bw	used for emphasis	1	
+doch	bw	after all	2	
+doch	bw	indicates proposal	3	
+vereinbaren	ww	to agree upon	1	
+vereinbaren	ww	to arrange	2	
+vereinbaren	ww	to reconcile	3	
+Kloster	zn	convent, monastery, cloister	1	
+erfordern	ww	to necessitate, to require	1	
+Beschreibung	zn	description	1	
+summen	ww	to buzz	1	
+Gangster	zn	gangster	1	
+Scheibe	zn	slice	2	
+Scheibe	zn	pane	1	
+Scheibe	zn	disc	3	
+Sofa	zn	sofa, couch	1	
+filmen	ww	to film, to shoot	1	
+Blutdruck	zn	blood pressure	1	
+Dankeschön	zn	thanks	1	
+Gen	zn	gene	1	
+Whiskey	zn	whiskey	1	
+Betrieb	zn	operating or running a technical device	1	
+verbreiten	ww	to put about	2	
+verbreiten	ww	to spread, circulate, go around	1	
+verbreiten	ww	to expound	3	
+siegen	ww	to be victorious, to win	1	
+Zwischenzeit	zn	meantime	1	
+verreisen	ww	to take a trip	1	
+vollständig	bw	completely, fully	1	
+Praxis	zn	surgery	1	
+Praxis	zn	practice, experience	2	
+Praxis	zn	practice, praxis	3	
+Vorfahre	zn	ancestor	1	
+einmischen	ww	to interfere, to intervene	1	
+entsprechen	ww	to correspond	1	
+entsprechen	ww	to meet	2	
+geistig	bn	mental	1	
+geistig	bn	intellectual	2	
+geistig	bn	spiritual	3	
+verhalten	bn	restrained, subdued, limited	1	
+Temperatur	zn	temperature	1	
+beurteilen	ww	to form an opinion on, to judge	1	
+gründlich	bw	thoroughly, completely	1	
+Kummer	zn	grief, sorrow	1	
+Kummer	zn	trouble	2	
+hinfahren	ww	to give a ride [auxiliary haben]	2	
+hinfahren	ww	to drive [auxiliary sein]	1	
+hinfahren	ww	to drive away, to drive off	3	
+Kaution	zn	security deposit, damage deposit	1	
+Kaution	zn	bail	2	
+Getränk	zn	drink, beverage	1	
+Möbel	zn	furniture	1	
+Möbel	zn	piece of furniture	2	
+darum	bw	therefore, for that reason	1	
+darum	bw	because!	2	
+darum	bw	around it, around that	3	
+locken	ww	to lure, to entice, to tempt	1	
+locken	ww	to be lured	2	
+Scheune	zn	barn	1	
+Psychiater	zn	psychiatrist	1	
+Villa	zn	villa	1	
+Bargeld	zn	cash	1	
+Fuchs	zn	fox	1	
+Fuchs	zn	clever or cunning person	2	
+Fuchs	zn	redhead	3	
+die	fw	the (feminine, and all plurals)	1	
+mir	fw	me, to me	1	
+mich	fw	me	1	
+dich	fw	you, thee	1	
+dich	fw	yourself, thyself	2	
+dir	fw	you, to you	1	
+dir	fw	yourself, to yourself	2	
+uns	fw	us	1	
+im	fw	in the (in + dem)	1	
+dem	fw	the (masculine and neuter, dative)	1	
+diese	fw	"this"	1	
+diese	fw	"these"	2	
+man	bw	just	1	
+wo	bw	where	1	
+wo	bw	when, that	3	
+wo	bw	somewhere	2	
+etwas	bw	somewhat, slightly	1	
+etwas	bw	little, a bit	2	
+mehr	bw	more	1	
+mehr	bw	no longer	2	
+also	bw	then, thus, so, hence	1	
+bitte	bw	please, if you please	1	
+los	bw	rid of, free of	3	
+los	bw	off	2	
+los	bw	going on	1	
+denn	bw	so, then, ever, but, now	1	
+denn	bw	thus, so	3	
+denn	bw	then, after that, in that case	2	
+ihm	fw	him, to him	1	
+ihm	fw	to it	2	
+zum	fw	to the (zu + dem)	1	
+zum	fw	to a (zu + einem)	2	
+euch	fw	you, yourselves	1	
+okay	bn	OK	1	
+viel	bw	much, a lot	1	
+des	fw	of the (masculine and neuter, genitive)	1	
+nun	bw	now, at this moment	1	
+nun	bw	now, then	2	
+nun	bw	unstressed and expletive	3	
+Tag	zn	day	1	
+Tag	zn	day, daylight	2	
+Tag	zn	day, daylight, light	3	
+zurück	bw	back	1	
+zur	fw	to the (zu + der)	1	
+durch	bw	during	1	
+durch	bw	past	2	
+raus	bw	out, out of there, outta there	1	
+raus	bw	out, out of here, outta here	2	
+Mensch	zn	human, human being, person, man	1	
+ihnen	fw	them, to them	1	
+selbst	bw	even	1	
+ohne	bw	without	1	
+diesen	fw	"this"	1	
+diesen	fw	"these"	2	
+paar	fw	some	1	
+lange	bw	long, for a long time	1	
+lange	bw	in a long time	2	
+verdammt	bn	damned	1	
+gar	bw	at all	1	
+gar	bw	even	2	
+gar	bw	all	3	
+weiter	bw	further, farther, more	2	
+weiter	bw	on	1	
+gleich	bw	in a moment	1	
+gleich	bw	at once	2	
+gleich	bw	alike	3	
+vom	fw	from the, of the (von + dem)	1	
+hin	bw	there, thither	1	
+echt	bn	authentic, genuine, true	2	
+echt	bn	real	1	
+echt	bn	proper	3	
+schnell	bw	quickly	1	
+schnell	bw	again	2	
+weit	bn	wide	2	
+weit	bn	large	3	
+weit	bn	far, distant	1	
+stimmt	fw	correct	1	
+toll	bn	great, nice, wonderful	1	
+genug	bw	enough	1	
+nah	bn	near, close, nearby	1	
+wahr	bn	true, real	1	
+wahr	bn	true, truthful	2	
+fertig	bn	ready for use	3	
+fertig	bn	done	1	
+fertig	bn	finished	2	
+allein	bw	alone	1	
+allein	bw	only	2	
+beim	fw	at the, by the, etc (bei + dem)	1	
+recht	bw	very	1	
+recht	bw	well, right	2	
+recht	bw	exactly	3	
+egal	bw	no matter	1	
+ihrer	fw	of her	1	
+ihrer	fw	of them	2	
+verrückt	bn	crazy, mad	1	
+bereit	bn	ready	1	
+fast	bw	almost	1	
+fast	bw	hardly	2	
+hinter	bw	over	1	
+lang	bw	long, sprawled, stretched	1	
+einen	fw	a, an	1	
+bestimmt	bw	certainly, definitely	1	
+frei	bn	free	1	
+frei	bn	unblocked	3	
+frei	bn	independent	2	
+denen	fw	whom, which, that	1	
+denen	fw	that, him/her	2	
+während	fw	while	1	
+während	fw	whereas, while	2	
+eben	bw	just	1	
+eben	bw	exactly, very	2	
+Rede	zn	speech, address	1	
+Entschuldigung	zn	apology	1	
+Entschuldigung	zn	excuse	2	
+Entschuldigung	zn	note	3	
+Platz	zn	square, plaza, piazza	2	
+Platz	zn	circus	3	
+Platz	zn	space, room	1	
+süß	bn	sweet	1	
+süß	bn	cute	2	
+wen	fw	whom	1	
+Alter	zn	age, old age	1	
+Alter	zn	antiquity	2	
+Alter	zn	epoch, age	3	
+willkommen	bn	welcome	1	
+allem	fw	Dative singular masculine and neutral gender forms of alles	1	
+eine	fw	a, an	1	
+großartig	bn	terrific, superb, etc	1	
+trotzdem	bw	anyhow, nevertheless	1	
+krank	bn	ill, sick	1	
+krank	bn	sick	2	
+krank	bn	very interesting or unusual	3	
+sondern	fw	rather, but	1	
+fest	bn	firm	1	
+fest	bn	of a long-term romantic relationship	2	
+fest	bn	good, proper, big, large	3	
+Mist	zn	manure	2	
+Mist	zn	rubbish, garbage, waste	1	
+still	bn	quiet, silent	1	
+still	bn	without carbonation, flat	2	
+weh	bn	sore, painful	1	OLD
+Verzeihung	zn	forgiveness	1	
+nötig	bw	urgently	1	
+tatsächlich	bw	actually, really, indeed	1	
+verheiratet	bn	married	1	
+Bewegung	zn	motion	2	
+Bewegung	zn	move	3	
+Bewegung	zn	movement	1	
+bekannt	bn	known, familiar	1	
+Augenblick	zn	moment, instant, blink of an eye	1	
+voller	fw	full of	1	
+acht	fw	eight	1	
+wach	bn	awake	1	
+wütend	bn	furious, angry	1	
+verliebt	bn	in love, enamored	1	
+dunkel	bn	dark	1	
+dunkel	bn	deep	2	
+dunkel	bn	vague, faint	3	
+Vorsicht	zn	caution, cautiousness	1	
+normal	bw	ordinarily	1	
+beschäftigt	bn	busy	1	
+beschäftigt	bn	employed	2	
+wert	bn	worth, worthy of	1	
+wert	bn	worthy of	2	
+wert	bn	dear	3	OLD
+Lehrer	zn	teacher	1	
+verflucht	bn	damn, damned	1	
+verflucht	bn	cursed	2	
+gegenüber	bw	on the opposite side	1	
+leer	bn	empty	1	
+Arme	zn	female pauper	1	
+Tote	zn	female cadaver	1	
+Achtung	zn	attention	1	
+Achtung	zn	respect	2	
+Achtung	zn	esteem	3	
+nahe	fw	near	1	
+Respekt	zn	respect, regard, reverence	1	
+nach	bw	Separated form of nach-	1	
+verschieden	bn	different	1	
+verschieden	bn	several, various, miscellaneous	2	
+betrunken	bn	drunk, inebriated	1	
+blau	bn	blue	1	
+blau	bn	drunk	2	
+blau	bn	bruised	3	
+damit	bw	therefore, as a result	1	
+dringend	bn	urgent	1	
+Quatsch	zn	nonsense	1	
+Quatsch	zn	joking, kidding, fun	2	
+Quatsch	zn	chat	3	
+dessen	fw	whose, of which	1	
+dessen	fw	his, its, the latter's	2	
+berühmt	bn	famous	1	
+offenbar	bw	apparently, evidently	1	
+Wahnsinn	zn	insanity, madness	1	
+Heilige	zn	female saint	1	
+kompliziert	bn	complicated, complex	1	
+kompliziert	bn	sophisticated	2	
+anscheinend	bw	apparently	1	
+Tatsache	zn	fact	1	
+längst	bw	long ago, long	1	
+eh	bw	anyway, in any case	1	
+eh	bw	intensifier in suggestive questions	2	
+eh	bw	well, admittedly	3	
+seitdem	bw	since then, since that time	1	
+seitdem	bw	since	2	
+grün	bn	green	1	
+grün	bn	unripe	2	
+grün	bn	inexperienced, young	3	
+rauf	bw	up, up here, upstairs	1	
+rauf	bw	up, up there, upstairs	2	
+abgesehen	bw	except, apart, other	1	
+ausgezeichnet	bn	excellent, outstanding	1	
+ausgezeichnet	bn	awarded, distinguished, honored	2	
+bar	bw	in cash	1	
+bar	bw	pure	2	
+außerhalb	bw	outside, beyond	1	
+außerhalb	bw	outside	2	
+außerhalb	bw	out of town	3	
+eng	bn	narrow, tight	1	
+eng	bn	close	2	
+Fahrer	zn	driver	1	
+fett	bn	fat	1	
+fett	bn	rich, containing a lot of fat	2	
+fett	bn	bold	3	
+ebenso	bw	equally, as much	1	
+ebenso	bw	likewise	2	
+über	bw	over	1	
+doppelt	bn	double	1	
+innerhalb	bw	within, inside	1	
+innerhalb	bw	within, in the space of	2	
+billig	bn	cheap	1	
+billig	bn	appropriate, meet, fair	2	OLD
+frisch	bw	freshly	1	
+frisch	bw	newly	2	
+locker	bw	relaxedly, casually	1	
+locker	bw	loosely	2	
+locker	bw	easily	3	
+Deutsche	zn	female German	1	
+jedoch	bw	however, yet, nevertheless	1	
+Schnauze	zn	snout	1	
+Verdächtige	zn	female suspect	1	
+trotz	fw	in spite of, despite	1	
+Herrgott	zn	God, the Lord	1	
+Herrgott	zn	crucifix	2	
+dicht	bn	thick, tight, dense	1	
+dicht	bn	impermeable	2	
+dicht	bn	closed	3	
+hervorragend	bn	outstanding, superb	1	
+hervorragend	bn	paramount, eminent	2	
+bewaffnet	bn	armed	1	
+bewaffnet	bn	equipped	2	
+wessen	fw	whose, of whom	1	
+wessen	fw	whose, of what	2	
+hell	bn	clear, bright, light	1	
+hell	bn	quick, clever	2	
+hell	bn	great	3	
+begeistert	bn	enthusiastic, thrilled	1	
+begeistert	bn	delighted	2	
+Diener	zn	servant	1	
+nieder	bn	low	1	
+nieder	bn	mean	2	
+nieder	bn	menial	3	
+soviel	bw	so much	1	
+übers	fw	over the, above the (über + das)	1	
+Besitzer	zn	owner	1	
+Gesundheit	zn	health	1	
+bequem	bn	comfortable, convenient	1	
+bequem	bn	relaxed, easy	2	
+Erwachsene	zn	female adult	1	
+beliebt	bn	popular	1	
+beliebt	bn	admired	2	
+Geliebte	zn	female lover	1	
+abgemacht	bn	agreed	1	
+abgemacht	bn	settled	2	
+Spieler	zn	player	1	
+verzweifelt	bw	desperately	1	
+rund	bw	roughly, approximately, about	1	
+rund	bw	around	2	
+Arbeiter	zn	worker	1	
+klar	bn	clear	1	
+befreundet	bn	friendly, friends	1	
+klar	bw	obviously, surely	1	
+Verlobte	zn	female fiancé	1	
+Verwandte	zn	female relative	1	
+ausgerechnet	bw	Used to express irritation	1	
+faul	bn	lazy	1	
+faul	bn	foul, rotten, rancid	2	
+gerecht	bn	just, fair	1	
+Angestellte	zn	female employee	1	
+erschöpft	bn	exhausted	1	
+erschöpft	bn	weary	2	
+Zauberer	zn	magician	1	
+entschlossen	bn	determined, set, resolute	1	
+Überlebende	zn	female survivor	1	
+entgegen	bw	against	1	
+Gewinner	zn	winner	1	
+gleich	bn	same	1	
+gleich	bn	equal	2	
+Kämpfer	zn	fighter	1	
+verwickelt	bn	involved, embroiled	1	
+verwickelt	bn	tangled	2	
+Kleine	zn	female boy	1	
+ansonsten	bw	otherwise	1	
+schnell	bn	quick, fast	1	
+verpflichtet	bn	committed	1	
+Verlierer	zn	loser	1	
+gar	bn	cooked, done	1	
+gar	bn	refined	2	
+grau	bn	grey, gray	1	
+bezaubernd	bn	adorable, enchanting, glamorous	1	
+infiziert	bn	infected	1	

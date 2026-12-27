@@ -59,14 +59,14 @@ let posCode =
     | "adj" -> Some "bn"
     | "adv" -> Some "bw"
     // The Dutch functiewoorden were written by Claude; the German ones come from Wiktionary.
-    | "pron" | "prep" | "conj" | "det" | "article" | "num" | "intj" when german -> Some "fw"
+    | "pron" | "prep" | "conj" | "det" | "article" | "num" | "intj" | "contraction" when german -> Some "fw"
     | _ -> None
 
 /// The Dutch name of a functiewoord's class, as the app shows it.
 let wordClassOf =
     function
     | "pron" | "det" -> "voornaamwoord"
-    | "prep" -> "voorzetsel"
+    | "prep" | "contraction" -> "voorzetsel"
     | "conj" -> "voegwoord"
     | "article" -> "lidwoord"
     | "num" -> "telwoord"
@@ -111,6 +111,37 @@ let shortEtymology (e: string) =
     let dot = e.IndexOf(". ", StringComparison.Ordinal)
     let e = if dot > 0 then e.Substring(0, dot) else e.TrimEnd('.')
     if e.Length > 120 || e.StartsWith "See the etymology" then None else Some e
+
+// ------------------------------------------------------------------ German "forms" that are words
+
+// The German Wiktionary files many ordinary words as forms of others: Lehrer (agent noun of
+// lehren), Freundin (female equivalent of Freund), mir (dative of ich), im (contraction of
+// in + dem). These are words a learner learns on their own.
+let private agentRe = Regex(@"^agent noun of [^:;,]+[:;,]\s*(.+)$")
+let private femaleRe = Regex(@"^female equivalent of (\p{L}+)")
+let private caseName = "(?:nominative|accusative|dative|genitive)"
+let private caseRe = Regex(@"^(" + caseName + "(?:(?:/| and )" + caseName + @")*)(?: [a-z ]+)? of (\p{L}+)[:;]\s*(.+)$")
+let private contractionRe = Regex(@"^contraction of ([\p{L} +]+?)[;:,]\s*(?:literally\s*)?“?([^”]+)")
+
+/// For such a sense: its gloss as a word of its own, and a note to add after cleaning
+/// ("in + dem"). "female:Freund" is filled in later with Freund's own meaning.
+let germanFormGloss (g: string) =
+    let m = agentRe.Match g
+    if m.Success then
+        // "one who teaches, teacher, instructor": the nouns, not the description.
+        let parts = m.Groups.[1].Value.Split(',') |> Array.map _.Trim() |> Array.filter (fun p -> not (p.StartsWith "one who" || p.StartsWith "someone who" || p.StartsWith "a person who"))
+        if parts.Length = 0 then None else Some(String.Join(", ", parts), "")
+    else
+        let f = femaleRe.Match g
+        if f.Success then Some("female:" + f.Groups.[1].Value, "")
+        else
+            let c = caseRe.Match g
+            if c.Success then Some(c.Groups.[3].Value, "")
+            else
+                let k = contractionRe.Match g
+                if k.Success then Some(k.Groups.[2].Value, k.Groups.[1].Value.Trim()) else None
+
+let private formTags = set [ "form-of"; "alt-of"; "abbreviation" ]
 
 // ------------------------------------------------------------------ one entry
 
@@ -158,12 +189,22 @@ let parseEntry (el: JsonElement) : Out option =
             arr el "senses"
             |> List.filter (fun s ->
                 let tags = tagsOf s
-                Set.intersect tags skipSenseTags |> Set.isEmpty && not (arr s "glosses").IsEmpty)
+                let glosses = arr s "glosses"
+                let wordOfItsOwn =
+                    german && not glosses.IsEmpty && (germanFormGloss ((List.last glosses).GetString())).IsSome
+                    && Set.intersect tags (Set.difference skipSenseTags formTags) |> Set.isEmpty
+                (Set.intersect tags skipSenseTags |> Set.isEmpty || wordOfItsOwn) && not glosses.IsEmpty)
 
         let meanings =
             senses
             |> List.choose (fun s ->
-                let gloss = (arr s "glosses" |> List.last).GetString() |> cleanGloss
+                let raw = (arr s "glosses" |> List.last).GetString()
+                let gloss =
+                    match (if german then germanFormGloss raw else None) with
+                    | Some(g, _) when g.StartsWith "female:" -> g
+                    | Some(g, "") -> cleanGloss g
+                    | Some(g, note) -> cleanGloss g + " (" + note + ")"
+                    | None -> cleanGloss raw
 
                 // Glosses that only describe a form ("singular dependent-clause past indicative of
                 // voorafgaan") belong to the other word.
@@ -175,7 +216,8 @@ let parseEntry (el: JsonElement) : Out option =
                         |> List.filter (fun x -> str x "type" <> Some "quotation")
                         |> List.choose (fun x ->
                             match str x "text", str x "english" with
-                            | Some nl, Some en when nl.Length <= 90 && en.Length <= 110 -> Some(nl, en)
+                            // One line each: dialogue across lines ("— No, I can't.") is no example.
+                            | Some nl, Some en when nl.Length <= 90 && en.Length <= 110 && not (nl.Contains '\n' || en.Contains '\n') -> Some(nl, en)
                             | _ -> None)
                         |> List.tryHead
 
@@ -307,7 +349,9 @@ let parseEntry (el: JsonElement) : Out option =
                       firstForm main [ "first-person"; "present"; "plural" ] [ "imperative" ]
                       firstForm main [ "second-person"; "present"; "plural" ] [ "imperative" ]
                       firstForm main [ "first-person"; "preterite"; "singular" ] []
+                      firstForm main [ "second-person"; "preterite"; "singular" ] []
                       firstForm main [ "first-person"; "preterite"; "plural" ] []
+                      firstForm main [ "second-person"; "preterite"; "plural" ] []
                       firstForm main [ "participle"; "past" ] []
                       firstForm main [ "imperative"; "second-person"; "singular" ] []
                       aux ]
@@ -559,7 +603,8 @@ let addSentences (sentences: (string * string)[]) (entries: Out list) =
             match index.TryGetValue(e.W.ToLowerInvariant()) with
             | true, ids ->
                 let taken = HashSet<string>(e.M |> List.map (fun m -> m.[1]))
-                let multi = e.M.Length > 1
+                // translation must always show the meaning.
+                let multi = e.M.Length > 1 || german
 
                 let m =
                     e.M
@@ -633,8 +678,8 @@ let addReview (dir: string) (entries: Out list) =
                         | true, (rank, region) ->
                             ranked <- ranked + 1
                             (match region with
-                             | "BE" | "SR" | "OLD" -> region
-                             | _ -> if pad.[3] = "BE" || pad.[3] = "SR" then pad.[3] else ""),
+                             | "BE" | "SR" | "OLD" | "AT" | "CH" -> region
+                             | _ -> if List.contains pad.[3] [ "BE"; "SR"; "AT"; "CH" ] then pad.[3] else ""),
                             rank
                         | _ -> pad.[3], string (i + 1)
                     let pnl, pen =
@@ -662,6 +707,12 @@ let addJudge (dir: string) (entries: Out list) =
         entries, 0
     else
         let rows = File.ReadLines path |> Seq.skip 1 |> Seq.map (fun l -> l.Split '\t') |> Seq.filter (fun p -> p.Length >= 4) |> List.ofSeq
+        let betterGloss =
+            rows
+            |> List.filter (fun p -> p.[2] = "GLOSS" && p.Length >= 5 && p.[4].Trim() <> "")
+            |> List.groupBy (fun p -> p.[0] + "|" + p.[1])
+            |> List.map (fun (k, ps) -> k, ps |> List.map (fun p -> p.[3], p.[4].Trim()) |> Map.ofList)
+            |> Map.ofList
         let codes = rows |> List.map (fun p -> (p.[0] + "|" + p.[1], p.[2]), p.[3]) |> List.groupBy fst |> List.map (fun (k, v) -> k, v |> List.map snd) |> Map.ofList
         let has w t c = codes.ContainsKey((w + "|" + t, c))
         let types = entries |> List.groupBy _.W |> List.map (fun (w, es) -> w, es.Length) |> Map.ofList
@@ -671,20 +722,43 @@ let addJudge (dir: string) (entries: Out list) =
             entries
             |> List.choose (fun e ->
                 let k = e.W + "|" + e.T
-                if has e.W e.T "NOTNL" || (has e.W e.T "TYPE" && types.[e.W] > 1) then
+                if has e.W e.T "NOTNL" || has e.W e.T "NOTDE" || (has e.W e.T "TYPE" && types.[e.W] > 1) then
                     changed <- changed + 1
                     None
                 else
                     let glosses c = codes.TryFind((k, c)) |> Option.defaultValue []
                     let wrong = set (glosses "WRONG")
-                    let slur = set (glosses "SLUR")
+                    let slur = set (glosses "SLUR" @ glosses "VULGAR")
+                    // GLOSS rows: old gloss, then the better one in a fifth column.
+                    let better = betterGloss.TryFind k |> Option.defaultValue Map.empty
                     let ms =
                         e.M
                         |> List.filter (fun m -> not (slur.Contains m.[0]))
                         |> List.map (fun m -> if wrong.Contains m.[0] && m.Length > 3 then m.[0] :: m.[1] :: m.[2] :: "OLD" :: List.skip 4 m else m)
-                    let a = match glosses "ARTICLE" with | [ x ] when x = "de" || x = "het" -> Some x | _ -> e.A
+                        |> List.map (fun m -> match better.TryFind m.[0] with | Some g -> g :: List.tail m | None -> m)
+                    let a = match glosses "ARTICLE" with | [ x ] when List.contains x [ "de"; "het"; "der"; "die"; "das" ] -> Some x | _ -> e.A
                     if ms <> e.M || a <> e.A then changed <- changed + 1
                     if ms.IsEmpty then None else Some { e with M = ms; A = a })
+
+        // A dropped entry often took the frequency of the real word with the same spelling
+        // (the verb sondern, rare, before the conjunction sondern): that word takes its place.
+        let firstAt = Dictionary<string, int>()
+        let origAt = Dictionary<string, int>()
+        entries
+        |> List.iteri (fun i e ->
+            if not (firstAt.ContainsKey e.W) then firstAt.[e.W] <- i
+            origAt.[e.W + "|" + e.T] <- i)
+        let keptFirst = HashSet<string>()
+
+        let result =
+            result
+            |> List.map (fun e ->
+                let own = float origAt.[e.W + "|" + e.T]
+                // The first kept entry of a spelling moves up to where the spelling first was.
+                let pos = if keptFirst.Add e.W then min own (float firstAt.[e.W] + 0.5) else own
+                pos, e)
+            |> List.sortBy fst
+            |> List.map snd
 
         result, changed
 
@@ -760,6 +834,8 @@ let main argv =
         // Every headword in the dump, and the ones mainly used as function words.
         let allLemmas = HashSet<string>()
         let functionLemmas = HashSet<string>()
+        // German only: das Nein, das Ja are mostly the interjection with a capital.
+        let interjections = HashSet<string>()
         // A recording per word (also for forms such as liep): its path on Wikimedia Commons.
         // Netherlands first, then recordings without a region, Belgian ones last.
         let audioOf = Dictionary<string, int * string>()
@@ -781,7 +857,7 @@ let main argv =
                     | _ -> audioOf.[key] <- (rank, url.Substring commons.Length)
                 | _ -> ()
 
-        let functionPos = set [ "pron"; "article"; "prep"; "conj"; "det"; "num"; "particle"; "postp"; "circumpos"; "contraction"; "prep_phrase" ] |> fun s -> if german then s.Add "intj" else s
+        let functionPos = set [ "pron"; "article"; "prep"; "conj"; "det"; "num"; "particle"; "postp"; "circumpos"; "contraction"; "prep_phrase" ]
 
         while not (isNull line) do
             read <- read + 1
@@ -805,6 +881,7 @@ let main argv =
                     |> List.exists (fun s -> Set.intersect (tagsOf s) skipSenseTags |> Set.isEmpty)
 
                 if functionPos.Contains p && living then functionLemmas.Add w |> ignore
+                if p = "intj" && living then interjections.Add w |> ignore
             | _ -> ()
 
             match parseEntry doc.RootElement with
@@ -889,7 +966,7 @@ let main argv =
                               Pl = (if t = "zn" then opt p.[4] else None)
                               // gloss, example, translation, region (the panel follows in addReview)
                               M = ms |> List.map (fun m -> [ m.[3]; m.[4]; m.[5]; (if m.Length > 8 then m.[8] else "") ])
-                              F = (if (t = "ww" && forms.Length = 8) || (t = "bn" && forms.Length = 3) then forms else [])
+                              F = (if (t = "ww" && forms.Length = (if german then 12 else 8)) || (t = "bn" && forms.Length = (if german then 2 else 3)) then forms else [])
                               Ipa = None
                               Et = None
                               AllForms = w :: (forms @ Option.toList (opt p.[4])) |> List.filter ((<>) "")
@@ -903,6 +980,22 @@ let main argv =
                     | _ -> ()
 
         printfn "added %d words written by Claude" addedNew
+
+        // Freundin: "female equivalent of Freund" becomes "female friend".
+        if german then
+            for KeyValue(k, e) in List.ofSeq (byKey |> Seq.map id) do
+                if e.M |> List.exists (fun m -> m.[0].StartsWith "female:") then
+                    let m =
+                        e.M
+                        |> List.choose (fun m ->
+                            if m.[0].StartsWith "female:" then
+                                match byKey.TryGetValue(m.[0].Substring 7 + "-zn") with
+                                | true, male when not male.M.IsEmpty && not (male.M.Head.[0].StartsWith "female:") ->
+                                    let g = male.M.Head.[0].Split(',').[0].Trim()
+                                    Some("female " + g :: List.tail m)
+                                | _ -> None
+                            else Some m)
+                    if m.IsEmpty then byKey.Remove k |> ignore else byKey.[k] <- { e with M = m }
 
         let entries = List.ofSeq byKey.Values
         let lemmaPos = entries |> List.countBy _.W |> Map.ofList
@@ -968,17 +1061,6 @@ let main argv =
                     | true, n when n >= lemmaFreq e.W -> ()
                     | _ -> formOfOther.[f] <- lemmaFreq e.W
 
-        for v in entries |> List.filter (fun e -> e.T = "ww") do
-            // An infinitive that is also a plural (dingen, fietsen) says nothing about the verb.
-            let total = formsMassRaw v (fun f -> f = v.W && formOfOther.ContainsKey v.W)
-
-            for f in v.AllForms |> List.distinct do
-                if f <> v.W then
-                    let rest = total - lemmaFreq f
-                    match verbMass.TryGetValue f with
-                    | true, n when n >= rest -> ()
-                    | _ -> verbMass.[f] <- rest
-
         // German: a form that belongs to a more common word does not count for this one
         // (hat is haben, not haten; einen is ein, not the verb einen).
         let formsMass (e: Out) (skip: string -> bool) =
@@ -986,6 +1068,17 @@ let main argv =
             else
                 let own = lemmaFreq e.W
                 formsMassRaw e (fun f -> skip f || (f <> e.W && (match formOfOther.TryGetValue f with | true, owner -> owner > own | _ -> false)))
+
+        for v in entries |> List.filter (fun e -> e.T = "ww") do
+            // An infinitive that is also a plural (dingen, fietsen) says nothing about the verb.
+            let total = formsMass v (fun f -> f = v.W && formOfOther.ContainsKey v.W)
+
+            for f in v.AllForms |> List.distinct do
+                if f <> v.W then
+                    let rest = total - lemmaFreq f
+                    match verbMass.TryGetValue f with
+                    | true, n when n >= rest -> ()
+                    | _ -> verbMass.[f] <- rest
 
         // Within one spelling, the entry with the most examples is the main one.
         let examplesOf (e: Out) = e.M |> List.filter (fun m -> m.[1] <> "") |> List.length
@@ -1003,7 +1096,10 @@ let main argv =
             let own = lemmaFreq e.W
             let rest = formsMass e (fun f -> f = e.W || ownForms f)
 
-            if german && e.T = "zn" && functionLemmas.Contains(e.W.ToLowerInvariant()) && caseShare e.W < 0.8 then
+            if Environment.GetEnvironmentVariable "UNOLINGO_DEBUG" = e.W then
+                eprintfn "debug %s/%s own=%d rest=%d function=%b verbMass=%A formOfOther=%A lemmaPos=%d main=%s share=%f" e.W e.T own rest (functionLemmas.Contains e.W) (match verbMass.TryGetValue e.W with | true, m -> Some m | _ -> None) (match formOfOther.TryGetValue e.W with | true, m -> Some m | _ -> None) lemmaPos.[e.W] mainOfLemma.[e.W] (caseShare e.W)
+
+            if german && e.T = "zn" && (functionLemmas.Contains(e.W.ToLowerInvariant()) || interjections.Contains(e.W.ToLowerInvariant())) && caseShare e.W < 0.8 then
                 // das Nein, das Ich: mostly the function word, written with a capital.
                 (own + rest) / 200L
             elif german && e.T = "ww" && germanArticleForms.Contains e.W then
@@ -1011,7 +1107,7 @@ let main argv =
                 (own + rest) / 50L
             elif e.FromNl && nameLemmas.Contains e.W then
                 (own + rest) / 20L
-            elif e.T <> "ww" && e.T <> "fw" && functionLemmas.Contains e.W then
+            elif e.T <> "ww" && e.T <> "fw" && not (german && e.T = "bw") && functionLemmas.Contains e.W then
                 // Mainly a function word (een, in, van): its rare noun/adverb use comes much later.
                 (own + rest) / 200L
             elif e.T = "ww" && formOfOther.ContainsKey e.W then
@@ -1024,6 +1120,8 @@ let main argv =
                 // Mostly seen as a form of a common verb: was (zijn), kan (kunnen).
                 (own + rest) / 50L
             elif e.T <> "ww"
+                 // German pronouns list each other as forms (ich: du, er…): each is a word of its own.
+                 && not (german && e.T = "fw")
                  && (match formOfOther.TryGetValue e.W with
                      | true, owner -> owner > own
                      | _ -> false) then

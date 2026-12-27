@@ -1,0 +1,11 @@
+kind	word	type	a	b	c	d	e	f
+E	die	fw	lidwoord		
+M	die	fw	the (feminine, and all plurals)	Die Frau trinkt einen Kaffee.	The woman is drinking a coffee.	Die Kinder spielen im Garten.	The children are playing in the garden.	
+E	den	fw	lidwoord		
+M	den	fw	the (masculine, accusative)	Ich sehe den Hund im Park.	I see the dog in the park.	Hast du den Schlüssel gefunden?	Have you found the key?	
+E	dem	fw	lidwoord		
+M	dem	fw	the (masculine and neuter, dative)	Ich gebe dem Mann das Buch.	I give the man the book.	Wir sitzen auf dem Sofa.	We are sitting on the sofa.	
+E	des	fw	lidwoord		
+M	des	fw	of the (masculine and neuter, genitive)	Das ist das Auto des Lehrers.	That is the teacher’s car.	Am Ende des Tages war ich müde.	At the end of the day I was tired.	
+E	eine	fw	lidwoord		
+M	eine	fw	a, an (feminine)	Ich habe eine Schwester.	I have a sister.	Sie kauft eine neue Tasche.	She is buying a new bag.	

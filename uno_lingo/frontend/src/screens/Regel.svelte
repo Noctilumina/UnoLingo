@@ -2,10 +2,11 @@
   /** One grammar rule, or with no id the list of all rules. */
   import AppHeader from '../components/AppHeader.svelte'
   import { back, links } from '../lib/router.svelte'
-  import { ruleById, rules } from '../lib/rules'
+  import { guideRule, guideRules } from '../lib/guide'
 
   let { id }: { id: string } = $props()
-  const rule = $derived(id ? ruleById.get(id) : undefined)
+  const rule = $derived(id ? guideRule(id) : undefined)
+  const rules = $derived(guideRules())
 
   const parts = (s: string) => s.split(/(\*\*.+?\*\*)/).filter(Boolean).map((t) => ({ t: t.replace(/\*\*/g, ''), b: t.startsWith('**') }))
 </script>
@@ -41,7 +42,7 @@
       <h2 class="see">Zie ook</h2>
       <div class="chips">
         {#each rule.related as r (r)}
-          {@const other = ruleById.get(r)}
+          {@const other = guideRule(r)}
           {#if other}<a class="chip" href={links.regel(other.id)}>{other.title}</a>{/if}
         {/each}
       </div>

@@ -7,7 +7,7 @@
   import WordTypeTile from '../components/WordTypeTile.svelte'
   import { api, type LemmaRow } from '../lib/api'
   import { links } from '../lib/router.svelte'
-  import { searchRules } from '../lib/rules'
+  import { guideSearch } from '../lib/guide'
 
   const queryKey = 'unolingo.search'
   let query = $state(sessionStorage.getItem(queryKey) ?? '')
@@ -16,7 +16,7 @@
   /** The query the shown results belong to; differs while a search is running. */
   let resultsFor = $state<string | null>(null)
   /** Grammar rules matching the search, shown above the words. */
-  const ruleHits = $derived(searchRules(query))
+  const ruleHits = $derived(guideSearch(query))
   const searching = $derived(query.trim() !== '' && resultsFor !== query.trim())
 
   $effect(() => {

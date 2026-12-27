@@ -3,15 +3,18 @@
    * A question instruction in which grammar terms (verleden tijd, meervoud) can be tapped
    * for a short explanation with an example. **bold** stays bold.
    */
-  import { grammar, type Term } from '../lib/grammar'
-  import { ruleForTerm } from '../lib/rules'
+  import type { Term } from '../lib/grammar'
+  import { guideRuleForTerm, guideTerms } from '../lib/guide'
   import { links } from '../lib/router.svelte'
 
   let { text }: { text: string } = $props()
 
-  const keys = Object.keys(grammar).sort((a, b) => b.length - a.length)
+  // The terms of the language being learned (ich-vorm in Duits, ik-vorm in Nederlands).
+  const grammar = $derived(guideTerms())
   const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-  const pattern = new RegExp(`(\\*\\*.+?\\*\\*|${keys.map(escape).join('|')})`, 'g')
+  const pattern = $derived(
+    new RegExp(`(\\*\\*.+?\\*\\*|${Object.keys(grammar).sort((a, b) => b.length - a.length).map(escape).join('|')})`, 'g'),
+  )
 
   type Part = { text: string; bold: boolean; term: Term | null }
   const parts = $derived(
@@ -29,7 +32,7 @@
 
   function show(e: MouseEvent, term: Term, key: string) {
     const r = (e.currentTarget as HTMLElement).getBoundingClientRect()
-    open = { term, top: r.bottom + 10, rule: ruleForTerm[key] ?? null }
+    open = { term, top: r.bottom + 10, rule: guideRuleForTerm(key) ?? null }
   }
 
   const example = (s: string) => s.split(/(\*\*.+?\*\*)/).map((t) => ({ t: t.replace(/\*\*/g, ''), b: t.startsWith('**') }))

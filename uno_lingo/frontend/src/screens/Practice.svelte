@@ -8,8 +8,7 @@
   import Milestone from '../components/Milestone.svelte'
   import WordTypeTile from '../components/WordTypeTile.svelte'
   import Listen from '../components/Listen.svelte'
-  import { ruleForWord } from '../lib/rules'
-  import { lang } from '../lib/course.svelte'
+  import { guideRuleForWord } from '../lib/guide'
   import LookupText from '../components/LookupText.svelte'
   import GrammarText from '../components/GrammarText.svelte'
   import { cheer } from '../lib/celebrate.svelte'
@@ -857,7 +856,7 @@
         {/if}
         <span class="note">{f.note}</span>
         {#if exercise?.type === 'fw'}
-          {@const rule = lang() === 'nl' ? ruleForWord(exercise.lemma, exercise.chip.split(' · ')[1] ?? null) : null}
+          {@const rule = guideRuleForWord(exercise.lemma, exercise.chip.split(' · ')[1] ?? null)}
           {#if rule}<a class="how" href={links.regel(rule.id)}>Meer uitleg: {rule.title} →</a>{/if}
         {/if}
         {#if f.example}<span class="panel-example"><em><LookupText text={f.example.nl} /></em><span>{f.example.en}</span></span>{/if}

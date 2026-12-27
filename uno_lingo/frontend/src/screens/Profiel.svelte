@@ -202,7 +202,7 @@
     <div class="row">
       <span class="row-main">
         <span class="row-title toggle-title">Toetsenbord van de taal die je leert</span>
-        <span class="row-sub">Typ met een Nederlands toetsenbord met é, ë en ï, in plaats van het toetsenbord van je telefoon. Geldt voor dit toestel.</span>
+        <span class="row-sub">Typ met een Nederlands toetsenbord met é, ë en ï (bij Duits: met ä, ö, ü en ß), in plaats van het toetsenbord van je telefoon. Geldt voor dit toestel.</span>
       </span>
       <button
         role="switch"

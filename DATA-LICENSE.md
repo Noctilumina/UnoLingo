@@ -80,9 +80,12 @@ by the same importer from:
   how often a word is written with a capital (die Zeit, zeit). Licensed under
   [CC BY 2.0 FR](https://creativecommons.org/licenses/by/2.0/fr/).
 * **Pronunciation recordings** on Wikimedia Commons, as for Dutch.
+* **Review by Claude** (Anthropic) of the 3,000 most common German words, in
+  `uno_lingo/backend/UnoLingo.Import/de/`: corrections, meaning order, and example sentences.
+  The German grammar guide (`uno_lingo/frontend/src/lib/rules-de.ts`) was also written by Claude.
 
 Download `kaikki.org-dictionary-German.jsonl.gz` as `data/raw/de/kaikki-de.jsonl.gz`,
 `de_50k.txt` into `data/raw/de/`, and Tatoeba's `deu_sentences.tsv` and `deu-eng_links.tsv` into
 `data/raw/tatoeba/`, then run:
 
-    dotnet run --project uno_lingo/backend/UnoLingo.Import -c Release -- de data/raw/de/kaikki-de.jsonl.gz data/raw/de/de_50k.txt uno_lingo/backend/UnoLingo.Api/seed/dictionary-de.json.gz - data/raw/tatoeba
+    dotnet run --project uno_lingo/backend/UnoLingo.Import -c Release -- de data/raw/de/kaikki-de.jsonl.gz data/raw/de/de_50k.txt uno_lingo/backend/UnoLingo.Api/seed/dictionary-de.json.gz - data/raw/tatoeba uno_lingo/backend/UnoLingo.Import/de/claude-sentences.tsv
