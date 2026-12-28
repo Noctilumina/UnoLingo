@@ -1,5 +1,9 @@
 # Wat is er nieuw
 
+## 0.32.2 – 28 december 2026
+
+- Een zin die alleen een voorbeeld is, heeft nu het label **Voorbeeld**: bij de vraag, na je antwoord en op de woordpagina. Zinnen die de oefening zelf zijn, hebben geen label.
+
 ## 0.32.1 – 28 december 2026
 
 - **Feedback** heeft nu een kruisje om te sluiten en een knop Versturen. Na versturen zie je even "Bedankt! Je feedback is opgeslagen."

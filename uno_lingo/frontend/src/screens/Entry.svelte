@@ -100,7 +100,7 @@
     {/each}
 
     {#if detail.meanings[0]?.exampleNl}
-      <p class="example"><em><LookupText text={detail.meanings[0].exampleNl} /></em><br /><span class="muted">{detail.meanings[0].exampleEn}</span></p>
+      <p class="example"><span class="ex-label">Voorbeeld</span><em><LookupText text={detail.meanings[0].exampleNl} /></em><br /><span class="muted">{detail.meanings[0].exampleEn}</span></p>
     {/if}
 
     <div class="actions">

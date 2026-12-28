@@ -652,9 +652,9 @@
             <h1 class={{ long: exercise.question.length > 22 }}>{exercise.question}</h1>
           {/if}
           {#if exercise.translation}<span class="muted translation">{exercise.translation}</span>{/if}
-          {#if isTyped && exercise.sentence}<p class="sentence"><SentenceText text={exercise.sentence} lookup answer={exercise.lemma} /></p>{/if}
+          {#if isTyped && exercise.sentence}<p class="sentence"><span class="ex-label">Voorbeeld</span><SentenceText text={exercise.sentence} lookup answer={exercise.lemma} /></p>{/if}
           <!-- English to Dutch: the English example shows which meaning is meant. -->
-          {#if exercise.kind === 'choice' && exercise.sentence}<p class="sentence en"><SentenceText text={exercise.sentence} accent={info.color} /></p>{/if}
+          {#if exercise.kind === 'choice' && exercise.sentence}<p class="sentence en"><span class="ex-label">Voorbeeld</span><SentenceText text={exercise.sentence} accent={info.color} /></p>{/if}
         {/if}
       </div>
 
@@ -788,7 +788,7 @@
           <h2 class="shown-title">Het antwoord</h2>
           <span class="a good">{result.answer}</span>
           <span class="note">{result.note}</span>
-          {#if result.example}<span class="panel-example"><em><LookupText text={result.example.nl} /></em><span>{result.example.en}</span></span>{/if}
+          {#if result.example}<span class="panel-example"><span class="ex-label">Voorbeeld</span><em><LookupText text={result.example.nl} /></em><span>{result.example.en}</span></span>{/if}
           <span class="muted small">Dit telt niet als fout. De vraag komt straks nog een keer langs.</span>
         {/if}
         <div class="feedback-actions">
@@ -850,7 +850,7 @@
           {@const rule = guideRuleForWord(exercise.lemma, exercise.chip.split(' · ')[1] ?? null)}
           {#if rule}<a class="how" href={links.regel(rule.id)}>Meer uitleg: {rule.title} →</a>{/if}
         {/if}
-        {#if f.example}<span class="panel-example"><em><LookupText text={f.example.nl} /></em><span>{f.example.en}</span></span>{/if}
+        {#if f.example}<span class="panel-example"><span class="ex-label">Voorbeeld</span><em><LookupText text={f.example.nl} /></em><span>{f.example.en}</span></span>{/if}
 {/snippet}
 
 <style>
@@ -1646,6 +1646,9 @@
   .panel-example span {
     font-size: 13px;
     color: var(--ink-2);
+  }
+  .panel-example .ex-label {
+    margin-bottom: 1px;
   }
   .feedback-actions {
     display: flex;

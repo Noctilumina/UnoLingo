@@ -124,7 +124,7 @@
               <a class="m-title" href={links.entry(entry.row.id)}>{entry.article ? `${entry.article} ${page.lemma} · ` : ''}{m.english}</a>
               {#if regions[m.region]}<span class="region"><span aria-hidden="true">{regions[m.region].flag}</span> Gebruikt in {regions[m.region].name}</span>{/if}
               {#if entry.altArticle}<span class="muted forms">ook goed: {entry.altArticle} {page.lemma}</span>{/if}
-              {#if m.exampleNl}<span class="ex"><em><LookupText text={m.exampleNl} /></em></span>{/if}
+              {#if m.exampleNl}<span class="ex"><span class="ex-label">Voorbeeld</span><em><LookupText text={m.exampleNl} /></em></span>{/if}
               {#if entry.row.forms}<span class="muted forms">{entry.row.forms}</span>{/if}
               {#if entry.row.type === 'fw' && i === 0}
                 {@const rule = guideRuleForWord(page.lemma, entry.wordClass)}
