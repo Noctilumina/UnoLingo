@@ -6,6 +6,7 @@
   import DutchKeyboard from '../components/DutchKeyboard.svelte'
   import Confetti from '../components/Confetti.svelte'
   import Milestone from '../components/Milestone.svelte'
+  import FeedbackSheet from '../components/FeedbackSheet.svelte'
   import WordTypeTile from '../components/WordTypeTile.svelte'
   import Listen from '../components/Listen.svelte'
   import { guideRuleForWord } from '../lib/guide'
@@ -98,7 +99,6 @@
   let flagOpen = $state(false)
   let flagReason = $state('')
   let flagTimer: ReturnType<typeof setTimeout> | undefined
-  let flagField: HTMLTextAreaElement | undefined = $state()
 
   let input: HTMLInputElement | undefined = $state()
 
@@ -433,8 +433,6 @@
     flagId = newId()
     saveFlag()
     flagOpen = true
-    await tick()
-    flagField?.focus()
   }
 
   function onReason() {
@@ -442,10 +440,9 @@
     flagTimer = setTimeout(saveFlag, 600)
   }
 
-  function closeFlag() {
+  function saveFlagNow() {
     clearTimeout(flagTimer)
     saveFlag()
-    flagOpen = false
   }
 
   function typeKey(ch: string) {
@@ -808,13 +805,7 @@
 {#if milestone}<Milestone {...milestone} onclose={() => (milestone = null)} />{/if}
 
 {#if flagOpen && exercise}
-  <!-- Taps outside the panel only close it: nothing underneath is pressed. -->
-  <div class="flag-backdrop" role="presentation" onclick={closeFlag}></div>
-  <section class={['flag-sheet', result ? 'from-top' : 'from-bottom']} aria-label="Feedback">
-    <label class="flag-label" for="flag-reason">Wat klopt er niet, optioneel.</label>
-    <textarea id="flag-reason" bind:this={flagField} bind:value={flagReason} oninput={onReason} rows="3" maxlength="2000"></textarea>
-    <button class="btn-secondary" onclick={closeFlag}>Sluiten</button>
-  </section>
+  <FeedbackSheet bind:reason={flagReason} fromTop={!!result} oninput={onReason} onsave={saveFlagNow} onclose={() => (flagOpen = false)} />
 {/if}
 
 
@@ -982,62 +973,6 @@
   }
   .tool.flagged {
     color: var(--bad);
-  }
-  .flag-backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 50;
-    background: rgba(0, 0, 0, 0.18);
-  }
-  .flag-sheet {
-    position: fixed;
-    left: 50%;
-    z-index: 51;
-    width: 100%;
-    max-width: 560px;
-    transform: translateX(-50%);
-    background: var(--paper);
-    padding: 20px 20px 22px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    box-shadow: 0 0 30px rgba(0, 0, 0, 0.12);
-  }
-  .flag-sheet.from-bottom {
-    bottom: 0;
-    border-radius: 24px 24px 0 0;
-    padding-bottom: calc(22px + env(safe-area-inset-bottom));
-    animation: up 200ms ease-out;
-  }
-  /* The answer panel already sits at the bottom: this one comes from the top. */
-  .flag-sheet.from-top {
-    top: 0;
-    border-radius: 0 0 24px 24px;
-    padding-top: calc(20px + env(safe-area-inset-top));
-    animation: down 200ms ease-out;
-  }
-  .flag-label {
-    font-size: 16px;
-    font-weight: 600;
-  }
-  .flag-sheet textarea {
-    font: 400 16px Sora, sans-serif;
-    padding: 12px 14px;
-    border: 1.5px solid var(--line-strong);
-    border-radius: 14px;
-    resize: vertical;
-    color: var(--ink);
-    background: var(--paper);
-  }
-  .flag-sheet textarea:focus-visible {
-    outline: 2px solid var(--ink);
-    outline-offset: 1px;
-  }
-  @keyframes down {
-    from {
-      transform: translate(-50%, -40px);
-      opacity: 0;
-    }
   }
   .points {
     flex-shrink: 0;

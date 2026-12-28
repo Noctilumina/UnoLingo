@@ -1,5 +1,9 @@
 # Wat is er nieuw
 
+## 0.32.1 – 28 december 2026
+
+- **Feedback** heeft nu een kruisje om te sluiten en een knop Versturen. Na versturen zie je even "Bedankt! Je feedback is opgeslagen."
+
 ## 0.32.0 – 27 december 2026
 
 - **Nu 10.000 Duitse woorden nagekeken** in plaats van 3.000: onzin, namen en Engelse woorden eruit, scheldwoorden en grove betekenissen weg, lidwoorden verbeterd, duidelijkere betekenissen op volgorde van hoe vaak ze voorkomen. Bijna elke betekenis heeft nu een voorbeeldzin en een tweede zin na je antwoord.

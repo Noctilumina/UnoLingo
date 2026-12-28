@@ -4,8 +4,8 @@
    * (optional, saved as you type), the next tap takes the flag back. What was on screen is sent
    * along, so the mistake can be found later in the feedback list.
    */
-  import { tick } from 'svelte'
   import { api } from '../lib/api'
+  import FeedbackSheet from './FeedbackSheet.svelte'
 
   let {
     sessionId,
@@ -26,7 +26,6 @@
   let flagId = $state<string | null>(null)
   let reason = $state('')
   let open = $state(false)
-  let field = $state<HTMLTextAreaElement | null>(null)
   let timer: ReturnType<typeof setTimeout> | undefined
 
   const newId = () => (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`)
@@ -36,7 +35,7 @@
     api.flag(flagId, { sessionId, itemId, entryId, exercise: JSON.stringify(snapshot()), reason: reason.trim() })
   }
 
-  async function toggle() {
+  function toggle() {
     if (flagId) {
       clearTimeout(timer)
       api.unflag(flagId)
@@ -48,14 +47,11 @@
     flagId = newId()
     save()
     open = true
-    await tick()
-    field?.focus()
   }
 
-  function close() {
+  function saveNow() {
     clearTimeout(timer)
     save()
-    open = false
   }
 </script>
 
@@ -65,22 +61,16 @@
 </button>
 
 {#if open}
-  <div class="backdrop" role="presentation" onclick={close}></div>
-  <section class={['sheet', fromTop ? 'from-top' : 'from-bottom']} aria-label="Feedback">
-    <label class="label" for="feedback-reason">Wat klopt er niet, optioneel.</label>
-    <textarea
-      id="feedback-reason"
-      bind:this={field}
-      bind:value={reason}
-      oninput={() => {
-        clearTimeout(timer)
-        timer = setTimeout(save, 600)
-      }}
-      rows="3"
-      maxlength="2000"
-    ></textarea>
-    <button class="btn-secondary" onclick={close}>Sluiten</button>
-  </section>
+  <FeedbackSheet
+    bind:reason
+    {fromTop}
+    oninput={() => {
+      clearTimeout(timer)
+      timer = setTimeout(save, 600)
+    }}
+    onsave={saveNow}
+    onclose={() => (open = false)}
+  />
 {/if}
 
 <style>
@@ -108,49 +98,5 @@
   }
   .tool.flagged {
     color: var(--bad);
-  }
-  .backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 50;
-    background: rgba(0, 0, 0, 0.18);
-  }
-  .sheet {
-    position: fixed;
-    left: 50%;
-    z-index: 51;
-    width: 100%;
-    max-width: 560px;
-    transform: translateX(-50%);
-    background: var(--paper);
-    padding: 20px 20px 22px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    box-shadow: 0 0 30px rgba(0, 0, 0, 0.12);
-    box-sizing: border-box;
-  }
-  .sheet.from-bottom {
-    bottom: 0;
-    border-radius: 24px 24px 0 0;
-    padding-bottom: calc(22px + env(safe-area-inset-bottom));
-  }
-  .sheet.from-top {
-    top: 0;
-    border-radius: 0 0 24px 24px;
-    padding-top: calc(20px + env(safe-area-inset-top));
-  }
-  .label {
-    font-size: 16px;
-    font-weight: 600;
-  }
-  textarea {
-    font: 400 16px Sora, sans-serif;
-    padding: 12px 14px;
-    border: 1.5px solid var(--line-strong);
-    border-radius: 14px;
-    resize: vertical;
-    color: var(--ink);
-    background: var(--paper);
   }
 </style>
