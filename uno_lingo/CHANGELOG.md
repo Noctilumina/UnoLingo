@@ -1,5 +1,9 @@
 # Wat is er nieuw
 
+## 0.33.1 – 29 december 2026
+
+- Kortere opdracht bij een zin: "Wat betekent **gaan** in deze zin? Typ de Engelse betekenis van dit woord."
+
 ## 0.33.0 – 29 december 2026
 
 - **Vervoegen gaat per tijd.** Je vult de hele tegenwoordige of verleden tijd in op één kaart. Personen met dezelfde vorm staan samen, zoals wij · jullie · zij. Elke rij telt apart: een fout in één rij kost de andere rijen niets.

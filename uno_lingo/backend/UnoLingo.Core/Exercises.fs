@@ -430,7 +430,7 @@ let create (dict: Dictionary) (settings: Settings) (reps: int) (now: int64) (ite
                     { blank with
                         Kind = Typing
                         Direction = NlToEn
-                        Instruction = "Wat betekent **" + e.Lemma + "** in deze zin? Typ de Engelse betekenis van dit woord, niet de hele zin."
+                        Instruction = "Wat betekent **" + e.Lemma + "** in deze zin? Typ de Engelse betekenis van dit woord."
                         Question = Entry.display e
                         Sentence = Some marked }
             else
