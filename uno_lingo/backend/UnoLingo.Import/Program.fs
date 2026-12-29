@@ -728,7 +728,8 @@ let addJudge (dir: string) (entries: Out list) =
                 else
                     let glosses c = codes.TryFind((k, c)) |> Option.defaultValue []
                     let wrong = set (glosses "WRONG")
-                    let slur = set (glosses "SLUR" @ glosses "VULGAR")
+                    // VULGAR keeps the meaning (it only gets no sentences); SLUR removes it.
+                    let slur = set (glosses "SLUR")
                     // GLOSS rows: old gloss, then the better one in a fifth column.
                     let better = betterGloss.TryFind k |> Option.defaultValue Map.empty
                     let ms =

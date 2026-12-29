@@ -1,5 +1,9 @@
 # Wat is er nieuw
 
+## 0.34.1 – 29 december 2026
+
+- Het Nederlandse woordenboek is opnieuw opgebouwd met de nieuwste importregels: nettere betekenissen, zes woorden erbij en een betere volgorde (geheim, graf en mee komen eerder). Je voortgang blijft gewoon staan.
+
 ## 0.34.0 – 29 december 2026
 
 - **Korte antwoorden.** Elke betekenis van de 10.000 meest gebruikte Nederlandse en Duitse woorden heeft nu een kort antwoord van één of twee woorden, zoals "trunk" voor kofferbak. Dat antwoord vraagt en controleert de app. De volledige uitleg blijft op de woordpagina.

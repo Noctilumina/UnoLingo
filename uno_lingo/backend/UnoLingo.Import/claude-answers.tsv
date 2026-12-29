@@ -54,7 +54,7 @@ worden	ww	to become	to become	1
 worden	ww	Used to form the imperfect tense of the passive voice	to be	2	
 komen	ww	to come	to come	1	
 komen	ww	to happen	to happen	2	
-komen	ww	to become	to become	3	OLD
+komen	ww	to become	to become	3	
 waar	bw	where, in which place	where	1	
 waar	bw	where, the place that	where	2	
 waar	bw	what, which thing	what	3	OLD
@@ -115,6 +115,7 @@ terug	bw	back	back	2
 terug	bw	back, in return	back	3	
 oké	bn	okay	okay	1	
 oké	bn	good	fine	2	
+mee	bw	along, together	along	1	
 niets	fw	nothing	nothing	1	
 iemand	fw	someone, anyone	someone	1	
 mens	zn	human	human	1	
@@ -289,7 +290,7 @@ steeds	bw	always	always	2
 steeds	bw	increasingly	increasingly	1	
 geweldig	bn	tremendous, enormous	tremendous	2	OLD
 geweldig	bn	awesome, wonderful	wonderful	1	
-hallo	zn	A quick and friendly greeting	hello	1	
+hallo	zn	quick and friendly greeting	hello	1	
 achter	fw	behind, at the back of	behind	1	
 helemaal	bw	completely	completely	1	
 helemaal	bw	all the way, the whole way	all the way	2	
@@ -322,7 +323,7 @@ bang	bn	fearful	scared	2
 bang	bn	anxious	anxious	3	
 zoeken	ww	to search	to search	2	
 zoeken	ww	to look for, to seek	to look for	1	
-lopen	ww	to run	to run	3	OLD
+lopen	ww	to run	to run	3	
 lopen	ww	to walk	to walk	1	
 lopen	ww	to walk in general	to walk	2	
 vallen	ww	to fall, to tumble	to fall	1	
@@ -385,7 +386,7 @@ pakken	ww	to grab, to take	to grab	1
 pakken	ww	to get, to fetch	to get	2	
 pakken	ww	to pack, to compact	to pack	3	
 precies	bw	exactly, precisely	exactly	1	
-precies	bw	seemingly	seemingly	2	OLD
+precies	bw	seemingly	seemingly	2	
 ontmoeten	ww	to meet	to meet	1	
 ontmoeten	ww	to encounter, come across	to encounter	2	
 hoeven	ww	to be necessary	to be necessary	2	
@@ -613,7 +614,7 @@ lukken	ww	to succeed, to work, to go right	to succeed	1
 lukken	ww	to manage to	to manage	2	
 baas	zn	boss, chief, superior	boss	1	
 baas	zn	employer, manager	employer	2	
-baas	zn	strong or tough guy	champ	3	OLD
+baas	zn	strong or tough guy	champ	3	
 moord	zn	murder	murder	1	
 vechten	ww	to fight	to fight	1	
 aardig	bn	friendly, nice	nice	1	
@@ -645,7 +646,7 @@ stelen	ww	to steal	to steal	1
 team	zn	team	team	1	
 verlaten	ww	to leave	to leave	1	
 verlaten	ww	to abandon	to abandon	2	
-verlaten	ww	to count on, rely on something)	to rely on	3	OLD
+verlaten	ww	to count on, rely on something	to rely on	3	OLD
 verkopen	ww	to sell	to sell	1	
 verkopen	ww	to hit someone	to hit	3	OLD
 verkopen	ww	to make something believable	to sell	2	
@@ -674,13 +675,13 @@ gooien	ww	to throw	to throw	1
 erop	bw	following, next	after	1	
 vaak	bw	often	often	1	
 klootzak	zn	bawbag	bastard	1	
-baan	zn	road, way, path	road	3	OLD
+baan	zn	road, way, path	road	3	
 baan	zn	track, lane	track	2	
 baan	zn	job, professional occupation	job	1	
 verdienen	ww	to earn	to earn	1	
 verdienen	ww	to deserve	to deserve	2	
 hond	zn	dog	dog	1	
-hond	zn	A derogatory term for a human	dog	2	OLD
+hond	zn	derogatory term for a human	dog	2	OLD
 neer	bw	down, downwards	down	1	
 buurt	zn	neighborhood, part of town	neighborhood	1	
 buurt	zn	vicinity, proximity	area	2	
@@ -936,6 +937,7 @@ voet	zn	imperial foot	foot	3	OLD
 paard	zn	horse	horse	1	
 paard	zn	knight	knight	2	
 paard	zn	pommel horse	pommel horse	3	OLD
+geheim	bn	secret	secret	1	
 afspraak	zn	arrangement	agreement	2	
 afspraak	zn	appointment, date	appointment	1	
 diep	bn	deep, down low	deep	1	
@@ -1767,6 +1769,7 @@ detective	zn	work of detective fiction	crime novel	2
 edelachtbare	zn	honourable one, Your Honour	Your Honour	1	
 heilige	zn	holy man or woman	saint	1	
 uitnodigen	ww	to invite	to invite	1	
+amerikaan	zn	American (person)	American	1	
 klas	zn	school class	class	1	
 klas	zn	classroom	classroom	2	
 klas	zn	travel class	travel class	3	OLD
@@ -1875,7 +1878,7 @@ verband	zn	link or relation	connection	1
 taxi	zn	taxi	taxi	1	
 chef	zn	boss, chief, head, leader	boss	1	
 chef	zn	culinary chef, a head cook	chef	2	
-chef	zn	A form of address to a working-class man	mate	3	OLD
+chef	zn	form of address to a working-class man	mate	3	
 locatie	zn	location	location	1	
 dubbel	bn	double, twofold	double	1	
 dubbel	bn	ambivalent	mixed	2	
@@ -1951,7 +1954,6 @@ huid	zn	hide	hide	2
 huid	zn	hull of a ship or aircraft	hull	3	OLD
 verspreiden	ww	to spread around	to spread	1	
 oplossing	zn	solution	solution	1	
-mee	bw	along, together	along	1	
 afdeling	zn	department, branch	department	1	
 afdeling	zn	section, part	section	2	
 veld	zn	field, open country	field	1	
@@ -1959,7 +1961,7 @@ veld	zn	agricultural field	field	2	OLD
 veld	zn	patch of grass and/or other small plants	patch	3	OLD
 koffer	zn	suitcase	suitcase	1	
 koffer	zn	luggage compartment in a small vehicle	boot	2	OLD
-koffer	zn	trunk	trunk	3	OLD
+koffer	zn	trunk	trunk	3	
 blik	zn	glance	glance	1	
 blik	zn	manner of looking	look	2	
 kast	zn	cupboard, closet, wardrobe	cupboard	1	
@@ -1990,7 +1992,7 @@ boeken	ww	to book, to reserve	to book	1
 boeken	ww	to book, to register, to record	to record	2	OLD
 boeken	ww	to achieve	to achieve	3	
 bord	zn	plate, dish	plate	1	
-bord	zn	plank	board	3	
+bord	zn	plank, board	board	3	
 bord	zn	sign	sign	2	
 beveiliging	zn	protection, security	security	1	
 ademen	ww	to breathe	to breathe	1	
@@ -2284,7 +2286,7 @@ dodelijk	bn	deadly, lethal, mortal, fatal	deadly	1
 filmen	ww	to film	to film	1	
 daad	zn	deed, act, action	deed	1	
 invloed	zn	influence	influence	1	
-internet	zn	Internet	internet	1	
+internet	zn	Internet	Internet	1	
 vloer	zn	floor	floor	1	
 vloer	zn	any ground, surface	ground	2	OLD
 vloer	zn	bottom, lowest level	bottom	3	
@@ -2328,6 +2330,7 @@ bek	zn	human mouth	trap	2
 job	zn	job	job	1	
 dapper	bn	brave, courageous	brave	1	
 oceaan	zn	ocean	ocean	1	
+kanker	zn	cancer	cancer	1	
 uitschakelen	ww	to switch off	to switch off	1	
 uitschakelen	ww	to disable, to eliminate	to eliminate	2	
 blazen	ww	to blow	to blow	1	
@@ -2403,7 +2406,7 @@ zenden	ww	to transmit, to emit	to transmit	2
 zaterdag	zn	Saturday	Saturday	1	
 high	bn	high	high	1	
 verstaan	ww	to understand, to hear clearly	to understand	1	
-verstaan	ww	to understand, to comprehend	to comprehend	2	OLD
+verstaan	ww	to understand, to comprehend	to comprehend	2	
 uitvoeren	ww	to execute, carry out	to carry out	1	
 uitvoeren	ww	to output	to output	3	OLD
 uitvoeren	ww	to export	to export	2	
@@ -2452,7 +2455,8 @@ terrorist	zn	terrorist	terrorist	1
 ontmoeting	zn	meeting	meeting	1	
 overwegen	ww	to consider	to consider	1	
 horloge	zn	watch	watch	1	
-horloge	zn	any timepiece	timepiece	2	OLD
+horloge	zn	any timepiece	timepiece	2	
+graf	zn	grave	grave	1	
 verdediging	zn	defense, defence	defense	1	
 even	bn	even, opposite of odd	even	1	
 gevoelig	bn	sensitive	sensitive	1	
@@ -2540,7 +2544,7 @@ hemelsnaam	zn	only used in in hemelsnaam	on earth	1
 vliegveld	zn	airfield	airfield	2	
 vliegveld	zn	airport	airport	1	
 markt	zn	physical market place	market	1	
-markt	zn	The whole of trade	market	2	
+markt	zn	whole of trade	market	2	
 touw	zn	rope	rope	1	
 touw	zn	string	string	2	
 emotioneel	bn	emotional, sentimental	emotional	1	
@@ -2574,14 +2578,14 @@ cheque	zn	voucher	voucher	2
 wc	zn	toilet	toilet	1	
 wc	zn	water closet	toilet	2	
 spiegel	zn	mirror	mirror	1	
-spiegel	zn	mirror picture of another)	mirror	2	
-spiegel	zn	stern of a ship	stern	3	OLD
+spiegel	zn	stern of a ship	mirror	2	
+spiegel	zn	level	stern	3	OLD
 ernaar	fw	to it, at it, for it	to it	1	
 document	zn	document	document	1	
 universum	zn	universe	universe	1	
 morgenochtend	bw	tomorrow morning	tomorrow morning	1	
 geur	zn	scent, smell, odour, odor	smell	1	
-geur	zn	An appearance	whiff	2	OLD
+geur	zn	appearance	whiff	2	OLD
 opereren	ww	to operate	to operate	1	
 tong	zn	tongue	tongue	1	
 vanmiddag	bw	this afternoon	this afternoon	1	
@@ -2653,9 +2657,9 @@ miljard	zn	billion, a milliard, 10⁹	billion	1
 vriendschap	zn	friendship	friendship	1	
 overval	zn	robbery, hold-up	robbery	1	
 twijfelen	ww	to doubt	to doubt	1	
-verdrinken	ww	to drown die of suffocation while submerged)	to drown	1	
-verdrinken	ww	to drown	to drown	2	
-verdrinken	ww	to drown, drown out	to drown	3	
+verdrinken	ww	to drown	to drown	1	
+verdrinken	ww	to drown, drown out	to drown, drown out	2	
+verdrinken	ww	to spend on drinking alcoholic drinks	to drown	3	
 raket	zn	rocket, missile	rocket	1	
 raket	zn	firework	rocket	2	
 raket	zn	type of ice cream in the shape of a rocket	rocket lolly	3	OLD
@@ -2911,7 +2915,7 @@ knippen	ww	to cut	to cut	2
 knippen	ww	to snap one's fingers	to snap	3	
 ontwerpen	ww	to design	to design	1	
 onbekende	zn	stranger	stranger	1	
-onbekende	zn	The unknown	unknown	2	
+onbekende	zn	unknown	unknown	2	
 jeetje	fw	gosh, wow	gosh	1	
 noch	fw	nor, neither...nor	nor	1	
 tekst	zn	text	text	1	
@@ -3047,7 +3051,7 @@ house	zn	house music, house	house	1
 dan	bw	then, at that time	then	1	
 dan	bw	then, after that	then	2	
 dan	bw	then, in that case	then	3	
-innemen	ww	to take, swallow food and drink)	to take	1	
+innemen	ww	to take, swallow	to take	1	
 innemen	ww	to confiscate	to confiscate	2	
 innemen	ww	to take	to take	3	
 lelijk	bw	badly	badly	1	
@@ -3268,6 +3272,7 @@ marinier	zn	marine	marine	1
 gewoonte	zn	wont, habit, custom	habit	1	
 gewoonte	zn	custom, tradition	custom	2	
 therapie	zn	therapy	therapy	1	
+gewelddadig	bn	violent	violent	1	
 luizen	ww	to pick the lice	to delouse	1	
 bewonderen	ww	to admire	to admire	1	
 succesvol	bn	successful	successful	1	
@@ -3347,7 +3352,7 @@ houding	zn	attitude	attitude	2
 houding	zn	stance	stance	3	
 houding	zn	posture, pose	posture	1	
 misdrijf	zn	felony	crime	1	
-misdrijf	zn	crime	crime	2	OLD
+misdrijf	zn	crime	crime	2	
 gras	zn	grass	grass	1	
 toren	zn	tower	tower	1	
 toren	zn	rook	rook	2	
@@ -3365,7 +3370,7 @@ oefening	zn	practice	practice	2
 oefening	zn	exercise	exercise	1	
 zit	zn	act of sitting	sit	2	
 zit	zn	seat	seat	1	
-zit	zn	seat in a legislative or regulatory group	seat	3	OLD
+zit	zn	seat in a legislative or regulatory group	seat	3	
 grootvader	zn	grandfather	grandfather	1	
 woning	zn	house	house	1	
 zekerheid	zn	certainty	certainty	1	
@@ -3442,7 +3447,7 @@ bloot	bn	unprotected, uncovered	exposed	2
 bloot	bn	unaided	naked	3	OLD
 psychiater	zn	psychiatrist	psychiatrist	1	
 appel	zn	apple	apple	1	
-appel	zn	wax apple	wax apple	2	OLD
+appel	zn	wax apple	wax apple	2	
 internationaal	bn	international	international	1	
 dalen	ww	to descend	to descend	2	
 dalen	ww	to decrease, to drop	to drop	1	
@@ -3688,7 +3693,7 @@ portemonnee	zn	purse, coin purse	purse	2
 klasse	bn	Of high quality	great	1	
 toespraak	zn	speech, an address	speech	1	
 college	zn	collegial board	board	2	
-college	zn	secondary school	high school	3	OLD
+college	zn	secondary school	high school	3	
 college	zn	academic lecture, class	lecture	1	
 communicatie	zn	communication	communication	1	
 onbekend	bn	unknown	unknown	1	
@@ -3902,9 +3907,9 @@ lust	zn	pleasure, joy	pleasure	2
 tevoorschijn	bw	visible, at sight	into view	1	
 winkelen	ww	to shop, to go shopping	to shop	1	
 zegenen	ww	to bless	to bless	1	
+ras	zn	race, breed	breed	1	
 fortuin	zn	luck	luck	2	OLD
 fortuin	zn	fortune	fortune	1	
-amerikaan	zn	American (person)	American	1	
 levenslang	bn	lifelong	lifelong	1	
 opzet	zn	design, plan	plan	1	
 blok	zn	block	block	1	
@@ -4073,7 +4078,7 @@ gebruikelijk	bn	usual	usual	1
 gebruikelijk	bn	customary	customary	2	
 maling	zn	direction towards which	direction	1	OLD
 wade	zn	popliteus	knee hollow	1	OLD
-das	zn	A badger	badger	1	
+das	zn	badger	badger	1	
 das	zn	Eurasian badger	badger	2	
 strategie	zn	strategy	strategy	1	
 chocolade	zn	chocolate	chocolate	1	
@@ -4238,8 +4243,7 @@ chip	zn	chip	chip	1
 moordwapen	zn	murder weapon	murder weapon	1	
 secretaresse	zn	secretary	secretary	1	
 corrupt	bn	corrupt	corrupt	1	
-corrupt	bn	corrupt errors)	corrupt	2	OLD
-corrupt	bn	deprave, morally corrupt	corrupt	3	
+corrupt	bn	deprave, morally corrupt	depraved	2	
 kwartier	zn	quarter of an hour	quarter hour	1	
 kwartier	zn	quarter at person's disposal to live in	quarters	2	OLD
 kwartier	zn	neighborhood	quarter	3	OLD
@@ -4310,7 +4314,7 @@ uitzondering	zn	exception	exception	1
 riskant	bn	risky, daring	risky	1	
 district	zn	district	district	1	
 adviseur	zn	adviser	adviser	1	
-adviseur	zn	hierarchical rank and title in certain administrations	adviser	2	OLD
+adviseur	zn	hierarchical rank and title in certain administrations	adviser	2	
 pijl	zn	arrow, projectile	arrow	1	
 pijl	zn	arrow, indicator	arrow	2	
 toestel	zn	device, appliance	device	1	
@@ -4359,6 +4363,7 @@ inzet	zn	commitment, effort	effort	1
 inzet	zn	bet, stake	stake	2	
 inzet	zn	cue	cue	3	OLD
 automatisch	bn	automatic	automatic	1	
+pet	zn	cap	cap	1	
 uitpraten	ww	to finish talking	to finish talking	1	
 uitpraten	ww	to talk out	to talk out	2	
 salaris	zn	salary	salary	1	
@@ -4537,8 +4542,8 @@ plots	bw	suddenly	suddenly	1
 coördinaten	zn	personal data	contact details	1	
 beleid	zn	policy	policy	1	
 beleid	zn	care, circumspection	care	2	OLD
-eend	zn	A duck	duck	1	
-eend	zn	A Citroën 2CV car	2CV	2	OLD
+eend	zn	duck	duck	1	
+eend	zn	Citroën 2CV car	2CV	2	OLD
 apparatuur	zn	equipment, esp. a set of devices	equipment	1	
 vermelden	ww	to mention, to note	to mention	1	
 neerleggen	ww	to lay down	to put down	1	
@@ -4704,6 +4709,7 @@ uitsluiten	ww	to preclude	to rule out	2
 loven	ww	to praise	to praise	1	
 gillen	ww	to yell, scream	to scream	1	
 doordat	fw	because, due to the fact that	because	1	
+gangster	zn	gangster	gangster	1	
 uitstellen	ww	to postpone, defer, delay	to postpone	1	
 spoken	ww	to haunt	to haunt	1	
 spoken	ww	to be stormy and wild	to storm	2	OLD
@@ -5562,7 +5568,7 @@ gemiddelde	zn	average, mean	average	1
 pret	zn	fun	fun	1	
 zuiveren	ww	to cleanse, purify	to purify	1	
 re	zn	re	re	1	
-re	zn	d	D	2	
+re	zn	d	d	2	
 dutje	zn	nap, a doze, a light sleep	nap	1	
 onderbroek	zn	pair of undershorts	underpants	1	
 ziezo	fw	there we go, that's done	there we go	1	
@@ -5773,6 +5779,7 @@ vertraging	zn	deceleration	deceleration	2	OLD
 beroerte	zn	fit, stroke or seizure	stroke	1	
 valstrik	zn	snare	snare	2	
 valstrik	zn	any kind of trap or ploy made to deceive	trap	1	
+italiaan	zn	Italian (person)	Italian	1	
 subtiel	bn	subtle	subtle	1	
 verlagen	ww	to lower	to lower	1	
 verlagen	ww	to debase oneself	to stoop	2	
@@ -5853,7 +5860,7 @@ opvangen	ww	to catch	to catch	1
 ballet	zn	ballet	ballet	1	
 hypotheek	zn	mortgage	mortgage	1	
 ambtenaar	zn	civil servant	civil servant	1	
-villa	zn	mansion expensive	villa	1	
+villa	zn	mansion	villa	1	
 oprotten	ww	to fuck off	to fuck off	1	
 profeet	zn	prophet	prophet	1	
 profeet	zn	soothsayer	soothsayer	2	OLD
@@ -6081,7 +6088,7 @@ cruciaal	bn	crucial, vital, pivotal	crucial	1
 infuus	zn	IV	drip	1	
 terugkrijgen	ww	to get back, recover	to get back	1	
 excellentie	zn	excellence, greatness	excellence	2	
-excellentie	zn	A formal title of address used for certain dignitaries	excellency	1	
+excellentie	zn	formal title of address used for certain dignitaries	excellency	1	
 ermee	fw	with it, with that	with it	1	
 inhalen	ww	to fetch, bring in	to bring in	3	
 inhalen	ww	to catch up	to catch up	2	
@@ -6099,7 +6106,7 @@ behulpzaam	bn	helpful	helpful	1
 hoogtepunt	zn	high point, acme, climax	high point	1	
 stunt	zn	stunt	stunt	1	
 hoofdstad	zn	capital city	capital	1	
-hoofdstad	zn	The EU-member states	capital	2	OLD
+hoofdstad	zn	EU-member states	capital	2	OLD
 kneuzing	zn	bruise	bruise	1	
 stijve	zn	stiffy	erection	1	
 terugbetalen	ww	to repay, refund a sum	to repay	1	
@@ -6469,9 +6476,11 @@ verwijzen	ww	to refer	to refer	1
 contacteren	ww	to contact	to contact	1	
 hetero	zn	heterosexual, a hetero	straight	1	
 vergeving	zn	forgiveness	forgiveness	1	
+overweg	zn	level crossing	level crossing	1	
 schaar	zn	pair of scissors	scissors	1	
 schaar	zn	claw	claw	2	
 zorgvuldig	bn	careful, meticulous	careful	1	
+turk	zn	Turk, Turkish person	Turk	1	
 gister	bw	yesterday, yester	yesterday	1	
 vrijdagavond	bw	Friday evening	Friday evening	1	
 somber	bn	somber, sombre	gloomy	1	
@@ -6642,6 +6651,7 @@ bijdrage	zn	contribution	contribution	1
 cape	zn	cape	cape	1	
 moetje	zn	shotgun wedding	shotgun wedding	1	
 moetje	zn	must	must	2	
+onrecht	zn	injustice	injustice	1	
 sportschool	zn	gym	gym	1	
 oogst	zn	harvest	harvest	1	
 gin	zn	gin	gin	1	
@@ -6998,6 +7008,7 @@ peloton	zn	peloton	peloton	1
 stimuleren	ww	to stimulate	to stimulate	1	
 stimuleren	ww	to encourage	to encourage	2	
 stimuleren	ww	to promote	to promote	3	
+ier	zn	Irishman	Irishman	1	
 mollen	ww	to wreck, to destroy	to wreck	1	
 vastbesloten	bn	determined, intent, resolved	determined	1	
 veilig	bn	safe	safe	1	
@@ -7160,7 +7171,7 @@ auteur	zn	author	author	1
 auteur	zn	composer	composer	2	OLD
 loodgieter	zn	plumber	plumber	1	
 republikein	zn	someone who favours a republic as a form of government	republican	2	
-republikein	zn	A member of the Republican Party of the United States	Republican	1	
+republikein	zn	member of the Republican Party of the United States	Republican	1	
 bataljon	zn	battalion	battalion	1	
 krat	zn	crate	crate	1	
 wettelijk	bw	legally	legally	1	
@@ -7282,7 +7293,7 @@ onduidelijk	bn	vague, hazy	vague	2
 wei	zn	product obtained from milk	whey	1	
 trouwring	zn	wedding ring	wedding ring	1	
 meeslepen	ww	to drag along, to sweep away, to captivate	to drag along	1	
-innen	ww	to cash for money)	to cash	2	
+innen	ww	to cash	to cash	2	
 innen	ww	to collect	to collect	1	
 literatuur	zn	literature	literature	1	
 oprit	zn	driveway	driveway	1	
@@ -7387,7 +7398,7 @@ aanspreken	ww	to appeal to, to be appealing to	to appeal to	2
 uitproberen	ww	to try out	to try out	1	
 behulp	zn	help, aid	help	1	
 gokker	zn	gambler	gambler	1	
-griek	zn	greek	Greek	1	
+griek	zn	greek	greek	1	
 departement	zn	department (of government)	department	1	
 uitbarsting	zn	eruption, outburst	eruption	1	
 snuffelen	ww	to snuffle	to sniff	2	
@@ -7423,7 +7434,7 @@ chantage	zn	blackmail	blackmail	1
 streven	ww	to strive	to strive	1	
 uitkomst	zn	outcome, a result	outcome	1	
 uitkomst	zn	solution or relief	relief	2	
-voorrecht	zn	privilege others do not have)	privilege	1	
+voorrecht	zn	privilege	privilege	1	
 aanstaande	zn	fiancé, fiancée	fiancé	1	
 spannen	ww	to strain, to put tension on	to strain	2	
 spannen	ww	to stretch	to stretch	1	
@@ -7574,6 +7585,7 @@ aannemer	zn	contractor	contractor	1
 bode	zn	messenger, deliverer	messenger	1	
 bode	zn	servant	usher	2	
 serum	zn	blood serum	serum	1	
+arabier	zn	Arab	Arab	1	
 plastisch	bn	plastic	plastic	1	
 plastisch	bn	expressed vividly	graphic	2	
 afkoelen	ww	to cool off, cool down	to cool down	1	
@@ -7798,6 +7810,7 @@ agressie	zn	aggression	aggression	1
 duel	zn	duel	duel	1	
 helderziende	zn	psychic, a clairvoyant person	psychic	1	
 verbrijzelen	ww	to shatter, to crush	to shatter	1	
+continent	zn	continent	continent	1	
 radioactief	bn	radioactive	radioactive	1	
 roeren	ww	to stir, scramble	to stir	1	
 roeren	ww	to move, budge	to move	2	
@@ -7871,7 +7884,7 @@ verwarming	zn	heating	heating	1
 hechten	ww	to attach, to bind	to attach	1	
 hechten	ww	to suture, to stitch	to stitch	2	
 onopgelost	bn	unsolved, unresolved	unsolved	1	
-noordpool	zn	north pole	North Pole	1	
+noordpool	zn	north pole	north pole	1	
 toepassing	zn	application, act of applying	application	1	
 toepassing	zn	purpose, use	use	2	
 toepassing	zn	application, program	app	3	
@@ -8184,7 +8197,6 @@ democratisch	bn	democratic	democratic	1
 linkerhand	zn	left hand, part of the arm	left hand	1	
 pion	zn	pawn	pawn	1	
 pion	zn	piece, pawn	piece	2	
-pion	zn	pawn manipulated)	pawn	3	
 tech	zn	tech	tech	1	
 inbeelden	ww	to imagine, to envisage	to imagine	1	
 grootouder	zn	grandparent	grandparent	1	
@@ -8325,7 +8337,8 @@ artistiek	bn	of artistic value or merit	artistic	2
 artistiek	bn	having creative skill	artistic	3	
 doorrijden	ww	to ride or drive through	to drive through	1	
 doorrijden	ww	to ride from start to end	to drive on	2	
-farm	zn	A place where the growing of crops takes place	farm	1	
+farm	zn	player-made mechanism that generates a desired item	farm	2	OLD
+farm	zn	place where the growing of crops takes place	farm	1	
 artillerie	zn	artillery weapons	artillery	1	
 artillerie	zn	division of an army specialised in artillery weapons	artillery	2	
 binnengaan	ww	to enter, go into	to enter	1	
@@ -8572,7 +8585,6 @@ enzovoort	bw	and so forth, et cetera	and so on	1
 kruising	zn	act or instance of crossing	crossbreed	2	
 kruising	zn	crossing	crossing	1	
 kruising	zn	hybrid, cross	cross	3	
-geheim	bn	secret	secret	1	
 algoritme	zn	algorithm	algorithm	1	
 ex-vriendin	zn	ex-girlfriend	ex-girlfriend	1	
 katoen	zn	cotton	cotton	1	
@@ -8627,11 +8639,12 @@ besluipen	ww	to sneak up on	to sneak up on	1
 lof	zn	praise	praise	1	
 babysitten	ww	to babysit	to babysit	1	
 disco	zn	discotheque, a nightclub	disco	1	
-disco	zn	Disco	disco	2	
+disco	zn	Disco	Disco	2	
 hectare	zn	hectare	hectare	1	
 stijlvol	bn	stylish	stylish	1	
 fietsen	ww	to ride or cycle a bicycle	to cycle	1	
-thuisbrengen	ww	to bring home	to take home	1	
+thuisbrengen	ww	to bring home	to bring home	1	
+thuisbrengen	ww	to place	to place	2	OLD
 correctie	zn	correction, rectification	correction	1	
 correctie	zn	action or process of correcting	correction	2	
 genegenheid	zn	fondness	affection	1	
@@ -8768,6 +8781,7 @@ hinderen	ww	to hinder, impede	to hinder	1
 hinderen	ww	to be in the way	to obstruct	2	
 kieskeurig	bn	choosy, fastidious, fussy	fussy	1	
 meningsverschil	zn	disagreement	disagreement	1	
+canadees	zn	Canadian (person)	Canadian	1	
 rechter	bn	right	right	1	
 doordringen	ww	to penetrate	to get through	1	
 mijnwerker	zn	miner, a laborer in mining	miner	1	
@@ -8845,7 +8859,6 @@ lesbienne	zn	lesbian	lesbian	1
 vlieger	zn	kite	kite	1	
 vlieger	zn	aviator	pilot	2	OLD
 franc	zn	franc (currency)	franc	1	
-turk	zn	Turk, Turkish person	Turk	1	
 jurist	zn	lawyer, jurist	lawyer	1	
 postzegel	zn	stamp, a postage stamp	stamp	1	
 vennoot	zn	partner	partner	1	
@@ -8907,7 +8920,7 @@ wijden	ww	to bless, sanctify	to bless	2
 beminnen	ww	to love, to be fond of	to love	1	OLD
 richtlijn	zn	directive, guideline	guideline	1	
 ongevoelig	bn	insensitive, crass, callous	insensitive	1	
-gelach	zn	laughter of laughing)	laughter	1	
+gelach	zn	laughter	laughter	1	
 pestkop	zn	bully	bully	1	
 doodslaan	ww	to beat to death	to beat to death	1	
 tienduizend	fw	ten thousand	ten thousand	1	
@@ -9042,9 +9055,9 @@ verwekken	ww	to beget	to father	1
 gesteente	zn	rock	rock	1	
 rondrijden	ww	to drive around	to drive around	1	
 schoonzoon	zn	son-in-law	son-in-law	1	
-barak	zn	barracks soldiers)	barracks	1	
-barak	zn	barrack camp)	hut	2	
-barak	zn	shed, shelter	shed	3	OLD
+barak	zn	barracks	barracks	1	
+barak	zn	barrack	hut	2	
+barak	zn	shed, shelter	shed	3	
 proper	bn	clean	clean	1	
 voorover	bw	headlong	forward	1	
 bedroefd	bn	sorrowful, sad	sad	1	
@@ -9130,7 +9143,7 @@ gebit	zn	denture	teeth	1
 ketenen	ww	to chain, shackle	to chain	1	
 sollicitatie	zn	job application	job application	1	
 insigne	zn	insignia, a badge	badge	1	
-oostkust	zn	East coast	east coast	1	
+oostkust	zn	East coast	East coast	1	
 onoverwinnelijk	bn	invincible	invincible	1	
 opzichter	zn	overseer, supervisor	supervisor	1	
 privaat	bn	private, personal	private	1	
@@ -9148,6 +9161,7 @@ ontevreden	bn	dissatisfied	dissatisfied	1
 plattegrond	zn	map, floor plan	map	1	
 ruit	zn	shape rhombus	rhombus	1	
 ruit	zn	diamond	diamond	2	
+eervol	bn	honorable	honorable	1	
 geschieden	ww	to happen, to take place	to happen	1	OLD
 bevinding	zn	finding, discovery, observation	finding	1	
 eetkamer	zn	dining room	dining room	1	
@@ -9209,7 +9223,7 @@ betasten	ww	to feel, to grope	to feel	1
 gladiator	zn	gladiator	gladiator	1	
 klei	zn	clay	clay	1	
 schorpioen	zn	scorpion	scorpion	1	
-schorpioen	zn	scorpio	Scorpio	2	
+schorpioen	zn	scorpio	scorpio	2	
 speaker	zn	speaker, loudspeaker	speaker	1	
 hendel	zn	lever	lever	1	
 vreselijk	bn	terrible	terrible	1	
@@ -9286,10 +9300,10 @@ barrière	zn	barrier	barrier	1
 column	zn	recurring opinion piece in a newspaper or magazine	column	1	
 vacht	zn	fur	fur	1	
 vacht	zn	pelt	coat	2	
-italiaan	zn	Italian (person)	Italian	1	
 begeren	ww	to covet	to covet	1	
 dansvloer	zn	dancefloor	dance floor	1	
 opgescheept	bn	stuck, burdened, inflicted	stuck	1	
+paranoia	zn	paranoia	paranoia	1	
 procureur	zn	prosecutor, attorney	prosecutor	1	
 vasteland	zn	mainland	mainland	1	
 klaarkomen	ww	to come, to reach orgasm	to come	1	
@@ -9549,7 +9563,7 @@ sloerie	zn	slut, tramp	slut	1
 uitbuiten	ww	to exploit	to exploit	1	
 bakboord	zn	port	port	1	
 jeuken	ww	to itch	to itch	1	
-opzwellen	ww	To swell up	to swell up	1	
+opzwellen	ww	To swell up	To swell up	1	
 prof	zn	professor	professor	1	
 smokkelaar	zn	smuggler	smuggler	1	
 eerbetoon	zn	homage, tribute, praise	tribute	1	
@@ -9721,6 +9735,8 @@ meting	zn	measurement	measurement	1
 ongezien	bn	unseen	unseen	1	
 regionaal	bn	regional	regional	1	
 straatverbod	zn	ban on entering a certain street	restraining order	1	
+buggy	zn	baby buggy	stroller	1	
+buggy	zn	buggy	buggy	2	
 miskraam	zn	miscarriage	miscarriage	1	
 plechtig	bn	formal, stiff	formal	2	
 plechtig	bn	solemn, ceremonious	solemn	1	
@@ -9757,7 +9773,7 @@ doodbloeden	ww	to peter out	to peter out	2
 erlangs	fw	past it, alongside it	past it	1	
 opstappen	ww	to go away, resign	to leave	1	
 opstappen	ww	to depart	to go	2	
-opstappen	ww	to board into" or "step on board")	to board	3	
+opstappen	ww	to board	to board	3	
 dagvaarden	ww	to summon to court, to subpoena	to sue	1	
 grijns	zn	grin	grin	1	
 na	bn	close	close	1	
@@ -9868,7 +9884,7 @@ bezopen	bn	crazy, idiotic	crazy	2
 challenger	zn	combatant, contender	challenger	1	
 droppen	ww	to airdrop	to airdrop	3	
 droppen	ww	to drop off	to drop off	1	
-droppen	ww	to drop casually or incidentally	to drop	2	
+droppen	ww	to drop	to drop	2	
 halsband	zn	collar	collar	1	
 uitsterven	ww	to die out, become extinct	to die out	1	
 schoolbal	zn	school prom	prom	1	
@@ -9906,7 +9922,7 @@ universeel	bn	universal	universal	1
 verlosser	zn	redeemer, savior/saviour	savior	1	
 verscheidene	fw	several, various	several	1	
 demo	zn	demo	demo	1	
-havik	zn	A hawk	hawk	1	
+havik	zn	hawk	hawk	1	
 havik	zn	northern goshawk	goshawk	2	OLD
 humeurig	bn	moody, temperamental, fickle	moody	2	
 humeurig	bn	in a bad mood	grumpy	1	
@@ -10057,6 +10073,7 @@ voorjaar	zn	spring	spring	1
 meelopen	ww	to accompany, to walk along	to walk along	1	
 meelopen	ww	to toady, be a fellow traveller	to follow	2	
 bestormen	ww	to storm, to assault quickly	to storm	1	
+dolfijn	zn	dolphin	dolphin	1	
 gave	zn	gift, donation, present	gift	2	
 gave	zn	gift, talent	talent	1	
 molecuul	zn	molecule	molecule	1	
@@ -10136,7 +10153,7 @@ wethouder	zn	alderman or public municipal administrator	alderman	1
 toezien	ww	to watch, to see happen	to watch	2	
 toezien	ww	to supervise, to monitor	to supervise	1	
 genereren	ww	to generate	to generate	1	
-inktvis	zn	squid of the class Cephalopoda)	squid	1	
+inktvis	zn	squid	squid	1	
 kolonist	zn	colonist, a settler	colonist	1	
 moleculair	bn	molecular	molecular	1	
 gevoelloos	bn	without feeling	numb	1	
@@ -10382,7 +10399,7 @@ wekker	zn	someone who wakes other people	waker	2	OLD
 waarmee	fw	with which, with what	with which	1	
 allee	zn	avenue	avenue	1	
 fornuis	zn	cooker, stove	stove	1	
-heterdaad	zn	A crime detected in flagrante delicto	red-handed	1	
+heterdaad	zn	crime detected in flagrante delicto	red-handed	1	
 lont	zn	fuse	fuse	1	
 lont	zn	wick	wick	2	
 onbeperkt	bn	unrestricted, unlimited	unlimited	1	
@@ -10770,7 +10787,7 @@ eskader	zn	squadron	squadron	1
 karaoke	zn	karaoke	karaoke	1	
 kogelgat	zn	bullet hole	bullet hole	1	
 misleiding	zn	deception	deception	1	
-nalatigheid	zn	negligence)	negligence	1	
+nalatigheid	zn	negligence	negligence	1	
 odo	zn	African Surinamese proverb	proverb	1	
 os	zn	ox	ox	1	
 vulgair	bn	vulgar, obscene	vulgar	1	
@@ -10801,7 +10818,7 @@ bedonderen	ww	to double-cross, to cheat	to cheat	1
 bezigheid	zn	busyness, occupation, activity	activity	1	
 catalogus	zn	catalogue	catalogue	1	
 catalogus	zn	register	register	2	
-nummerbord	zn	number plate	number plate	1	
+nummerbord	zn	number plate, a license plate	number plate, a license plate	1	
 waanidee	zn	delusional idea	delusion	1	
 wijngaard	zn	vineyard	vineyard	1	
 uitsmijter	zn	bouncer	bouncer	2	
@@ -11018,6 +11035,7 @@ bobo	zn	sucker, fool	fool	1	OLD
 garderobe	zn	cloakroom	cloakroom	1	
 hooiberg	zn	haystack	haystack	1	
 hooiberg	zn	Dutch barn, a hay barrack	hay barn	2	OLD
+kathedraal	zn	cathedral	cathedral	1	
 haha	fw	haha	haha	1	
 databank	zn	database, databank	database	1	
 databank	zn	databank	databank	2	OLD
@@ -11027,7 +11045,7 @@ ouderschap	zn	parenthood	parenthood	1
 zenuwstelsel	zn	nervous system	nervous system	1	
 aanstelling	zn	appointment	appointment	1	
 bijgelovig	bn	superstitious	superstitious	1	
-kannibaal	zn	cannibal other members of its own species)	cannibal	1	
+kannibaal	zn	cannibal	cannibal	1	
 omvatten	ww	to envelop, encompass	to encircle	2	
 omvatten	ww	to include	to include	1	
 telefonisch	bw	by telephone	by phone	1	
@@ -11065,7 +11083,7 @@ fulltime	bn	full-time	full-time	1
 kleineren	ww	to belittle, disparage	to belittle	1	
 komiek	bn	comical, funny	comical	1	
 opdrachtgever	zn	commissioner	client	1	
-westkust	zn	West coast	west coast	1	
+westkust	zn	West coast	West coast	1	
 zielsveel	bw	intensely	dearly	1	
 bespeuren	ww	to sense, to perceive	to detect	1	
 dulden	ww	to tolerate	to tolerate	1	
@@ -11172,7 +11190,7 @@ stroop	zn	syrup	syrup	1
 vloed	zn	flood	high tide	1	
 vloed	zn	flood, current	flood	2	
 vuiligheid	zn	filth	filth	1	
-wezel	zn	A weasel	weasel	1	
+wezel	zn	weasel	weasel	1	
 wezel	zn	least weasel	least weasel	2	OLD
 alvorens	fw	before	before	1	
 bieb	zn	library (informal)	library	1	
@@ -11373,13 +11391,13 @@ inmaken	ww	to conserve, to can, to cure	to preserve	1
 inmaken	ww	to trounce, to drub	to crush	2	
 verfijnen	ww	to refine	to refine	1	
 vuilniszak	zn	garbage bag	garbage bag	1	
-nadoen	ww	to imitate	to imitate	1	
 atelier	zn	workshop, studio	studio	1	
 beletten	ww	to hinder, prevent	to prevent	1	
 cilinder	zn	cylinder	cylinder	1	
 cilinder	zn	certain objects of cylindrical shape	cylinder	2	
 felicitatie	zn	congratulation	congratulation	1	
 getuigenbank	zn	witness stand	witness stand	1	
+nadoen	ww	to imitate	to imitate	1	
 respectvol	bn	respectful, showing respect	respectful	1	
 schaafwond	zn	skin abrasion, excoriation	graze	1	
 syfilis	zn	syphilis	syphilis	1	
@@ -11540,7 +11558,7 @@ bloeddorstig	bn	bloodthirsty	bloodthirsty	1
 brullen	ww	to roar	to roar	1	
 brullen	ww	to cry	to bawl	2	
 delegatie	zn	delegation	delegation	1	
-geweerschot	zn	rifle shot	gunshot	1	
+geweerschot	zn	rifle shot, a gunshot	gunshot	1	
 huisarts	zn	general practitioner	family doctor	1	
 hulpdienst	zn	emergency service	emergency service	1	
 opstandig	bn	rebellious	rebellious	1	
@@ -11559,7 +11577,7 @@ afdwalen	ww	to meander, to lose attention	to wander	2
 grappenmaker	zn	joker, one who makes jokes	joker	1	
 grappenmaker	zn	prankster, a japester	prankster	2	
 grappenmaker	zn	funny person	clown	3	
-leg	zn	The act or process of laying something	laying	1	OLD
+leg	zn	act or process of laying something	laying	1	OLD
 module	zn	module	module	1	
 yen	zn	yen	yen	1	
 zuidwaarts	bw	southwards	southwards	1	
@@ -11735,7 +11753,7 @@ doormidden	bw	through the middle	in half	1
 doormidden	bw	in two pieces	in two	2	
 loonlijst	zn	wage-sheet, payroll	payroll	1	
 loonlijst	zn	someone's sway, influence	payroll	2	
-muilezel	zn	hinny and a female donkey or ass)	hinny	1	
+muilezel	zn	hinny	hinny	1	
 overhand	zn	upper hand	upper hand	1	
 seksualiteit	zn	sexuality	sexuality	1	
 seksualiteit	zn	sexuality, sexual orientation	sexuality	2	
@@ -11906,7 +11924,6 @@ uitlaat	zn	exhaust	exhaust	1
 uitlaat	zn	any outlet	outlet	2	
 voortbestaan	ww	to continue to exist	to survive	1	
 allerlaatst	bn	very last, final	very last	1	
-arabier	zn	Arab	Arab	1	
 supervisor	zn	supervisor	supervisor	1	
 decoratie	zn	ornamental decoration	decoration	1	
 decoratie	zn	honorary decoration	decoration	2	
@@ -12080,7 +12097,7 @@ basketballen	ww	to play basketball	to play basketball	1
 dahlia	zn	dahlia	dahlia	1	
 penicilline	zn	penicillin	penicillin	1	
 plutonium	zn	plutonium	plutonium	1	
-verluiden	ww	to toll slowly and repeatedly)	to toll	1	OLD
+verluiden	ww	to toll	to toll	1	OLD
 wrat	zn	wart	wart	1	
 achterwege	bw	omitted, left out, not done	left out	1	
 bestoken	ww	to attack, to shoot at	to attack	1	
@@ -12275,7 +12292,6 @@ slaap	zn	sleepiness	sleepiness	3	OLD
 slaap	zn	temple	temple	2	
 uitvogelen	ww	to figure out	to figure out	1	
 zijlijn	zn	lateral line	lateral line	1	OLD
-canadees	zn	Canadian (person)	Canadian	1	
 onbeantwoord	bn	unanswered	unanswered	1	
 dansles	zn	dance class	dance class	1	
 demonstrant	zn	demonstrator	demonstrator	1	
@@ -12374,7 +12390,7 @@ syndicaat	zn	criminal syndicate	crime syndicate	1
 temperament	zn	usual mood of a person	temperament	1	
 temperament	zn	temperament: a tendency to become irritable or angry	temper	2	
 topless	bn	topless	topless	1	
-zeppelin	zn	Zeppelin	zeppelin	1	
+zeppelin	zn	Zeppelin	Zeppelin	1	
 rocken	ww	to rock (play rock music), to be great	to rock	1	
 zoutoplossing	zn	salt solution, saline	saline	1	
 aarzeling	zn	hesitation	hesitation	1	
@@ -12547,7 +12563,6 @@ rijk	zn	state, notably in a monarchy	kingdom	3
 samenleven	ww	to live together as partners or a family	to live together	1	
 vakgebied	zn	field, specialism, domain	field	1	
 vermoeidheid	zn	tiredness, weariness	tiredness	1	
-ier	zn	Irishman	Irishman	1	
 accessoire	zn	accessory	accessory	1	
 camping	zn	campsite	campsite	1	
 cholesterol	zn	cholesterol	cholesterol	1	
@@ -12663,7 +12678,6 @@ harde	zn	hard one	hard one	1
 kolom	zn	column	column	1	
 prognose	zn	forecast, prognosis	forecast	1	
 raaf	zn	raven	raven	1	
-raaf	zn	A raven	raven	2	OLD
 permitteren	ww	to permit	to permit	2	OLD
 permitteren	ww	to afford	to afford	1	
 croissant	zn	croissant	croissant	1	
@@ -12766,6 +12780,7 @@ poema	zn	puma	puma	1
 traangas	zn	tear gas	tear gas	1	
 treiteren	ww	to bully, to annoy maliciously	to bully	1	
 zwoegen	ww	to toil, to drudge	to toil	1	
+belg	zn	Belgian	Belgian	1	
 bloedlijn	zn	bloodline	bloodline	1	
 onderduikadres	zn	hiding place, safe house	hiding place	1	
 zwichten	ww	to yield	to yield	1	
@@ -12939,13 +12954,13 @@ fungeren	ww	to function	to function	1
 hardnekkig	bn	stubborn, stiffnecked	stubborn	1	
 hardnekkig	bn	persistent, lasting	persistent	2	
 proefschrift	zn	thesis, dissertation	dissertation	1	
-schattebout	zn	A term of endearment: darling	sweetie	1	
+schattebout	zn	term of endearment: darling	sweetie	1	
 verpleeghuis	zn	rest home, nursing home	nursing home	1	
 wegvliegen	ww	to fly away	to fly away	1	
 gezind	bn	inclined	inclined	1	
 plankton	zn	plankton	plankton	1	
 aangeschoten	bn	tipsy, squiffy	tipsy	1	
-bar	bn	harsh, tough, or omstandigheden)	harsh	1	
+bar	bn	harsh, tough	harsh	1	
 bar	bn	barren, inhospitable, bare	barren	3	
 bar	bn	crude, grim, unfriendly	grim	2	
 keizerrijk	zn	empire	empire	1	
@@ -13005,7 +13020,7 @@ ketamine	zn	ketamine	ketamine	1
 klaslokaal	zn	classroom	classroom	1	
 rollenspel	zn	roleplaying game	role-play	1	
 snuit	zn	snout, a muzzle	snout	1	
-snuit	zn	A face, a facial expression	face	2	
+snuit	zn	face, a facial expression	face	2	
 verloochenen	ww	to abnegate, disavow	to disown	1	
 verloochenen	ww	to deny, to block out	to deny	2	
 bleekscheet	zn	pale-face (very pale person)	paleface	1	
@@ -13124,7 +13139,7 @@ hartstochtelijk	bn	passionate, intense	passionate	1
 intellect	zn	intellect	intellect	1	
 kuit	zn	calf	calf	1	
 meel	zn	flour, meal, farina	flour	1	
-pauw	zn	A peacock	peacock	1	
+pauw	zn	peacock	peacock	1	
 pauw	zn	Indian peafowl	peacock	2	OLD
 reanimatie	zn	resuscitation	resuscitation	1	
 sandaal	zn	sandal	sandal	1	
@@ -13140,7 +13155,7 @@ drinkwater	zn	drinking water	drinking water	1
 elektron	zn	electron	electron	1	
 folteren	ww	to torture	to torture	1	
 folteren	ww	to torment, to agonize	to torment	2	
-kanarie	zn	A canary	canary	1	
+kanarie	zn	canary	canary	1	
 kanarie	zn	Atlantic canary, common canary	canary	2	OLD
 modeshow	zn	fashion show	fashion show	1	
 pasgeboren	bn	newborn	newborn	1	
@@ -13165,7 +13180,7 @@ röntgen	zn	röntgen	roentgen	1
 sjamaan	zn	shaman, witch doctor	shaman	1	
 slaapplaats	zn	sleeping-accomodation, sleeping-place	sleeping place	1	
 stilzitten	ww	to sit still	to sit still	1	
-vrachtauto	zn	truck, lorry)	truck	1	
+vrachtauto	zn	truck, lorry	truck	1	
 dop	zn	shell	shell	2	
 dop	zn	bottle cap	cap	1	
 onbetaald	bn	unpaid	unpaid	1	
@@ -13204,9 +13219,10 @@ dynastie	zn	dynasty	dynasty	1
 hoofdzakelijk	bw	mainly	mainly	1	
 onwel	bn	sick, unhealthy	unwell	1	
 plaatsvervangend	bn	substitute, surrogate	deputy	1	
+schandelijk	bn	shameful	shameful	1	
 spieken	ww	to cheat, to crib	to cheat	1	
 spinazie	zn	spinach	spinach	1	
-spinazie	zn	Malabar spinach	Malabar spinach	2	OLD
+spinazie	zn	Malabar spinach	Malabar spinach	2	
 voortuin	zn	front yard	front yard	1	
 winterslaap	zn	hibernation	hibernation	1	
 aanmaken	ww	to produce on a large scale	to produce	3	OLD
@@ -13744,25 +13760,3 @@ hik	zn	hiccup	hiccups	1
 klef	bn	soggy	soggy	1	
 klef	bn	sticky	sticky	2	
 klef	bn	overattached, clingy	clingy	3	
-kloothommel	zn	asshole	jerk	1	
-kol	bn	difficult, troublesome	troublesome	1	OLD
-kol	bn	magical	magical	2	OLD
-ophanging	zn	act of hanging, suspending	hanging	1	
-ophanging	zn	hanging, execution by hanging	hanging	2	
-ophanging	zn	suspension of a vehicle	suspension	3	
-pedaal	zn	pedal	pedal	1	
-punk	zn	punk, punk rock	punk	1	
-ronde	zn	round, iteration	round	1	
-ronde	zn	tour, stage race	tour	2	
-ronde	zn	lap, tour	lap	3	
-sportzaal	zn	sports hall, a gym hall	gym	1	
-uitzet	zn	Household goods given to a newlywed couple	trousseau	1	
-volkslied	zn	national anthem	national anthem	1	
-voortbrengen	ww	to engender	to breed	2	
-voortbrengen	ww	to produce	to produce	1	
-zitkamer	zn	parlour, salon or sitting room	living room	1	
-adjunct-directeur	zn	deputy director, assistant head	deputy director	1	
-overwerkt	bn	overworked, burnt out	overworked	1	
-diskwalificeren	ww	to disqualify	to disqualify	1	
-gelijktijdig	bw	simultaneously	simultaneously	1	
-onaantastbaar	bn	synonym of onaanraakbaar	untouchable	1	
