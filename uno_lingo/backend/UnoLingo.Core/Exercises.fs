@@ -123,6 +123,9 @@ let private markEnglish (sentence: string) (gloss: string) =
         |> Seq.tryPick (highlight sentence)
         |> Option.orElse (Some sentence)
 
+/// What is asked and checked of a meaning: its short answer, else the gloss.
+let private ans (m: Meaning) = if m.Short <> "" then m.Short else m.English
+
 let private meaningOf (item: Item) =
     match item.Kind with
     | MeaningItem i -> item.Entry.Meanings |> List.tryItem i
@@ -135,7 +138,8 @@ let private meaningOf (item: Item) =
           Region = ""
           Rank = 1
           PanelNl = ""
-          PanelEn = "" }
+          PanelEn = ""
+          Short = "" }
 
 let private formOf (item: Item) =
     match item.Kind with
@@ -177,7 +181,7 @@ let private alike (seed: int) (correct: string) (candidates: string list) =
 
 /// Of a word's meanings, the one closest in length to the target.
 let private nearestMeaning (target: string) (e: Entry) =
-    e.Meanings |> List.map _.English |> List.minBy (fun g -> abs (g.Length - target.Length))
+    e.Meanings |> List.map ans |> List.minBy (fun g -> abs (g.Length - target.Length))
 
 /// German: das Haus, the article and the plural article "die".
 let private german (e: Entry) = e.Id.StartsWith "de:"
@@ -237,7 +241,7 @@ let expected (item: Item) (direction: Direction) =
 
     match direction with
     | EnToNl -> Entry.display e
-    | NlToEn -> m.English
+    | NlToEn -> (ans m)
     | AskArticle -> e.Article |> Option.defaultValue ""
     | AskPlural -> e.Plural |> Option.defaultValue ""
     | AskForm -> formOf item |> Option.map _.Value |> Option.defaultValue ""
@@ -311,7 +315,7 @@ let create (dict: Dictionary) (settings: Settings) (reps: int) (now: int64) (ite
                     Instruction = "Wat is het meervoud?"
                     Question = Entry.display e
                     Sentence = Some(if german e then "zwei ___" else "twee ___")
-                    Translation = Some m.English }
+                    Translation = Some (ans m) }
 
     | FormItem k when (tenseOfKey k).IsSome ->
         let t = (tenseOfKey k).Value
@@ -324,7 +328,7 @@ let create (dict: Dictionary) (settings: Settings) (reps: int) (now: int64) (ite
                 Chip = typeLabel + " · " + tenseName t
                 Instruction = "Vul de **" + tenseName t + "** in. Personen met dezelfde vorm staan samen."
                 Question = e.Lemma
-                Translation = Some m.English
+                Translation = Some (ans m)
                 Rows = rows |> List.map _.Persons }
 
     | FormItem _ ->
@@ -348,7 +352,7 @@ let create (dict: Dictionary) (settings: Settings) (reps: int) (now: int64) (ite
                     Chip = chip
                     Instruction = instruction
                     Question = e.Lemma
-                    Translation = Some m.English
+                    Translation = Some (ans m)
                     LetterCount = (if kind = Letters then Some form.Value.Length else None) }
 
         if reps = 0 then
@@ -358,7 +362,7 @@ let create (dict: Dictionary) (settings: Settings) (reps: int) (now: int64) (ite
                     Chip = chip
                     Instruction = instruction
                     Question = e.Lemma
-                    Translation = Some m.English
+                    Translation = Some (ans m)
                     Options = choices seed form.Value (shuffle seed others) }
         elif reps = 1 && not (form.Value.Contains ' ') then
             typed Letters
@@ -369,13 +373,13 @@ let create (dict: Dictionary) (settings: Settings) (reps: int) (now: int64) (ite
         let nb = neighbours dict e
         let nlOptions = nb |> List.map Entry.display |> alike seed (Entry.display e)
         // One meaning per word, never all of them joined: they must look like the answer.
-        let ownMeanings = e.Meanings |> List.map _.English
+        let ownMeanings = e.Meanings |> List.map ans
 
         let enOptions =
             nb
-            |> List.map (nearestMeaning m.English)
+            |> List.map (nearestMeaning (ans m))
             |> List.filter (fun g -> not (List.contains g ownMeanings))
-            |> alike seed m.English
+            |> alike seed (ans m)
 
         let choiceEnNl () =
             withAnswer
@@ -383,8 +387,8 @@ let create (dict: Dictionary) (settings: Settings) (reps: int) (now: int64) (ite
                     Direction = EnToNl
                     Instruction = "Wat is het " + langWord + " woord voor"
                     // Only the first, most common translation; the sentence shows which meaning.
-                    Question = shortGloss m.English
-                    Sentence = markEnglish m.ExampleEn (shortGloss m.English)
+                    Question = shortGloss (ans m)
+                    Sentence = markEnglish m.ExampleEn (shortGloss (ans m))
                     Options = choices seed (Entry.display e) nlOptions }
 
         let choiceNlEn () =
@@ -393,7 +397,7 @@ let create (dict: Dictionary) (settings: Settings) (reps: int) (now: int64) (ite
                     Direction = NlToEn
                     Instruction = "Wat betekent dit?"
                     Question = Entry.display e
-                    Options = choices seed m.English enOptions }
+                    Options = choices seed (ans m) enOptions }
 
         let letters () =
             withAnswer
@@ -401,7 +405,7 @@ let create (dict: Dictionary) (settings: Settings) (reps: int) (now: int64) (ite
                     Kind = Letters
                     Direction = EnToNl
                     Instruction = "Vul het " + langWord + " woord in."
-                    Question = m.English
+                    Question = (ans m)
                     Sentence = blankOut m.ExampleNl e.Lemma
                     LetterCount = Some e.Lemma.Length }
             |> fun ex -> { ex with Answer = e.Lemma }
@@ -412,12 +416,12 @@ let create (dict: Dictionary) (settings: Settings) (reps: int) (now: int64) (ite
                     Kind = Typing
                     Direction = EnToNl
                     Instruction = "Typ het " + langWord + " woord."
-                    Question = m.English
+                    Question = (ans m)
                     Sentence = blankOut m.ExampleNl e.Lemma }
 
         let typingNlEn () =
             // A description ("used to form the passive") can't be typed: choose it instead.
-            if descriptive m.English then
+            if descriptive (ans m) then
                 choiceNlEn ()
             elif m.ExampleNl <> "" then
                 // The word marked in its sentence, in whatever form it has there.
@@ -444,10 +448,10 @@ let create (dict: Dictionary) (settings: Settings) (reps: int) (now: int64) (ite
         let sentence () =
             let others =
                 // The word's other meanings are the real question here.
-                (ownMeanings |> List.filter (fun g -> g <> m.English))
+                (ownMeanings |> List.filter (fun g -> g <> (ans m)))
                 @ (entriesOfLemma dict e.Lemma
                    |> List.filter (fun x -> x.Id <> e.Id)
-                   |> List.map (nearestMeaning m.English))
+                   |> List.map (nearestMeaning (ans m)))
 
             withAnswer
                 { blank with
@@ -457,7 +461,7 @@ let create (dict: Dictionary) (settings: Settings) (reps: int) (now: int64) (ite
                     Instruction = "Wat betekent " + e.Lemma + " in deze zin?"
                     Question = e.Lemma
                     Sentence = highlight m.ExampleNl e.Lemma
-                    Options = choices seed m.English (others @ enOptions) }
+                    Options = choices seed (ans m) (others @ enOptions) }
 
         let speaking () =
             withAnswer
@@ -466,7 +470,7 @@ let create (dict: Dictionary) (settings: Settings) (reps: int) (now: int64) (ite
                     Direction = SpeakSentence
                     Chip = typeLabel + " · spreken"
                     Instruction = (if german e then "Zeg dit in het Duits." else "Zeg dit in het Nederlands.")
-                    Question = (if m.ExampleEn <> "" then m.ExampleEn else m.English) }
+                    Question = (if m.ExampleEn <> "" then m.ExampleEn else (ans m)) }
 
         // Functiewoorden live in sentences: which one fits the gap? The other options are
         // words of the same kind (voegwoorden for omdat), so the sentence decides.
@@ -551,7 +555,7 @@ let accepted (item: Item) (direction: Direction) : string list =
         @ (e.AltForms |> List.map snd)
     // The whole meaning as shown, each part of it, and any other meaning of the word:
     // recalling what the word means is what counts.
-    | NlToEn -> exp :: alternatives exp @ (e.Meanings |> List.collect (fun x -> alternatives x.English))
+    | NlToEn -> exp :: alternatives exp @ (e.Meanings |> List.collect (fun x -> alternatives x.English @ alternatives (ans x)))
     | AskArticle -> exp :: (e.AltArticle |> Option.toList)
     // Both plurals of a word on -e are right: ordes and orden.
     | AskPlural ->
@@ -618,17 +622,20 @@ let otherMeaning (item: Item) (answer: string) =
     let given = normalize answer
     let m = meaningOf item
 
-    if given = "" || alternatives m.English |> List.contains given || normalize m.English = given then
+    if given = "" || (alternatives (ans m) @ alternatives m.English) |> List.contains given || normalize (ans m) = given then
         None
     else
         item.Entry.Meanings
-        |> List.tryFind (fun x -> x.English <> m.English && alternatives x.English |> List.contains given)
-        |> Option.map _.English
+        |> List.tryFind (fun x -> x.English <> m.English && ans x <> ans m && (alternatives x.English @ alternatives (ans x)) |> List.contains given)
+        |> Option.map ans
 
 /// One line of context shown under the right answer.
 let note (item: Item) =
     let e = item.Entry
-    let english = Entry.english e
+    // The short answers, each once: "to be" rather than three long glosses.
+    let english =
+        e.Meanings |> List.filter (fun m -> m.Region <> "OLD") |> List.map ans |> List.distinct
+        |> fun xs -> if xs.IsEmpty then Entry.english e else String.concat "; " xs
 
     match e.Type with
     | Zn ->

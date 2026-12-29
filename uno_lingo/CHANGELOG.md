@@ -1,5 +1,12 @@
 # Wat is er nieuw
 
+## 0.34.0 – 29 december 2026
+
+- **Korte antwoorden.** Elke betekenis van de 10.000 meest gebruikte Nederlandse en Duitse woorden heeft nu een kort antwoord van één of twee woorden, zoals "trunk" voor kofferbak. Dat antwoord vraagt en controleert de app. De volledige uitleg blijft op de woordpagina.
+- Zeldzame of vreemde betekenissen (lente als "year of age", Milch als "milky plant sap") komen niet meer vanzelf langs, alleen als je ze zelf kiest.
+- De belangrijkste betekenis van een woord is opnieuw nagekeken, zodat je eerst de gewone betekenis leert.
+- Duits: das Gehalt (salaris) stond als der Gehalt met de betekenis "content".
+
 ## 0.33.1 – 29 december 2026
 
 - Kortere opdracht bij een zin: "Wat betekent **gaan** in deze zin? Typ de Engelse betekenis van dit woord."

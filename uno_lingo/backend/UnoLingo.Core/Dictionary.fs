@@ -51,7 +51,10 @@ type Meaning =
       Rank: int
       /// A second sentence, shown after answering so it does not give the exercise away.
       PanelNl: string
-      PanelEn: string }
+      PanelEn: string
+      /// The answer asked and checked: one or two plain words ("to work"). Empty: the gloss is
+      /// short enough itself. The gloss stays as the explanation on the word page.
+      Short: string }
 
 /// One inflected form, e.g. "wij · Verleden tijd → liepen".
 type Form =
@@ -359,7 +362,8 @@ let parseSeed (json: string) : Dictionary =
                               Region = (if parts.Length > 3 then parts.[3] else "")
                               Rank = (if parts.Length > 4 then (match Int32.TryParse parts.[4] with | true, n -> n | _ -> 99) else 99)
                               PanelNl = (if parts.Length > 5 then parts.[5] else "")
-                              PanelEn = (if parts.Length > 6 then parts.[6] else "") } ]
+                              PanelEn = (if parts.Length > 6 then parts.[6] else "")
+                              Short = (if parts.Length > 7 then parts.[7] else "") } ]
                       |> List.mapi (fun i m -> if m.Rank = 99 then { m with Rank = i + 1 } else m)
                   | _ -> []
 

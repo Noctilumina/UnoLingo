@@ -762,6 +762,45 @@ let addJudge (dir: string) (entries: Out list) =
 
         result, changed
 
+/// The answer review (claude-answers.tsv: word, type, gloss, short answer, rank, flag), applied
+/// after the judgement so the gloss is the final one. The short answer (one or two words) is
+/// what is asked and checked; the rank orders the meanings; flag OLD marks a rare or obscure
+/// meaning, practised only on request.
+let addAnswers (dir: string) (entries: Out list) =
+    let path = Path.Combine(dir, "claude-answers.tsv")
+
+    if not (File.Exists path) then
+        entries, 0
+    else
+        let rows = Dictionary<string, string * string * string>()
+        for l in File.ReadLines path |> Seq.skip 1 do
+            let p = l.Split '\t'
+            if p.Length >= 4 then
+                rows.[p.[0] + "|" + p.[1] + "|" + p.[2]] <- (p.[3].Trim(), (if p.Length > 4 then p.[4].Trim() else ""), (if p.Length > 5 then p.[5].Trim() else ""))
+
+        let mutable n = 0
+
+        let result =
+            entries
+            |> List.map (fun e ->
+                let ms =
+                    e.M
+                    |> List.map (fun m ->
+                        let pad = m @ List.replicate (max 0 (8 - m.Length)) ""
+                        match rows.TryGetValue(e.W + "|" + e.T + "|" + pad.[0]) with
+                        | true, (short, rank, flag) ->
+                            n <- n + 1
+                            let region = if flag = "OLD" && pad.[3] = "" then "OLD" elif flag = "" && pad.[3] = "OLD" then "" else pad.[3]
+                            let rank = if fst (Int32.TryParse rank) then rank else pad.[4]
+                            // The short answer only when it differs from the gloss.
+                            let short = if short.ToLowerInvariant() = pad.[0].ToLowerInvariant() then "" else short
+                            [ pad.[0]; pad.[1]; pad.[2]; region; rank; pad.[5]; pad.[6]; short ]
+                        | _ -> m)
+                // The order stays (items are numbered by it); the main meaning goes by rank.
+                { e with M = ms })
+
+        result, n
+
 /// Sentences written by Claude for meanings that neither Wiktionary nor Tatoeba
 /// illustrate: word, type, meaning (the English gloss), dutch, english, flag (tab-separated).
 /// A meaning flagged "vulgar" is dropped when the word has others.
@@ -1164,6 +1203,11 @@ let main argv =
             if argv.Length = 6 then addJudge (Path.GetDirectoryName(Path.GetFullPath argv.[5])) ranked else ranked, 0
 
         printfn "judgement: %d entries removed or corrected" judged
+
+        let ranked, answers =
+            if argv.Length = 6 then addAnswers (Path.GetDirectoryName(Path.GetFullPath argv.[5])) ranked else ranked, 0
+
+        printfn "answers: %d meanings with a reviewed answer" answers
 
         // Keep only links to words Uno Lingo has, most common first; both Wiktionaries count.
         let rankOf = Dictionary<string, int>()
