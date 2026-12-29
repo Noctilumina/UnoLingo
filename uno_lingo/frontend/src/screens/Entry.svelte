@@ -38,7 +38,7 @@
     if (!detail) return []
     const out: { title: string; items: ItemInfo[] }[] = []
     for (const item of detail.items) {
-      const title = item.kind === 'form' ? (item.group ?? 'Vormen') : 'Woord'
+      const title = item.kind === 'form' || item.kind === 'tense' ? (item.group ?? 'Vormen') : 'Woord'
       const g = out.find((x) => x.title === title)
       if (g) g.items.push(item)
       else out.push({ title, items: [item] })
@@ -128,7 +128,7 @@
       <span class="muted">{detail.row.lemma} · {picked.learned || detail.known ? 'geleerd' : picked.repsDone === 0 ? 'nog niet geoefend' : `${picked.repsDone} van ${picked.repsTotal} keer goed`}</span>
     </div>
     <button class="btn-primary" onclick={() => go(links.oefenen(`item:${picked!.id}`))}>
-      Oefen {picked.kind === 'form' ? 'deze vorm' : 'dit onderdeel'}
+      Oefen {picked.kind === 'form' ? 'deze vorm' : picked.kind === 'tense' ? 'deze tijd' : 'dit onderdeel'}
     </button>
     <button class="btn-secondary" onclick={() => (picked = null)}>Annuleer</button>
   </Sheet>

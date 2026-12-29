@@ -36,16 +36,16 @@
   const statusText: Record<Status, string> = { learned: 'Geleerd', busy: 'Aan het leren', new: 'Nog niet geoefend' }
   // Practise the first entry that is not learned yet.
   // Conjugation table of the first verb on this page: present and past per person.
-  const verb = $derived(page?.entries.find((e) => e.row.type === 'ww' && e.items.some((i) => i.kind === 'form')) ?? null)
+  const verb = $derived(page?.entries.find((e) => e.row.type === 'ww' && e.forms.length > 0) ?? null)
   const conj = $derived.by(() => {
     if (!verb) return null
-    const form = (group: string, person: string) => verb.items.find((i) => i.kind === 'form' && i.group === group && i.person === person)?.value ?? ''
+    const form = (group: string, person: string) => verb.forms.find((f) => f.group === group && f.person === person)?.value ?? ''
     const now = (p: string) => form('Tegenwoordige tijd', p)
     if (lang() === 'de') {
       const sg = form('Verleden tijd', 'ich')
       const pl = form('Verleden tijd', 'wir')
       // The participle with its auxiliary: "ist gegangen", "hat gemacht".
-      const part = verb.items.find((i) => i.kind === 'form' && i.group === 'Overig' && i.person?.startsWith('er '))
+      const part = verb.forms.find((f) => f.group === 'Overig' && f.person.startsWith('er '))
       return {
         rows: [
           ['ich', now('ich'), sg],
@@ -55,7 +55,7 @@
           ['ihr', now('ihr'), form('Verleden tijd', 'ihr')],
           ['sie/Sie', now('wir'), pl],
         ],
-        participle: part ? `${part.person!.slice(3)} ${part.value}` : '',
+        participle: part ? `${part.person.slice(3)} ${part.value}` : '',
         imperative: form('Overig', 'gebiedend'),
       }
     }
@@ -71,7 +71,7 @@
         ['zij', now('zij'), pastPl],
       ],
       participle: form('Overig', 'voltooid'),
-      imperative: verb.items.find((i) => i.kind === 'form' && i.group === 'Overig' && i.person !== 'voltooid')?.value ?? '',
+      imperative: verb.forms.find((f) => f.group === 'Overig' && f.person !== 'voltooid')?.value ?? '',
     }
   })
   // Synonyms, opposites and related words of all entries, each once.

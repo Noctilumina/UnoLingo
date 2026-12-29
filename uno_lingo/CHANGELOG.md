@@ -1,5 +1,12 @@
 # Wat is er nieuw
 
+## 0.33.0 – 29 december 2026
+
+- **Vervoegen gaat per tijd.** Je vult de hele tegenwoordige of verleden tijd in op één kaart. Personen met dezelfde vorm staan samen, zoals wij · jullie · zij. Elke rij telt apart: een fout in één rij kost de andere rijen niets.
+- **Engelse betekenis typen is soepeler.** Ook goed: een andere betekenis van hetzelfde woord, één deel van "to leave or depart", en één tikfout in een langer woord. Is je antwoord een andere betekenis, dan zie je welke deze zin bedoelt.
+- Een betekenis die een uitleg is ("used to form the passive voice") vraagt de app niet meer om te typen, alleen als keuze.
+- Staat er een zin bij de vraag, dan zie je het woord gemarkeerd en staat er dat je de betekenis van het woord typt, niet de hele zin.
+
 ## 0.32.2 – 28 december 2026
 
 - Een zin die alleen een voorbeeld is, heeft nu het label **Voorbeeld**: bij de vraag, na je antwoord en op de woordpagina. Zinnen die de oefening zelf zijn, hebben geen label.

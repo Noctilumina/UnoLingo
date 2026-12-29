@@ -130,6 +130,8 @@ let entryDetail (dict: Dictionary) (st: UserState) (e: Entry) =
                exampleNl = m.ExampleNl
                exampleEn = m.ExampleEn
                region = m.Region |})
+       // Every form, for the conjugation table on the word page.
+       forms = e.Forms |> List.map (fun f -> {| key = f.Key; group = f.Group; person = f.Person; value = f.Value |})
        items =
         itemsOfEntry dict e.Id
         |> List.map (fun i ->
@@ -445,6 +447,7 @@ let exerciseJson (dict: Dictionary) (ex: Exercise) =
        translation = ex.Translation |> Option.toObj
        options = ex.Options
        letterCount = ex.LetterCount |> Option.toNullable
+       rows = ex.Rows
        answer = ex.Answer
        repsDone = ex.RepsDone
        repsTotal = ex.RepsTotal
@@ -558,18 +561,61 @@ let answer (dict: Dictionary) (user: User) : HttpHandler =
                     | SpeakSentence, _ -> false
                     | _ -> isCorrect item direction req.Answer
 
+                // A tense card: every other row is scored on its own, right or wrong; the row
+                // this card was picked for is recorded below like any answer.
+                let tenseRowsOf =
+                    match direction, item.Kind with
+                    | AskTense, FormItem k when (tenseOfKey k).IsSome ->
+                        List.zip (tenseRows item.Entry (tenseOfKey k).Value) (tableResults item req.Answer)
+                    | _ -> []
+
+                for row, ok in tenseRowsOf do
+                    let id = item.Entry.Id + ":f-" + row.Keys.Head
+
+                    if id <> item.Id then
+                        let p = Map.tryFind id st.Progress |> Option.defaultValue (fresh id)
+                        Db.saveProgress user.Id (if ok then correct needed t p else wrong needed t p)
+
+                let st = if tenseRowsOf.IsEmpty then st else loadState user
+
+                let ownRight =
+                    match tenseRowsOf |> List.tryFind (fun (row, _) -> item.Entry.Id + ":f-" + row.Keys.Head = item.Id) with
+                    | Some(_, ok) -> ok
+                    | None -> isRight
+
                 let p, _, newlyLearned =
-                    if isRight then
+                    if ownRight then
                         record dict st req.SessionId item Db.Correct (correct needed t)
                     else
                         record dict st req.SessionId item Db.Wrong (wrong needed t)
 
+                // A tense card: each row with its right form and whether it was right.
+                let rows =
+                    match tenseRowsOf with
+                    | [] -> []
+                    | pairs ->
+                        let given = (if isNull req.Answer then "" else req.Answer).Split('\n')
+
+                        pairs
+                        |> List.mapi (fun i (r, ok) ->
+                            {| persons = r.Persons
+                               expected = r.Value
+                               given = (if i < given.Length then given.[i].Trim() else "")
+                               correct = ok |})
+
+                // Right, but for another meaning of the word: say which one this sentence means.
+                let other = if isRight && direction = NlToEn then otherMeaning item req.Answer else None
+
                 return!
                     json
                         {| correct = isRight
-                           userAnswer = req.Answer
-                           correctAnswer = shownAnswer item direction
-                           note = note item
+                           userAnswer = (if direction = AskTense then req.Answer.Replace("\n", " · ") else req.Answer)
+                           correctAnswer = (if direction = AskTense then (rows |> List.map _.expected |> String.concat " · ") else shownAnswer item direction)
+                           rows = rows
+                           note =
+                            match other with
+                            | Some _ -> "Ook goed. Hier betekent het: " + expected item NlToEn + " · " + note item
+                            | None -> note item
                            entryId = item.Entry.Id
                            lemma = item.Entry.Lemma
                            display = Entry.display item.Entry

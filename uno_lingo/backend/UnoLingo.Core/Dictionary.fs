@@ -103,11 +103,53 @@ module Entry =
     let english (e: Entry) =
         e.Meanings |> List.map _.English |> String.concat "; "
 
+/// The tense a person form belongs to: "tt" or "vt"; None for the participle, imperative and adjective forms.
+let tenseOfKey (key: string) =
+    match key with
+    | "ik" | "jij" | "hij" | "wij" | "jullie" | "zij" | "ich" | "du" | "er" | "wir" | "ihr" -> Some "tt"
+    | "ik-vt" | "wij-vt" | "ich-vt" | "du-vt" | "wir-vt" | "ihr-vt" -> Some "vt"
+    | _ -> None
+
+let tenseName =
+    function
+    | "vt" -> "verleden tijd"
+    | _ -> "tegenwoordige tijd"
+
+/// The persons a form is said with. Dutch has one past form for ik, jij and hij, and one for
+/// wij, jullie and zij; German sie (plural) and Sie go with wir, and ich with er in the past.
+let private personsOf (key: string) =
+    match key with
+    | "hij" -> [ "hij/zij" ]
+    | "ik-vt" -> [ "ik"; "jij"; "hij/zij" ]
+    | "wij-vt" -> [ "wij"; "jullie"; "zij" ]
+    | "er" -> [ "er/sie/es" ]
+    | "wir" | "wir-vt" -> [ "wir"; "sie"; "Sie" ]
+    | "ich-vt" -> [ "ich"; "er/sie/es" ]
+    | k -> [ k.Replace("-vt", "") ]
+
+/// A row of a tense card: who says it, which form keys it stands for, and the form.
+type TenseRow =
+    { Persons: string
+      Keys: string list
+      Value: string }
+
+/// The rows of a tense, in the usual order; persons with the same form share one row.
+let tenseRows (e: Entry) (tense: string) : TenseRow list =
+    e.Forms
+    |> List.filter (fun f -> tenseOfKey f.Key = Some tense)
+    |> List.groupBy _.Value
+    |> List.map (fun (value, fs) ->
+        { Persons = fs |> List.collect (fun f -> personsOf f.Key) |> List.distinct |> String.concat " · "
+          Keys = fs |> List.map _.Key
+          Value = value })
+
 /// What exactly gets repeated.
 type ItemKind =
     | MeaningItem of index: int
     | ArticleItem
     | PluralItem
+    /// A form; for a verb's persons, a row of its tense card (the row's first key), asked as
+    /// the whole tense but scored on its own.
     | FormItem of key: string
 
 type Item =
@@ -173,7 +215,11 @@ let itemsOf (e: Entry) : Item list =
           yield item e ArticleItem "lidwoord"
       if e.Type = Zn && e.Plural.IsSome then
           yield item e PluralItem "meervoud"
-      yield! e.Forms |> List.map (fun f -> item e (FormItem f.Key) ((f.Person + " " + f.Value).Trim())) ]
+      // Verbs: one card per tense for the persons, the other forms (participle, imperative) apart.
+      for t in [ "tt"; "vt" ] do
+          for row in tenseRows e t do
+              yield item e (FormItem row.Keys.Head) (row.Persons + " " + row.Value)
+      yield! e.Forms |> List.filter (fun f -> tenseOfKey f.Key |> Option.isNone) |> List.map (fun f -> item e (FormItem f.Key) ((f.Person + " " + f.Value).Trim())) ]
     |> List.mapi (fun idx i -> { i with Order = e.Rank * 10 + idx * 40 })
     |> fun core -> core @ extras
 

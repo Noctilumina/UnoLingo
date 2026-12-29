@@ -14,6 +14,8 @@ type ExerciseKind =
     | Speaking
     /// A Dutch sentence with a gap: which word fits? For functiewoorden.
     | Gap
+    /// A whole tense: a field per row of persons.
+    | Table
 
 module ExerciseKind =
     let code =
@@ -24,6 +26,7 @@ module ExerciseKind =
         | Typing -> "typing"
         | Speaking -> "speaking"
         | Gap -> "gap"
+        | Table -> "table"
 
 /// What is asked: decides which answer is right.
 type Direction =
@@ -33,6 +36,7 @@ type Direction =
     | AskPlural
     | AskForm
     | SpeakSentence
+    | AskTense
 
 module Direction =
     let code =
@@ -43,6 +47,7 @@ module Direction =
         | AskPlural -> "plural"
         | AskForm -> "form"
         | SpeakSentence -> "speak"
+        | AskTense -> "tense"
 
     let tryParse =
         function
@@ -52,6 +57,7 @@ module Direction =
         | "plural" -> Some AskPlural
         | "form" -> Some AskForm
         | "speak" -> Some SpeakSentence
+        | "tense" -> Some AskTense
         | _ -> None
 
 type Exercise =
@@ -67,6 +73,8 @@ type Exercise =
       Translation: string option
       Options: string list
       LetterCount: int option
+      /// Table: who each row is for ("wij · jullie · zij").
+      Rows: string list
       Answer: string
       RepsDone: int
       RepsTotal: int }
@@ -191,6 +199,12 @@ let private pluralGuesses (e: Entry) =
     else
         [ lemma + "en"; lemma + "s"; lemma + "'s"; lemma + "e"; lemma + "eren" ]
 
+/// A meaning that describes a use instead of translating it ("used to form the passive voice"):
+/// nobody can type that, so it is only asked as a choice.
+let descriptive (english: string) =
+    Regex.IsMatch(english, @"^(used |\(|indicates|denotes|expresses|introduces|forms |marks |modal particle)", RegexOptions.IgnoreCase)
+    || english.Split(' ', StringSplitOptions.RemoveEmptyEntries).Length > 7
+
 /// What a form question asks, in words: the word itself is the big question below it.
 /// **…** is shown bold.
 let formInstruction (form: Form) =
@@ -228,6 +242,11 @@ let expected (item: Item) (direction: Direction) =
     | AskPlural -> e.Plural |> Option.defaultValue ""
     | AskForm -> formOf item |> Option.map _.Value |> Option.defaultValue ""
     | SpeakSentence -> if m.ExampleNl <> "" then m.ExampleNl else Entry.display e
+    // One form per row, a line each.
+    | AskTense ->
+        match item.Kind with
+        | FormItem k when (tenseOfKey k).IsSome -> tenseRows e (tenseOfKey k).Value |> List.map _.Value |> String.concat "\n"
+        | _ -> ""
 
 /// Builds the exercise for an item at the user's current repetition count.
 let create (dict: Dictionary) (settings: Settings) (reps: int) (now: int64) (item: Item) : Exercise =
@@ -254,6 +273,7 @@ let create (dict: Dictionary) (settings: Settings) (reps: int) (now: int64) (ite
           Translation = None
           Options = []
           LetterCount = None
+          Rows = []
           Answer = ""
           RepsDone = min reps total
           RepsTotal = total }
@@ -292,6 +312,20 @@ let create (dict: Dictionary) (settings: Settings) (reps: int) (now: int64) (ite
                     Question = Entry.display e
                     Sentence = Some(if german e then "zwei ___" else "twee ___")
                     Translation = Some m.English }
+
+    | FormItem k when (tenseOfKey k).IsSome ->
+        let t = (tenseOfKey k).Value
+        let rows = tenseRows e t
+
+        withAnswer
+            { blank with
+                Kind = Table
+                Direction = AskTense
+                Chip = typeLabel + " · " + tenseName t
+                Instruction = "Vul de **" + tenseName t + "** in. Personen met dezelfde vorm staan samen."
+                Question = e.Lemma
+                Translation = Some m.English
+                Rows = rows |> List.map _.Persons }
 
     | FormItem _ ->
         let form = (formOf item).Value
@@ -382,13 +416,30 @@ let create (dict: Dictionary) (settings: Settings) (reps: int) (now: int64) (ite
                     Sentence = blankOut m.ExampleNl e.Lemma }
 
         let typingNlEn () =
-            withAnswer
-                { blank with
-                    Kind = Typing
-                    Direction = NlToEn
-                    Instruction = "Typ de Engelse betekenis."
-                    Question = Entry.display e
-                    Sentence = (if m.ExampleNl <> "" then Some m.ExampleNl else None) }
+            // A description ("used to form the passive") can't be typed: choose it instead.
+            if descriptive m.English then
+                choiceNlEn ()
+            elif m.ExampleNl <> "" then
+                // The word marked in its sentence, in whatever form it has there.
+                let marked =
+                    (e.Lemma :: (e.Forms |> List.map _.Value))
+                    |> List.tryPick (highlight m.ExampleNl)
+                    |> Option.defaultValue m.ExampleNl
+
+                withAnswer
+                    { blank with
+                        Kind = Typing
+                        Direction = NlToEn
+                        Instruction = "Wat betekent **" + e.Lemma + "** in deze zin? Typ de Engelse betekenis van dit woord, niet de hele zin."
+                        Question = Entry.display e
+                        Sentence = Some marked }
+            else
+                withAnswer
+                    { blank with
+                        Kind = Typing
+                        Direction = NlToEn
+                        Instruction = "Typ de Engelse betekenis."
+                        Question = Entry.display e }
 
         let sentence () =
             let others =
@@ -462,8 +513,17 @@ let normalize (s: string) =
     s.TrimEnd('.', '!', '?', ',', ';').Trim()
 
 let private alternatives (english: string) =
-    english.Split([| ','; ';' |], StringSplitOptions.RemoveEmptyEntries)
+    // "to leave or depart (on a trip)": to leave, depart, and the whole.
+    let plain = Regex.Replace(english, @"\([^)]*\)", " ")
+
+    plain.Split([| ','; ';' |], StringSplitOptions.RemoveEmptyEntries)
+    |> Array.collect (fun a ->
+        let parts = a.Split([| " or " |], StringSplitOptions.RemoveEmptyEntries)
+        // "to leave or depart": "depart" means "to depart".
+        let lead = if a.Trim().StartsWith "to " then "to " else ""
+        Array.append [| a |] (parts |> Array.mapi (fun i p -> if i > 0 && not (p.Trim().StartsWith "to ") then lead + p.Trim() else p)))
     |> Array.map normalize
+    |> Array.filter (fun a -> a <> "")
     |> Array.collect (fun a ->
         let stripped =
             [ "to "; "the "; "a "; "an " ]
@@ -489,8 +549,9 @@ let accepted (item: Item) (direction: Direction) : string list =
         @ (e.Forms |> List.map _.Value)
         @ (e.Plural |> Option.toList)
         @ (e.AltForms |> List.map snd)
-    // The whole meaning as shown ("to be, to exist") and each part of it.
-    | NlToEn -> exp :: alternatives exp
+    // The whole meaning as shown, each part of it, and any other meaning of the word:
+    // recalling what the word means is what counts.
+    | NlToEn -> exp :: alternatives exp @ (e.Meanings |> List.collect (fun x -> alternatives x.English))
     | AskArticle -> exp :: (e.AltArticle |> Option.toList)
     // Both plurals of a word on -e are right: ordes and orden.
     | AskPlural ->
@@ -508,12 +569,61 @@ let accepted (item: Item) (direction: Direction) : string list =
             |> List.collect (fun value -> value :: ([ "heb"; "ben"; "ik heb"; "ik ben"; "hebben"; "zijn"; "hat"; "ist"; "er hat"; "er ist"; "habe"; "bin"; "ich habe"; "ich bin" ] |> List.map (fun aux -> aux + " " + value)))
         | _ -> values
     | SpeakSentence -> [ exp ]
+    | AskTense -> [ exp ]
     |> List.map normalize
     |> List.distinct
 
+/// Edit distance, for a typo in a typed English answer.
+let private distance (a: string) (b: string) =
+    let d = Array2D.init (a.Length + 1) (b.Length + 1) (fun i j -> if i = 0 then j elif j = 0 then i else 0)
+
+    for i in 1 .. a.Length do
+        for j in 1 .. b.Length do
+            let cost = if a.[i - 1] = b.[j - 1] then 0 else 1
+            d.[i, j] <- min (min (d.[i - 1, j] + 1) (d.[i, j - 1] + 1)) (d.[i - 1, j - 1] + cost)
+
+    d.[a.Length, b.Length]
+
+/// Per row of a tense card: right or not. The answer has a line per row.
+let tableResults (item: Item) (answer: string) : bool list =
+    match item.Kind with
+    | FormItem k when (tenseOfKey k).IsSome ->
+        let t = (tenseOfKey k).Value
+        let given = (if isNull answer then "" else answer).Split('\n')
+        let alt key = item.Entry.AltForms |> List.filter (fun (k, _) -> k = key) |> List.map snd
+
+        tenseRows item.Entry t
+        |> List.mapi (fun i row ->
+            let g = if i < given.Length then normalize given.[i] else ""
+            let ok = row.Value :: (row.Keys |> List.collect alt) |> List.map normalize
+            g <> "" && List.contains g ok)
+    | _ -> []
+
 let isCorrect (item: Item) (direction: Direction) (answer: string) =
     let given = normalize answer
-    given <> "" && (accepted item direction |> List.contains given)
+
+    match direction with
+    | AskTense ->
+        let rows = tableResults item answer
+        not rows.IsEmpty && List.forall id rows
+    // English: one typo in a longer word is fine ("necesary").
+    | NlToEn ->
+        given <> ""
+        && (accepted item direction
+            |> List.exists (fun a -> a = given || (given.Length >= 5 && a.Length >= 5 && distance a given <= 1)))
+    | _ -> given <> "" && (accepted item direction |> List.contains given)
+
+/// A right English answer that belongs to another meaning of the word: that meaning.
+let otherMeaning (item: Item) (answer: string) =
+    let given = normalize answer
+    let m = meaningOf item
+
+    if given = "" || alternatives m.English |> List.contains given || normalize m.English = given then
+        None
+    else
+        item.Entry.Meanings
+        |> List.tryFind (fun x -> x.English <> m.English && alternatives x.English |> List.contains given)
+        |> Option.map _.English
 
 /// One line of context shown under the right answer.
 let note (item: Item) =

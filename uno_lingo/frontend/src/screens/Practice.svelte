@@ -41,6 +41,10 @@
   let busy = $state(false)
   let selected = $state<string | null>(null)
   let typed = $state('')
+  // Table: a field per row, and the row being typed in.
+  let cells = $state<string[]>([])
+  let cell = $state(0)
+  let cellInputs: (HTMLInputElement | undefined)[] = $state([])
   let confirmKnown = $state(false)
   // Speaking: listening to the learner, then what was heard against the sentence.
   let hearing = $state<'idle' | 'listening' | 'recording' | 'done'>('idle')
@@ -118,11 +122,12 @@
   let continueButton: HTMLButtonElement | undefined = $state()
 
   const info = $derived(exercise ? wordTypes[exercise.type] : null)
-  const isTyped = $derived(exercise?.kind === 'letters' || exercise?.kind === 'typing')
+  const isTable = $derived(exercise?.kind === 'table')
+  const isTyped = $derived(exercise?.kind === 'letters' || exercise?.kind === 'typing' || exercise?.kind === 'table')
   /** The app's Dutch keyboard is shown instead of the phone's. */
   const ownKeyboard = $derived(appKeyboard.on && isTyped && !result)
   const canSubmit = $derived(
-    !!exercise && !result && !busy && (isTyped ? typed.trim().length > 0 : selected !== null),
+    !!exercise && !result && !busy && (isTable ? cells.length > 0 && cells.every((c) => c.trim().length > 0) : isTyped ? typed.trim().length > 0 : selected !== null),
   )
   // Points for this item: after an answer the new total, with the change shown beside it.
   const points = $derived(exercise ? (result?.kind === 'answered' ? result.feedback.repsDone : exercise.repsDone) : 0)
@@ -138,6 +143,8 @@
     if (currentFocus.startsWith('item:')) currentFocus = ''
     selected = null
     typed = ''
+    cells = []
+    cell = 0
     confirmKnown = false
     stopHearing?.()
     stopHearing = null
@@ -163,6 +170,7 @@
       exercise = null
     } else {
       exercise = res.exercise
+      cells = res.exercise.rows.map(() => '')
       lastItem = res.exercise.itemId
       // Flagged before: show it, so it can be taken back.
       flagId = res.flag?.id ?? null
@@ -172,7 +180,9 @@
     busy = false
     pending = null
     await tick()
-    if (isTyped && !appKeyboard.on) input?.focus()
+    if (isTable) {
+      if (!appKeyboard.on) cellInputs[0]?.focus()
+    } else if (isTyped && !appKeyboard.on) input?.focus()
   }
 
   onMount(() => {
@@ -256,7 +266,7 @@
     if (!exercise || !canSubmit) return
     busy = true
     pending = 'submit'
-    const answer = isTyped ? typed : selected!
+    const answer = isTable ? cells.map((c) => c.trim()).join('\n') : isTyped ? typed : selected!
     const feedback = await api.answer(sessionId, exercise, answer)
     answered++
     count(feedback.correct)
@@ -407,7 +417,7 @@
 
   function saveFlag() {
     if (!exercise || !flagId) return
-    const userAnswer = result?.kind === 'answered' ? result.feedback.userAnswer : isTyped ? typed : selected
+    const userAnswer = result?.kind === 'answered' ? result.feedback.userAnswer : isTable ? cells.join(' · ') : isTyped ? typed : selected
     api.flag(flagId, {
       sessionId,
       itemId: exercise.itemId,
@@ -448,11 +458,19 @@
   function typeKey(ch: string) {
     if (!exercise || result || busy) return
     if (exercise.kind === 'letters' && exercise.letterCount && typed.length >= exercise.letterCount) return
+    if (isTable) {
+      cells[cell] = (cells[cell] ?? '') + ch
+      return
+    }
     typed += ch
   }
 
   function backKey() {
     if (result || busy) return
+    if (isTable) {
+      cells[cell] = (cells[cell] ?? '').slice(0, -1)
+      return
+    }
     typed = typed.slice(0, -1)
   }
 
@@ -492,6 +510,30 @@
       e.preventDefault()
       submit()
     }
+  }
+
+  /** Table: whether row i was right, once answered. */
+  function rowResult(i: number): boolean | null {
+    return result?.kind === 'answered' ? (result.feedback.rows[i]?.correct ?? null) : null
+  }
+
+  /** Table: Enter goes to the next empty row, and checks once every row is filled. */
+  function onCellKey(e: KeyboardEvent, i: number) {
+    if (e.key !== 'Enter') return
+    e.preventDefault()
+    const next = cells.findIndex((c, j) => j > i && !c.trim())
+    if (next >= 0) cellInputs[next]?.focus()
+    else submit()
+  }
+
+  /** The app keyboard's Enter in a table: next empty row first. */
+  function enterKey() {
+    if (isTable && !canSubmit) {
+      const next = cells.findIndex((c) => !c.trim())
+      if (next >= 0) cell = next
+      return
+    }
+    submit()
   }
 
   /** Option state while feedback is shown. */
@@ -707,6 +749,28 @@
             {#if !appKeyboard.on}{@render check()}{/if}
           </div>
           <span class="muted small center">{exercise.letterCount} letters</span>
+        {:else if exercise.kind === 'table'}
+          <div class="table-card">
+            {#each exercise.rows as persons, i (i)}
+              <label class="t-row">
+                <span class="t-persons">{persons}</span>
+                <input
+                  bind:this={cellInputs[i]}
+                  bind:value={cells[i]}
+                  class={{ current: appKeyboard.on && !result && cell === i, good: rowResult(i) === true, bad: rowResult(i) === false }}
+                  disabled={!!result}
+                  readonly={appKeyboard.on}
+                  inputmode={appKeyboard.on ? 'none' : undefined}
+                  autocomplete="off"
+                  autocapitalize="off"
+                  spellcheck="false"
+                  onfocus={() => (cell = i)}
+                  onkeydown={(e) => onCellKey(e, i)}
+                />
+              </label>
+            {/each}
+            {#if !appKeyboard.on}<div class="t-check">{@render check()}</div>{/if}
+          </div>
         {:else if exercise.kind === 'typing'}
           <div class="entry-row">
             <label class="answer-field">
@@ -777,7 +841,7 @@
     {/key}
 
     {#if ownKeyboard}
-      <DutchKeyboard onkey={typeKey} onback={backKey} onenter={submit} canEnter={canSubmit} />
+      <DutchKeyboard onkey={typeKey} onback={backKey} onenter={enterKey} canEnter={canSubmit || (isTable && !result)} />
     {/if}
 
     {#if result}
@@ -786,7 +850,7 @@
           {@render answeredFeedback(result.feedback)}
         {:else}
           <h2 class="shown-title">Het antwoord</h2>
-          <span class="a good">{result.answer}</span>
+          <span class="a good">{result.answer.replaceAll('\n', ' · ')}</span>
           <span class="note">{result.note}</span>
           {#if result.example}<span class="panel-example"><span class="ex-label">Voorbeeld</span><em><LookupText text={result.example.nl} /></em><span>{result.example.en}</span></span>{/if}
           <span class="muted small">Dit telt niet als fout. De vraag komt straks nog een keer langs.</span>
@@ -833,7 +897,17 @@
           <h2>{f.correct ? 'Goed' : 'Niet goed'}</h2>
         </div>
         {/if}
-        {#if f.correct}
+        {#if f.rows.length > 0}
+          <!-- A table: every row with the right form; a wrong one shows what was typed. -->
+          <div class="t-answers listen-row">
+            <span class="t-list">
+              {#each f.rows as r, i (i)}
+                <span class="t-line"><span class="muted">{r.persons}</span> <b class={r.correct ? 'good' : 'bad'}>{r.expected}</b>{#if !r.correct && r.given}<s class="muted">{r.given}</s>{/if}</span>
+              {/each}
+            </span>
+            <Listen word={f.spoken} audio={f.audio} />
+          </div>
+        {:else if f.correct}
           <div class="answers listen-row">
             <span class="a-col"><span class="muted small">{f.userAnswer.startsWith('__') ? 'Het antwoord' : 'Jouw antwoord'}</span><span class="a good">{f.userAnswer.startsWith('__') ? f.correctAnswer : f.userAnswer}</span></span>
             <Listen word={f.spoken} audio={f.audio} />
@@ -1133,6 +1207,70 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
+  }
+  .table-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .t-row {
+    display: grid;
+    grid-template-columns: minmax(96px, 40%) 1fr;
+    align-items: center;
+    gap: 10px;
+  }
+  .t-persons {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+  .t-row input {
+    min-width: 0;
+    height: 48px;
+    border-radius: 14px;
+    border: 2px solid var(--line, #dadada);
+    padding: 0 14px;
+    font: 500 18px Sora, sans-serif;
+    color: var(--ink);
+    background: #fff;
+    outline: 0;
+  }
+  .t-row input:focus,
+  .t-row input.current {
+    border-color: var(--ink);
+  }
+  .t-row input.good {
+    border-color: var(--good);
+    color: var(--good);
+  }
+  .t-row input.bad {
+    border-color: var(--bad, #c0392b);
+    color: var(--bad, #c0392b);
+  }
+  .t-check {
+    display: flex;
+    justify-content: flex-end;
+  }
+  .t-answers {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .t-list {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 16px;
+  }
+  .t-line b.good {
+    color: var(--good);
+  }
+  .t-line b.bad {
+    color: var(--bad, #c0392b);
+  }
+  .t-line s {
+    margin-left: 8px;
   }
   .entry-row {
     display: flex;

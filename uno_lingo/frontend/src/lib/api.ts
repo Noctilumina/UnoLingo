@@ -42,7 +42,7 @@ export interface WordPage {
 
 export interface ItemInfo {
   id: string
-  kind: 'meaning' | 'article' | 'plural' | 'form'
+  kind: 'meaning' | 'article' | 'plural' | 'form' | 'tense'
   group: string | null
   person: string | null
   value: string
@@ -69,6 +69,8 @@ export interface EntryDetail {
   antonyms: string[]
   related: string[]
   meanings: { english: string; exampleNl: string; exampleEn: string; region: string }[]
+  /** Every form of the word, for the conjugation table. */
+  forms: { key: string; group: string; person: string; value: string }[]
   items: ItemInfo[]
 }
 
@@ -105,7 +107,7 @@ export interface Settings {
   hideShapes: boolean
 }
 
-export type ExerciseKind = 'choice' | 'sentence' | 'letters' | 'typing' | 'speaking' | 'gap'
+export type ExerciseKind = 'choice' | 'sentence' | 'letters' | 'typing' | 'speaking' | 'gap' | 'table'
 
 export interface Exercise {
   kind: ExerciseKind
@@ -121,6 +123,8 @@ export interface Exercise {
   translation: string | null
   options: string[]
   letterCount: number | null
+  /** Table: who each row is for ("wij · jullie · zij"); the answer has a line per row. */
+  rows: string[]
   answer: string
   repsDone: number
   repsTotal: number
@@ -135,6 +139,8 @@ export interface Feedback {
   correct: boolean
   userAnswer: string
   correctAnswer: string
+  /** Table: each row with its right form and whether it was typed right. */
+  rows: { persons: string; expected: string; given: string; correct: boolean }[]
   note: string
   entryId: string
   lemma: string
