@@ -1,5 +1,9 @@
 # Wat is er nieuw
 
+## 0.34.2 – 30 december 2026
+
+- **Wat is er nieuw** toont de lijst met wijzigingen weer.
+
 ## 0.34.1 – 29 december 2026
 
 - Het Nederlandse woordenboek is opnieuw opgebouwd met de nieuwste importregels: nettere betekenissen, zes woorden erbij en een betere volgorde (geheim, graf en mee komen eerder). Je voortgang blijft gewoon staan.

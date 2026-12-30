@@ -7,7 +7,7 @@
 
   /** The add-on's CHANGELOG.md: "## 0.9.0 – 21 December 2026" headings with "- " items. */
   const releases: Release[] = []
-  for (const line of changelog.split('\n')) {
+  for (const line of changelog.split(/\r?\n/)) {
     const head = line.match(/^## (\S+)\s*[–-]\s*(.+)$/)
     if (head) releases.push({ version: head[1], date: head[2].trim(), items: [] })
     else if (line.startsWith('- ') && releases.length) releases[releases.length - 1].items.push(line.slice(2))
